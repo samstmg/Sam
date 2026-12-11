@@ -12,6 +12,9 @@ Pages : `premiere/` et `terminale/` (même code : `reviser/app.js` et `reviser/a
 3. Matières reconnues (couleurs) : Droit, Économie, Gestion et finance, Management, Sciences de gestion et numérique, Mathématiques. Une autre matière s'affiche en violet sur la page Chapitres.
 4. Ne jamais changer l'`id` ni l'ordre des questions d'un chapitre publié : les erreurs des élèves sont gardées sous la forme `id:indice`. Ajouter les nouvelles questions à la fin.
 
+## Appli créateur (artifact privé 886ByyVv2iD6QPgxMD5MLQ)
+L'appli de l'utilisateur contient une copie des chapitres (balise `<script type="application/json" id="lib">`, format `{id,n:niveau,m:matiere,t:titre,c:cours,f:fiche,q:qcm}`, dans l'ordre de `index.json`, `<` écrit `\u003c`). Après avoir ajouté ou modifié un chapitre ici, régénérer ce bloc dans l'appli et la republier.
+
 ## Règles de contenu
 - Quand l'utilisateur envoie un cours de son prof, en tirer un cours, une fiche et un QCM rédigés avec nos mots : ne pas recopier le texte du prof mot pour mot.
 - Vérifier chaque fait (articles de loi, formules, définitions) ; ne pas inventer de chiffres.
