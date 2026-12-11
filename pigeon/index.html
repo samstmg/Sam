@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pigeon de Paris</title>
+<meta name="claude:search" content="Petit jeu d'arcade : un pigeon parisien court sur le trottoir pour attraper les miettes de croissant qui tombent des balcons et éviter les pots de fleurs. Se joue au clavier (flèches) ou avec des boutons tactiles. Décor de façades haussmanniennes au coucher du soleil, style affiche illustrée.">
+<meta name="description" content="Pigeon de Paris : petit jeu d'arcade gratuit, attrape les miettes de croissant et évite les pots de fleurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3c27a,#1d1638);--ink:light-dark(#2b1a3d,#fbe9cf);--acc:#e8434f;--card:light-dark(#fff4e2,#2c2350)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Fredoka,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;margin:0 0 4px;font-weight:700}
+p{margin:0 0 16px}
+.box{background:var(--card);border-radius:22px;padding:12px;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.hud{display:flex;justify-content:space-between;gap:12px;padding:4px 8px 10px;font-weight:700;font-size:18px;flex-wrap:wrap}
+.hud b{color:var(--acc)}
+.stage{position:relative}
+canvas{display:block;width:100%;aspect-ratio:4/3;border-radius:14px;background:#7ec8e3;touch-action:none}
+.ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(43,26,61,.55);border-radius:14px;color:#fff;padding:16px}
+.ov[hidden]{display:none}
+.ov h2{font-size:clamp(26px,6vw,40px);line-height:1.05;margin:0 0 8px}
+button{font:700 18px Fredoka,system-ui,sans-serif;border:0;border-radius:14px;min-height:48px;padding:0 22px;background:var(--acc);color:#fff;cursor:pointer;box-shadow:0 4px 0 #9e2531}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 #9e2531}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pad button{min-height:64px;font-size:28px;background:#2b1a3d;box-shadow:0 4px 0 #000}
+small{display:block;margin-top:12px;opacity:.75;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Pigeon de Paris</h1>
+<p>Attrape les miettes de croissant, évite les pots de fleurs. Trois plumes, pas une de plus.</p>
+<div class="box">
+  <div class="hud"><span>Miettes : <b id="sc">0</b></span><span id="lv">♥♥♥</span><span>Record : <b id="hi">0</b></span></div>
+  <div class="stage">
+    <canvas id="c" width="640" height="480"></canvas>
+    <div class="ov" id="ov"><div><h2 id="ot">Roucoule et cours</h2><p id="op">Flèches ← → ou boutons en bas.<br>Croissant doré = 5 miettes.</p><button id="go">Jouer</button></div></div>
+  </div>
+  <div class="pad"><button id="L" aria-label="Gauche">←</button><button id="R" aria-label="Droite">→</button></div>
+</div>
+<small>Aucune vraie miette n'a été gaspillée pendant la fabrication de ce jeu.</small>
+</main>
+<script>
+{
+const cv=document.getElementById('c'),x=cv.getContext('2d'),W=640,H=480,G=410;
+const $=id=>document.getElementById(id);
+let hi=0;try{hi=+localStorage.getItem('pigeon-hi')||0}catch(e){}
+$('hi').textContent=hi;
+let st,keys={L:0,R:0},run=false,last=0;
+const reset=()=>{st={px:W/2,vx:0,face:1,step:0,items:[],t:0,spawn:0,score:0,lives:3,hurt:0,pops:[]}};
+reset();
+// façades
+const blds=[[0,150,'#e9d3b0'],[150,140,'#f1dcbc'],[290,170,'#e4c9a2'],[460,180,'#efd7b4']].map(([bx,bw,c])=>({bx,bw,c,top:60+Math.random()*30}));
+const clouds=[[80,50],[330,30],[540,70]];
+function bg(){
+  const g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,'#ff9a76');g.addColorStop(1,'#ffd9a0');
+  x.fillStyle=g;x.fillRect(0,0,W,G);
+  x.fillStyle='#fff3';clouds.forEach(c=>{c[0]=(c[0]+0.15)%(W+120);x.beginPath();x.ellipse(c[0]-60,c[1],50,16,0,0,7);x.fill()});
+  // tour au loin
+  x.fillStyle='#b5617088';x.beginPath();x.moveTo(560,G);x.lineTo(590,60);x.lineTo(620,G);x.fill();
+  blds.forEach(b=>{
+    x.fillStyle=b.c;x.fillRect(b.bx,b.top,b.bw,G-b.top);
+    x.fillStyle='#5b6b8a';x.beginPath();x.moveTo(b.bx-6,b.top);x.lineTo(b.bx+12,b.top-36);x.lineTo(b.bx+b.bw-12,b.top-36);x.lineTo(b.bx+b.bw+6,b.top);x.fill();
+    for(let fy=b.top+30;fy<G-70;fy+=78)for(let fx=b.bx+18;fx<b.bx+b.bw-30;fx+=44){
+      x.fillStyle='#3d4f6e';x.fillRect(fx,fy,26,42);x.fillStyle='#ffd27a55';x.fillRect(fx+3,fy+3,20,18);
+      x.strokeStyle='#2b1a3d';x.lineWidth=2;x.beginPath();x.moveTo(fx-4,fy+44);x.lineTo(fx+30,fy+44);
+      for(let i=0;i<=34;i+=6){x.moveTo(fx-4+i,fy+44);x.lineTo(fx-4+i,fy+56)}x.moveTo(fx-4,fy+56);x.lineTo(fx+30,fy+56);x.stroke();
+    }
+    x.fillStyle='#c0392b';x.fillRect(b.bx+8,G-70,b.bw-16,10);
+  });
+  x.fillStyle='#9a8f86';x.fillRect(0,G,W,H-G);
+  x.fillStyle='#8a7f76';for(let i=0;i<W;i+=48)x.fillRect(i,G,2,H-G);
+  x.fillStyle='#6d625a';x.fillRect(0,G,W,6);
+}
+function pigeon(px,face,step,hurt){
+  x.save();x.translate(px,G);x.scale(face,1);
+  if(hurt>0&&Math.floor(hurt*10)%2)x.globalAlpha=.4;
+  const bob=Math.sin(step)*3;
+  x.strokeStyle='#e8434f';x.lineWidth=4;x.lineCap='round';
+  x.beginPath();x.moveTo(-6,-14);x.lineTo(-8+Math.sin(step)*6,0);x.moveTo(6,-14);x.lineTo(4-Math.sin(step)*6,0);x.stroke();
+  x.fillStyle='#8c95a8';x.beginPath();x.ellipse(0,-30,28,20,0,0,7);x.fill();
+  x.fillStyle='#5f677a';x.beginPath();x.moveTo(-28,-34);x.lineTo(-44,-44);x.lineTo(-40,-26);x.fill();
+  x.fillStyle='#6f7890';x.beginPath();x.ellipse(-6,-30,16,10,-.2,0,7);x.fill();
+  x.fillStyle='#4f8a7a';x.beginPath();x.ellipse(18,-44+bob,12,11,0,0,7);x.fill();
+  x.fillStyle='#8c95a8';x.beginPath();x.arc(24,-58+bob,12,0,7);x.fill();
+  x.fillStyle='#ff9f1c';x.beginPath();x.arc(28,-60+bob,4.5,0,7);x.fill();
+  x.fillStyle='#111';x.beginPath();x.arc(29,-60+bob,2.2,0,7);x.fill();
+  x.fillStyle='#e0b07a';x.beginPath();x.moveTo(34,-58+bob);x.lineTo(44,-55+bob);x.lineTo(34,-52+bob);x.fill();
+  x.restore();
+}
+function item(o){
+  x.save();x.translate(o.x,o.y);x.rotate(o.r);
+  if(o.k==='pot'){
+    x.fillStyle='#c4622d';x.beginPath();x.moveTo(-16,-12);x.lineTo(16,-12);x.lineTo(11,14);x.lineTo(-11,14);x.fill();
+    x.fillStyle='#a34d20';x.fillRect(-18,-16,36,7);
+    x.fillStyle='#3e8e41';x.beginPath();x.ellipse(-6,-24,6,10,-.4,0,7);x.ellipse(6,-24,6,10,.4,0,7);x.fill();
+    x.fillStyle='#e8434f';x.beginPath();x.arc(0,-30,6,0,7);x.fill();
+  }else if(o.k==='gold'){
+    x.fillStyle='#f2a93b';x.beginPath();x.moveTo(-20,6);x.quadraticCurveTo(0,-22,20,6);x.quadraticCurveTo(0,-2,-20,6);x.fill();
+    x.strokeStyle='#b86e14';x.lineWidth=2;x.beginPath();for(let i=-8;i<=8;i+=8){x.moveTo(i,-8);x.lineTo(i*1.2,2)}x.stroke();
+    x.strokeStyle='#fff6';x.lineWidth=3;x.beginPath();x.arc(0,-2,26,0,7);x.stroke();
+  }else{
+    x.fillStyle='#e9b46a';x.beginPath();x.arc(0,0,6,0,7);x.fill();x.fillStyle='#c98a3c';x.beginPath();x.arc(2,2,2.5,0,7);x.fill();
+  }
+  x.restore();
+}
+function hud(){$('sc').textContent=st.score;$('lv').textContent='♥'.repeat(st.lives)+'♡'.repeat(3-st.lives)}
+function step(dt){
+  st.t+=dt;const lvl=1+st.t/25;
+  const dir=keys.R-keys.L;st.vx+=dir*1800*dt;st.vx*=Math.pow(.004,dt);
+  st.px=Math.max(40,Math.min(W-40,st.px+st.vx*dt));
+  if(dir)st.face=dir;if(Math.abs(st.vx)>20)st.step+=dt*18;
+  st.hurt=Math.max(0,st.hurt-dt);
+  st.spawn-=dt;
+  if(st.spawn<=0){
+    st.spawn=Math.max(.28,.9/lvl);const r=Math.random();
+    st.items.push({x:30+Math.random()*(W-60),y:-30,vy:(120+Math.random()*80)*Math.sqrt(lvl),r:0,vr:(Math.random()-.5)*4,k:r<.3+Math.min(.25,st.t/200)?'pot':r>.93?'gold':'crumb'});
+  }
+  st.items=st.items.filter(o=>{
+    o.y+=o.vy*dt;o.r+=o.vr*dt;
+    const hx=st.px+st.face*24,hy=G-50;
+    if(Math.abs(o.x-hx)<(o.k==='pot'?28:34)&&Math.abs(o.y-hy)<34){
+      if(o.k==='pot'){if(!st.hurt){st.lives--;st.hurt=1.2;st.pops.push({x:o.x,y:o.y,s:'Aïe !',t:1,c:'#e8434f'});if(st.lives<=0)end()}}
+      else{const v=o.k==='gold'?5:1;st.score+=v;st.pops.push({x:o.x,y:o.y,s:'+'+v,t:1,c:o.k==='gold'?'#f2a93b':'#fff'})}
+      hud();return false;
+    }
+    if(o.y>G-8){if(o.k==='pot')st.pops.push({x:o.x,y:G-10,s:'crac',t:.8,c:'#a34d20'});return false}
+    return true;
+  });
+  st.pops.forEach(p=>{p.t-=dt;p.y-=40*dt});st.pops=st.pops.filter(p=>p.t>0);
+}
+function draw(){
+  bg();st.items.forEach(item);pigeon(st.px,st.face,st.step,st.hurt);
+  x.textAlign='center';x.font='700 22px Fredoka,sans-serif';
+  st.pops.forEach(p=>{x.globalAlpha=Math.min(1,p.t*2);x.fillStyle=p.c;x.fillText(p.s,p.x,p.y);x.globalAlpha=1});
+}
+function loop(ts){
+  const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
+  if(run)step(dt);draw();requestAnimationFrame(loop);
+}
+const msgs=[[0,'Pigeon débutant'],[15,'Pigeon de square'],[40,'Pigeon de boulangerie'],[80,'Terreur des terrasses'],[150,'Légende du Pont-Neuf']];
+function end(){
+  run=false;const s=st.score;
+  if(s>hi){hi=s;try{localStorage.setItem('pigeon-hi',hi)}catch(e){}$('hi').textContent=hi}
+  $('ot').textContent=msgs.filter(m=>s>=m[0]).pop()[1];
+  $('op').textContent=s+' miettes. '+(s>=hi&&s>0?'Nouveau record !':'Record : '+hi+'.');
+  $('go').textContent='Rejouer';$('ov').hidden=false;$('go').focus();
+}
+function start(){reset();hud();$('ov').hidden=true;run=true}
+$('go').addEventListener('click',start);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='q'){keys.L=1;e.preventDefault()}
+  if(e.key==='ArrowRight'||e.key==='d'){keys.R=1;e.preventDefault()}
+  if((e.key===' '||e.key==='Enter')&&!run){e.preventDefault();start()}
+});
+addEventListener('keyup',e=>{
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='q')keys.L=0;
+  if(e.key==='ArrowRight'||e.key==='d')keys.R=0;
+});
+['L','R'].forEach(k=>{const b=$(k);
+  const on=e=>{e.preventDefault();keys[k]=1},off=()=>keys[k]=0;
+  b.addEventListener('pointerdown',on);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off));
+});
+cv.addEventListener('pointerdown',e=>{const r=cv.getBoundingClientRect();const side=(e.clientX-r.left)/r.width<.5?'L':'R';keys[side]=1;
+  const up=()=>{keys[side]=0;removeEventListener('pointerup',up)};addEventListener('pointerup',up)});
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
