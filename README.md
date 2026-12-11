@@ -2,7 +2,7 @@
 
 Site gratuit de révision pour la terminale STMG : cours, fiches, flashcards et QCM corrigés.
 
-En ligne : https://baptlhm-alt.github.io/Sam/
+En ligne : https://samstmg.github.io/Sam/
 
 - `index.html` : page d'accueil
 - `premiere/`, `terminale/` : les chapitres de chaque niveau (cours, fiche, flashcards, QCM, carnet d'erreurs)
