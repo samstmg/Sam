@@ -1,0 +1,181 @@
+{
+ "id": "droit-travail",
+ "matiere": "Droit",
+ "titre": "Comment le droit encadre-t-il le travail salarié ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Le contrat de travail",
+   "p": [
+    "Le contrat de travail existe quand trois éléments sont réunis : une prestation de travail, une rémunération et un lien de subordination. Le lien de subordination signifie que l'employeur peut donner des ordres, contrôler leur exécution et sanctionner les manquements.",
+    "Le CDI (contrat à durée indéterminée) est la forme normale du contrat de travail. Le CDD (contrat à durée déterminée) doit être écrit, ne peut servir que dans des cas précis (remplacement d'un salarié absent, accroissement temporaire d'activité, emploi saisonnier) et ne doit pas pourvoir durablement un emploi permanent.",
+    "Le contrat peut prévoir une période d'essai pendant laquelle chacun peut rompre plus facilement."
+   ]
+  },
+  {
+   "h": "Les sources du droit du travail",
+   "p": [
+    "Les règles viennent de plusieurs sources : la Constitution et les textes européens, le Code du travail, les conventions et accords collectifs (de branche ou d'entreprise), le règlement intérieur, obligatoire à partir de 50 salariés, et le contrat de travail lui-même.",
+    "Les accords collectifs sont négociés entre employeurs et représentants des salariés et peuvent adapter certaines règles du Code du travail."
+   ]
+  },
+  {
+   "h": "Temps de travail et rémunération",
+   "p": [
+    "La durée légale du travail est de 35 heures par semaine. Au-delà, les heures supplémentaires sont majorées : en l'absence d'accord, 25 % pour les 8 premières heures et 50 % ensuite.",
+    "Le salaire ne peut pas être inférieur au SMIC (salaire minimum interprofessionnel de croissance). Le salarié a droit à des congés payés : 2,5 jours ouvrables par mois de travail, soit 5 semaines par an."
+   ]
+  },
+  {
+   "h": "Les pouvoirs de l'employeur et les droits des salariés",
+   "p": [
+    "L'employeur dispose d'un pouvoir de direction, d'un pouvoir réglementaire et d'un pouvoir disciplinaire, qui doivent respecter les droits et libertés des salariés.",
+    "Les salariés sont représentés par le comité social et économique (CSE), obligatoire à partir de 11 salariés, et peuvent se syndiquer. Le droit à la déconnexion protège leur vie privée face aux outils numériques. Le télétravail est encadré par un accord ou une charte."
+   ]
+  },
+  {
+   "h": "La rupture du contrat",
+   "p": [
+    "Le salarié peut démissionner. L'employeur peut licencier pour motif personnel (il faut une cause réelle et sérieuse) ou pour motif économique (difficultés économiques, mutations technologiques…). Employeur et salarié peuvent aussi conclure une rupture conventionnelle d'un commun accord.",
+    "Les litiges individuels entre salarié et employeur sont jugés par le conseil de prud'hommes."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Contrat de travail = prestation + rémunération + lien de subordination.",
+   "Le CDI est la norme ; le CDD est écrit et limité à des cas précis.",
+   "Sources : Code du travail, conventions collectives, règlement intérieur, contrat.",
+   "Durée légale : 35 h ; heures sup majorées de 25 % puis 50 %.",
+   "CSE dès 11 salariés ; règlement intérieur dès 50 salariés.",
+   "Ruptures : démission, licenciement, rupture conventionnelle ; litiges aux prud'hommes."
+  ],
+  "notions": [
+   {
+    "t": "Lien de subordination",
+    "d": "Pouvoir de l'employeur de donner des ordres, de contrôler et de sanctionner."
+   },
+   {
+    "t": "CDD",
+    "d": "Contrat écrit à durée limitée, réservé à des cas précis comme un remplacement."
+   },
+   {
+    "t": "Convention collective",
+    "d": "Accord négocié pour une branche qui complète le Code du travail."
+   },
+   {
+    "t": "Heures supplémentaires",
+    "d": "Heures au-delà de 35 h par semaine, payées avec une majoration."
+   },
+   {
+    "t": "CSE",
+    "d": "Comité social et économique qui représente les salariés, obligatoire dès 11 salariés."
+   },
+   {
+    "t": "Rupture conventionnelle",
+    "d": "Rupture du CDI décidée d'un commun accord par l'employeur et le salarié."
+   },
+   {
+    "t": "Conseil de prud'hommes",
+    "d": "Juridiction qui juge les litiges entre employeurs et salariés."
+   }
+  ],
+  "pieges": [
+   "Croire que le CDD peut servir pour n'importe quel poste.",
+   "Confondre démission (à l'initiative du salarié) et licenciement (à l'initiative de l'employeur).",
+   "Oublier le lien de subordination, qui distingue le salarié de l'indépendant.",
+   "Penser que le règlement intérieur peut tout imposer : il doit respecter la loi."
+  ],
+  "exemple": "Un restaurant embauche un serveur en CDD de 3 mois pour la saison d'été : c'est un emploi saisonnier, un cas de recours autorisé. Le contrat doit être écrit."
+ },
+ "qcm": [
+  {
+   "q": "Quel élément distingue un salarié d'un travailleur indépendant ?",
+   "o": [
+    "La rémunération",
+    "Le lien de subordination",
+    "La durée du travail",
+    "Le lieu de travail"
+   ],
+   "a": 1,
+   "e": "Le salarié travaille sous l'autorité d'un employeur qui peut donner des ordres, contrôler et sanctionner."
+  },
+  {
+   "q": "Quelle est la forme normale du contrat de travail ?",
+   "o": [
+    "Le CDD",
+    "Le contrat d'intérim",
+    "Le CDI",
+    "Le stage"
+   ],
+   "a": 2,
+   "e": "Le CDI est la forme normale et générale de la relation de travail."
+  },
+  {
+   "q": "Dans quel cas une entreprise peut-elle recourir à un CDD ?",
+   "o": [
+    "Pour pourvoir durablement un poste permanent",
+    "Pour remplacer un salarié en congé maternité",
+    "Pour éviter de payer les congés",
+    "Pour tout nouveau salarié"
+   ],
+   "a": 1,
+   "e": "Le remplacement d'un salarié absent est un cas de recours autorisé."
+  },
+  {
+   "q": "Quelle est la durée légale du travail en France ?",
+   "o": [
+    "32 heures par semaine",
+    "35 heures par semaine",
+    "39 heures par semaine",
+    "40 heures par semaine"
+   ],
+   "a": 1,
+   "e": "Au-delà de 35 heures, on parle d'heures supplémentaires."
+  },
+  {
+   "q": "Sans accord collectif, les 8 premières heures supplémentaires sont majorées de…",
+   "o": [
+    "10 %",
+    "25 %",
+    "50 %",
+    "100 %"
+   ],
+   "a": 1,
+   "e": "25 % pour les 8 premières heures, puis 50 % au-delà."
+  },
+  {
+   "q": "À partir de combien de salariés le CSE est-il obligatoire ?",
+   "o": [
+    "5",
+    "11",
+    "50",
+    "250"
+   ],
+   "a": 1,
+   "e": "Le comité social et économique est obligatoire dès 11 salariés."
+  },
+  {
+   "q": "Un salarié et son employeur décident ensemble de mettre fin au CDI. C'est…",
+   "o": [
+    "une démission",
+    "un licenciement",
+    "une rupture conventionnelle",
+    "une période d'essai"
+   ],
+   "a": 2,
+   "e": "La rupture conventionnelle est une rupture d'un commun accord."
+  },
+  {
+   "q": "Quelle juridiction juge un litige entre un salarié et son employeur ?",
+   "o": [
+    "Le tribunal de commerce",
+    "Le conseil de prud'hommes",
+    "La cour d'assises",
+    "Le tribunal administratif"
+   ],
+   "a": 1,
+   "e": "Le conseil de prud'hommes est compétent pour les litiges individuels du travail."
+  }
+ ]
+}

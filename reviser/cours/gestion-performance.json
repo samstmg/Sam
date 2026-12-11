@@ -1,0 +1,173 @@
+{
+ "id": "gestion-performance",
+ "matiere": "Gestion et finance",
+ "titre": "Mesurer la performance",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Les soldes intermédiaires de gestion",
+   "p": [
+    "Le compte de résultat permet de calculer des soldes intermédiaires de gestion (SIG) qui décomposent la formation du résultat.",
+    "Marge commerciale = ventes de marchandises − coût d'achat des marchandises vendues. Elle mesure la performance de l'activité de négoce.",
+    "Valeur ajoutée = production de l'exercice + marge commerciale − consommations en provenance des tiers. Elle mesure la richesse créée par l'entreprise.",
+    "Excédent brut d'exploitation (EBE) = valeur ajoutée + subventions d'exploitation − impôts et taxes − charges de personnel. Il mesure la performance économique, avant amortissements et éléments financiers."
+   ]
+  },
+  {
+   "h": "Taux de marge et taux de marque",
+   "p": [
+    "Taux de marge = marge ÷ coût d'achat × 100. Taux de marque = marge ÷ prix de vente HT × 100. Pour un article acheté 60 € et vendu 100 € HT : marge 40 €, taux de marge 66,7 %, taux de marque 40 %."
+   ]
+  },
+  {
+   "h": "La rentabilité",
+   "p": [
+    "La rentabilité économique rapporte le résultat d'exploitation aux capitaux investis : elle mesure la capacité de l'outil économique à générer du résultat.",
+    "La rentabilité financière = résultat net ÷ capitaux propres × 100. Elle intéresse les associés : ce que rapportent les fonds qu'ils ont apportés."
+   ]
+  },
+  {
+   "h": "Une performance aux multiples dimensions",
+   "p": [
+    "La performance ne se limite pas au financier. La performance commerciale (part de marché, satisfaction client), sociale (absentéisme, turnover, formation) et environnementale (émissions, déchets) sont suivies grâce à des indicateurs réunis dans des tableaux de bord."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Marge commerciale = ventes de marchandises − coût d'achat des marchandises vendues.",
+   "Valeur ajoutée = production + marge commerciale − consommations des tiers.",
+   "EBE = VA + subventions − impôts et taxes − charges de personnel.",
+   "Taux de marge (sur coût d'achat) ≠ taux de marque (sur prix de vente).",
+   "Rentabilité financière = résultat net ÷ capitaux propres.",
+   "Performance financière, commerciale, sociale et environnementale."
+  ],
+  "notions": [
+   {
+    "t": "SIG",
+    "d": "Soldes intermédiaires de gestion qui décomposent la formation du résultat."
+   },
+   {
+    "t": "Valeur ajoutée",
+    "d": "Richesse créée par l'entreprise au cours de l'exercice."
+   },
+   {
+    "t": "EBE",
+    "d": "Excédent brut d'exploitation, performance économique avant amortissements."
+   },
+   {
+    "t": "Taux de marque",
+    "d": "Marge exprimée en pourcentage du prix de vente HT."
+   },
+   {
+    "t": "Rentabilité financière",
+    "d": "Rapport entre le résultat net et les capitaux propres."
+   },
+   {
+    "t": "Tableau de bord",
+    "d": "Ensemble d'indicateurs pour piloter la performance."
+   },
+   {
+    "t": "Turnover",
+    "d": "Taux de rotation du personnel, indicateur social."
+   }
+  ],
+  "pieges": [
+   "Confondre taux de marge et taux de marque.",
+   "Oublier les charges de personnel dans l'EBE.",
+   "Croire qu'un chiffre d'affaires élevé signifie forcément une bonne rentabilité.",
+   "Limiter la performance au seul résultat financier."
+  ],
+  "exemple": "Résultat net de 30 000 € pour 200 000 € de capitaux propres : rentabilité financière de 15 %. Les associés gagnent 15 € par an pour 100 € investis."
+ },
+ "qcm": [
+  {
+   "q": "Ventes de marchandises : 300 000 € ; coût d'achat des marchandises vendues : 180 000 €. Marge commerciale ?",
+   "o": [
+    "480 000 €",
+    "120 000 €",
+    "180 000 €",
+    "60 %"
+   ],
+   "a": 1,
+   "e": "300 000 − 180 000 = 120 000 €."
+  },
+  {
+   "q": "Un article acheté 60 € est vendu 100 € HT. Le taux de marque est de…",
+   "o": [
+    "40 %",
+    "60 %",
+    "66,7 %",
+    "100 %"
+   ],
+   "a": 0,
+   "e": "Marge 40 € ÷ prix de vente 100 € = 40 %."
+  },
+  {
+   "q": "Avec le même article, le taux de marge est d'environ…",
+   "o": [
+    "40 %",
+    "66,7 %",
+    "60 %",
+    "166 %"
+   ],
+   "a": 1,
+   "e": "Marge 40 € ÷ coût d'achat 60 € ≈ 66,7 %."
+  },
+  {
+   "q": "Quel solde mesure la richesse créée par l'entreprise ?",
+   "o": [
+    "La marge commerciale",
+    "La valeur ajoutée",
+    "Le résultat net",
+    "La trésorerie"
+   ],
+   "a": 1,
+   "e": "La VA est la production diminuée des consommations venant des tiers."
+  },
+  {
+   "q": "Pour passer de la valeur ajoutée à l'EBE, on retire notamment…",
+   "o": [
+    "les charges de personnel",
+    "les achats de marchandises",
+    "les dotations aux amortissements",
+    "les intérêts d'emprunt"
+   ],
+   "a": 0,
+   "e": "EBE = VA + subventions − impôts et taxes − charges de personnel."
+  },
+  {
+   "q": "Résultat net : 30 000 € ; capitaux propres : 200 000 €. Rentabilité financière ?",
+   "o": [
+    "6,7 %",
+    "15 %",
+    "30 %",
+    "170 %"
+   ],
+   "a": 1,
+   "e": "30 000 ÷ 200 000 × 100 = 15 %."
+  },
+  {
+   "q": "Le taux d'absentéisme est un indicateur de performance…",
+   "o": [
+    "financière",
+    "commerciale",
+    "sociale",
+    "environnementale"
+   ],
+   "a": 2,
+   "e": "Il renseigne sur le climat social et les conditions de travail."
+  },
+  {
+   "q": "La rentabilité financière intéresse surtout…",
+   "o": [
+    "les clients",
+    "les associés",
+    "les fournisseurs",
+    "les concurrents"
+   ],
+   "a": 1,
+   "e": "Elle mesure ce que rapportent les capitaux apportés par les associés."
+  }
+ ]
+}

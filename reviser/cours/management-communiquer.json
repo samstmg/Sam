@@ -1,0 +1,172 @@
+{
+ "id": "management-communiquer",
+ "matiere": "Management",
+ "titre": "Communiquer avec les différents acteurs",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Le schéma de la communication",
+   "p": [
+    "Communiquer, c'est transmettre un message. Un émetteur envoie un message, codé, par un canal (oral, écrit, numérique) à un récepteur qui le décode et peut répondre (rétroaction ou feedback). Le bruit désigne tout ce qui perturbe la transmission : jargon, mauvaise connexion, surcharge d'informations."
+   ]
+  },
+  {
+   "h": "Communication interne",
+   "p": [
+    "La communication interne s'adresse aux membres de l'organisation : salariés, managers. Elle informe, coordonne le travail et renforce la cohésion et la culture. Outils : réunions, intranet, messagerie, réseau social d'entreprise, journal interne, entretiens individuels.",
+    "Elle peut être descendante (de la direction vers les salariés), ascendante (des salariés vers la direction) ou horizontale (entre collègues)."
+   ]
+  },
+  {
+   "h": "Communication externe",
+   "p": [
+    "La communication externe s'adresse aux partenaires extérieurs : clients, fournisseurs, pouvoirs publics, médias, grand public. La communication commerciale fait connaître et vendre les produits (publicité, promotion). La communication institutionnelle valorise l'image de l'organisation elle-même (mécénat, rapport RSE, relations presse).",
+    "La marque employeur désigne l'image de l'organisation auprès des candidats et des salariés."
+   ]
+  },
+  {
+   "h": "Le numérique et l'e-réputation",
+   "p": [
+    "Site web, réseaux sociaux et avis en ligne permettent un dialogue direct et rapide avec les publics. L'e-réputation est l'image de l'organisation sur internet : un avis négatif ou un bad buzz peut se diffuser très vite.",
+    "En cas de crise, l'organisation doit réagir vite, avec transparence, en désignant un porte-parole et en adaptant son message."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Schéma : émetteur, message, canal, récepteur, feedback ; le bruit perturbe.",
+   "Interne : salariés ; externe : clients, fournisseurs, médias, public.",
+   "Interne descendante, ascendante ou horizontale.",
+   "Commerciale (vendre les produits) ou institutionnelle (valoriser l'organisation).",
+   "E-réputation : image en ligne, fragile et rapide.",
+   "Crise : rapidité, transparence, porte-parole."
+  ],
+  "notions": [
+   {
+    "t": "Feedback",
+    "d": "Réponse du récepteur qui permet de vérifier la compréhension."
+   },
+   {
+    "t": "Bruit",
+    "d": "Tout ce qui perturbe la transmission du message."
+   },
+   {
+    "t": "Communication ascendante",
+    "d": "Message qui va des salariés vers la direction."
+   },
+   {
+    "t": "Communication institutionnelle",
+    "d": "Communication qui valorise l'image de l'organisation plutôt que ses produits."
+   },
+   {
+    "t": "Marque employeur",
+    "d": "Image de l'organisation auprès des candidats et des salariés."
+   },
+   {
+    "t": "E-réputation",
+    "d": "Image d'une organisation sur internet."
+   },
+   {
+    "t": "Intranet",
+    "d": "Réseau interne réservé aux membres de l'organisation."
+   }
+  ],
+  "pieges": [
+   "Confondre communication commerciale et institutionnelle.",
+   "Oublier le feedback, qui rend la communication efficace.",
+   "Croire que la communication interne n'est que descendante.",
+   "Penser que l'e-réputation ne dépend que de l'entreprise : les clients y participent."
+  ],
+  "exemple": "Une enseigne publie son rapport sur ses actions environnementales (communication institutionnelle) et lance une campagne de promotion pour les soldes (communication commerciale)."
+ },
+ "qcm": [
+  {
+   "q": "Dans le schéma de la communication, le bruit désigne…",
+   "o": [
+    "le message principal",
+    "ce qui perturbe la transmission",
+    "le récepteur",
+    "la réponse du récepteur"
+   ],
+   "a": 1,
+   "e": "Jargon, coupure réseau ou surcharge peuvent brouiller le message."
+  },
+  {
+   "q": "Le feedback correspond à…",
+   "o": [
+    "la réponse du récepteur",
+    "le canal utilisé",
+    "le codage du message",
+    "le bruit"
+   ],
+   "a": 0,
+   "e": "Il permet à l'émetteur de vérifier que le message a été compris."
+  },
+  {
+   "q": "Une boîte à idées où les salariés font des propositions à la direction relève de la communication…",
+   "o": [
+    "descendante",
+    "ascendante",
+    "externe",
+    "commerciale"
+   ],
+   "a": 1,
+   "e": "Le message va des salariés vers la direction."
+  },
+  {
+   "q": "Une publicité pour un nouveau parfum est une communication…",
+   "o": [
+    "institutionnelle",
+    "commerciale",
+    "interne",
+    "de crise"
+   ],
+   "a": 1,
+   "e": "Elle vise à faire connaître et vendre un produit."
+  },
+  {
+   "q": "Une entreprise finance un festival pour valoriser son image. C'est…",
+   "o": [
+    "une promotion des ventes",
+    "du mécénat, une communication institutionnelle",
+    "de la communication interne",
+    "une étude de marché"
+   ],
+   "a": 1,
+   "e": "Le mécénat valorise l'image de l'organisation sans contrepartie commerciale directe."
+  },
+  {
+   "q": "L'intranet est un outil de communication…",
+   "o": [
+    "externe",
+    "interne",
+    "publicitaire",
+    "de crise"
+   ],
+   "a": 1,
+   "e": "Il est réservé aux membres de l'organisation."
+  },
+  {
+   "q": "L'e-réputation désigne…",
+   "o": [
+    "le chiffre d'affaires en ligne",
+    "l'image de l'organisation sur internet",
+    "le site web de l'entreprise",
+    "le nombre de salariés en télétravail"
+   ],
+   "a": 1,
+   "e": "Avis, commentaires et réseaux sociaux la construisent."
+  },
+  {
+   "q": "En cas de crise médiatique, l'organisation doit d'abord…",
+   "o": [
+    "attendre que ça passe",
+    "réagir vite et avec transparence",
+    "supprimer tous les commentaires",
+    "changer de nom"
+   ],
+   "a": 1,
+   "e": "La rapidité et la transparence limitent les dégâts sur l'image."
+  }
+ ]
+}

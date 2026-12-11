@@ -1,0 +1,178 @@
+{
+ "id": "eco-intervention-etat",
+ "matiere": "Économie",
+ "titre": "Comment l'État peut-il intervenir dans l'économie ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Pourquoi l'État intervient",
+   "p": [
+    "Le marché ne règle pas tout. On parle de défaillances du marché : les biens collectifs (non rivaux et non exclusifs, comme l'éclairage public) ne seraient pas produits par des entreprises privées faute de rentabilité ; les externalités (effets d'une activité sur des tiers sans compensation, comme la pollution) ne sont pas prises en compte par les prix ; les asymétries d'information faussent les échanges ; les monopoles peuvent abuser de leur position."
+   ]
+  },
+  {
+   "h": "Les trois fonctions de l'État",
+   "p": [
+    "Selon Musgrave, l'État a trois fonctions. Allocation : fournir des biens et services que le marché produit mal (éducation, défense, infrastructures). Redistribution : réduire les inégalités grâce aux impôts et aux prestations sociales. Stabilisation : soutenir la croissance et l'emploi et limiter l'inflation.",
+    "La redistribution est verticale quand elle va des ménages aisés vers les plus modestes, et horizontale quand elle couvre des risques (maladie, famille, vieillesse) quel que soit le revenu."
+   ]
+  },
+  {
+   "h": "Les outils de l'État",
+   "p": [
+    "La réglementation (normes, interdictions, droit de la concurrence), la fiscalité, les dépenses publiques et les prestations sociales.",
+    "Les prélèvements obligatoires regroupent les impôts et les cotisations sociales. Un impôt est progressif quand son taux augmente avec le revenu (impôt sur le revenu) et proportionnel quand le taux est le même pour tous (TVA, qui est un impôt indirect)."
+   ]
+  },
+  {
+   "h": "La politique budgétaire",
+   "p": [
+    "Le budget de l'État compare recettes et dépenses. Si les dépenses dépassent les recettes, le solde est négatif : c'est un déficit, financé par l'emprunt, qui alimente la dette publique.",
+    "Une politique de relance augmente les dépenses ou baisse les impôts pour soutenir la demande et l'emploi, selon l'analyse de Keynes (effet multiplicateur). Une politique de rigueur réduit le déficit, au risque de freiner l'activité."
+   ]
+  },
+  {
+   "h": "La politique monétaire",
+   "p": [
+    "Dans la zone euro, la politique monétaire est menée par la Banque centrale européenne (BCE), indépendante des États. Son objectif principal est la stabilité des prix : une inflation proche de 2 % à moyen terme. Son outil principal est le taux directeur : le baisser rend le crédit moins cher et soutient l'activité, le monter freine l'inflation."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Défaillances du marché : biens collectifs, externalités, asymétries d'information, monopoles.",
+   "Trois fonctions : allocation, redistribution, stabilisation.",
+   "Prélèvements obligatoires = impôts + cotisations sociales.",
+   "Déficit budgétaire = dépenses > recettes ; il alimente la dette publique.",
+   "Relance keynésienne : plus de dépenses ou moins d'impôts pour soutenir la demande.",
+   "La BCE vise une inflation proche de 2 % grâce à ses taux directeurs."
+  ],
+  "notions": [
+   {
+    "t": "Bien collectif",
+    "d": "Bien non rival et non exclusif, comme la défense nationale ou l'éclairage public."
+   },
+   {
+    "t": "Externalité",
+    "d": "Effet d'une activité sur des tiers sans compensation monétaire."
+   },
+   {
+    "t": "Redistribution verticale",
+    "d": "Transfert des ménages aisés vers les ménages modestes."
+   },
+   {
+    "t": "Impôt progressif",
+    "d": "Impôt dont le taux augmente avec le revenu."
+   },
+   {
+    "t": "Déficit public",
+    "d": "Situation où les dépenses publiques dépassent les recettes."
+   },
+   {
+    "t": "Politique de relance",
+    "d": "Hausse des dépenses ou baisse des impôts pour stimuler la demande."
+   },
+   {
+    "t": "Taux directeur",
+    "d": "Taux auquel la banque centrale prête aux banques ; il influence tous les taux d'intérêt."
+   }
+  ],
+  "pieges": [
+   "Confondre déficit (une année) et dette (accumulation des déficits).",
+   "Croire que la TVA est progressive : elle est proportionnelle.",
+   "Attribuer la politique monétaire de la France au gouvernement français : c'est la BCE.",
+   "Oublier que les cotisations sociales font partie des prélèvements obligatoires."
+  ],
+  "exemple": "Pendant une crise, l'État finance le chômage partiel et la BCE baisse ses taux : la première mesure relève de la politique budgétaire, la seconde de la politique monétaire."
+ },
+ "qcm": [
+  {
+   "q": "L'éclairage public est un exemple de…",
+   "o": [
+    "bien privé",
+    "bien collectif",
+    "externalité négative",
+    "monopole"
+   ],
+   "a": 1,
+   "e": "Il est non rival et non exclusif : tout le monde en profite sans pouvoir être exclu."
+  },
+  {
+   "q": "Une usine pollue une rivière et gêne les pêcheurs sans les indemniser. C'est…",
+   "o": [
+    "une externalité négative",
+    "une redistribution",
+    "un bien collectif",
+    "une asymétrie d'information"
+   ],
+   "a": 0,
+   "e": "L'activité a un effet négatif sur des tiers sans compensation."
+  },
+  {
+   "q": "Quelle fonction de l'État vise à réduire les inégalités ?",
+   "o": [
+    "L'allocation",
+    "La redistribution",
+    "La stabilisation",
+    "La réglementation"
+   ],
+   "a": 1,
+   "e": "La redistribution passe par les impôts et les prestations sociales."
+  },
+  {
+   "q": "Les prélèvements obligatoires comprennent…",
+   "o": [
+    "les impôts et les cotisations sociales",
+    "uniquement l'impôt sur le revenu",
+    "les emprunts de l'État",
+    "les dividendes"
+   ],
+   "a": 0,
+   "e": "Ils regroupent les impôts (État, collectivités) et les cotisations sociales."
+  },
+  {
+   "q": "Un impôt dont le taux augmente avec le revenu est…",
+   "o": [
+    "proportionnel",
+    "progressif",
+    "indirect",
+    "régressif"
+   ],
+   "a": 1,
+   "e": "L'impôt sur le revenu en France est progressif, par tranches."
+  },
+  {
+   "q": "Quand les dépenses publiques dépassent les recettes, il y a…",
+   "o": [
+    "un excédent budgétaire",
+    "un déficit budgétaire",
+    "une inflation",
+    "une dette privée"
+   ],
+   "a": 1,
+   "e": "Le déficit est financé par l'emprunt et augmente la dette publique."
+  },
+  {
+   "q": "Une politique de relance budgétaire consiste à…",
+   "o": [
+    "augmenter les impôts",
+    "augmenter les dépenses publiques pour soutenir la demande",
+    "augmenter les taux directeurs",
+    "réduire les prestations sociales"
+   ],
+   "a": 1,
+   "e": "Selon Keynes, la hausse de la demande entraîne production et emploi."
+  },
+  {
+   "q": "Qui mène la politique monétaire dans la zone euro ?",
+   "o": [
+    "Le gouvernement français",
+    "La Banque de France seule",
+    "La Banque centrale européenne",
+    "La Commission européenne"
+   ],
+   "a": 2,
+   "e": "La BCE est indépendante et vise une inflation proche de 2 %."
+  }
+ ]
+}

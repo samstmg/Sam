@@ -1,0 +1,179 @@
+{
+ "id": "eco-commerce-international",
+ "matiere": "Économie",
+ "titre": "Comment organiser le commerce international ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Pourquoi les pays échangent",
+   "p": [
+    "Selon Adam Smith, chaque pays a intérêt à se spécialiser dans ce qu'il produit à moindre coût que les autres (avantage absolu). Selon David Ricardo, même un pays moins performant partout gagne à se spécialiser dans la production où il est relativement le plus efficace : c'est l'avantage comparatif.",
+    "Les pays se spécialisent aussi selon leurs dotations en facteurs de production (travail, capital, ressources naturelles). L'échange permet des économies d'échelle et offre plus de choix aux consommateurs."
+   ]
+  },
+  {
+   "h": "Mesurer les échanges",
+   "p": [
+    "Le solde commercial est la différence entre les exportations et les importations de biens. Il est excédentaire si les exportations sont supérieures, déficitaire sinon.",
+    "Le taux de couverture = exportations ÷ importations × 100. Au-dessus de 100 %, les exportations couvrent les importations."
+   ]
+  },
+  {
+   "h": "Libre-échange et protectionnisme",
+   "p": [
+    "Le libre-échange supprime les obstacles aux échanges. Le protectionnisme protège la production nationale : droits de douane (taxes sur les importations), quotas (quantités maximales), normes techniques ou sanitaires, subventions aux producteurs nationaux.",
+    "Le protectionnisme peut protéger des industries naissantes ou des emplois, mais il renchérit les prix pour les consommateurs et peut provoquer des mesures de représailles."
+   ]
+  },
+  {
+   "h": "Les règles du commerce mondial",
+   "p": [
+    "L'Organisation mondiale du commerce (OMC), créée en 1995 pour succéder au GATT de 1947, fixe les règles du commerce international et règle les différends entre pays. Selon la clause de la nation la plus favorisée, un avantage accordé à un pays membre doit l'être à tous les autres."
+   ]
+  },
+  {
+   "h": "L'intégration régionale",
+   "p": [
+    "Les pays peuvent s'associer par étapes : zone de libre-échange (suppression des droits de douane entre membres), union douanière (avec un tarif extérieur commun), marché commun (libre circulation des capitaux et des personnes en plus), union économique et monétaire (avec une monnaie unique, comme la zone euro).",
+    "Les firmes multinationales organisent leur production à l'échelle mondiale : les étapes sont réparties entre plusieurs pays, formant des chaînes de valeur mondiales."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Avantage absolu (Smith) et avantage comparatif (Ricardo).",
+   "Solde commercial = exportations − importations.",
+   "Taux de couverture = exportations ÷ importations × 100.",
+   "Protectionnisme : droits de douane, quotas, normes, subventions.",
+   "L'OMC (1995) fixe les règles et règle les différends.",
+   "Intégration : zone de libre-échange, union douanière, marché commun, union économique et monétaire."
+  ],
+  "notions": [
+   {
+    "t": "Avantage comparatif",
+    "d": "Production où un pays est relativement le plus efficace par rapport aux autres."
+   },
+   {
+    "t": "Libre-échange",
+    "d": "Échanges internationaux sans obstacles tarifaires ou non tarifaires."
+   },
+   {
+    "t": "Droit de douane",
+    "d": "Taxe prélevée sur un produit importé."
+   },
+   {
+    "t": "Quota",
+    "d": "Limite de la quantité d'un produit pouvant être importé."
+   },
+   {
+    "t": "OMC",
+    "d": "Organisation mondiale du commerce, créée en 1995."
+   },
+   {
+    "t": "Union douanière",
+    "d": "Zone de libre-échange avec un tarif extérieur commun."
+   },
+   {
+    "t": "Chaîne de valeur mondiale",
+    "d": "Répartition des étapes de production d'un bien entre plusieurs pays."
+   }
+  ],
+  "pieges": [
+   "Confondre avantage absolu et avantage comparatif.",
+   "Inverser le calcul du solde commercial.",
+   "Croire que le protectionnisme ne se limite qu'aux droits de douane : les normes en font partie.",
+   "Confondre union douanière et union économique et monétaire."
+  ],
+  "exemple": "Un smartphone est conçu aux États-Unis, ses composants fabriqués en Corée du Sud et à Taïwan, puis il est assemblé en Chine : c'est une chaîne de valeur mondiale."
+ },
+ "qcm": [
+  {
+   "q": "Quel économiste a développé la théorie de l'avantage comparatif ?",
+   "o": [
+    "Adam Smith",
+    "David Ricardo",
+    "John Maynard Keynes",
+    "Karl Marx"
+   ],
+   "a": 1,
+   "e": "Ricardo montre qu'un pays gagne à se spécialiser là où il est relativement le plus efficace."
+  },
+  {
+   "q": "Exportations : 500 Md€, importations : 600 Md€. Le solde commercial est…",
+   "o": [
+    "+100 Md€",
+    "−100 Md€",
+    "1 100 Md€",
+    "83 %"
+   ],
+   "a": 1,
+   "e": "500 − 600 = −100 Md€ : le solde est déficitaire."
+  },
+  {
+   "q": "Avec les mêmes chiffres, le taux de couverture est d'environ…",
+   "o": [
+    "83 %",
+    "100 %",
+    "120 %",
+    "−17 %"
+   ],
+   "a": 0,
+   "e": "500 ÷ 600 × 100 ≈ 83 % : les exportations ne couvrent pas les importations."
+  },
+  {
+   "q": "Lequel de ces outils n'est PAS une mesure protectionniste ?",
+   "o": [
+    "Un droit de douane",
+    "Un quota d'importation",
+    "La suppression des barrières aux échanges",
+    "Une norme sanitaire très stricte"
+   ],
+   "a": 2,
+   "e": "Supprimer les barrières relève du libre-échange."
+  },
+  {
+   "q": "Quelle organisation règle les différends commerciaux entre pays ?",
+   "o": [
+    "L'ONU",
+    "L'OMC",
+    "Le FMI",
+    "La BCE"
+   ],
+   "a": 1,
+   "e": "L'OMC dispose d'un organe de règlement des différends."
+  },
+  {
+   "q": "Une zone de libre-échange qui adopte un tarif extérieur commun devient…",
+   "o": [
+    "un marché commun",
+    "une union douanière",
+    "une union monétaire",
+    "une zone euro"
+   ],
+   "a": 1,
+   "e": "L'union douanière ajoute un tarif extérieur commun."
+  },
+  {
+   "q": "Selon la clause de la nation la plus favorisée…",
+   "o": [
+    "un avantage accordé à un membre doit l'être à tous",
+    "chaque pays choisit ses partenaires privilégiés",
+    "les pays pauvres paient plus de droits",
+    "les échanges sont interdits avec les non-membres"
+   ],
+   "a": 0,
+   "e": "C'est un principe de non-discrimination de l'OMC."
+  },
+  {
+   "q": "Un inconvénient du protectionnisme pour les consommateurs est…",
+   "o": [
+    "la baisse des prix",
+    "la hausse des prix des produits importés",
+    "l'augmentation du choix",
+    "la hausse des exportations"
+   ],
+   "a": 1,
+   "e": "Les droits de douane renchérissent les produits importés."
+  }
+ ]
+}

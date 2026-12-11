@@ -1,0 +1,172 @@
+{
+ "id": "management-production",
+ "matiere": "Management",
+ "titre": "Produire des biens et des services",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Biens et services",
+   "p": [
+    "Une organisation produit des biens (tangibles, stockables) ou des services. Un service est intangible, produit et consommé en même temps (simultanéité), variable selon la personne qui le rend et non stockable. Beaucoup d'offres associent un bien et des services (une voiture avec garantie et entretien).",
+    "L'offre doit répondre aux besoins des clients ou des usagers, qu'on identifie par des études de marché, l'écoute des clients et l'analyse de données."
+   ]
+  },
+  {
+   "h": "Organiser la production",
+   "p": [
+    "La production sur stock anticipe la demande : les produits sont fabriqués à l'avance. La production à la commande attend la commande du client : moins de stocks, mais des délais plus longs.",
+    "En flux poussés, on produit selon des prévisions. En flux tirés, c'est la demande réelle qui déclenche la production : c'est le principe du juste-à-temps, qui vise à réduire les stocks au minimum."
+   ]
+  },
+  {
+   "h": "Faire ou faire faire",
+   "p": [
+    "L'organisation peut produire elle-même (internalisation) ou confier une activité à un prestataire (externalisation ou sous-traitance). Externaliser permet de se concentrer sur son cœur de métier et de réduire certains coûts, mais crée une dépendance et une perte de maîtrise."
+   ]
+  },
+  {
+   "h": "Qualité et productivité",
+   "p": [
+    "La démarche qualité vise à satisfaire le client et à réduire les défauts. Les normes ISO 9001 certifient un système de management de la qualité. L'amélioration continue suit le cycle PDCA de Deming : planifier, faire, vérifier, agir.",
+    "La productivité mesure l'efficacité d'un facteur : production ÷ quantité de facteur utilisée, par exemple le nombre de pièces produites par heure de travail."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Un service est intangible, simultané, variable et non stockable.",
+   "Production sur stock ou à la commande.",
+   "Flux poussés (prévisions) ou flux tirés (demande réelle, juste-à-temps).",
+   "Externaliser : se concentrer sur son cœur de métier, au prix d'une dépendance.",
+   "Qualité : ISO 9001 et amélioration continue (PDCA).",
+   "Productivité = production ÷ facteur utilisé."
+  ],
+  "notions": [
+   {
+    "t": "Simultanéité",
+    "d": "Un service est produit et consommé en même temps."
+   },
+   {
+    "t": "Flux tirés",
+    "d": "Production déclenchée par la demande réelle des clients."
+   },
+   {
+    "t": "Juste-à-temps",
+    "d": "Organisation visant à produire au bon moment, avec un minimum de stocks."
+   },
+   {
+    "t": "Externalisation",
+    "d": "Confier une activité à une entreprise extérieure."
+   },
+   {
+    "t": "ISO 9001",
+    "d": "Norme internationale de management de la qualité."
+   },
+   {
+    "t": "PDCA",
+    "d": "Cycle d'amélioration continue : Plan, Do, Check, Act."
+   },
+   {
+    "t": "Productivité",
+    "d": "Rapport entre la production obtenue et les facteurs utilisés."
+   }
+  ],
+  "pieges": [
+   "Croire qu'un service peut être stocké.",
+   "Confondre flux poussés (prévisions) et flux tirés (commandes).",
+   "Penser que l'externalisation n'a que des avantages.",
+   "Confondre productivité (efficacité) et production (quantité)."
+  ],
+  "exemple": "Un fabricant de cuisines sur mesure attend la commande pour fabriquer : c'est une production à la commande en flux tirés. Il externalise la livraison à un transporteur."
+ },
+ "qcm": [
+  {
+   "q": "Laquelle est une caractéristique d'un service ?",
+   "o": [
+    "Il est stockable",
+    "Il est tangible",
+    "Il est produit et consommé en même temps",
+    "Il est toujours identique"
+   ],
+   "a": 2,
+   "e": "C'est la simultanéité : un cours de sport est produit et consommé au même moment."
+  },
+  {
+   "q": "Produire uniquement quand le client a commandé, c'est fonctionner en…",
+   "o": [
+    "flux poussés",
+    "flux tirés",
+    "production de masse",
+    "stock de sécurité"
+   ],
+   "a": 1,
+   "e": "En flux tirés, la demande réelle déclenche la production."
+  },
+  {
+   "q": "Le juste-à-temps vise principalement à…",
+   "o": [
+    "augmenter les stocks",
+    "réduire les stocks au minimum",
+    "produire selon des prévisions",
+    "externaliser la production"
+   ],
+   "a": 1,
+   "e": "On produit au bon moment, en bonne quantité, avec un minimum de stocks."
+  },
+  {
+   "q": "Un risque de l'externalisation est…",
+   "o": [
+    "la concentration sur le cœur de métier",
+    "la dépendance envers le prestataire",
+    "la baisse de certains coûts",
+    "l'accès à un savoir-faire extérieur"
+   ],
+   "a": 1,
+   "e": "L'entreprise perd une partie de la maîtrise de l'activité confiée."
+  },
+  {
+   "q": "La norme ISO 9001 concerne…",
+   "o": [
+    "l'environnement",
+    "le management de la qualité",
+    "la sécurité informatique",
+    "la comptabilité"
+   ],
+   "a": 1,
+   "e": "Elle certifie le système de management de la qualité."
+  },
+  {
+   "q": "Dans le cycle PDCA, le C signifie…",
+   "o": [
+    "Créer",
+    "Contrôler / vérifier",
+    "Communiquer",
+    "Calculer"
+   ],
+   "a": 1,
+   "e": "Plan, Do, Check, Act : planifier, faire, vérifier, agir."
+  },
+  {
+   "q": "Une usine produit 800 pièces en 200 heures de travail. La productivité horaire est de…",
+   "o": [
+    "4 pièces par heure",
+    "0,25 pièce par heure",
+    "1 000 pièces",
+    "600 pièces"
+   ],
+   "a": 0,
+   "e": "800 ÷ 200 = 4 pièces par heure."
+  },
+  {
+   "q": "Une entreprise fabrique à l'avance pour vendre en décembre. C'est une production…",
+   "o": [
+    "à la commande",
+    "sur stock",
+    "en flux tirés",
+    "externalisée"
+   ],
+   "a": 1,
+   "e": "Elle anticipe la demande et constitue des stocks."
+  }
+ ]
+}

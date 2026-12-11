@@ -1,0 +1,163 @@
+{
+ "id": "maths-probabilites-conditionnelles",
+ "matiere": "Mathématiques",
+ "titre": "Probabilités conditionnelles",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Définition",
+   "p": [
+    "Si A est un événement de probabilité non nulle, la probabilité de B sachant A est P_A(B) = P(A ∩ B) ÷ P(A). C'est la probabilité que B se réalise quand on sait que A est réalisé.",
+    "On en déduit : P(A ∩ B) = P(A) × P_A(B)."
+   ]
+  },
+  {
+   "h": "Tableau croisé",
+   "p": [
+    "Dans un tableau d'effectifs, P_A(B) = effectif de A ∩ B ÷ effectif de A. Exemple : sur 120 filles d'un lycée, 30 font du hand. La probabilité qu'une fille choisie au hasard fasse du hand est 30 ÷ 120 = 0,25."
+   ]
+  },
+  {
+   "h": "Arbre pondéré",
+   "p": [
+    "Sur un arbre pondéré, les branches qui partent d'un même nœud ont une somme de probabilités égale à 1. Les probabilités inscrites au deuxième niveau sont des probabilités conditionnelles.",
+    "La probabilité d'un chemin est le produit des probabilités des branches qui le composent."
+   ]
+  },
+  {
+   "h": "Probabilités totales et indépendance",
+   "p": [
+    "Formule des probabilités totales : P(B) = P(A ∩ B) + P(Ā ∩ B) = P(A) × P_A(B) + P(Ā) × P_Ā(B), où Ā est l'événement contraire de A.",
+    "A et B sont indépendants si P(A ∩ B) = P(A) × P(B), c'est-à-dire si savoir que A est réalisé ne change pas la probabilité de B."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "P_A(B) = P(A ∩ B) ÷ P(A).",
+   "P(A ∩ B) = P(A) × P_A(B).",
+   "Arbre : somme des branches d'un nœud = 1 ; chemin = produit.",
+   "Probabilités totales : P(B) = P(A)P_A(B) + P(Ā)P_Ā(B).",
+   "Indépendance : P(A ∩ B) = P(A) × P(B)."
+  ],
+  "notions": [
+   {
+    "t": "Probabilité conditionnelle",
+    "d": "Probabilité d'un événement sachant qu'un autre est réalisé."
+   },
+   {
+    "t": "Intersection A ∩ B",
+    "d": "Événement « A et B sont réalisés »."
+   },
+   {
+    "t": "Événement contraire Ā",
+    "d": "Événement « A n'est pas réalisé », P(Ā) = 1 − P(A)."
+   },
+   {
+    "t": "Arbre pondéré",
+    "d": "Schéma dont les branches portent des probabilités."
+   },
+   {
+    "t": "Événements indépendants",
+    "d": "Événements tels que P(A ∩ B) = P(A) × P(B)."
+   }
+  ],
+  "pieges": [
+   "Confondre P_A(B) et P_B(A).",
+   "Confondre P_A(B) et P(A ∩ B).",
+   "Additionner les probabilités le long d'un chemin au lieu de les multiplier.",
+   "Oublier une branche dans la formule des probabilités totales."
+  ],
+  "exemple": "40 % des clients viennent en voiture (A). Parmi eux, 30 % achètent (B) ; parmi les autres, 50 %. P(B) = 0,4 × 0,3 + 0,6 × 0,5 = 0,12 + 0,30 = 0,42."
+ },
+ "qcm": [
+  {
+   "q": "P(A) = 0,5 et P(A ∩ B) = 0,2. Que vaut P_A(B) ?",
+   "o": [
+    "0,1",
+    "0,4",
+    "0,7",
+    "2,5"
+   ],
+   "a": 1,
+   "e": "0,2 ÷ 0,5 = 0,4."
+  },
+  {
+   "q": "P(A) = 0,4 et P_A(B) = 0,3. Que vaut P(A ∩ B) ?",
+   "o": [
+    "0,7",
+    "0,12",
+    "0,75",
+    "0,1"
+   ],
+   "a": 1,
+   "e": "P(A ∩ B) = P(A) × P_A(B) = 0,4 × 0,3 = 0,12."
+  },
+  {
+   "q": "Sur 120 filles, 30 font du hand. Probabilité qu'une fille fasse du hand ?",
+   "o": [
+    "0,3",
+    "0,25",
+    "0,4",
+    "30"
+   ],
+   "a": 1,
+   "e": "30 ÷ 120 = 0,25."
+  },
+  {
+   "q": "Sur un arbre pondéré, la somme des probabilités des branches issues d'un même nœud vaut…",
+   "o": [
+    "0",
+    "0,5",
+    "1",
+    "100"
+   ],
+   "a": 2,
+   "e": "Les branches d'un nœud couvrent toutes les possibilités."
+  },
+  {
+   "q": "La probabilité d'un chemin sur un arbre s'obtient en…",
+   "o": [
+    "additionnant les branches",
+    "multipliant les branches",
+    "soustrayant les branches",
+    "prenant la plus grande branche"
+   ],
+   "a": 1,
+   "e": "On multiplie les probabilités le long du chemin."
+  },
+  {
+   "q": "P(A) = 0,4 ; P_A(B) = 0,3 ; P_Ā(B) = 0,5. Que vaut P(B) ?",
+   "o": [
+    "0,8",
+    "0,42",
+    "0,35",
+    "0,12"
+   ],
+   "a": 1,
+   "e": "0,4 × 0,3 + 0,6 × 0,5 = 0,12 + 0,30 = 0,42."
+  },
+  {
+   "q": "A et B sont indépendants si…",
+   "o": [
+    "P(A ∩ B) = P(A) + P(B)",
+    "P(A ∩ B) = P(A) × P(B)",
+    "P(A) = P(B)",
+    "P(A ∩ B) = 0"
+   ],
+   "a": 1,
+   "e": "Savoir que A est réalisé ne change alors pas la probabilité de B."
+  },
+  {
+   "q": "Si P(A) = 0,35, alors P(Ā) vaut…",
+   "o": [
+    "0,35",
+    "0,65",
+    "1,35",
+    "0"
+   ],
+   "a": 1,
+   "e": "P(Ā) = 1 − P(A) = 0,65."
+  }
+ ]
+}

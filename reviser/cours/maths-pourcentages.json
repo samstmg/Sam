@@ -1,0 +1,164 @@
+{
+ "id": "maths-pourcentages",
+ "matiere": "Mathématiques",
+ "titre": "Proportions, pourcentages et évolutions",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Proportions",
+   "p": [
+    "La proportion d'une sous-population A dans une population E est p = effectif de A ÷ effectif de E. Elle s'exprime en décimal ou en pourcentage.",
+    "Proportion de proportion : si A représente 40 % de E et B représente 30 % de A, alors B représente 0,4 × 0,3 = 0,12, soit 12 % de E."
+   ]
+  },
+  {
+   "h": "Taux d'évolution et coefficient multiplicateur",
+   "p": [
+    "Quand une valeur passe de V₀ (départ) à V₁ (arrivée), le taux d'évolution est t = (V₁ − V₀) ÷ V₀. Il est positif pour une hausse, négatif pour une baisse.",
+    "Le coefficient multiplicateur est CM = V₁ ÷ V₀ = 1 + t. Une hausse de 20 % correspond à CM = 1,2 ; une baisse de 15 % à CM = 0,85."
+   ]
+  },
+  {
+   "h": "Évolutions successives et réciproques",
+   "p": [
+    "Pour des évolutions successives, on multiplie les coefficients multiplicateurs. Une hausse de 20 % suivie d'une baisse de 20 % donne 1,2 × 0,8 = 0,96 : une baisse globale de 4 %, et non 0 %.",
+    "L'évolution réciproque ramène à la valeur de départ : son coefficient est 1 ÷ CM. Après une hausse de 25 % (CM = 1,25), il faut une baisse de 20 % (1 ÷ 1,25 = 0,8) pour revenir au départ."
+   ]
+  },
+  {
+   "h": "Les indices",
+   "p": [
+    "Un indice base 100 compare une valeur à une valeur de référence : indice = valeur ÷ valeur de référence × 100. Un indice de 120 signifie une hausse de 20 % par rapport à la référence ; un indice de 85, une baisse de 15 %."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Proportion = effectif de la partie ÷ effectif total.",
+   "Taux d'évolution t = (V₁ − V₀) ÷ V₀.",
+   "Coefficient multiplicateur CM = 1 + t.",
+   "Évolutions successives : on multiplie les CM.",
+   "Évolution réciproque : CM' = 1 ÷ CM.",
+   "Indice = valeur ÷ référence × 100."
+  ],
+  "notions": [
+   {
+    "t": "Taux d'évolution",
+    "d": "Variation relative entre une valeur de départ et une valeur d'arrivée."
+   },
+   {
+    "t": "Coefficient multiplicateur",
+    "d": "Nombre par lequel on multiplie la valeur de départ pour obtenir la valeur d'arrivée."
+   },
+   {
+    "t": "Taux global",
+    "d": "Taux d'évolution sur l'ensemble de plusieurs évolutions successives."
+   },
+   {
+    "t": "Évolution réciproque",
+    "d": "Évolution qui ramène la valeur d'arrivée à la valeur de départ."
+   },
+   {
+    "t": "Indice base 100",
+    "d": "Rapport d'une valeur à une valeur de référence, multiplié par 100."
+   }
+  ],
+  "pieges": [
+   "Additionner les pourcentages successifs au lieu de multiplier les CM.",
+   "Diviser par la valeur d'arrivée au lieu de la valeur de départ.",
+   "Croire qu'une baisse de 25 % compense une hausse de 25 %.",
+   "Lire un indice de 120 comme une hausse de 120 %."
+  ],
+  "exemple": "Un jean passe de 80 € à 100 € : t = 20 ÷ 80 = 25 %. Pour revenir à 80 €, il faudrait une baisse de 20 %, pas de 25 %."
+ },
+ "qcm": [
+  {
+   "q": "Un prix passe de 80 € à 100 €. Le taux d'évolution est de…",
+   "o": [
+    "+20 %",
+    "+25 %",
+    "+80 %",
+    "+125 %"
+   ],
+   "a": 1,
+   "e": "(100 − 80) ÷ 80 = 0,25, soit +25 %."
+  },
+  {
+   "q": "Le coefficient multiplicateur d'une baisse de 15 % est…",
+   "o": [
+    "0,15",
+    "0,85",
+    "1,15",
+    "−15"
+   ],
+   "a": 1,
+   "e": "CM = 1 − 0,15 = 0,85."
+  },
+  {
+   "q": "Une hausse de 20 % suivie d'une baisse de 20 % donne au total…",
+   "o": [
+    "0 %",
+    "une baisse de 4 %",
+    "une hausse de 4 %",
+    "une baisse de 40 %"
+   ],
+   "a": 1,
+   "e": "1,2 × 0,8 = 0,96, soit −4 %."
+  },
+  {
+   "q": "Quelle baisse compense une hausse de 25 % ?",
+   "o": [
+    "−25 %",
+    "−20 %",
+    "−30 %",
+    "−15 %"
+   ],
+   "a": 1,
+   "e": "1 ÷ 1,25 = 0,8, soit une baisse de 20 %."
+  },
+  {
+   "q": "40 % des élèves font du sport, dont 30 % du foot. Quelle part des élèves fait du foot ?",
+   "o": [
+    "70 %",
+    "12 %",
+    "10 %",
+    "30 %"
+   ],
+   "a": 1,
+   "e": "0,4 × 0,3 = 0,12, soit 12 %."
+  },
+  {
+   "q": "Un indice passe de 100 à 120. La valeur a…",
+   "o": [
+    "augmenté de 120 %",
+    "augmenté de 20 %",
+    "été multipliée par 20",
+    "baissé de 20 %"
+   ],
+   "a": 1,
+   "e": "Un indice de 120 base 100 traduit une hausse de 20 %."
+  },
+  {
+   "q": "Deux hausses successives de 10 % font une hausse globale de…",
+   "o": [
+    "20 %",
+    "21 %",
+    "10 %",
+    "1 %"
+   ],
+   "a": 1,
+   "e": "1,1 × 1,1 = 1,21, soit +21 %."
+  },
+  {
+   "q": "Une valeur de 250 subit une hausse de 8 %. Sa nouvelle valeur est…",
+   "o": [
+    "258",
+    "270",
+    "200",
+    "252"
+   ],
+   "a": 1,
+   "e": "250 × 1,08 = 270."
+  }
+ ]
+}

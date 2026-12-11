@@ -1,0 +1,164 @@
+{
+ "id": "maths-variables-aleatoires",
+ "matiere": "Mathématiques",
+ "titre": "Variables aléatoires et loi binomiale",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Variable aléatoire et loi",
+   "p": [
+    "Une variable aléatoire X associe un nombre à chaque issue d'une expérience aléatoire (un gain, un nombre de succès). Sa loi de probabilité donne chaque valeur possible xᵢ avec sa probabilité pᵢ = P(X = xᵢ). La somme des pᵢ vaut 1."
+   ]
+  },
+  {
+   "h": "Espérance",
+   "p": [
+    "L'espérance est E(X) = x₁p₁ + x₂p₂ + … + xₙpₙ. C'est la valeur moyenne de X si l'on répète l'expérience un grand nombre de fois.",
+    "Dans un jeu, si E(X) = 0 le jeu est équitable ; s'il est négatif, il est défavorable au joueur."
+   ]
+  },
+  {
+   "h": "Épreuve et schéma de Bernoulli",
+   "p": [
+    "Une épreuve de Bernoulli a deux issues : succès, de probabilité p, et échec, de probabilité 1 − p.",
+    "Un schéma de Bernoulli répète n fois cette épreuve de façon identique et indépendante."
+   ]
+  },
+  {
+   "h": "La loi binomiale",
+   "p": [
+    "Le nombre X de succès dans un schéma de Bernoulli de paramètres n et p suit la loi binomiale B(n ; p). On calcule P(X = k) avec la calculatrice ou à l'aide d'un arbre. Par exemple, P(X = n) = pⁿ et P(X = 0) = (1 − p)ⁿ.",
+    "L'espérance d'une loi binomiale est E(X) = n × p."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "La somme des probabilités de la loi vaut 1.",
+   "E(X) = Σ xᵢ pᵢ : moyenne sur un grand nombre de répétitions.",
+   "Jeu équitable si E(X) = 0.",
+   "Bernoulli : deux issues, succès (p) ou échec (1 − p).",
+   "Loi binomiale B(n ; p) : nombre de succès sur n répétitions indépendantes.",
+   "E(X) = n × p ; P(X = 0) = (1 − p)ⁿ."
+  ],
+  "notions": [
+   {
+    "t": "Variable aléatoire",
+    "d": "Fonction qui associe un nombre à chaque issue d'une expérience."
+   },
+   {
+    "t": "Loi de probabilité",
+    "d": "Liste des valeurs possibles avec leurs probabilités."
+   },
+   {
+    "t": "Espérance",
+    "d": "Valeur moyenne théorique d'une variable aléatoire."
+   },
+   {
+    "t": "Épreuve de Bernoulli",
+    "d": "Expérience à deux issues : succès ou échec."
+   },
+   {
+    "t": "Loi binomiale",
+    "d": "Loi du nombre de succès dans n épreuves de Bernoulli indépendantes."
+   }
+  ],
+  "pieges": [
+   "Oublier de vérifier que la somme des probabilités vaut 1.",
+   "Confondre espérance et valeur la plus probable.",
+   "Utiliser la loi binomiale quand les répétitions ne sont pas indépendantes.",
+   "Calculer P(X = 0) avec p au lieu de 1 − p."
+  ],
+  "exemple": "Un jeu fait gagner 0 € avec une probabilité 0,7, 10 € avec 0,2 et 50 € avec 0,1. E(X) = 0 + 2 + 5 = 7 € : si la partie coûte 7 €, le jeu est équitable."
+ },
+ "qcm": [
+  {
+   "q": "X vaut 0, 10 ou 50 avec les probabilités 0,7 ; 0,2 et 0,1. Que vaut E(X) ?",
+   "o": [
+    "7",
+    "20",
+    "60",
+    "0,33"
+   ],
+   "a": 0,
+   "e": "0 × 0,7 + 10 × 0,2 + 50 × 0,1 = 0 + 2 + 5 = 7."
+  },
+  {
+   "q": "La somme des probabilités d'une loi de probabilité vaut…",
+   "o": [
+    "0",
+    "1",
+    "100",
+    "Elle dépend de la loi"
+   ],
+   "a": 1,
+   "e": "Toutes les issues possibles sont couvertes."
+  },
+  {
+   "q": "Un jeu est équitable si l'espérance du gain est…",
+   "o": [
+    "positive",
+    "nulle",
+    "négative",
+    "égale à 1"
+   ],
+   "a": 1,
+   "e": "En moyenne, le joueur ne gagne ni ne perd."
+  },
+  {
+   "q": "Une épreuve de Bernoulli a…",
+   "o": [
+    "une issue",
+    "deux issues",
+    "trois issues",
+    "une infinité d'issues"
+   ],
+   "a": 1,
+   "e": "Succès ou échec."
+  },
+  {
+   "q": "X suit B(20 ; 0,3). Que vaut E(X) ?",
+   "o": [
+    "0,3",
+    "6",
+    "20",
+    "23"
+   ],
+   "a": 1,
+   "e": "E(X) = n × p = 20 × 0,3 = 6."
+  },
+  {
+   "q": "On lance 3 fois une pièce équilibrée. Probabilité d'obtenir 3 fois pile ?",
+   "o": [
+    "0,5",
+    "0,125",
+    "0,375",
+    "0,333"
+   ],
+   "a": 1,
+   "e": "0,5³ = 0,125."
+  },
+  {
+   "q": "X suit B(4 ; 0,2). Que vaut P(X = 0) ?",
+   "o": [
+    "0,2",
+    "0,8",
+    "0,4096",
+    "0"
+   ],
+   "a": 2,
+   "e": "P(X = 0) = (1 − 0,2)⁴ = 0,8⁴ = 0,4096."
+  },
+  {
+   "q": "Pour appliquer une loi binomiale, les répétitions doivent être…",
+   "o": [
+    "identiques et indépendantes",
+    "toutes des succès",
+    "au nombre de 2",
+    "dépendantes les unes des autres"
+   ],
+   "a": 0,
+   "e": "C'est la définition d'un schéma de Bernoulli."
+  }
+ ]
+}

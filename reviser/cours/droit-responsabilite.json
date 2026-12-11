@@ -1,0 +1,182 @@
+{
+ "id": "droit-responsabilite",
+ "matiere": "Droit",
+ "titre": "Qu'est-ce qu'être responsable ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Responsabilité civile et pénale",
+   "p": [
+    "Être responsable, c'est devoir répondre de ses actes. La responsabilité civile oblige à réparer le dommage causé à autrui, en général par des dommages et intérêts. La responsabilité pénale sanctionne une infraction (contravention, délit ou crime) par une peine : amende, prison.",
+    "Un même fait peut engager les deux responsabilités : un conducteur qui blesse un piéton doit réparer le dommage (civil) et peut être poursuivi pour blessures involontaires (pénal)."
+   ]
+  },
+  {
+   "h": "Responsabilité contractuelle et extracontractuelle",
+   "p": [
+    "La responsabilité contractuelle s'applique quand le dommage vient de la mauvaise exécution ou de l'inexécution d'un contrat.",
+    "La responsabilité extracontractuelle s'applique quand il n'y a pas de contrat entre l'auteur et la victime."
+   ]
+  },
+  {
+   "h": "Les trois conditions",
+   "p": [
+    "Pour engager la responsabilité civile, il faut réunir trois conditions : un fait générateur (une faute, le fait d'une chose ou le fait d'une personne), un dommage (matériel, corporel ou moral) qui doit être certain, et un lien de causalité entre le fait générateur et le dommage."
+   ]
+  },
+  {
+   "h": "Les faits générateurs",
+   "p": [
+    "Fait personnel : selon l'article 1240 du Code civil, tout fait qui cause un dommage à autrui oblige celui par la faute duquel il est arrivé à le réparer. L'article 1241 vise aussi la négligence et l'imprudence.",
+    "Fait des choses : le gardien d'une chose (celui qui en a l'usage, la direction et le contrôle) est responsable des dommages qu'elle cause, même sans faute.",
+    "Fait d'autrui : les parents sont responsables des dommages causés par leurs enfants mineurs ; l'employeur (commettant) est responsable des dommages causés par ses salariés (préposés) dans le cadre de leurs fonctions.",
+    "Il existe aussi des régimes spéciaux, comme la responsabilité du fait des produits défectueux : le producteur répond des dommages causés par un défaut de sécurité de son produit."
+   ]
+  },
+  {
+   "h": "Réparation et exonération",
+   "p": [
+    "La réparation vise à replacer la victime dans la situation où elle serait si le dommage n'avait pas eu lieu : c'est le principe de la réparation intégrale.",
+    "Le responsable peut s'exonérer, totalement ou en partie, en prouvant la force majeure, la faute de la victime ou le fait d'un tiers.",
+    "L'assurance de responsabilité civile permet de faire prendre en charge l'indemnisation par l'assureur."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Responsabilité civile = réparer ; responsabilité pénale = punir.",
+   "Contractuelle si le dommage vient d'un contrat, extracontractuelle sinon.",
+   "Trois conditions : fait générateur, dommage, lien de causalité.",
+   "Faits générateurs : fait personnel, fait des choses, fait d'autrui.",
+   "Réparation intégrale du dommage, souvent par des dommages et intérêts.",
+   "Exonération : force majeure, faute de la victime, fait d'un tiers."
+  ],
+  "notions": [
+   {
+    "t": "Fait générateur",
+    "d": "Événement à l'origine du dommage : faute, fait d'une chose ou fait d'autrui."
+   },
+   {
+    "t": "Dommage",
+    "d": "Atteinte subie par la victime : matérielle, corporelle ou morale."
+   },
+   {
+    "t": "Lien de causalité",
+    "d": "Rapport de cause à effet entre le fait générateur et le dommage."
+   },
+   {
+    "t": "Gardien",
+    "d": "Personne qui a l'usage, la direction et le contrôle d'une chose."
+   },
+   {
+    "t": "Commettant",
+    "d": "Employeur responsable des dommages causés par ses salariés dans leurs fonctions."
+   },
+   {
+    "t": "Réparation intégrale",
+    "d": "Principe selon lequel tout le dommage, et seulement le dommage, est réparé."
+   },
+   {
+    "t": "Infraction",
+    "d": "Comportement puni par la loi pénale : contravention, délit ou crime."
+   }
+  ],
+  "pieges": [
+   "Confondre responsabilité civile (réparer) et pénale (sanctionner).",
+   "Oublier une des trois conditions, surtout le lien de causalité.",
+   "Croire qu'il faut toujours une faute : le gardien d'une chose est responsable sans faute.",
+   "Penser qu'un salarié paie toujours lui-même : c'est en principe l'employeur qui répond."
+  ],
+  "exemple": "Un livreur salarié renverse un cycliste pendant sa tournée. L'entreprise, en tant que commettant, doit réparer le dommage du cycliste ; son assureur prendra en charge l'indemnisation."
+ },
+ "qcm": [
+  {
+   "q": "Quel est l'objectif de la responsabilité civile ?",
+   "o": [
+    "Punir l'auteur d'une infraction",
+    "Réparer le dommage subi par la victime",
+    "Protéger l'ordre public",
+    "Rédiger un contrat"
+   ],
+   "a": 1,
+   "e": "La responsabilité civile vise la réparation, souvent par des dommages et intérêts."
+  },
+  {
+   "q": "Laquelle n'est PAS une condition de la responsabilité civile ?",
+   "o": [
+    "Un fait générateur",
+    "Un dommage",
+    "Un lien de causalité",
+    "Un contrat écrit"
+   ],
+   "a": 3,
+   "e": "Il faut un fait générateur, un dommage et un lien de causalité. Le contrat n'est nécessaire que pour la responsabilité contractuelle."
+  },
+  {
+   "q": "Un voisin abîme une voiture en faisant une manœuvre maladroite. Il n'existe aucun contrat. On parle de responsabilité…",
+   "o": [
+    "contractuelle",
+    "extracontractuelle",
+    "pénale uniquement",
+    "administrative"
+   ],
+   "a": 1,
+   "e": "Sans contrat entre l'auteur et la victime, la responsabilité est extracontractuelle."
+  },
+  {
+   "q": "Le pot de fleurs d'un balcon tombe et blesse un passant. Qui est responsable ?",
+   "o": [
+    "Le passant",
+    "Le gardien du pot de fleurs",
+    "Le fabricant du balcon",
+    "Personne, faute d'intention"
+   ],
+   "a": 1,
+   "e": "Le gardien d'une chose est responsable des dommages qu'elle cause, même sans faute."
+  },
+  {
+   "q": "Un salarié cause un dommage à un client pendant son travail. En principe, qui répond du dommage ?",
+   "o": [
+    "Le salarié seul",
+    "Le client",
+    "L'employeur (commettant)",
+    "Le syndicat"
+   ],
+   "a": 2,
+   "e": "L'employeur est responsable des dommages causés par ses préposés dans l'exercice de leurs fonctions."
+  },
+  {
+   "q": "Lequel de ces dommages est un dommage moral ?",
+   "o": [
+    "Une voiture rayée",
+    "Une jambe cassée",
+    "La souffrance liée au décès d'un proche",
+    "Une perte de chiffre d'affaires"
+   ],
+   "a": 2,
+   "e": "Le dommage moral touche les sentiments : chagrin, atteinte à l'honneur ou à la réputation."
+  },
+  {
+   "q": "Le responsable peut s'exonérer en prouvant…",
+   "o": [
+    "qu'il n'avait pas d'assurance",
+    "la faute de la victime",
+    "qu'il est mineur",
+    "qu'il n'a pas eu l'intention de nuire"
+   ],
+   "a": 1,
+   "e": "La faute de la victime, la force majeure ou le fait d'un tiers peuvent exonérer, en tout ou partie."
+  },
+  {
+   "q": "Selon le principe de réparation intégrale…",
+   "o": [
+    "la victime reçoit le double de son préjudice",
+    "tout le dommage et seulement le dommage est réparé",
+    "la réparation est plafonnée à 1 000 €",
+    "seul le dommage matériel est réparé"
+   ],
+   "a": 1,
+   "e": "La victime doit être replacée dans la situation où elle aurait été sans le dommage."
+  }
+ ]
+}

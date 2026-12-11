@@ -1,0 +1,172 @@
+{
+ "id": "management-numerique",
+ "matiere": "Management",
+ "titre": "Les transformations numériques des organisations",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Le numérique transforme l'organisation",
+   "p": [
+    "Le numérique change la façon de produire, de travailler et de servir les clients : dématérialisation des documents, automatisation des tâches, intelligence artificielle, travail à distance, outils collaboratifs (messagerie, espaces partagés, visioconférence).",
+    "Le progiciel de gestion intégré (PGI ou ERP) relie tous les services autour d'une base de données unique : une information saisie une fois est disponible pour tous. Le logiciel de gestion de la relation client (CRM) centralise les informations sur les clients."
+   ]
+  },
+  {
+   "h": "Les données",
+   "p": [
+    "Les données sont devenues une ressource stratégique : elles permettent de mieux connaître les clients, de personnaliser les offres et d'anticiper. On parle de big data quand le volume, la variété et la vitesse des données sont très importants.",
+    "Les plateformes numériques mettent en relation des utilisateurs (vendeurs et acheteurs, conducteurs et passagers) et tirent leur valeur du nombre de participants."
+   ]
+  },
+  {
+   "h": "Protéger les données personnelles",
+   "p": [
+    "Le Règlement général sur la protection des données (RGPD), appliqué depuis mai 2018, encadre l'utilisation des données personnelles dans l'Union européenne. Les personnes ont un droit d'accès, de rectification, d'effacement, d'opposition et de portabilité de leurs données. Le traitement doit reposer sur une base légale, comme le consentement.",
+    "En France, la CNIL contrôle le respect de ces règles. Les sanctions peuvent atteindre 20 millions d'euros ou 4 % du chiffre d'affaires annuel mondial."
+   ]
+  },
+  {
+   "h": "Les risques",
+   "p": [
+    "La cybersécurité protège les systèmes contre les attaques (hameçonnage, rançongiciel). Le numérique crée aussi des risques sociaux : surcharge informationnelle, difficulté à déconnecter, d'où le droit à la déconnexion, et fracture numérique pour ceux qui maîtrisent mal ces outils."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Le numérique transforme la production, le travail et la relation client.",
+   "PGI : une base de données unique partagée par tous les services.",
+   "CRM : centralise les informations sur les clients.",
+   "RGPD (2018) : droits d'accès, de rectification, d'effacement, de portabilité.",
+   "La CNIL contrôle ; sanctions jusqu'à 4 % du CA mondial.",
+   "Risques : cyberattaques, surcharge, fracture numérique."
+  ],
+  "notions": [
+   {
+    "t": "PGI (ERP)",
+    "d": "Logiciel qui intègre la gestion de toutes les fonctions autour d'une base de données unique."
+   },
+   {
+    "t": "CRM",
+    "d": "Outil de gestion de la relation client."
+   },
+   {
+    "t": "Big data",
+    "d": "Masse de données très volumineuse, variée et produite rapidement."
+   },
+   {
+    "t": "Plateforme",
+    "d": "Service numérique qui met en relation différents groupes d'utilisateurs."
+   },
+   {
+    "t": "RGPD",
+    "d": "Règlement européen sur la protection des données personnelles."
+   },
+   {
+    "t": "CNIL",
+    "d": "Autorité française qui veille à la protection des données personnelles."
+   },
+   {
+    "t": "Droit à la déconnexion",
+    "d": "Droit du salarié de ne pas répondre aux sollicitations hors de son temps de travail."
+   }
+  ],
+  "pieges": [
+   "Confondre PGI (toute l'entreprise) et CRM (relation client).",
+   "Croire que le RGPD ne concerne que les grandes entreprises.",
+   "Oublier que le consentement doit être libre et explicite.",
+   "Voir le numérique uniquement comme un avantage."
+  ],
+  "exemple": "Une boutique en ligne collecte l'adresse mail de ses clients pour sa newsletter : elle doit obtenir leur consentement et leur permettre de se désabonner et de faire effacer leurs données."
+ },
+ "qcm": [
+  {
+   "q": "Quel outil relie tous les services d'une entreprise autour d'une base de données unique ?",
+   "o": [
+    "Un CRM",
+    "Un PGI (ERP)",
+    "Un tableur",
+    "Un intranet"
+   ],
+   "a": 1,
+   "e": "Le PGI évite les doubles saisies et partage l'information."
+  },
+  {
+   "q": "Le RGPD s'applique depuis…",
+   "o": [
+    "2008",
+    "2012",
+    "2018",
+    "2022"
+   ],
+   "a": 2,
+   "e": "Il est entré en application le 25 mai 2018."
+  },
+  {
+   "q": "Quelle autorité contrôle le respect du RGPD en France ?",
+   "o": [
+    "L'INPI",
+    "La CNIL",
+    "L'INSEE",
+    "L'URSSAF"
+   ],
+   "a": 1,
+   "e": "La Commission nationale de l'informatique et des libertés."
+  },
+  {
+   "q": "Lequel n'est PAS un droit prévu par le RGPD ?",
+   "o": [
+    "Le droit d'accès",
+    "Le droit à l'effacement",
+    "Le droit à la portabilité",
+    "Le droit de revendre ses données à l'entreprise"
+   ],
+   "a": 3,
+   "e": "Les droits sont l'accès, la rectification, l'effacement, l'opposition, la portabilité."
+  },
+  {
+   "q": "Une application qui met en relation des chauffeurs et des passagers est…",
+   "o": [
+    "un PGI",
+    "une plateforme numérique",
+    "un intranet",
+    "un CRM"
+   ],
+   "a": 1,
+   "e": "Elle tire sa valeur du nombre d'utilisateurs de chaque côté."
+  },
+  {
+   "q": "Le droit à la déconnexion protège…",
+   "o": [
+    "les données des clients",
+    "la vie privée des salariés face aux outils numériques",
+    "les brevets de l'entreprise",
+    "les réseaux contre les virus"
+   ],
+   "a": 1,
+   "e": "Il limite les sollicitations hors du temps de travail."
+  },
+  {
+   "q": "Un mail frauduleux qui imite une banque pour voler des mots de passe est…",
+   "o": [
+    "du hameçonnage",
+    "du big data",
+    "un PGI",
+    "une sauvegarde"
+   ],
+   "a": 0,
+   "e": "L'hameçonnage (phishing) est une cyberattaque courante."
+  },
+  {
+   "q": "La sanction maximale prévue par le RGPD peut atteindre…",
+   "o": [
+    "1 % du chiffre d'affaires",
+    "4 % du chiffre d'affaires annuel mondial",
+    "10 000 € fixes",
+    "100 % du bénéfice"
+   ],
+   "a": 1,
+   "e": "Ou 20 millions d'euros, le montant le plus élevé étant retenu."
+  }
+ ]
+}

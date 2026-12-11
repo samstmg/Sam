@@ -1,0 +1,173 @@
+{
+ "id": "eco-croissance-dd",
+ "matiere": "Économie",
+ "titre": "Concilier croissance économique et développement durable",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Mesurer la croissance",
+   "p": [
+    "La croissance économique est l'augmentation durable de la production d'un pays, mesurée par le produit intérieur brut (PIB) en volume, c'est-à-dire sans l'effet de la hausse des prix. Le PIB correspond pour l'essentiel à la somme des valeurs ajoutées produites sur le territoire.",
+    "Le PIB a des limites : il ne mesure pas le travail domestique ou bénévole, ni les inégalités, ni les dégâts environnementaux. L'indice de développement humain (IDH) complète l'approche en combinant santé (espérance de vie), éducation et niveau de vie."
+   ]
+  },
+  {
+   "h": "Le développement durable",
+   "p": [
+    "Selon le rapport Brundtland (1987), le développement durable répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs. Il repose sur trois piliers : économique, social et environnemental.",
+    "La croissance peut épuiser le capital naturel (ressources, biodiversité) et générer des externalités négatives comme les émissions de gaz à effet de serre."
+   ]
+  },
+  {
+   "h": "Les instruments des politiques climatiques",
+   "p": [
+    "La réglementation fixe des normes ou des interdictions (normes d'émission des véhicules).",
+    "La taxation applique le principe pollueur-payeur : une taxe carbone augmente le prix des activités polluantes pour inciter à les réduire.",
+    "Le marché de quotas d'émission fixe un plafond d'émissions et répartit des droits à polluer échangeables ; l'Union européenne en a un depuis 2005. Les subventions encouragent les comportements favorables à l'environnement (rénovation thermique)."
+   ]
+  },
+  {
+   "h": "Vers une croissance soutenable",
+   "p": [
+    "L'innovation peut réduire la pollution par unité produite. L'économie circulaire vise à réduire, réutiliser et recycler plutôt que produire, consommer et jeter. Les entreprises s'engagent par leur responsabilité sociétale (RSE)."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Croissance = hausse durable du PIB en volume.",
+   "Le PIB ignore les inégalités, le bénévolat et les dégâts environnementaux.",
+   "IDH : santé, éducation, niveau de vie.",
+   "Développement durable (Brundtland 1987) : trois piliers.",
+   "Instruments : réglementation, taxation, quotas échangeables, subventions.",
+   "Économie circulaire : réduire, réutiliser, recycler."
+  ],
+  "notions": [
+   {
+    "t": "PIB",
+    "d": "Valeur de la production réalisée sur un territoire pendant une période, somme des valeurs ajoutées."
+   },
+   {
+    "t": "PIB en volume",
+    "d": "PIB corrigé de l'effet de la hausse des prix."
+   },
+   {
+    "t": "IDH",
+    "d": "Indice de développement humain combinant espérance de vie, éducation et revenu."
+   },
+   {
+    "t": "Développement durable",
+    "d": "Développement qui répond aux besoins présents sans compromettre ceux des générations futures."
+   },
+   {
+    "t": "Principe pollueur-payeur",
+    "d": "Celui qui pollue supporte le coût de la pollution."
+   },
+   {
+    "t": "Quotas d'émission",
+    "d": "Droits à émettre des gaz à effet de serre, échangeables sur un marché."
+   },
+   {
+    "t": "Économie circulaire",
+    "d": "Modèle qui limite le gaspillage des ressources par la réutilisation et le recyclage."
+   }
+  ],
+  "pieges": [
+   "Confondre croissance (quantitative) et développement (qualitatif).",
+   "Oublier de corriger l'inflation : on mesure la croissance en volume.",
+   "Croire que la taxe et les quotas sont identiques : l'une fixe un prix, l'autre une quantité.",
+   "Penser que le PIB mesure le bien-être."
+  ],
+  "exemple": "Une taxe sur le carbone rend le carburant plus cher : les ménages sont incités à choisir les transports en commun ou un véhicule moins polluant."
+ },
+ "qcm": [
+  {
+   "q": "La croissance économique se mesure par…",
+   "o": [
+    "l'IDH",
+    "la hausse du PIB en volume",
+    "le taux de chômage",
+    "le taux d'inflation"
+   ],
+   "a": 1,
+   "e": "On mesure l'évolution du PIB sans l'effet des prix."
+  },
+  {
+   "q": "Lequel de ces éléments n'est PAS mesuré par le PIB ?",
+   "o": [
+    "La production des entreprises",
+    "Le travail bénévole",
+    "La production des services publics",
+    "Les services marchands"
+   ],
+   "a": 1,
+   "e": "Le bénévolat et le travail domestique ne sont pas comptés."
+  },
+  {
+   "q": "L'IDH combine…",
+   "o": [
+    "PIB, chômage et inflation",
+    "santé, éducation et niveau de vie",
+    "exportations et importations",
+    "pollution et biodiversité"
+   ],
+   "a": 1,
+   "e": "L'indice de développement humain a été créé par le PNUD."
+  },
+  {
+   "q": "La définition du développement durable vient…",
+   "o": [
+    "du rapport Brundtland (1987)",
+    "du traité de Rome (1957)",
+    "de l'OMC (1995)",
+    "de la BCE (1998)"
+   ],
+   "a": 0,
+   "e": "Répondre aux besoins du présent sans compromettre ceux des générations futures."
+  },
+  {
+   "q": "Une taxe carbone repose sur…",
+   "o": [
+    "le principe pollueur-payeur",
+    "la clause de la nation la plus favorisée",
+    "la redistribution verticale",
+    "l'avantage comparatif"
+   ],
+   "a": 0,
+   "e": "Elle fait payer les émissions pour inciter à les réduire."
+  },
+  {
+   "q": "Un marché de quotas d'émission…",
+   "o": [
+    "interdit toute pollution",
+    "fixe un plafond et rend les droits à polluer échangeables",
+    "subventionne les entreprises polluantes",
+    "supprime les normes"
+   ],
+   "a": 1,
+   "e": "Les entreprises qui polluent moins peuvent revendre leurs quotas."
+  },
+  {
+   "q": "Les trois piliers du développement durable sont…",
+   "o": [
+    "économique, social, environnemental",
+    "politique, juridique, fiscal",
+    "production, consommation, épargne",
+    "local, national, mondial"
+   ],
+   "a": 0,
+   "e": "Le développement doit être viable, équitable et vivable."
+  },
+  {
+   "q": "Réparer et recycler un produit plutôt que le jeter relève de…",
+   "o": [
+    "l'économie circulaire",
+    "l'obsolescence programmée",
+    "la politique monétaire",
+    "l'externalité négative"
+   ],
+   "a": 0,
+   "e": "L'économie circulaire limite la consommation de ressources."
+  }
+ ]
+}

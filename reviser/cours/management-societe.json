@@ -1,0 +1,171 @@
+{
+ "id": "management-societe",
+ "matiere": "Management",
+ "titre": "Responsabilité sociétale et écosystème",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Les parties prenantes",
+   "p": [
+    "Les parties prenantes sont tous les acteurs concernés par l'activité d'une organisation. Internes : salariés, dirigeants, actionnaires. Externes : clients, fournisseurs, banques, État, collectivités, associations, riverains.",
+    "Leurs attentes peuvent diverger : les actionnaires veulent de la rentabilité, les salariés de bonnes conditions de travail, les riverains moins de nuisances."
+   ]
+  },
+  {
+   "h": "La responsabilité sociétale des entreprises",
+   "p": [
+    "La RSE est l'intégration volontaire par les entreprises de préoccupations sociales et environnementales dans leurs activités et leurs relations avec les parties prenantes. Exemples : réduire ses émissions, garantir l'égalité entre femmes et hommes, choisir des fournisseurs responsables, s'impliquer localement.",
+    "Depuis la loi PACTE de 2019, une société peut inscrire une raison d'être dans ses statuts et devenir une société à mission, avec des objectifs sociaux et environnementaux contrôlés. Les entreprises d'au moins 50 salariés publient chaque année un index de l'égalité professionnelle entre les femmes et les hommes."
+   ]
+  },
+  {
+   "h": "L'économie sociale et solidaire",
+   "p": [
+    "L'économie sociale et solidaire (ESS) regroupe des organisations qui placent l'utilité sociale avant le profit : associations, coopératives, mutuelles et fondations. Elles ont souvent une gouvernance démocratique (une personne, une voix)."
+   ]
+  },
+  {
+   "h": "Les relations avec l'écosystème",
+   "p": [
+    "Une organisation n'agit pas seule. Elle peut nouer des partenariats, sous-traiter, conclure une alliance avec un concurrent (on parle de coopétition quand des concurrents coopèrent sur un projet), ou rejoindre un pôle de compétitivité qui réunit entreprises, centres de recherche et formations sur un territoire."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Parties prenantes internes et externes aux attentes parfois opposées.",
+   "RSE : intégration volontaire des enjeux sociaux et environnementaux.",
+   "Loi PACTE (2019) : raison d'être et société à mission.",
+   "Index égalité femmes-hommes dès 50 salariés.",
+   "ESS : associations, coopératives, mutuelles, fondations.",
+   "Écosystème : partenariats, sous-traitance, coopétition, pôles de compétitivité."
+  ],
+  "notions": [
+   {
+    "t": "Partie prenante",
+    "d": "Acteur concerné par les activités d'une organisation ou qui les influence."
+   },
+   {
+    "t": "RSE",
+    "d": "Responsabilité sociétale des entreprises."
+   },
+   {
+    "t": "Raison d'être",
+    "d": "Principes et finalité qu'une société peut inscrire dans ses statuts."
+   },
+   {
+    "t": "Société à mission",
+    "d": "Société qui s'engage statutairement sur des objectifs sociaux et environnementaux."
+   },
+   {
+    "t": "Économie sociale et solidaire",
+    "d": "Organisations qui privilégient l'utilité sociale et une gouvernance démocratique."
+   },
+   {
+    "t": "Coopétition",
+    "d": "Coopération entre entreprises concurrentes sur un projet commun."
+   },
+   {
+    "t": "Pôle de compétitivité",
+    "d": "Regroupement d'entreprises, de laboratoires et de formations sur un territoire."
+   }
+  ],
+  "pieges": [
+   "Oublier que les actionnaires sont des parties prenantes internes.",
+   "Croire que la RSE est uniquement environnementale : elle est aussi sociale.",
+   "Confondre ESS et entreprise classique qui fait du mécénat.",
+   "Penser que des concurrents ne peuvent jamais coopérer."
+  ],
+  "exemple": "Deux constructeurs automobiles concurrents développent ensemble un moteur électrique pour partager les coûts de recherche : c'est de la coopétition."
+ },
+ "qcm": [
+  {
+   "q": "Lequel est une partie prenante externe ?",
+   "o": [
+    "Un salarié",
+    "Un actionnaire",
+    "Un fournisseur",
+    "Un dirigeant"
+   ],
+   "a": 2,
+   "e": "Les fournisseurs sont extérieurs à l'organisation."
+  },
+  {
+   "q": "La RSE consiste à…",
+   "o": [
+    "maximiser uniquement le profit",
+    "intégrer volontairement des préoccupations sociales et environnementales",
+    "supprimer les parties prenantes",
+    "payer moins d'impôts"
+   ],
+   "a": 1,
+   "e": "Elle concerne les relations avec toutes les parties prenantes."
+  },
+  {
+   "q": "Quelle loi permet de devenir une société à mission ?",
+   "o": [
+    "La loi PACTE (2019)",
+    "Le RGPD (2018)",
+    "La loi Évin (1991)",
+    "Le Code civil de 1804"
+   ],
+   "a": 0,
+   "e": "La loi PACTE a créé la raison d'être et la société à mission."
+  },
+  {
+   "q": "Lequel n'appartient PAS à l'économie sociale et solidaire ?",
+   "o": [
+    "Une association",
+    "Une coopérative",
+    "Une mutuelle",
+    "Une SA cotée en Bourse classique"
+   ],
+   "a": 3,
+   "e": "L'ESS regroupe associations, coopératives, mutuelles et fondations."
+  },
+  {
+   "q": "Deux concurrents qui collaborent sur un projet de recherche pratiquent…",
+   "o": [
+    "la sous-traitance",
+    "la coopétition",
+    "l'externalisation",
+    "l'intégration verticale"
+   ],
+   "a": 1,
+   "e": "Ils restent concurrents tout en coopérant sur un point précis."
+  },
+  {
+   "q": "À partir de combien de salariés une entreprise publie-t-elle l'index de l'égalité femmes-hommes ?",
+   "o": [
+    "11",
+    "50",
+    "250",
+    "1 000"
+   ],
+   "a": 1,
+   "e": "L'index est obligatoire dès 50 salariés."
+  },
+  {
+   "q": "Une coopérative fonctionne souvent selon le principe…",
+   "o": [
+    "une action, une voix",
+    "une personne, une voix",
+    "le plus gros actionnaire décide",
+    "le président décide seul"
+   ],
+   "a": 1,
+   "e": "La gouvernance démocratique est un trait de l'ESS."
+  },
+  {
+   "q": "Un pôle de compétitivité réunit…",
+   "o": [
+    "uniquement des banques",
+    "entreprises, centres de recherche et formations sur un territoire",
+    "des concurrents pour fixer les prix",
+    "l'État et les syndicats"
+   ],
+   "a": 1,
+   "e": "Il favorise l'innovation par la coopération locale."
+  }
+ ]
+}

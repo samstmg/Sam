@@ -1,0 +1,175 @@
+{
+ "id": "droit-entreprendre",
+ "matiere": "Droit",
+ "titre": "Dans quel cadre et comment entreprendre ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Entreprendre seul ou à plusieurs",
+   "p": [
+    "Un entrepreneur peut exercer en entreprise individuelle ou créer une société. Depuis 2022, l'entrepreneur individuel a automatiquement deux patrimoines séparés : son patrimoine professionnel répond des dettes professionnelles, et son patrimoine personnel est en principe protégé.",
+    "Le régime du micro-entrepreneur est une version simplifiée de l'entreprise individuelle, avec des formalités et une fiscalité allégées, sous un plafond de chiffre d'affaires."
+   ]
+  },
+  {
+   "h": "La société",
+   "p": [
+    "La société est instituée par deux ou plusieurs personnes qui affectent des biens ou leur industrie à une entreprise commune, en vue de partager le bénéfice ou de profiter de l'économie qui pourra en résulter (article 1832 du Code civil). Elle peut aussi être créée par une seule personne (EURL, SASU).",
+    "Les associés font des apports : en numéraire (argent), en nature (un bien) ou en industrie (leur travail ou savoir-faire). Les apports en numéraire et en nature forment le capital social. En échange, les associés reçoivent des parts sociales ou des actions.",
+    "La société acquiert la personnalité morale dès son immatriculation au registre du commerce et des sociétés (RCS) : elle a son propre nom, son siège, son patrimoine, et peut signer des contrats ou agir en justice."
+   ]
+  },
+  {
+   "h": "Les principales formes de société",
+   "p": [
+    "SARL : de 1 à 100 associés, dirigée par un gérant ; la responsabilité des associés est limitée à leurs apports. Avec un seul associé, on parle d'EURL.",
+    "SAS : grande liberté pour organiser le fonctionnement dans les statuts, dirigée par un président ; responsabilité limitée aux apports. Avec un seul associé, c'est une SASU.",
+    "SA : adaptée aux grandes entreprises, elle peut faire appel public à l'épargne."
+   ]
+  },
+  {
+   "h": "Protéger ses créations",
+   "p": [
+    "Le brevet protège une invention nouvelle, inventive et susceptible d'application industrielle, pour 20 ans maximum. La marque, déposée à l'INPI, protège un signe distinctif pour 10 ans renouvelables indéfiniment.",
+    "Le droit d'auteur protège les œuvres originales sans dépôt obligatoire, pendant toute la vie de l'auteur et 70 ans après sa mort."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Entreprise individuelle : patrimoine professionnel séparé du patrimoine personnel depuis 2022.",
+   "Société : contrat entre associés qui font des apports.",
+   "Apports en numéraire, en nature ou en industrie.",
+   "Personnalité morale dès l'immatriculation au RCS.",
+   "SARL et SAS : responsabilité des associés limitée aux apports.",
+   "Brevet (20 ans), marque (10 ans renouvelables), droit d'auteur (vie + 70 ans)."
+  ],
+  "notions": [
+   {
+    "t": "Personnalité morale",
+    "d": "Capacité d'une société à avoir des droits et des obligations, comme une personne."
+   },
+   {
+    "t": "Capital social",
+    "d": "Somme des apports en numéraire et en nature des associés."
+   },
+   {
+    "t": "Apport en industrie",
+    "d": "Mise à disposition de son travail ou savoir-faire ; il n'entre pas dans le capital."
+   },
+   {
+    "t": "Statuts",
+    "d": "Document qui crée la société et fixe ses règles de fonctionnement."
+   },
+   {
+    "t": "SAS",
+    "d": "Société par actions simplifiée, dirigée par un président, très souple."
+   },
+   {
+    "t": "Responsabilité limitée",
+    "d": "Les associés ne perdent au maximum que le montant de leurs apports."
+   },
+   {
+    "t": "INPI",
+    "d": "Institut national de la propriété industrielle, où l'on dépose brevets et marques."
+   }
+  ],
+  "pieges": [
+   "Croire que la société existe juridiquement avant son immatriculation.",
+   "Mettre l'apport en industrie dans le capital social.",
+   "Confondre marque (signe distinctif) et brevet (invention).",
+   "Penser qu'il faut déposer une œuvre pour bénéficier du droit d'auteur."
+  ],
+  "exemple": "Trois amis créent une SAS pour lancer une marque de vêtements : deux apportent de l'argent, le troisième son talent de styliste (apport en industrie). Ils déposent leur logo comme marque à l'INPI."
+ },
+ "qcm": [
+  {
+   "q": "À quel moment une société acquiert-elle la personnalité morale ?",
+   "o": [
+    "À la signature des statuts",
+    "À son immatriculation au RCS",
+    "À sa première vente",
+    "À l'ouverture d'un compte bancaire"
+   ],
+   "a": 1,
+   "e": "La personnalité morale naît de l'immatriculation au registre du commerce et des sociétés."
+  },
+  {
+   "q": "Un associé apporte son savoir-faire. C'est un apport…",
+   "o": [
+    "en numéraire",
+    "en nature",
+    "en industrie",
+    "en capital"
+   ],
+   "a": 2,
+   "e": "L'apport en industrie est l'apport de son travail ou de ses compétences ; il ne compose pas le capital social."
+  },
+  {
+   "q": "Dans une SARL, la responsabilité des associés est…",
+   "o": [
+    "illimitée",
+    "limitée à leurs apports",
+    "limitée à 1 000 €",
+    "solidaire et indéfinie"
+   ],
+   "a": 1,
+   "e": "Les associés ne risquent de perdre que ce qu'ils ont apporté."
+  },
+  {
+   "q": "Comment s'appelle une SAS avec un seul associé ?",
+   "o": [
+    "EURL",
+    "SASU",
+    "SA",
+    "SNC"
+   ],
+   "a": 1,
+   "e": "La SASU est la version unipersonnelle de la SAS."
+  },
+  {
+   "q": "Depuis 2022, l'entrepreneur individuel…",
+   "o": [
+    "répond de ses dettes pro sur tous ses biens",
+    "a un patrimoine professionnel séparé de son patrimoine personnel",
+    "doit créer une société",
+    "ne peut plus avoir de salariés"
+   ],
+   "a": 1,
+   "e": "La loi a créé automatiquement deux patrimoines distincts pour protéger les biens personnels."
+  },
+  {
+   "q": "Quelle protection pour une invention nouvelle et industrielle ?",
+   "o": [
+    "Une marque",
+    "Un brevet",
+    "Le droit d'auteur",
+    "Un dessin et modèle"
+   ],
+   "a": 1,
+   "e": "Le brevet protège l'invention pendant 20 ans maximum."
+  },
+  {
+   "q": "Combien de temps dure la protection d'une marque déposée ?",
+   "o": [
+    "5 ans non renouvelables",
+    "10 ans renouvelables",
+    "20 ans maximum",
+    "Toute la vie du créateur"
+   ],
+   "a": 1,
+   "e": "La marque est protégée 10 ans et peut être renouvelée indéfiniment."
+  },
+  {
+   "q": "Qui dirige une SAS ?",
+   "o": [
+    "Un gérant",
+    "Un président",
+    "Un conseil de prud'hommes",
+    "Le commissaire aux comptes"
+   ],
+   "a": 1,
+   "e": "La SAS est obligatoirement dirigée par un président ; la SARL par un gérant."
+  }
+ ]
+}

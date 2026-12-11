@@ -1,0 +1,174 @@
+{
+ "id": "gestion-traduction-comptable",
+ "matiere": "Gestion et finance",
+ "titre": "Acheter, vendre, investir : la traduction comptable",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Le principe de la partie double",
+   "p": [
+    "Chaque opération est enregistrée dans au moins deux comptes : un compte est débité, un autre est crédité, pour un même montant total. Le plan comptable général attribue un numéro à chaque compte. Exemples : 607 Achats de marchandises, 707 Ventes de marchandises, 401 Fournisseurs, 411 Clients, 512 Banque."
+   ]
+  },
+  {
+   "h": "La facture et la TVA",
+   "p": [
+    "Une facture indique le montant hors taxes (HT), la TVA et le montant toutes taxes comprises (TTC). Le taux normal de TVA est de 20 % : TTC = HT × 1,2.",
+    "Sur ses achats, l'entreprise paie une TVA déductible (compte 44566). Sur ses ventes, elle encaisse une TVA collectée (compte 44571). Elle reverse à l'État la différence : TVA à décaisser = TVA collectée − TVA déductible.",
+    "Les réductions commerciales (rabais, remise, ristourne) diminuent le prix ; l'escompte est une réduction financière accordée pour un paiement rapide."
+   ]
+  },
+  {
+   "h": "Enregistrer un achat et une vente",
+   "p": [
+    "Achat de marchandises à crédit pour 1 000 € HT : on débite 607 pour 1 000 € et 44566 pour 200 €, et on crédite 401 Fournisseurs pour 1 200 €.",
+    "Vente de marchandises à crédit pour 2 000 € HT : on débite 411 Clients pour 2 400 €, et on crédite 707 pour 2 000 € et 44571 pour 400 €."
+   ]
+  },
+  {
+   "h": "Investir : les immobilisations",
+   "p": [
+    "Un bien destiné à rester durablement dans l'entreprise (machine, véhicule, ordinateur) est une immobilisation, enregistrée à l'actif du bilan (comptes de classe 2), pas en charge.",
+    "Comme il perd de la valeur avec l'usage et le temps, on l'amortit. En amortissement linéaire, l'annuité = valeur d'origine ÷ durée d'utilisation. La dotation aux amortissements est une charge (compte 6811). La valeur nette comptable (VNC) = valeur d'origine − cumul des amortissements.",
+    "La première année, l'annuité est calculée au prorata du temps d'utilisation."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Partie double : débit = crédit pour chaque opération.",
+   "TTC = HT × 1,2 avec la TVA à 20 %.",
+   "TVA à payer = TVA collectée − TVA déductible.",
+   "Achat : débit 607 et 44566, crédit 401.",
+   "Vente : débit 411, crédit 707 et 44571.",
+   "Amortissement linéaire = valeur d'origine ÷ durée ; VNC = valeur − cumul des amortissements."
+  ],
+  "notions": [
+   {
+    "t": "TVA déductible",
+    "d": "TVA payée sur les achats, que l'entreprise peut récupérer."
+   },
+   {
+    "t": "TVA collectée",
+    "d": "TVA facturée aux clients et due à l'État."
+   },
+   {
+    "t": "Immobilisation",
+    "d": "Bien destiné à rester durablement dans l'entreprise."
+   },
+   {
+    "t": "Amortissement",
+    "d": "Constatation de la perte de valeur d'une immobilisation."
+   },
+   {
+    "t": "Dotation aux amortissements",
+    "d": "Charge annuelle correspondant à l'amortissement."
+   },
+   {
+    "t": "Valeur nette comptable",
+    "d": "Valeur d'origine diminuée du cumul des amortissements."
+   },
+   {
+    "t": "Remise",
+    "d": "Réduction commerciale accordée sur le prix, par exemple pour une grosse commande."
+   }
+  ],
+  "pieges": [
+   "Enregistrer un ordinateur durable en charge au lieu d'une immobilisation.",
+   "Inverser TVA déductible (achats) et collectée (ventes).",
+   "Oublier le prorata temporis la première année.",
+   "Mettre le TTC dans le compte 607 au lieu du HT."
+  ],
+  "exemple": "Une entreprise achète une machine 20 000 € HT le 1er juillet, amortie sur 5 ans. Annuité pleine : 4 000 €. Première année : 4 000 × 6/12 = 2 000 €."
+ },
+ "qcm": [
+  {
+   "q": "Un article coûte 500 € HT avec une TVA à 20 %. Son prix TTC est…",
+   "o": [
+    "520 €",
+    "600 €",
+    "700 €",
+    "400 €"
+   ],
+   "a": 1,
+   "e": "500 × 1,2 = 600 €."
+  },
+  {
+   "q": "La TVA payée sur les achats est la TVA…",
+   "o": [
+    "collectée",
+    "déductible",
+    "à décaisser",
+    "exonérée"
+   ],
+   "a": 1,
+   "e": "Elle est récupérable : compte 44566."
+  },
+  {
+   "q": "TVA collectée : 8 000 € ; TVA déductible : 5 000 €. L'entreprise doit reverser…",
+   "o": [
+    "13 000 €",
+    "3 000 €",
+    "8 000 €",
+    "5 000 €"
+   ],
+   "a": 1,
+   "e": "8 000 − 5 000 = 3 000 € de TVA à décaisser."
+  },
+  {
+   "q": "Lors d'un achat de marchandises à crédit, quel compte est crédité ?",
+   "o": [
+    "607 Achats de marchandises",
+    "401 Fournisseurs",
+    "44566 TVA déductible",
+    "707 Ventes"
+   ],
+   "a": 1,
+   "e": "La dette envers le fournisseur est enregistrée au crédit du 401, pour le TTC."
+  },
+  {
+   "q": "Lors d'une vente à crédit, le compte 411 Clients est…",
+   "o": [
+    "débité du montant TTC",
+    "crédité du montant HT",
+    "débité du montant HT",
+    "crédité de la TVA"
+   ],
+   "a": 0,
+   "e": "Le client doit le montant TTC : on débite 411."
+  },
+  {
+   "q": "Une machine de 20 000 € est amortie sur 5 ans en linéaire. L'annuité pleine est de…",
+   "o": [
+    "2 000 €",
+    "4 000 €",
+    "5 000 €",
+    "20 000 €"
+   ],
+   "a": 1,
+   "e": "20 000 ÷ 5 = 4 000 €, soit un taux de 20 %."
+  },
+  {
+   "q": "Avec la même machine, la VNC au bout de 2 années pleines est de…",
+   "o": [
+    "8 000 €",
+    "12 000 €",
+    "16 000 €",
+    "4 000 €"
+   ],
+   "a": 1,
+   "e": "20 000 − 2 × 4 000 = 12 000 €."
+  },
+  {
+   "q": "Un véhicule de livraison acheté pour plusieurs années est enregistré…",
+   "o": [
+    "en charge de l'exercice",
+    "en immobilisation à l'actif",
+    "en dette fournisseur seulement",
+    "en produit"
+   ],
+   "a": 1,
+   "e": "Un bien durable est une immobilisation, ensuite amortie."
+  }
+ ]
+}

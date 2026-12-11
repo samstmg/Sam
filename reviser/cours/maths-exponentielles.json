@@ -1,0 +1,159 @@
+{
+ "id": "maths-exponentielles",
+ "matiere": "Mathématiques",
+ "titre": "Fonctions exponentielles",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Définition",
+   "p": [
+    "Pour un réel q strictement positif, la fonction exponentielle de base q est la fonction x ↦ qˣ, définie pour tout réel x. Elle prolonge la suite géométrique n ↦ qⁿ aux nombres non entiers.",
+    "On a toujours q⁰ = 1 et q¹ = q."
+   ]
+  },
+  {
+   "h": "Propriétés algébriques",
+   "p": [
+    "Pour tous réels x et y : qˣ⁺ʸ = qˣ × qʸ ; q⁻ˣ = 1 ÷ qˣ ; qˣ⁻ʸ = qˣ ÷ qʸ ; (qˣ)ʸ = qˣʸ.",
+    "En particulier, q^(1/n) est le nombre positif dont la puissance n vaut q : par exemple 1,21^(1/2) = 1,1."
+   ]
+  },
+  {
+   "h": "Sens de variation",
+   "p": [
+    "Si q > 1, la fonction x ↦ qˣ est strictement croissante. Si 0 < q < 1, elle est strictement décroissante. Si q = 1, elle est constante. Elle est toujours strictement positive."
+   ]
+  },
+  {
+   "h": "Application : le taux d'évolution moyen",
+   "p": [
+    "Si une grandeur a un coefficient multiplicateur global C sur n périodes, le taux moyen t vérifie (1 + t)ⁿ = C, donc 1 + t = C^(1/n).",
+    "Exemple : +21 % en 2 ans donne C = 1,21 ; 1,21^(1/2) = 1,1, soit un taux moyen de 10 % par an."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "x ↦ qˣ avec q > 0, et q⁰ = 1.",
+   "qˣ⁺ʸ = qˣ × qʸ et q⁻ˣ = 1 ÷ qˣ.",
+   "q > 1 : croissante ; 0 < q < 1 : décroissante.",
+   "qˣ est toujours strictement positif.",
+   "Taux moyen sur n périodes : 1 + t = C^(1/n)."
+  ],
+  "notions": [
+   {
+    "t": "Fonction exponentielle de base q",
+    "d": "Fonction x ↦ qˣ définie pour tout réel x, avec q > 0."
+   },
+   {
+    "t": "Racine n-ième",
+    "d": "C^(1/n) : nombre positif dont la puissance n vaut C."
+   },
+   {
+    "t": "Taux d'évolution moyen",
+    "d": "Taux constant qui produirait la même évolution globale sur n périodes."
+   },
+   {
+    "t": "Coefficient multiplicateur global",
+    "d": "Produit des coefficients de chaque période."
+   }
+  ],
+  "pieges": [
+   "Calculer le taux moyen en divisant le taux global par n.",
+   "Oublier que q⁰ = 1 et non 0.",
+   "Croire que qˣ peut être négatif.",
+   "Confondre qˣ × qʸ = qˣ⁺ʸ avec qˣ⁺ʸ = qˣ + qʸ."
+  ],
+  "exemple": "Une population augmente de 46,41 % en 4 ans : C = 1,4641 et 1,4641^(1/4) = 1,1. Le taux moyen annuel est de 10 %, pas de 11,6 %."
+ },
+ "qcm": [
+  {
+   "q": "Que vaut 5⁰ ?",
+   "o": [
+    "0",
+    "1",
+    "5",
+    "Impossible"
+   ],
+   "a": 1,
+   "e": "Pour tout q > 0, q⁰ = 1."
+  },
+  {
+   "q": "2³ × 2² est égal à…",
+   "o": [
+    "2⁵ = 32",
+    "2⁶ = 64",
+    "4⁵",
+    "2¹ = 2"
+   ],
+   "a": 0,
+   "e": "qˣ × qʸ = qˣ⁺ʸ : 2³⁺² = 2⁵ = 32."
+  },
+  {
+   "q": "La fonction x ↦ 0,8ˣ est…",
+   "o": [
+    "croissante",
+    "décroissante",
+    "constante",
+    "négative"
+   ],
+   "a": 1,
+   "e": "La base est comprise entre 0 et 1."
+  },
+  {
+   "q": "La fonction x ↦ 1,05ˣ est…",
+   "o": [
+    "croissante",
+    "décroissante",
+    "constante",
+    "nulle en 0"
+   ],
+   "a": 0,
+   "e": "La base est supérieure à 1."
+  },
+  {
+   "q": "Une hausse globale de 21 % sur 2 ans correspond à un taux moyen annuel de…",
+   "o": [
+    "10,5 %",
+    "10 %",
+    "11 %",
+    "21 %"
+   ],
+   "a": 1,
+   "e": "1,21^(1/2) = 1,1, soit 10 % par an."
+  },
+  {
+   "q": "2⁻¹ est égal à…",
+   "o": [
+    "−2",
+    "0,5",
+    "−0,5",
+    "2"
+   ],
+   "a": 1,
+   "e": "q⁻ˣ = 1 ÷ qˣ : 2⁻¹ = 1 ÷ 2 = 0,5."
+  },
+  {
+   "q": "Une grandeur est multipliée par 1,4641 en 4 ans. Taux moyen annuel ?",
+   "o": [
+    "10 %",
+    "11,6 %",
+    "14,6 %",
+    "46,41 %"
+   ],
+   "a": 0,
+   "e": "1,4641^(1/4) = 1,1, soit 10 %."
+  },
+  {
+   "q": "Pour tout réel x et q > 0, qˣ est…",
+   "o": [
+    "toujours positif strictement",
+    "toujours supérieur à 1",
+    "parfois négatif",
+    "toujours entier"
+   ],
+   "a": 0,
+   "e": "Une fonction exponentielle ne prend que des valeurs strictement positives."
+  }
+ ]
+}

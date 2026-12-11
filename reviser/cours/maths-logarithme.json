@@ -1,0 +1,160 @@
+{
+ "id": "maths-logarithme",
+ "matiere": "Mathématiques",
+ "titre": "Fonction logarithme décimal",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Définition",
+   "p": [
+    "La fonction logarithme décimal, notée log, est définie sur ]0 ; +∞[. Pour tout réel x, log(10ˣ) = x, et pour tout a > 0, 10^(log a) = a. Elle permet de retrouver l'exposant d'une puissance de 10.",
+    "Valeurs à connaître : log(1) = 0, log(10) = 1, log(100) = 2, log(0,01) = −2."
+   ]
+  },
+  {
+   "h": "Propriétés algébriques",
+   "p": [
+    "Pour tous réels a > 0 et b > 0 et tout entier n : log(a × b) = log a + log b ; log(a ÷ b) = log a − log b ; log(aⁿ) = n × log a ; log(1 ÷ a) = −log a."
+   ]
+  },
+  {
+   "h": "Sens de variation et signe",
+   "p": [
+    "La fonction log est strictement croissante sur ]0 ; +∞[ : a < b équivaut à log a < log b. log x est négatif pour 0 < x < 1, nul en 1 et positif pour x > 1."
+   ]
+  },
+  {
+   "h": "Résoudre qⁿ ≥ A",
+   "p": [
+    "On applique log aux deux membres (cela conserve l'ordre car log est croissante) : n × log q ≥ log A.",
+    "Si q > 1, log q > 0 : n ≥ log A ÷ log q. Si 0 < q < 1, log q < 0 et le sens de l'inégalité change quand on divise : n ≤ log A ÷ log q.",
+    "Exemple : un capital placé à 5 % double quand 1,05ⁿ ≥ 2, soit n ≥ log 2 ÷ log 1,05 ≈ 14,2 : il faut 15 ans."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "log(10ˣ) = x ; log 1 = 0 ; log 10 = 1.",
+   "log(ab) = log a + log b ; log(a/b) = log a − log b.",
+   "log(aⁿ) = n log a.",
+   "log est strictement croissante sur ]0 ; +∞[.",
+   "log x < 0 si 0 < x < 1.",
+   "Pour qⁿ ≥ A : diviser par log q, et changer le sens si q < 1."
+  ],
+  "notions": [
+   {
+    "t": "Logarithme décimal",
+    "d": "Fonction qui à x > 0 associe l'exposant y tel que 10ʸ = x."
+   },
+   {
+    "t": "Domaine de définition",
+    "d": "]0 ; +∞[ : le log d'un nombre négatif ou nul n'existe pas."
+   },
+   {
+    "t": "Propriété des puissances",
+    "d": "log(aⁿ) = n log a, utile pour isoler un exposant."
+   },
+   {
+    "t": "Changement de sens",
+    "d": "Diviser une inégalité par un nombre négatif inverse son sens."
+   }
+  ],
+  "pieges": [
+   "Écrire log(a + b) = log a + log b : c'est faux.",
+   "Oublier de changer le sens de l'inégalité quand log q < 0.",
+   "Chercher le log d'un nombre négatif.",
+   "Arrondir n à l'entier inférieur au lieu de l'entier supérieur."
+  ],
+  "exemple": "Une voiture perd 10 % de sa valeur par an. Elle a perdu au moins la moitié quand 0,9ⁿ ≤ 0,5, soit n ≥ log 0,5 ÷ log 0,9 ≈ 6,6 : au bout de 7 ans."
+ },
+ "qcm": [
+  {
+   "q": "Que vaut log(1 000) ?",
+   "o": [
+    "1",
+    "3",
+    "10",
+    "100"
+   ],
+   "a": 1,
+   "e": "1 000 = 10³, donc log(1 000) = 3."
+  },
+  {
+   "q": "Que vaut log(0,01) ?",
+   "o": [
+    "−2",
+    "2",
+    "−0,01",
+    "0,01"
+   ],
+   "a": 0,
+   "e": "0,01 = 10⁻², donc log(0,01) = −2."
+  },
+  {
+   "q": "log(2) + log(5) est égal à…",
+   "o": [
+    "log(7)",
+    "log(10) = 1",
+    "log(2,5)",
+    "10"
+   ],
+   "a": 1,
+   "e": "log a + log b = log(ab) = log(10) = 1."
+  },
+  {
+   "q": "log(3⁴) est égal à…",
+   "o": [
+    "4 log 3",
+    "3 log 4",
+    "log 3 + 4",
+    "(log 3)⁴"
+   ],
+   "a": 0,
+   "e": "log(aⁿ) = n × log a."
+  },
+  {
+   "q": "Si log x = 2, alors x vaut…",
+   "o": [
+    "20",
+    "100",
+    "2",
+    "0,01"
+   ],
+   "a": 1,
+   "e": "x = 10² = 100."
+  },
+  {
+   "q": "Plus petit entier n tel que 1,05ⁿ ≥ 2 ?",
+   "o": [
+    "14",
+    "15",
+    "20",
+    "40"
+   ],
+   "a": 1,
+   "e": "n ≥ log 2 ÷ log 1,05 ≈ 14,2, donc n = 15."
+  },
+  {
+   "q": "Pour résoudre 0,9ⁿ ≤ 0,5, après division par log 0,9, on obtient…",
+   "o": [
+    "n ≤ log 0,5 ÷ log 0,9",
+    "n ≥ log 0,5 ÷ log 0,9",
+    "n = 0,5 ÷ 0,9",
+    "n ≤ 0,5"
+   ],
+   "a": 1,
+   "e": "log 0,9 < 0, donc le sens de l'inégalité change."
+  },
+  {
+   "q": "Sur quel intervalle la fonction log est-elle définie ?",
+   "o": [
+    "ℝ",
+    "[0 ; +∞[",
+    "]0 ; +∞[",
+    "]−∞ ; 0["
+   ],
+   "a": 2,
+   "e": "Le logarithme n'existe que pour les nombres strictement positifs."
+  }
+ ]
+}

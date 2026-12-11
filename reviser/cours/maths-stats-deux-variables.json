@@ -1,0 +1,157 @@
+{
+ "id": "maths-stats-deux-variables",
+ "matiere": "Mathématiques",
+ "titre": "Séries statistiques à deux variables",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Nuage de points et point moyen",
+   "p": [
+    "Une série statistique à deux variables associe à chaque individu deux valeurs (xᵢ ; yᵢ), par exemple le budget publicitaire et les ventes. On la représente par un nuage de points dans un repère.",
+    "Le point moyen G a pour coordonnées la moyenne des xᵢ et la moyenne des yᵢ : G(x̄ ; ȳ)."
+   ]
+  },
+  {
+   "h": "L'ajustement affine",
+   "p": [
+    "Si les points du nuage sont à peu près alignés, on peut les résumer par une droite d'ajustement d'équation y = ax + b.",
+    "La droite obtenue par la méthode des moindres carrés (droite de régression de y en x) est celle qui minimise la somme des carrés des écarts verticaux entre les points et la droite. On obtient a et b avec la calculatrice ou le tableur. Cette droite passe toujours par le point moyen G."
+   ]
+  },
+  {
+   "h": "Estimer avec l'ajustement",
+   "p": [
+    "La droite d'ajustement permet d'estimer une valeur : à l'intérieur de la plage des données, c'est une interpolation ; en dehors, une extrapolation, plus risquée car rien ne garantit que la tendance continue.",
+    "Si le nuage n'a pas une forme rectiligne, un ajustement affine n'est pas pertinent. On peut parfois se ramener à un ajustement affine par un changement de variable."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Un individu = un couple (xᵢ ; yᵢ) = un point du nuage.",
+   "Point moyen G(x̄ ; ȳ).",
+   "Droite des moindres carrés y = ax + b, calculée à la calculatrice.",
+   "Elle passe toujours par G.",
+   "Interpolation (dans les données) ou extrapolation (hors des données, plus risquée)."
+  ],
+  "notions": [
+   {
+    "t": "Nuage de points",
+    "d": "Représentation graphique des couples (xᵢ ; yᵢ)."
+   },
+   {
+    "t": "Point moyen",
+    "d": "Point dont les coordonnées sont les moyennes des deux variables."
+   },
+   {
+    "t": "Ajustement affine",
+    "d": "Approximation du nuage par une droite."
+   },
+   {
+    "t": "Moindres carrés",
+    "d": "Méthode qui minimise la somme des carrés des écarts verticaux."
+   },
+   {
+    "t": "Extrapolation",
+    "d": "Estimation en dehors de la plage des données observées."
+   }
+  ],
+  "pieges": [
+   "Inverser x et y dans la calculatrice.",
+   "Faire un ajustement affine sur un nuage courbe.",
+   "Oublier que la droite passe par G : c'est une vérification utile.",
+   "Faire confiance aveuglément à une extrapolation lointaine."
+  ],
+  "exemple": "Le chiffre d'affaires d'une boutique est ajusté par y = 2x + 5 (x en mois, y en milliers d'euros). Pour x = 10 : y = 2 × 10 + 5 = 25, soit environ 25 000 € estimés."
+ },
+ "qcm": [
+  {
+   "q": "Les x valent 1, 2, 3, 4. Quelle est l'abscisse du point moyen ?",
+   "o": [
+    "2",
+    "2,5",
+    "3",
+    "10"
+   ],
+   "a": 1,
+   "e": "(1 + 2 + 3 + 4) ÷ 4 = 2,5."
+  },
+  {
+   "q": "Les y valent 10, 12, 15, 19. Quelle est l'ordonnée du point moyen ?",
+   "o": [
+    "12",
+    "14",
+    "15",
+    "56"
+   ],
+   "a": 1,
+   "e": "(10 + 12 + 15 + 19) ÷ 4 = 56 ÷ 4 = 14."
+  },
+  {
+   "q": "La droite des moindres carrés passe toujours par…",
+   "o": [
+    "l'origine du repère",
+    "le point moyen G",
+    "le premier point",
+    "le point le plus haut"
+   ],
+   "a": 1,
+   "e": "C'est une propriété de la droite de régression."
+  },
+  {
+   "q": "Avec l'ajustement y = 2x + 5, quelle estimation pour x = 10 ?",
+   "o": [
+    "20",
+    "25",
+    "27",
+    "15"
+   ],
+   "a": 1,
+   "e": "2 × 10 + 5 = 25."
+  },
+  {
+   "q": "Estimer une valeur en dehors de la plage des données s'appelle…",
+   "o": [
+    "une interpolation",
+    "une extrapolation",
+    "une moyenne",
+    "une médiane"
+   ],
+   "a": 1,
+   "e": "L'extrapolation suppose que la tendance continue, ce qui n'est pas garanti."
+  },
+  {
+   "q": "Un ajustement affine est pertinent quand le nuage…",
+   "o": [
+    "a une forme rectiligne",
+    "forme un cercle",
+    "est très dispersé",
+    "a un seul point"
+   ],
+   "a": 0,
+   "e": "Les points doivent être à peu près alignés."
+  },
+  {
+   "q": "La méthode des moindres carrés minimise…",
+   "o": [
+    "la somme des carrés des écarts verticaux",
+    "le nombre de points",
+    "la pente de la droite",
+    "la moyenne des x"
+   ],
+   "a": 0,
+   "e": "C'est ce qui définit la droite de régression de y en x."
+  },
+  {
+   "q": "Avec y = 2x + 5, quand x augmente de 1, y augmente de…",
+   "o": [
+    "1",
+    "2",
+    "5",
+    "7"
+   ],
+   "a": 1,
+   "e": "Le coefficient directeur a = 2 donne la variation de y pour une unité de x."
+  }
+ ]
+}

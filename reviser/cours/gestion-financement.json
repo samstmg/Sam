@@ -1,0 +1,172 @@
+{
+ "id": "gestion-financement",
+ "matiere": "Gestion et finance",
+ "titre": "Les modalités de financement",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Les besoins de financement",
+   "p": [
+    "L'entreprise a besoin de financer ses investissements (machines, locaux) et son cycle d'exploitation (le BFR). Les besoins durables doivent être financés par des ressources durables."
+   ]
+  },
+  {
+   "h": "Le financement interne",
+   "p": [
+    "L'autofinancement est la part de la capacité d'autofinancement (CAF) conservée dans l'entreprise : autofinancement = CAF − dividendes distribués. Il préserve l'indépendance et ne coûte pas d'intérêts, mais il est limité et prive les associés d'une partie de leurs revenus."
+   ]
+  },
+  {
+   "h": "Le financement externe",
+   "p": [
+    "Augmentation de capital : de nouveaux apports des associés ou de nouveaux associés. Elle renforce les capitaux propres mais peut faire perdre du pouvoir aux associés actuels.",
+    "Emprunt bancaire : l'entreprise rembourse le capital et paie des intérêts. Intérêts d'une année = capital restant dû × taux. Avec un remboursement par amortissements constants, on rembourse la même part de capital chaque année. Avec des annuités constantes, on paie la même somme chaque année.",
+    "Crédit-bail : l'entreprise loue un bien avec une option d'achat à la fin du contrat. Autres sources : subventions publiques, financement participatif (crowdfunding)."
+   ]
+  },
+  {
+   "h": "Choisir son financement",
+   "p": [
+    "Le choix dépend du coût, du risque, de l'indépendance des dirigeants et de la capacité d'endettement. Taux d'endettement = dettes financières ÷ capitaux propres : trop élevé, il inquiète les banques.",
+    "L'effet de levier : si la rentabilité économique est supérieure au taux d'intérêt de l'emprunt, s'endetter augmente la rentabilité financière. Dans le cas contraire, l'endettement la réduit : c'est l'effet de massue."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Autofinancement = CAF − dividendes.",
+   "Augmentation de capital : renforce les capitaux propres, dilue le pouvoir.",
+   "Intérêts = capital restant dû × taux.",
+   "Amortissements constants ou annuités constantes.",
+   "Crédit-bail : location avec option d'achat.",
+   "Effet de levier si rentabilité économique > taux d'intérêt."
+  ],
+  "notions": [
+   {
+    "t": "CAF",
+    "d": "Capacité d'autofinancement : ressources internes dégagées par l'activité."
+   },
+   {
+    "t": "Autofinancement",
+    "d": "Partie de la CAF conservée dans l'entreprise."
+   },
+   {
+    "t": "Annuité",
+    "d": "Somme versée chaque année : amortissement du capital + intérêts."
+   },
+   {
+    "t": "Crédit-bail",
+    "d": "Location d'un bien avec possibilité de l'acheter à la fin du contrat."
+   },
+   {
+    "t": "Taux d'endettement",
+    "d": "Dettes financières ÷ capitaux propres."
+   },
+   {
+    "t": "Effet de levier",
+    "d": "Hausse de la rentabilité financière grâce à l'endettement."
+   },
+   {
+    "t": "Financement participatif",
+    "d": "Collecte de fonds auprès d'un grand nombre de particuliers via une plateforme."
+   }
+  ],
+  "pieges": [
+   "Confondre CAF et autofinancement : il faut retirer les dividendes.",
+   "Calculer les intérêts sur le capital initial chaque année au lieu du capital restant dû.",
+   "Croire que l'endettement améliore toujours la rentabilité.",
+   "Oublier qu'une augmentation de capital peut faire perdre le contrôle."
+  ],
+  "exemple": "Emprunt de 10 000 € à 5 % sur 5 ans par amortissements constants : 2 000 € de capital par an. Première annuité : 2 000 + 500 d'intérêts = 2 500 €."
+ },
+ "qcm": [
+  {
+   "q": "CAF : 80 000 € ; dividendes : 20 000 €. L'autofinancement est de…",
+   "o": [
+    "100 000 €",
+    "60 000 €",
+    "20 000 €",
+    "80 000 €"
+   ],
+   "a": 1,
+   "e": "80 000 − 20 000 = 60 000 €."
+  },
+  {
+   "q": "Emprunt de 10 000 € à 5 %. Les intérêts de la première année sont de…",
+   "o": [
+    "50 €",
+    "500 €",
+    "5 000 €",
+    "10 500 €"
+   ],
+   "a": 1,
+   "e": "10 000 × 5 % = 500 €."
+  },
+  {
+   "q": "Emprunt de 10 000 € sur 5 ans par amortissements constants. Capital remboursé chaque année ?",
+   "o": [
+    "1 000 €",
+    "2 000 €",
+    "2 500 €",
+    "5 000 €"
+   ],
+   "a": 1,
+   "e": "10 000 ÷ 5 = 2 000 € par an."
+  },
+  {
+   "q": "Le crédit-bail est…",
+   "o": [
+    "un prêt à taux zéro",
+    "une location avec option d'achat",
+    "une augmentation de capital",
+    "une subvention"
+   ],
+   "a": 1,
+   "e": "L'entreprise utilise le bien et peut l'acheter à la fin du contrat."
+  },
+  {
+   "q": "Un inconvénient de l'augmentation de capital pour les associés actuels est…",
+   "o": [
+    "la hausse des intérêts",
+    "la perte possible de pouvoir",
+    "la baisse des capitaux propres",
+    "le remboursement obligatoire"
+   ],
+   "a": 1,
+   "e": "Les nouveaux associés obtiennent des droits de vote."
+  },
+  {
+   "q": "L'effet de levier joue favorablement quand…",
+   "o": [
+    "le taux d'intérêt dépasse la rentabilité économique",
+    "la rentabilité économique dépasse le taux d'intérêt",
+    "l'entreprise n'a aucune dette",
+    "les dividendes augmentent"
+   ],
+   "a": 1,
+   "e": "L'argent emprunté rapporte plus qu'il ne coûte."
+  },
+  {
+   "q": "Dettes financières : 300 000 € ; capitaux propres : 200 000 €. Le taux d'endettement est de…",
+   "o": [
+    "0,67",
+    "1,5",
+    "500 000 €",
+    "100 000 €"
+   ],
+   "a": 1,
+   "e": "300 000 ÷ 200 000 = 1,5 : les dettes dépassent les capitaux propres."
+  },
+  {
+   "q": "Collecter des fonds auprès de nombreux particuliers via internet, c'est…",
+   "o": [
+    "le crédit-bail",
+    "le financement participatif",
+    "l'affacturage",
+    "l'autofinancement"
+   ],
+   "a": 1,
+   "e": "On parle aussi de crowdfunding."
+  }
+ ]
+}

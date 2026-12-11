@@ -1,0 +1,174 @@
+{
+ "id": "gestion-couts",
+ "matiere": "Gestion et finance",
+ "titre": "L'analyse des coûts et la prise de décision",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Charges directes et indirectes",
+   "p": [
+    "Une charge directe peut être affectée sans calcul à un produit (la matière première d'un meuble). Une charge indirecte concerne plusieurs produits et doit être répartie (le loyer de l'atelier). Le coût complet regroupe toutes les charges, directes et indirectes, d'un produit."
+   ]
+  },
+  {
+   "h": "Charges variables et charges fixes",
+   "p": [
+    "Les charges variables évoluent avec l'activité (matières, commissions). Les charges fixes ne dépendent pas du niveau d'activité à court terme (loyer, assurances, salaires fixes)."
+   ]
+  },
+  {
+   "h": "La marge sur coût variable",
+   "p": [
+    "Marge sur coût variable (MCV) = chiffre d'affaires − charges variables. Taux de MCV = MCV ÷ CA × 100.",
+    "Résultat = MCV − charges fixes."
+   ]
+  },
+  {
+   "h": "Le seuil de rentabilité",
+   "p": [
+    "Le seuil de rentabilité est le chiffre d'affaires pour lequel le résultat est nul : la MCV couvre exactement les charges fixes. Seuil de rentabilité = charges fixes ÷ taux de MCV.",
+    "Le point mort est la date à laquelle ce seuil est atteint : point mort (en jours) = seuil ÷ CA annuel × 360, si l'activité est régulière.",
+    "La marge de sécurité = CA − seuil de rentabilité : de combien les ventes peuvent baisser avant de faire des pertes."
+   ]
+  },
+  {
+   "h": "Décider grâce aux coûts",
+   "p": [
+    "L'analyse des coûts aide à fixer un prix, à abandonner ou garder un produit, à accepter une commande supplémentaire : si le prix proposé couvre le coût variable et que les charges fixes sont déjà couvertes, la commande augmente le résultat."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Charges directes (affectées) et indirectes (réparties).",
+   "Charges variables (suivent l'activité) et fixes.",
+   "MCV = CA − charges variables ; résultat = MCV − charges fixes.",
+   "Seuil de rentabilité = charges fixes ÷ taux de MCV.",
+   "Point mort = seuil ÷ CA × 360 jours.",
+   "Marge de sécurité = CA − seuil."
+  ],
+  "notions": [
+   {
+    "t": "Coût complet",
+    "d": "Ensemble des charges directes et indirectes d'un produit."
+   },
+   {
+    "t": "Charge fixe",
+    "d": "Charge indépendante du niveau d'activité à court terme."
+   },
+   {
+    "t": "Marge sur coût variable",
+    "d": "Chiffre d'affaires diminué des charges variables."
+   },
+   {
+    "t": "Seuil de rentabilité",
+    "d": "Chiffre d'affaires pour lequel le résultat est nul."
+   },
+   {
+    "t": "Point mort",
+    "d": "Date à laquelle le seuil de rentabilité est atteint."
+   },
+   {
+    "t": "Marge de sécurité",
+    "d": "Écart entre le chiffre d'affaires et le seuil de rentabilité."
+   }
+  ],
+  "pieges": [
+   "Diviser les charges fixes par la MCV en euros au lieu du taux de MCV.",
+   "Confondre charges directes/indirectes et variables/fixes : ce sont deux classements différents.",
+   "Oublier que le point mort suppose une activité régulière.",
+   "Refuser une commande rentable parce que son prix ne couvre pas le coût complet."
+  ],
+  "exemple": "CA : 200 000 € ; charges variables : 120 000 € ; charges fixes : 60 000 €. MCV = 80 000 € (taux 40 %), résultat = 20 000 €, seuil = 60 000 ÷ 0,4 = 150 000 €, point mort = 150 000 ÷ 200 000 × 360 = 270 jours."
+ },
+ "qcm": [
+  {
+   "q": "Le loyer de l'atelier est en général une charge…",
+   "o": [
+    "variable",
+    "fixe",
+    "directe",
+    "exceptionnelle"
+   ],
+   "a": 1,
+   "e": "Il ne varie pas avec le volume produit."
+  },
+  {
+   "q": "CA : 200 000 € ; charges variables : 120 000 €. La MCV est de…",
+   "o": [
+    "80 000 €",
+    "320 000 €",
+    "120 000 €",
+    "60 %"
+   ],
+   "a": 0,
+   "e": "200 000 − 120 000 = 80 000 €."
+  },
+  {
+   "q": "Avec ces chiffres, le taux de MCV est de…",
+   "o": [
+    "60 %",
+    "40 %",
+    "80 %",
+    "25 %"
+   ],
+   "a": 1,
+   "e": "80 000 ÷ 200 000 = 40 %."
+  },
+  {
+   "q": "Charges fixes : 60 000 € ; taux de MCV : 40 %. Le seuil de rentabilité est de…",
+   "o": [
+    "24 000 €",
+    "100 000 €",
+    "150 000 €",
+    "240 000 €"
+   ],
+   "a": 2,
+   "e": "60 000 ÷ 0,40 = 150 000 €."
+  },
+  {
+   "q": "Seuil : 150 000 € ; CA annuel : 200 000 €. Le point mort est atteint au bout de…",
+   "o": [
+    "150 jours",
+    "200 jours",
+    "270 jours",
+    "360 jours"
+   ],
+   "a": 2,
+   "e": "150 000 ÷ 200 000 × 360 = 270 jours."
+  },
+  {
+   "q": "Au seuil de rentabilité, le résultat est…",
+   "o": [
+    "maximal",
+    "nul",
+    "négatif",
+    "égal à la MCV"
+   ],
+   "a": 1,
+   "e": "La MCV couvre exactement les charges fixes."
+  },
+  {
+   "q": "La marge de sécurité correspond à…",
+   "o": [
+    "CA − seuil de rentabilité",
+    "MCV − charges fixes",
+    "CA − charges variables",
+    "charges fixes ÷ taux de MCV"
+   ],
+   "a": 0,
+   "e": "C'est la baisse de ventes possible avant de faire des pertes."
+  },
+  {
+   "q": "La matière première d'un produit précis est une charge…",
+   "o": [
+    "indirecte",
+    "directe",
+    "fixe",
+    "financière"
+   ],
+   "a": 1,
+   "e": "Elle peut être affectée sans calcul à ce produit."
+  }
+ ]
+}
