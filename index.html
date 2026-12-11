@@ -155,7 +155,7 @@ footer a{color:#fff}
 
 <nav><div class="in">
   <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="40" r="22" fill="#ffb56b"/><ellipse cx="24" cy="43" rx="3" ry="4" fill="#1f2d3a"/><ellipse cx="40" cy="43" rx="3" ry="4" fill="#1f2d3a"/><path d="M24 51q8 7 16 0" fill="none" stroke="#1f2d3a" stroke-width="3" stroke-linecap="round"/><path d="M6 24L32 11l26 13-26 13z" fill="#ffc93c"/><path d="M52 26v12" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>Sam</a>
-  <div class="links"><a href="#comment">Comment ça marche</a><a href="#essai">Essayer</a><a href="reviser/">Chapitres</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#comment">Comment ça marche</a><a href="#essai">Essayer</a><a href="premiere/">Première</a><a href="terminale/">Terminale</a><a href="#faq">FAQ</a></div>
   <a class="btn pr" href="reviser/">Réviser</a>
 </div></nav>
 
@@ -163,7 +163,7 @@ footer a{color:#fff}
   <div>
     <h1>Réviser le bac STMG, <em>gratuitement</em>.</h1>
     <p class="lead">Des cours clairs, des fiches, des flashcards et des QCM corrigés pour la première et la terminale, chapitre par chapitre. Sans inscription, sans pub, pour tout le monde. Tes erreurs sont gardées pour que tu les retravailles.</p>
-    <div class="cta"><a class="btn pr" href="reviser/">Voir les chapitres</a><a class="btn gh" href="#essai">Tester un QCM ici</a></div>
+    <div class="cta"><a class="btn pr" href="premiere/">Je suis en première</a><a class="btn pr" href="terminale/">Je suis en terminale</a><a class="btn gh" href="#essai">Tester un QCM ici</a></div>
     <ul class="ticks"><li>Première et terminale</li><li>Droit, éco, management, gestion, maths</li><li>Chaque réponse expliquée</li><li>Nouveaux chapitres régulièrement</li></ul>
   </div>
   <div class="phone" aria-hidden="true">
@@ -226,7 +226,7 @@ footer a{color:#fff}
 
 <footer><div class="in">
   <span>Sam · Révisions STMG, première et terminale · gratuit et sans inscription</span>
-  <span><a href="reviser/">Chapitres</a> · <a href="sudoku/">Sudoku</a> · <a href="pigeon/">Pigeon de Paris</a> · <a href="#comment">Comment ça marche</a> · <a href="#essai">Essayer</a> · <a href="#faq">FAQ</a></span>
+  <span><a href="premiere/">Première</a> · <a href="terminale/">Terminale</a> · <a href="sudoku/">Sudoku</a> · <a href="pigeon/">Pigeon de Paris</a> · <a href="#comment">Comment ça marche</a> · <a href="#essai">Essayer</a> · <a href="#faq">FAQ</a></span>
 </div></footer>
 
 <script>
@@ -258,7 +258,7 @@ $('feat').innerHTML=F.map(f=>f[0]==='big'
 
 fetch('reviser/cours/index.json').then(r=>r.json()).then(L=>{
   const C={'Gestion et finance':'#e0702f','Management':'#2f80d0','Droit':'#2a9d68','Économie':'#d6457a','Mathématiques':'#d9a000'};
-  $('mats').innerHTML=['Première','Terminale'].map(n=>{const l=L.filter(c=>(c.niveau||'Terminale')===n);return `<h3 style="grid-column:1/-1;font-size:26px;margin:14px 0 0">${n} <span style="color:var(--mut);font:500 16px Inter">${l.length} chapitres</span></h3>`+l.map(c=>`<a class="mat" href="reviser/#${esc(c.id)}" style="--c:${C[c.matiere]||'#0f8f97'};text-decoration:none"><h3>${esc(c.titre)}</h3><p>${esc(c.matiere)} · ${c.questions} questions</p></a>`).join('')}).join('');
+  $('mats').innerHTML=['Première','Terminale'].map(n=>{const l=L.filter(c=>(c.niveau||'Terminale')===n);return `<h3 style="grid-column:1/-1;font-size:26px;margin:14px 0 0"><a href="${n==='Première'?'premiere':'terminale'}/" style="text-decoration:none">${n}</a> <span style="color:var(--mut);font:500 16px Inter">${l.length} chapitres</span></h3>`+l.map(c=>`<a class="mat" href="${n==='Première'?'premiere':'terminale'}/#${esc(c.id)}" style="--c:${C[c.matiere]||'#0f8f97'};text-decoration:none"><h3>${esc(c.titre)}</h3><p>${esc(c.matiere)} · ${c.questions} questions</p></a>`).join('')}).join('');
 }).catch(()=>{$('mats').innerHTML='<p><a href="reviser/">Voir les chapitres</a></p>'});
 
 const Q=[

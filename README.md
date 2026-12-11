@@ -5,7 +5,8 @@ Site gratuit de révision pour la terminale STMG : cours, fiches, flashcards et 
 En ligne : https://baptlhm-alt.github.io/Sam/
 
 - `index.html` : page d'accueil
-- `reviser/` : les chapitres (cours, fiche, flashcards, QCM, carnet d'erreurs)
+- `premiere/`, `terminale/` : les chapitres de chaque niveau (cours, fiche, flashcards, QCM, carnet d'erreurs)
+- `reviser/app.js`, `reviser/app.css` : le code commun de ces deux pages
 - `reviser/cours/index.json` : liste des chapitres
 - `reviser/cours/<id>.json` : contenu d'un chapitre
 - `sudoku/`, `pigeon/` : deux petits jeux

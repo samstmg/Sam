@@ -2,6 +2,8 @@
 
 Site statique publié par GitHub Pages depuis la branche `main` (racine). Pas de build.
 
+Pages : `premiere/` et `terminale/` (même code : `reviser/app.js` et `reviser/app.css`, niveau lu dans `<body data-niveau>`). `reviser/` ne sert plus qu'à rediriger les anciens liens. Les chapitres sont dans `reviser/cours/`.
+
 ## Ajouter un chapitre
 1. Créer `reviser/cours/<id>.json` (id en minuscules et tirets, ex. `droit-responsabilite`) au même format que les fichiers existants :
    `id, niveau ("Première" ou "Terminale"), matiere, titre, maj (AAAA-MM-JJ), cours[{h,p[]}], fiche{essentiel[], notions[{t,d}], pieges[], exemple}, qcm[{q,o[4],a,e}]`.
