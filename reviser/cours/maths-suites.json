@@ -1,0 +1,169 @@
+{
+ "id": "maths-suites",
+ "matiere": "Mathématiques",
+ "titre": "Suites numériques",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Qu'est-ce qu'une suite ?",
+   "p": [
+    "Une suite est une liste de nombres numérotés : u₀, u₁, u₂… Le terme de rang n se note uₙ. Les suites servent à modéliser une évolution dans le temps : population, prix, placement."
+   ]
+  },
+  {
+   "h": "Suite arithmétique",
+   "p": [
+    "Une suite est arithmétique quand on passe d'un terme au suivant en ajoutant toujours le même nombre r, la raison : uₙ₊₁ = uₙ + r.",
+    "Terme général : uₙ = u₀ + n × r, et plus généralement uₙ = uₚ + (n − p) × r.",
+    "Elle est croissante si r > 0 et décroissante si r < 0. Elle modélise une évolution d'une même quantité chaque période (croissance linéaire) : les points de sa représentation sont alignés."
+   ]
+  },
+  {
+   "h": "Suite géométrique",
+   "p": [
+    "Une suite est géométrique quand on passe d'un terme au suivant en multipliant toujours par le même nombre q, la raison : uₙ₊₁ = q × uₙ.",
+    "Terme général : uₙ = u₀ × qⁿ.",
+    "Une hausse constante de t % par période donne une suite géométrique de raison q = 1 + t/100. Une baisse de t % donne q = 1 − t/100.",
+    "Avec u₀ > 0, la suite est croissante si q > 1 et décroissante si 0 < q < 1."
+   ]
+  },
+  {
+   "h": "Exemple de placement",
+   "p": [
+    "On place 1 000 € à 3 % par an, intérêts composés. Le capital après n années est uₙ = 1 000 × 1,03ⁿ. Après 2 ans : 1 000 × 1,03² = 1 060,90 €."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Arithmétique : on ajoute r à chaque étape, uₙ = u₀ + n × r.",
+   "Géométrique : on multiplie par q à chaque étape, uₙ = u₀ × qⁿ.",
+   "Hausse de t % : q = 1 + t/100 ; baisse de t % : q = 1 − t/100.",
+   "Arithmétique croissante si r > 0 ; géométrique (u₀ > 0) croissante si q > 1.",
+   "Évolution constante en valeur = arithmétique ; en pourcentage = géométrique."
+  ],
+  "notions": [
+   {
+    "t": "Raison d'une suite arithmétique",
+    "d": "Nombre r ajouté à chaque terme pour obtenir le suivant."
+   },
+   {
+    "t": "Raison d'une suite géométrique",
+    "d": "Nombre q par lequel on multiplie chaque terme pour obtenir le suivant."
+   },
+   {
+    "t": "Terme général arithmétique",
+    "d": "uₙ = u₀ + n × r"
+   },
+   {
+    "t": "Terme général géométrique",
+    "d": "uₙ = u₀ × qⁿ"
+   },
+   {
+    "t": "Coefficient multiplicateur",
+    "d": "1 + t/100 pour une hausse de t %, 1 − t/100 pour une baisse."
+   },
+   {
+    "t": "Croissance linéaire",
+    "d": "Augmentation de la même quantité à chaque période, modélisée par une suite arithmétique."
+   }
+  ],
+  "pieges": [
+   "Prendre q = 0,04 au lieu de 1,04 pour une hausse de 4 %.",
+   "Oublier que u₀ est le premier terme : u₁₀ est le 11e terme.",
+   "Additionner des pourcentages successifs au lieu de multiplier les coefficients.",
+   "Confondre uₙ₊₁ (terme suivant) et uₙ + 1."
+  ],
+  "exemple": "Un loyer de 600 € augmente de 2 % par an : uₙ = 600 × 1,02ⁿ. Un abonnement qui augmente de 5 € par an suit une suite arithmétique de raison 5."
+ },
+ "qcm": [
+  {
+   "q": "Suite arithmétique avec u₀ = 5 et r = 3. Que vaut u₁₀ ?",
+   "o": [
+    "30",
+    "33",
+    "35",
+    "38"
+   ],
+   "a": 2,
+   "e": "u₁₀ = 5 + 10 × 3 = 35."
+  },
+  {
+   "q": "Une population augmente de 4 % par an. Elle suit une suite géométrique de raison…",
+   "o": [
+    "0,04",
+    "0,96",
+    "1,04",
+    "4"
+   ],
+   "a": 2,
+   "e": "Hausse de 4 % : coefficient multiplicateur 1 + 4/100 = 1,04."
+  },
+  {
+   "q": "Un prix baisse de 10 % chaque mois. Quelle est la raison de la suite ?",
+   "o": [
+    "−10",
+    "0,1",
+    "0,9",
+    "1,1"
+   ],
+   "a": 2,
+   "e": "Baisse de 10 % : q = 1 − 0,10 = 0,9."
+  },
+  {
+   "q": "Suite géométrique avec u₀ = 200 et q = 0,5. Que vaut u₃ ?",
+   "o": [
+    "25",
+    "50",
+    "100",
+    "197"
+   ],
+   "a": 0,
+   "e": "u₃ = 200 × 0,5³ = 200 × 0,125 = 25."
+  },
+  {
+   "q": "Une suite arithmétique de raison r = −2 est…",
+   "o": [
+    "croissante",
+    "décroissante",
+    "constante",
+    "géométrique"
+   ],
+   "a": 1,
+   "e": "Une raison négative fait diminuer chaque terme."
+  },
+  {
+   "q": "La suite définie par uₙ₊₁ = uₙ + 7 est…",
+   "o": [
+    "arithmétique de raison 7",
+    "géométrique de raison 7",
+    "arithmétique de raison 1",
+    "géométrique de raison 1,07"
+   ],
+   "a": 0,
+   "e": "On ajoute 7 à chaque étape."
+  },
+  {
+   "q": "On place 1 000 € à 3 % par an (intérêts composés). Capital après 2 ans ?",
+   "o": [
+    "1 060,00 €",
+    "1 060,90 €",
+    "1 090,00 €",
+    "1 600,00 €"
+   ],
+   "a": 1,
+   "e": "1 000 × 1,03² = 1 000 × 1,0609 = 1 060,90 €."
+  },
+  {
+   "q": "Suite arithmétique avec u₅ = 20 et r = 4. Que vaut u₈ ?",
+   "o": [
+    "24",
+    "28",
+    "32",
+    "36"
+   ],
+   "a": 2,
+   "e": "u₈ = u₅ + (8 − 5) × 4 = 20 + 12 = 32."
+  }
+ ]
+}

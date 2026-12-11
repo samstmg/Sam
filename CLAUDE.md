@@ -1,0 +1,16 @@
+# Mise à jour du site
+
+Site statique publié par GitHub Pages depuis la branche `main` (racine). Pas de build.
+
+## Ajouter un chapitre
+1. Créer `reviser/cours/<id>.json` (id en minuscules et tirets, ex. `droit-responsabilite`) au même format que les fichiers existants :
+   `id, matiere, titre, maj (AAAA-MM-JJ), cours[{h,p[]}], fiche{essentiel[], notions[{t,d}], pieges[], exemple}, qcm[{q,o[4],a,e}]`.
+   `a` est l'indice (0 à 3) de la bonne réponse ; les options sont mélangées à l'affichage.
+2. Ajouter l'entrée dans `reviser/cours/index.json` : `{id, matiere, titre, questions, maj}`.
+3. Matières reconnues (couleurs) : Droit, Économie, Gestion et finance, Management, Mathématiques. Une autre matière s'affiche en violet.
+4. Ne jamais changer l'`id` ni l'ordre des questions d'un chapitre publié : les erreurs des élèves sont gardées sous la forme `id:indice`. Ajouter les nouvelles questions à la fin.
+
+## Règles de contenu
+- Quand l'utilisateur envoie un cours de son prof, en tirer un cours, une fiche et un QCM rédigés avec nos mots : ne pas recopier le texte du prof mot pour mot.
+- Vérifier chaque fait (articles de loi, formules, définitions) ; ne pas inventer de chiffres.
+- Tester avec `python3 -m http.server` (fetch ne marche pas en file://), puis pousser sur `main`.

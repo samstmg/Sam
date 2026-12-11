@@ -1,0 +1,37 @@
+[
+ {
+  "id": "droit-contrat",
+  "matiere": "Droit",
+  "titre": "Quel est le rôle du contrat ?",
+  "questions": 8,
+  "maj": "2026-12-11"
+ },
+ {
+  "id": "eco-emploi-chomage",
+  "matiere": "Économie",
+  "titre": "L'État, l'emploi et le chômage",
+  "questions": 8,
+  "maj": "2026-12-11"
+ },
+ {
+  "id": "gestion-tresorerie",
+  "matiere": "Gestion et finance",
+  "titre": "Optimiser la trésorerie",
+  "questions": 8,
+  "maj": "2026-12-11"
+ },
+ {
+  "id": "management-federer",
+  "matiere": "Management",
+  "titre": "Fédérer les acteurs de l'organisation",
+  "questions": 8,
+  "maj": "2026-12-11"
+ },
+ {
+  "id": "maths-suites",
+  "matiere": "Mathématiques",
+  "titre": "Suites numériques",
+  "questions": 8,
+  "maj": "2026-12-11"
+ }
+]

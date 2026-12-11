@@ -1,0 +1,183 @@
+{
+ "id": "management-federer",
+ "matiere": "Management",
+ "titre": "Fédérer les acteurs de l'organisation",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Pourquoi fédérer ?",
+   "p": [
+    "Une organisation réunit des acteurs aux intérêts parfois différents : dirigeants, salariés, actionnaires. Fédérer, c'est les faire adhérer à des objectifs communs pour améliorer la performance."
+   ]
+  },
+  {
+   "h": "La motivation",
+   "p": [
+    "La motivation est ce qui pousse une personne à agir. Elle est intrinsèque quand elle vient de l'intérêt pour le travail lui-même (plaisir, accomplissement) et extrinsèque quand elle vient de récompenses ou de sanctions extérieures (salaire, primes).",
+    "Selon Maslow, les besoins sont hiérarchisés : physiologiques, sécurité, appartenance, estime, accomplissement de soi.",
+    "Selon Herzberg, les facteurs d'hygiène (salaire, conditions de travail, sécurité) évitent l'insatisfaction mais ne motivent pas durablement. Les facteurs moteurs (reconnaissance, responsabilités, intérêt du travail) créent la motivation."
+   ]
+  },
+  {
+   "h": "Le leadership et les styles de direction",
+   "p": [
+    "Le leadership est la capacité d'une personne à influencer et entraîner un groupe. Le leader peut être formel (désigné par la hiérarchie) ou informel (reconnu par le groupe).",
+    "Likert distingue quatre styles de direction : autoritaire, paternaliste, consultatif et participatif. Le style participatif associe les salariés aux décisions."
+   ]
+  },
+  {
+   "h": "La culture d'organisation",
+   "p": [
+    "La culture d'organisation est l'ensemble des valeurs, rites, symboles, mythes et du langage partagés par les membres. Elle renforce le sentiment d'appartenance et oriente les comportements."
+   ]
+  },
+  {
+   "h": "Les leviers pour fédérer",
+   "p": [
+    "Rémunération (fixe, variable, avantages, intéressement et participation), formation, conditions de travail, communication interne, délégation et participation aux décisions.",
+    "Quand des conflits apparaissent, ils peuvent être gérés par la négociation ou la médiation."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Fédérer = faire adhérer les acteurs à des objectifs communs.",
+   "Motivation intrinsèque (le travail lui-même) ou extrinsèque (récompenses).",
+   "Maslow : cinq niveaux de besoins hiérarchisés.",
+   "Herzberg : facteurs d'hygiène (évitent l'insatisfaction) et facteurs moteurs (motivent).",
+   "Likert : autoritaire, paternaliste, consultatif, participatif.",
+   "La culture d'organisation crée un sentiment d'appartenance."
+  ],
+  "notions": [
+   {
+    "t": "Motivation intrinsèque",
+    "d": "Motivation liée à l'intérêt pour la tâche elle-même."
+   },
+   {
+    "t": "Motivation extrinsèque",
+    "d": "Motivation liée à des récompenses ou sanctions extérieures."
+   },
+   {
+    "t": "Pyramide de Maslow",
+    "d": "Besoins physiologiques, sécurité, appartenance, estime, accomplissement."
+   },
+   {
+    "t": "Facteurs d'hygiène",
+    "d": "Éléments dont l'absence crée de l'insatisfaction sans que leur présence motive."
+   },
+   {
+    "t": "Facteurs moteurs",
+    "d": "Éléments qui motivent vraiment : reconnaissance, responsabilités, intérêt du travail."
+   },
+   {
+    "t": "Leader informel",
+    "d": "Personne qui influence le groupe sans position hiérarchique officielle."
+   },
+   {
+    "t": "Style participatif",
+    "d": "Style de direction qui associe les salariés aux décisions."
+   },
+   {
+    "t": "Culture d'organisation",
+    "d": "Valeurs, rites, symboles et langage partagés par les membres."
+   }
+  ],
+  "pieges": [
+   "Croire que le salaire suffit à motiver selon Herzberg.",
+   "Confondre leader et manager : un leader n'a pas forcément de titre.",
+   "Confondre style paternaliste (le chef décide pour le bien des salariés) et participatif.",
+   "Oublier les rites et symboles quand on décrit une culture."
+  ],
+  "exemple": "Une entreprise organise chaque mois un petit-déjeuner où les équipes présentent leurs réussites : c'est un rite qui renforce la culture et répond au besoin de reconnaissance."
+ },
+ "qcm": [
+  {
+   "q": "Un salarié travaille dur parce que ses missions le passionnent. Sa motivation est…",
+   "o": [
+    "extrinsèque",
+    "intrinsèque",
+    "financière",
+    "hiérarchique"
+   ],
+   "a": 1,
+   "e": "Elle vient de l'intérêt pour le travail lui-même."
+  },
+  {
+   "q": "Quel est le besoin placé au sommet de la pyramide de Maslow ?",
+   "o": [
+    "La sécurité",
+    "L'appartenance",
+    "L'estime",
+    "L'accomplissement de soi"
+   ],
+   "a": 3,
+   "e": "L'ordre est : physiologiques, sécurité, appartenance, estime, accomplissement."
+  },
+  {
+   "q": "Selon Herzberg, le salaire est…",
+   "o": [
+    "un facteur moteur",
+    "un facteur d'hygiène",
+    "un besoin d'accomplissement",
+    "un style de direction"
+   ],
+   "a": 1,
+   "e": "Un salaire insuffisant crée de l'insatisfaction, mais l'augmenter ne motive pas durablement."
+  },
+  {
+   "q": "Lequel est un facteur moteur selon Herzberg ?",
+   "o": [
+    "Les conditions de travail",
+    "La sécurité de l'emploi",
+    "La reconnaissance du travail",
+    "Les relations avec la hiérarchie"
+   ],
+   "a": 2,
+   "e": "Reconnaissance, responsabilités et intérêt du travail sont des facteurs moteurs."
+  },
+  {
+   "q": "Un dirigeant demande l'avis de ses équipes mais garde la décision finale. Son style est…",
+   "o": [
+    "autoritaire",
+    "paternaliste",
+    "consultatif",
+    "participatif"
+   ],
+   "a": 2,
+   "e": "Dans le style consultatif, le chef consulte puis décide seul."
+  },
+  {
+   "q": "Une salariée sans titre officiel est écoutée et suivie par son équipe. C'est…",
+   "o": [
+    "un leader informel",
+    "un leader formel",
+    "une manager",
+    "une déléguée syndicale"
+   ],
+   "a": 0,
+   "e": "Le leader informel tire son influence de la reconnaissance du groupe, pas de la hiérarchie."
+  },
+  {
+   "q": "Les valeurs, rites et symboles partagés dans une entreprise forment…",
+   "o": [
+    "sa stratégie",
+    "sa culture d'organisation",
+    "son organigramme",
+    "son règlement intérieur"
+   ],
+   "a": 1,
+   "e": "La culture renforce l'appartenance et guide les comportements."
+  },
+  {
+   "q": "Lequel de ces leviers associe les salariés aux résultats de l'entreprise ?",
+   "o": [
+    "Le règlement intérieur",
+    "L'intéressement",
+    "Le contrôle des horaires",
+    "La sanction disciplinaire"
+   ],
+   "a": 1,
+   "e": "L'intéressement verse aux salariés une part liée aux résultats ou aux performances."
+  }
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "id": "droit-contrat",
+ "matiere": "Droit",
+ "titre": "Quel est le rôle du contrat ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Définition",
+   "p": [
+    "Le contrat est un accord de volontés entre deux ou plusieurs personnes destiné à créer, modifier, transmettre ou éteindre des obligations (article 1101 du Code civil). Il sécurise les échanges : chaque partie sait ce qu'elle doit et ce qu'elle peut exiger.",
+    "La liberté contractuelle (article 1102) permet de contracter ou non, de choisir son cocontractant et de fixer le contenu du contrat, dans les limites de l'ordre public."
+   ]
+  },
+  {
+   "h": "La formation du contrat",
+   "p": [
+    "En principe, le contrat est consensuel : il est formé dès l'échange des consentements, sans formalité particulière. Un écrit sert surtout de preuve.",
+    "Par exception, certains contrats sont solennels : ils exigent une forme précise, comme l'acte notarié pour une donation."
+   ]
+  },
+  {
+   "h": "Les conditions de validité",
+   "p": [
+    "L'article 1128 exige trois conditions : le consentement des parties, leur capacité de contracter et un contenu licite et certain.",
+    "Le consentement doit être libre et éclairé. Il est vicié en cas d'erreur (sur les qualités essentielles de la prestation), de dol (manœuvres, mensonges ou silence volontaire pour tromper l'autre partie) ou de violence (contrainte physique ou morale, y compris l'abus d'un état de dépendance)."
+   ]
+  },
+  {
+   "h": "La sanction : la nullité",
+   "p": [
+    "Un contrat qui ne respecte pas une condition de validité peut être annulé. La nullité est relative quand la règle protège une partie (vice du consentement, incapacité) : seule cette partie peut la demander. Elle est absolue quand la règle protège l'intérêt général.",
+    "Le contrat annulé est censé n'avoir jamais existé : les parties se restituent ce qu'elles ont reçu."
+   ]
+  },
+  {
+   "h": "Les effets du contrat",
+   "p": [
+    "Force obligatoire (article 1103) : les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits. On ne peut pas s'en dégager seul.",
+    "Effet relatif (article 1199) : le contrat ne crée d'obligations qu'entre les parties. Les tiers ne peuvent pas être forcés à l'exécuter."
+   ]
+  },
+  {
+   "h": "L'inexécution du contrat",
+   "p": [
+    "Si une partie n'exécute pas son obligation, l'autre peut (article 1217) : refuser d'exécuter sa propre obligation (exception d'inexécution), demander l'exécution forcée en nature, obtenir une réduction du prix, provoquer la résolution du contrat ou demander des dommages et intérêts.",
+    "Le débiteur est libéré en cas de force majeure (article 1218) : un événement qui échappe à son contrôle, imprévisible lors de la conclusion du contrat et dont les effets ne peuvent pas être évités."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Le contrat est un accord de volontés qui crée des obligations.",
+   "Il est en principe formé dès l'échange des consentements.",
+   "Trois conditions de validité : consentement, capacité, contenu licite et certain.",
+   "Erreur, dol et violence vicient le consentement et entraînent la nullité relative.",
+   "Le contrat a force obligatoire entre les parties et un effet relatif envers les tiers.",
+   "En cas d'inexécution, le créancier dispose de cinq sanctions possibles (article 1217)."
+  ],
+  "notions": [
+   {
+    "t": "Consensualisme",
+    "d": "Principe selon lequel l'échange des consentements suffit à former le contrat."
+   },
+   {
+    "t": "Contrat solennel",
+    "d": "Contrat qui exige une forme particulière pour être valable, par exemple un acte notarié."
+   },
+   {
+    "t": "Dol",
+    "d": "Manœuvres, mensonges ou silence volontaire d'une partie pour obtenir le consentement de l'autre."
+   },
+   {
+    "t": "Nullité relative",
+    "d": "Annulation qui protège une partie ; seule celle-ci peut la demander."
+   },
+   {
+    "t": "Force obligatoire",
+    "d": "Le contrat s'impose aux parties comme une loi."
+   },
+   {
+    "t": "Effet relatif",
+    "d": "Le contrat ne crée d'obligations qu'entre les parties."
+   },
+   {
+    "t": "Exception d'inexécution",
+    "d": "Refus d'exécuter son obligation tant que l'autre partie n'exécute pas la sienne."
+   },
+   {
+    "t": "Force majeure",
+    "d": "Événement hors de contrôle, imprévisible et irrésistible qui libère le débiteur."
+   }
+  ],
+  "pieges": [
+   "Confondre la formation du contrat (consentements) et sa preuve (écrit).",
+   "Croire qu'un tiers est tenu par un contrat qu'il n'a pas signé.",
+   "Confondre erreur (on se trompe seul) et dol (on est trompé par l'autre).",
+   "Oublier que la nullité efface le contrat depuis le début (restitutions)."
+  ],
+  "exemple": "Un vendeur de voitures cache volontairement qu'un véhicule a été accidenté. L'acheteur, trompé, peut demander la nullité du contrat pour dol et des dommages et intérêts."
+ },
+ "qcm": [
+  {
+   "q": "À quel moment un contrat est-il en principe formé ?",
+   "o": [
+    "À la signature d'un écrit",
+    "Dès l'échange des consentements",
+    "Au paiement du prix",
+    "Lors de la livraison du bien"
+   ],
+   "a": 1,
+   "e": "Principe du consensualisme : l'accord des volontés suffit, sauf pour les contrats solennels."
+  },
+  {
+   "q": "Laquelle de ces conditions n'est PAS exigée par l'article 1128 du Code civil ?",
+   "o": [
+    "Le consentement des parties",
+    "La capacité de contracter",
+    "Un contenu licite et certain",
+    "La rédaction d'un écrit"
+   ],
+   "a": 3,
+   "e": "L'article 1128 exige le consentement, la capacité et un contenu licite et certain. L'écrit n'est pas une condition de validité en principe."
+  },
+  {
+   "q": "Un vendeur ment sur l'état d'un bien pour pousser l'acheteur à signer. De quel vice s'agit-il ?",
+   "o": [
+    "L'erreur",
+    "Le dol",
+    "La violence",
+    "La lésion"
+   ],
+   "a": 1,
+   "e": "Le dol suppose des manœuvres, mensonges ou un silence volontaire d'une partie pour tromper l'autre."
+  },
+  {
+   "q": "Quelle est la sanction d'un vice du consentement ?",
+   "o": [
+    "La nullité relative",
+    "La nullité absolue",
+    "Une amende pénale",
+    "La résolution du contrat"
+   ],
+   "a": 0,
+   "e": "La règle protège la partie dont le consentement a été vicié : c'est une nullité relative, que seule cette partie peut demander."
+  },
+  {
+   "q": "Que signifie la force obligatoire du contrat ?",
+   "o": [
+    "Le contrat peut être modifié librement par une partie",
+    "Le contrat s'impose aux parties comme la loi",
+    "Le contrat s'applique à tous les citoyens",
+    "Le contrat doit être validé par un juge"
+   ],
+   "a": 1,
+   "e": "Article 1103 : les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits."
+  },
+  {
+   "q": "Selon l'effet relatif du contrat…",
+   "o": [
+    "seules les parties sont tenues par le contrat",
+    "le contrat n'a qu'une valeur indicative",
+    "le contrat est valable un an seulement",
+    "les tiers doivent exécuter le contrat"
+   ],
+   "a": 0,
+   "e": "Article 1199 : le contrat ne crée d'obligations qu'entre les parties."
+  },
+  {
+   "q": "Un client refuse de payer tant que l'artisan n'a pas terminé les travaux. Il utilise…",
+   "o": [
+    "la résolution",
+    "l'exécution forcée",
+    "l'exception d'inexécution",
+    "la force majeure"
+   ],
+   "a": 2,
+   "e": "L'exception d'inexécution permet de suspendre sa propre obligation tant que l'autre n'exécute pas la sienne."
+  },
+  {
+   "q": "Quel événement peut libérer le débiteur de son obligation ?",
+   "o": [
+    "Une hausse de ses coûts",
+    "Une erreur de calcul de sa part",
+    "Un cas de force majeure",
+    "Un changement d'avis"
+   ],
+   "a": 2,
+   "e": "La force majeure (article 1218) : événement hors de contrôle, imprévisible et dont les effets ne peuvent être évités."
+  }
+ ]
+}

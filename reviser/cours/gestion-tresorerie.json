@@ -1,0 +1,179 @@
+{
+ "id": "gestion-tresorerie",
+ "matiere": "Gestion et finance",
+ "titre": "Optimiser la trésorerie",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Qu'est-ce que la trésorerie ?",
+   "p": [
+    "La trésorerie correspond aux disponibilités de l'entreprise (comptes bancaires, caisse) diminuées des concours bancaires courants comme le découvert.",
+    "Elle est le lien entre le haut et le bas du bilan : trésorerie nette = fonds de roulement net global (FRNG) − besoin en fonds de roulement (BFR)."
+   ]
+  },
+  {
+   "h": "Pourquoi la trésorerie varie",
+   "p": [
+    "Les encaissements et les décaissements n'ont pas lieu au même moment : délais de paiement accordés aux clients, délais obtenus des fournisseurs, stocks à financer, activité saisonnière, investissements.",
+    "Accorder plus de délai aux clients ou augmenter les stocks fait monter le BFR et dégrade la trésorerie. Obtenir plus de délai des fournisseurs l'améliore."
+   ]
+  },
+  {
+   "h": "Prévoir : le budget de trésorerie",
+   "p": [
+    "Le budget de trésorerie prévoit, mois par mois, les encaissements et les décaissements. Il fait apparaître la trésorerie de début et de fin de chaque mois et permet d'anticiper un déficit ou un excédent."
+   ]
+  },
+  {
+   "h": "Faire face à un déficit",
+   "p": [
+    "À court terme, l'entreprise peut utiliser un découvert bancaire ou une facilité de caisse, un crédit de trésorerie, l'escompte d'effets de commerce, la cession de créances par bordereau Dailly ou l'affacturage : elle cède ses créances clients à une société d'affacturage (le factor) qui les encaisse à sa place, moyennant un coût.",
+    "Elle peut aussi agir sur ses délais : relancer les clients, réduire les stocks, négocier avec les fournisseurs."
+   ]
+  },
+  {
+   "h": "Utiliser un excédent",
+   "p": [
+    "Une trésorerie excédentaire qui dort ne rapporte rien. L'entreprise peut la placer à court terme (compte à terme), rembourser une dette par anticipation ou financer un investissement.",
+    "Si l'entreprise ne peut plus payer ses dettes exigibles avec son actif disponible, elle est en cessation des paiements : la procédure collective doit alors être demandée au tribunal."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Trésorerie = disponibilités − concours bancaires courants.",
+   "Trésorerie nette = FRNG − BFR.",
+   "Le budget de trésorerie prévoit encaissements et décaissements mois par mois.",
+   "Déficit : découvert, crédit de trésorerie, escompte, Dailly, affacturage.",
+   "Excédent : placement à court terme, remboursement anticipé, investissement.",
+   "Plus de délais clients ou de stocks = BFR plus élevé = trésorerie dégradée."
+  ],
+  "notions": [
+   {
+    "t": "FRNG",
+    "d": "Excédent des ressources stables sur les emplois stables."
+   },
+   {
+    "t": "BFR",
+    "d": "Besoin de financement né du cycle d'exploitation : stocks et créances clients moins dettes fournisseurs."
+   },
+   {
+    "t": "Budget de trésorerie",
+    "d": "Tableau prévisionnel des encaissements et décaissements mensuels."
+   },
+   {
+    "t": "Affacturage",
+    "d": "Cession des créances clients à un factor qui les encaisse contre rémunération."
+   },
+   {
+    "t": "Escompte",
+    "d": "Mobilisation d'un effet de commerce auprès de la banque avant son échéance."
+   },
+   {
+    "t": "Cession Dailly",
+    "d": "Cession de créances professionnelles à une banque au moyen d'un bordereau."
+   },
+   {
+    "t": "Cessation des paiements",
+    "d": "Impossibilité de faire face au passif exigible avec l'actif disponible."
+   }
+  ],
+  "pieges": [
+   "Inverser la formule : c'est FRNG − BFR, pas BFR − FRNG.",
+   "Croire qu'une entreprise bénéficiaire a forcément une bonne trésorerie.",
+   "Oublier que la TVA et les délais décalent encaissements et décaissements.",
+   "Confondre affacturage et escompte : le factor gère aussi le recouvrement."
+  ],
+  "exemple": "Un magasin de jouets fait l'essentiel de ses ventes en décembre mais achète son stock en octobre : son budget de trésorerie montre un déficit en octobre et novembre, qu'il couvre par un crédit de trésorerie."
+ },
+ "qcm": [
+  {
+   "q": "Quelle relation est juste ?",
+   "o": [
+    "Trésorerie nette = BFR − FRNG",
+    "Trésorerie nette = FRNG − BFR",
+    "Trésorerie nette = FRNG + BFR",
+    "Trésorerie nette = résultat − BFR"
+   ],
+   "a": 1,
+   "e": "La trésorerie nette est ce qui reste du fonds de roulement une fois le BFR financé."
+  },
+  {
+   "q": "FRNG = 50 000 € et BFR = 70 000 €. La trésorerie nette vaut…",
+   "o": [
+    "+20 000 €",
+    "−20 000 €",
+    "120 000 €",
+    "−120 000 €"
+   ],
+   "a": 1,
+   "e": "50 000 − 70 000 = −20 000 € : le fonds de roulement ne couvre pas tout le BFR."
+  },
+  {
+   "q": "L'affacturage consiste à…",
+   "o": [
+    "placer un excédent de trésorerie",
+    "céder ses créances clients à un organisme qui les encaisse",
+    "emprunter sur 10 ans",
+    "augmenter le capital social"
+   ],
+   "a": 1,
+   "e": "Le factor rachète les créances, se charge du recouvrement et se rémunère par une commission."
+  },
+  {
+   "q": "Quel document prévoit mois par mois les encaissements et décaissements ?",
+   "o": [
+    "Le bilan",
+    "Le compte de résultat",
+    "Le budget de trésorerie",
+    "Le tableau d'amortissement"
+   ],
+   "a": 2,
+   "e": "Le budget de trésorerie sert à anticiper les déficits et les excédents."
+  },
+  {
+   "q": "L'entreprise accorde 60 jours de délai à ses clients au lieu de 30. Sa trésorerie…",
+   "o": [
+    "s'améliore",
+    "se dégrade",
+    "ne change pas",
+    "double forcément"
+   ],
+   "a": 1,
+   "e": "Les créances clients augmentent, donc le BFR augmente et la trésorerie diminue."
+  },
+  {
+   "q": "Une trésorerie fortement excédentaire peut être…",
+   "o": [
+    "placée à court terme",
+    "utilisée pour un découvert",
+    "cédée à un factor",
+    "inscrite en stock"
+   ],
+   "a": 0,
+   "e": "Un placement à court terme permet de faire rapporter l'argent qui dort."
+  },
+  {
+   "q": "Une entreprise est en cessation des paiements quand…",
+   "o": [
+    "son résultat est négatif",
+    "elle ne peut pas payer son passif exigible avec son actif disponible",
+    "elle n'a plus de stocks",
+    "elle n'investit plus"
+   ],
+   "a": 1,
+   "e": "C'est la définition juridique ; elle doit alors saisir le tribunal."
+  },
+  {
+   "q": "Quelle action améliore la trésorerie ?",
+   "o": [
+    "Augmenter les stocks",
+    "Allonger les délais clients",
+    "Obtenir des délais fournisseurs plus longs",
+    "Rembourser un emprunt par anticipation"
+   ],
+   "a": 2,
+   "e": "Payer les fournisseurs plus tard diminue le BFR et améliore la trésorerie."
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "id": "eco-emploi-chomage",
+ "matiere": "Économie",
+ "titre": "L'État, l'emploi et le chômage",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Mesurer l'emploi et le chômage",
+   "p": [
+    "La population active regroupe les actifs occupés (personnes en emploi) et les chômeurs. Le taux de chômage est le rapport entre le nombre de chômeurs et la population active, multiplié par 100.",
+    "Le taux d'emploi rapporte le nombre de personnes en emploi à la population en âge de travailler (15-64 ans)."
+   ]
+  },
+  {
+   "h": "Le chômage au sens du BIT",
+   "p": [
+    "Pour le Bureau international du travail (BIT), un chômeur a 15 ans ou plus, n'a pas travaillé du tout pendant une semaine donnée, est disponible pour travailler dans les 15 jours et a cherché activement un emploi au cours du mois précédent (ou en a trouvé un qui commence dans les 3 mois).",
+    "En France, l'INSEE mesure ce chômage grâce à l'enquête Emploi. Il ne faut pas le confondre avec le nombre de demandeurs d'emploi inscrits à France Travail.",
+    "Autour du chômage existe un halo : des personnes sans emploi qui en souhaitent un mais ne remplissent pas tous les critères. Le sous-emploi désigne notamment le temps partiel subi."
+   ]
+  },
+  {
+   "h": "Les types de chômage",
+   "p": [
+    "Le chômage conjoncturel vient d'un ralentissement de l'activité : les entreprises produisent moins car la demande baisse.",
+    "Le chômage structurel est durable : inadéquation entre les qualifications demandées et offertes, coût du travail jugé trop élevé, mutations technologiques.",
+    "Le chômage frictionnel correspond au temps de passage d'un emploi à un autre."
+   ]
+  },
+  {
+   "h": "Les politiques de l'emploi",
+   "p": [
+    "Les politiques passives atténuent les conséquences du chômage : indemnisation des chômeurs, dispositifs de départ anticipé.",
+    "Les politiques actives cherchent à créer des emplois ou à aider le retour à l'emploi : formation des demandeurs d'emploi, apprentissage, allègement des cotisations sociales patronales sur les bas salaires, aides à l'embauche, accompagnement par France Travail.",
+    "L'État peut aussi soutenir la demande par une politique de relance (dépenses publiques, baisses d'impôts) pour réduire le chômage conjoncturel."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Population active = actifs occupés + chômeurs.",
+   "Taux de chômage = chômeurs ÷ population active × 100.",
+   "Chômeur BIT : sans emploi, disponible sous 15 jours, en recherche active.",
+   "L'INSEE mesure le chômage BIT ; France Travail compte les inscrits.",
+   "Trois types : conjoncturel, structurel, frictionnel.",
+   "Politiques passives (indemniser) et actives (créer des emplois, former)."
+  ],
+  "notions": [
+   {
+    "t": "Population active",
+    "d": "Ensemble des personnes en emploi et des chômeurs."
+   },
+   {
+    "t": "Taux de chômage",
+    "d": "Part des chômeurs dans la population active."
+   },
+   {
+    "t": "Halo du chômage",
+    "d": "Personnes sans emploi qui en souhaitent un sans remplir tous les critères du BIT."
+   },
+   {
+    "t": "Sous-emploi",
+    "d": "Situation de personnes qui travaillent moins qu'elles le souhaitent, comme le temps partiel subi."
+   },
+   {
+    "t": "Chômage conjoncturel",
+    "d": "Chômage lié à un ralentissement de l'activité économique."
+   },
+   {
+    "t": "Chômage structurel",
+    "d": "Chômage durable lié au fonctionnement du marché du travail et à l'inadéquation des qualifications."
+   },
+   {
+    "t": "Politique active",
+    "d": "Mesures pour créer des emplois ou faciliter le retour à l'emploi."
+   },
+   {
+    "t": "Politique passive",
+    "d": "Mesures qui atténuent les effets du chômage, comme l'indemnisation."
+   }
+  ],
+  "pieges": [
+   "Diviser les chômeurs par la population totale au lieu de la population active.",
+   "Confondre chômeurs au sens du BIT et inscrits à France Travail.",
+   "Classer l'indemnisation parmi les politiques actives.",
+   "Penser qu'un étudiant qui ne cherche pas d'emploi est chômeur."
+  ],
+  "exemple": "Une usine réduit sa production à cause d'une baisse des commandes et licencie : c'est du chômage conjoncturel. Une formation financée par l'État pour reconvertir ces salariés est une politique active."
+ },
+ "qcm": [
+  {
+   "q": "Au sens du BIT, un chômeur est une personne sans emploi qui…",
+   "o": [
+    "est inscrite à France Travail",
+    "est disponible et recherche activement un emploi",
+    "touche une allocation chômage",
+    "a plus de 25 ans"
+   ],
+   "a": 1,
+   "e": "Le BIT retient : sans emploi, disponible sous 15 jours et en recherche active au cours du dernier mois."
+  },
+  {
+   "q": "Un pays compte 3 millions de chômeurs et 30 millions d'actifs. Quel est son taux de chômage ?",
+   "o": [
+    "3 %",
+    "9 %",
+    "10 %",
+    "33 %"
+   ],
+   "a": 2,
+   "e": "Taux de chômage = 3 ÷ 30 × 100 = 10 %. On divise par la population active, chômeurs compris."
+  },
+  {
+   "q": "La population active est composée…",
+   "o": [
+    "des salariés uniquement",
+    "des actifs occupés et des chômeurs",
+    "de toute la population de 15 à 64 ans",
+    "des personnes inscrites à France Travail"
+   ],
+   "a": 1,
+   "e": "Population active = personnes en emploi + chômeurs."
+  },
+  {
+   "q": "Le chômage conjoncturel s'explique surtout par…",
+   "o": [
+    "un ralentissement de l'activité économique",
+    "le temps de passage entre deux emplois",
+    "l'inadéquation des qualifications",
+    "la hausse du nombre d'étudiants"
+   ],
+   "a": 0,
+   "e": "Quand la demande baisse, les entreprises produisent moins et embauchent moins."
+  },
+  {
+   "q": "Lequel de ces exemples est une politique active de l'emploi ?",
+   "o": [
+    "Verser des allocations chômage",
+    "Financer la formation des demandeurs d'emploi",
+    "Augmenter la durée d'indemnisation",
+    "Développer les préretraites"
+   ],
+   "a": 1,
+   "e": "Une politique active cherche à favoriser le retour à l'emploi, par exemple par la formation."
+  },
+  {
+   "q": "Les entreprises cherchent des techniciens mais les chômeurs n'ont pas ces compétences. C'est du chômage…",
+   "o": [
+    "conjoncturel",
+    "frictionnel",
+    "structurel",
+    "saisonnier"
+   ],
+   "a": 2,
+   "e": "L'inadéquation entre qualifications demandées et offertes est une cause de chômage structurel."
+  },
+  {
+   "q": "Quel organisme mesure le chômage au sens du BIT en France ?",
+   "o": [
+    "France Travail",
+    "L'INSEE",
+    "La Banque de France",
+    "Le ministère de l'Économie"
+   ],
+   "a": 1,
+   "e": "L'INSEE mesure le chômage BIT grâce à l'enquête Emploi."
+  },
+  {
+   "q": "Le temps partiel subi fait partie…",
+   "o": [
+    "du chômage BIT",
+    "du sous-emploi",
+    "de la population inactive",
+    "du chômage frictionnel"
+   ],
+   "a": 1,
+   "e": "Une personne à temps partiel qui souhaite travailler plus est en situation de sous-emploi."
+  }
+ ]
+}
