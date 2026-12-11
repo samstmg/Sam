@@ -1,0 +1,166 @@
+{
+ "id": "1-management-choix-strategiques",
+ "niveau": "Première",
+ "matiere": "Management",
+ "titre": "Les choix stratégiques des organisations",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Les stratégies de domaine",
+   "p": [
+    "Selon Michael Porter, une entreprise peut obtenir un avantage concurrentiel de trois façons. La domination par les coûts : produire moins cher que les concurrents pour proposer des prix bas. La différenciation : proposer une offre perçue comme unique (qualité, design, image, innovation) que les clients acceptent de payer plus cher. La focalisation (ou concentration) : se spécialiser sur un segment étroit de clientèle."
+   ]
+  },
+  {
+   "h": "Les stratégies globales",
+   "p": [
+    "La spécialisation consiste à concentrer ses ressources sur un seul métier. La diversification consiste à se développer dans de nouveaux métiers pour répartir les risques.",
+    "L'intégration verticale consiste à prendre le contrôle d'activités situées en amont (fournisseurs) ou en aval (distribution) de son métier. L'externalisation (impartition) consiste au contraire à confier des activités à des partenaires."
+   ]
+  },
+  {
+   "h": "Les modalités de croissance",
+   "p": [
+    "La croissance interne se fait par ses propres moyens : investissements, ouverture de nouveaux sites. Elle est progressive et préserve le contrôle.",
+    "La croissance externe se fait par rachat ou fusion avec d'autres entreprises : elle est rapide mais coûteuse et peut poser des problèmes d'intégration des cultures.",
+    "La croissance conjointe repose sur des alliances et partenariats avec d'autres organisations (par exemple une filiale commune)."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Porter : domination par les coûts, différenciation, focalisation.",
+   "Spécialisation (un métier) ou diversification (plusieurs métiers).",
+   "Intégration verticale : amont (fournisseurs) ou aval (distribution).",
+   "Externalisation : confier une activité à des partenaires.",
+   "Croissance interne (propres moyens), externe (rachat, fusion), conjointe (alliances)."
+  ],
+  "notions": [
+   {
+    "t": "Domination par les coûts",
+    "d": "Stratégie qui vise des coûts plus bas que les concurrents."
+   },
+   {
+    "t": "Différenciation",
+    "d": "Stratégie qui rend l'offre unique aux yeux des clients."
+   },
+   {
+    "t": "Focalisation",
+    "d": "Stratégie centrée sur un segment étroit du marché."
+   },
+   {
+    "t": "Diversification",
+    "d": "Développement dans de nouveaux métiers."
+   },
+   {
+    "t": "Intégration verticale",
+    "d": "Contrôle d'activités en amont ou en aval de son métier."
+   },
+   {
+    "t": "Croissance externe",
+    "d": "Développement par rachat ou fusion d'entreprises."
+   },
+   {
+    "t": "Alliance",
+    "d": "Coopération entre organisations qui restent indépendantes."
+   }
+  ],
+  "pieges": [
+   "Confondre différenciation (offre unique) et diversification (nouveaux métiers).",
+   "Confondre intégration amont (fournisseurs) et aval (distribution).",
+   "Croire qu'une stratégie de coûts signifie forcément une mauvaise qualité.",
+   "Penser que la croissance externe est sans risque."
+  ],
+  "exemple": "Un fabricant de chaussures de sport rachète une chaîne de magasins (intégration en aval, par croissance externe) et lance une gamme de montres connectées (diversification)."
+ },
+ "qcm": [
+  {
+   "q": "Proposer des produits uniques que les clients acceptent de payer plus cher, c'est…",
+   "o": [
+    "la domination par les coûts",
+    "la différenciation",
+    "la spécialisation",
+    "l'externalisation"
+   ],
+   "a": 1,
+   "e": "La différenciation repose sur la qualité, l'image ou l'innovation."
+  },
+  {
+   "q": "Une compagnie aérienne low cost suit une stratégie de…",
+   "o": [
+    "différenciation",
+    "domination par les coûts",
+    "diversification",
+    "focalisation sur le luxe"
+   ],
+   "a": 1,
+   "e": "Elle réduit ses coûts pour proposer des prix bas."
+  },
+  {
+   "q": "Se développer dans un nouveau métier, c'est…",
+   "o": [
+    "la spécialisation",
+    "la diversification",
+    "la focalisation",
+    "l'intégration"
+   ],
+   "a": 1,
+   "e": "La diversification répartit les risques sur plusieurs métiers."
+  },
+  {
+   "q": "Un fabricant qui rachète son fournisseur de matières premières réalise une intégration…",
+   "o": [
+    "vers l'aval",
+    "vers l'amont",
+    "horizontale",
+    "externe uniquement"
+   ],
+   "a": 1,
+   "e": "L'amont correspond aux étapes situées avant sa propre activité."
+  },
+  {
+   "q": "Racheter une entreprise concurrente relève de la croissance…",
+   "o": [
+    "interne",
+    "externe",
+    "conjointe",
+    "organique"
+   ],
+   "a": 1,
+   "e": "La croissance externe passe par des rachats ou des fusions."
+  },
+  {
+   "q": "Ouvrir de nouveaux magasins avec ses propres fonds relève de la croissance…",
+   "o": [
+    "interne",
+    "externe",
+    "conjointe",
+    "verticale"
+   ],
+   "a": 0,
+   "e": "L'entreprise se développe par ses propres moyens."
+  },
+  {
+   "q": "Une marque de cosmétiques exclusivement pour peaux sensibles suit une stratégie de…",
+   "o": [
+    "focalisation",
+    "domination par les coûts",
+    "diversification",
+    "intégration"
+   ],
+   "a": 0,
+   "e": "Elle cible un segment étroit de clientèle."
+  },
+  {
+   "q": "Deux entreprises créent une filiale commune pour un projet. C'est une croissance…",
+   "o": [
+    "interne",
+    "conjointe",
+    "externe par fusion",
+    "par spécialisation"
+   ],
+   "a": 1,
+   "e": "Elles coopèrent tout en restant indépendantes."
+  }
+ ]
+}

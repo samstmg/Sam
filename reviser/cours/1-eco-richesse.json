@@ -1,0 +1,174 @@
+{
+ "id": "1-eco-richesse",
+ "niveau": "Première",
+ "matiere": "Économie",
+ "titre": "Comment la richesse se crée-t-elle et se répartit-elle ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Produire",
+   "p": [
+    "La production est l'activité qui crée des biens et des services pour satisfaire des besoins. Elle est marchande quand elle est vendue à un prix couvrant au moins les coûts, non marchande quand elle est fournie gratuitement ou à un prix faible (école publique).",
+    "Elle combine des facteurs de production : le travail et le capital (machines, bâtiments), auxquels s'ajoutent les ressources naturelles. Le progrès technique améliore leur efficacité."
+   ]
+  },
+  {
+   "h": "Mesurer la richesse créée",
+   "p": [
+    "La valeur ajoutée d'une entreprise = valeur de la production − consommations intermédiaires (biens et services achetés et transformés ou détruits lors de la production).",
+    "Le produit intérieur brut (PIB) est principalement la somme des valeurs ajoutées produites sur le territoire pendant une année."
+   ]
+  },
+  {
+   "h": "La répartition primaire",
+   "p": [
+    "La valeur ajoutée est partagée entre ceux qui ont participé à la production : les salariés (salaires et cotisations sociales), l'État (impôts sur la production) et l'entreprise elle-même (excédent brut d'exploitation, qui sert à investir, rembourser et rémunérer les apporteurs de capitaux).",
+    "Les revenus primaires sont les revenus du travail (salaires), de la propriété (loyers, dividendes, intérêts) et les revenus mixtes (des indépendants, qui rémunèrent à la fois leur travail et leur capital)."
+   ]
+  },
+  {
+   "h": "La redistribution",
+   "p": [
+    "L'État et la Sécurité sociale corrigent la répartition primaire : ils prélèvent des impôts et des cotisations et versent des prestations sociales (allocations familiales, aides au logement, pensions).",
+    "Revenu disponible = revenus primaires − impôts directs et cotisations sociales + prestations sociales."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Production marchande ou non marchande.",
+   "Facteurs de production : travail et capital.",
+   "Valeur ajoutée = production − consommations intermédiaires.",
+   "PIB ≈ somme des valeurs ajoutées.",
+   "Revenus primaires : travail, propriété, mixtes.",
+   "Revenu disponible = revenus primaires − prélèvements + prestations."
+  ],
+  "notions": [
+   {
+    "t": "Consommations intermédiaires",
+    "d": "Biens et services utilisés et transformés pendant la production."
+   },
+   {
+    "t": "Valeur ajoutée",
+    "d": "Richesse créée par une unité de production."
+   },
+   {
+    "t": "PIB",
+    "d": "Somme des valeurs ajoutées produites sur le territoire."
+   },
+   {
+    "t": "Revenu primaire",
+    "d": "Revenu tiré de la participation à la production ou de la propriété."
+   },
+   {
+    "t": "Revenu mixte",
+    "d": "Revenu d'un indépendant, qui rémunère son travail et son capital."
+   },
+   {
+    "t": "Redistribution",
+    "d": "Prélèvements puis versements de prestations pour corriger les inégalités."
+   },
+   {
+    "t": "Revenu disponible",
+    "d": "Revenu dont dispose un ménage pour consommer et épargner."
+   }
+  ],
+  "pieges": [
+   "Confondre chiffre d'affaires et valeur ajoutée.",
+   "Oublier que les machines ne sont pas des consommations intermédiaires : elles servent plusieurs années.",
+   "Classer une allocation familiale parmi les revenus primaires.",
+   "Croire que la production non marchande ne crée pas de richesse."
+  ],
+  "exemple": "Une boulangerie vend pour 300 000 € de pain et achète 100 000 € de farine, d'énergie et d'emballages : sa valeur ajoutée est de 200 000 €."
+ },
+ "qcm": [
+  {
+   "q": "Une boulangerie produit pour 300 000 € et achète 100 000 € de consommations intermédiaires. Sa valeur ajoutée est…",
+   "o": [
+    "400 000 €",
+    "200 000 €",
+    "100 000 €",
+    "300 000 €"
+   ],
+   "a": 1,
+   "e": "300 000 − 100 000 = 200 000 €."
+  },
+  {
+   "q": "Lequel est une consommation intermédiaire pour une boulangerie ?",
+   "o": [
+    "Le four",
+    "La farine",
+    "Le local",
+    "Le salaire du boulanger"
+   ],
+   "a": 1,
+   "e": "La farine est transformée pendant la production ; le four est du capital fixe."
+  },
+  {
+   "q": "Le PIB correspond principalement à…",
+   "o": [
+    "la somme des chiffres d'affaires",
+    "la somme des valeurs ajoutées",
+    "la somme des salaires",
+    "les exportations"
+   ],
+   "a": 1,
+   "e": "Additionner les valeurs ajoutées évite de compter plusieurs fois les mêmes biens."
+  },
+  {
+   "q": "L'enseignement dans un lycée public est une production…",
+   "o": [
+    "marchande",
+    "non marchande",
+    "intermédiaire",
+    "illégale"
+   ],
+   "a": 1,
+   "e": "Il est fourni gratuitement, financé par les impôts."
+  },
+  {
+   "q": "Des loyers perçus par un propriétaire sont des revenus…",
+   "o": [
+    "du travail",
+    "de la propriété",
+    "de transfert",
+    "mixtes"
+   ],
+   "a": 1,
+   "e": "Ils rémunèrent la possession d'un patrimoine."
+  },
+  {
+   "q": "Le revenu d'un artisan indépendant est un revenu…",
+   "o": [
+    "de la propriété",
+    "de transfert",
+    "mixte",
+    "de redistribution"
+   ],
+   "a": 2,
+   "e": "Il rémunère à la fois son travail et son capital."
+  },
+  {
+   "q": "Les allocations familiales relèvent…",
+   "o": [
+    "de la répartition primaire",
+    "de la redistribution",
+    "de la valeur ajoutée",
+    "des consommations intermédiaires"
+   ],
+   "a": 1,
+   "e": "Ce sont des prestations sociales."
+  },
+  {
+   "q": "Le revenu disponible est égal à…",
+   "o": [
+    "revenus primaires + prélèvements",
+    "revenus primaires − prélèvements + prestations sociales",
+    "salaires uniquement",
+    "PIB ÷ population"
+   ],
+   "a": 1,
+   "e": "C'est ce qui reste pour consommer et épargner."
+  }
+ ]
+}

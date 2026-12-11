@@ -1,0 +1,166 @@
+{
+ "id": "1-maths-second-degre",
+ "niveau": "Première",
+ "matiere": "Mathématiques",
+ "titre": "Fonctions polynômes du second degré",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Définition et courbe",
+   "p": [
+    "Une fonction polynôme du second degré s'écrit f(x) = ax² + bx + c avec a ≠ 0. Sa courbe est une parabole.",
+    "Si a > 0, la parabole est tournée vers le haut et f admet un minimum. Si a < 0, elle est tournée vers le bas et f admet un maximum."
+   ]
+  },
+  {
+   "h": "Le sommet",
+   "p": [
+    "Le sommet de la parabole a pour abscisse x = −b ÷ (2a). C'est là que f atteint son minimum ou son maximum. La parabole est symétrique par rapport à la droite verticale qui passe par le sommet.",
+    "Exemple : pour f(x) = x² − 6x + 5, le sommet a pour abscisse 6 ÷ 2 = 3 et f(3) = 9 − 18 + 5 = −4."
+   ]
+  },
+  {
+   "h": "Forme factorisée et racines",
+   "p": [
+    "Quand f s'écrit f(x) = a(x − x₁)(x − x₂), les nombres x₁ et x₂ sont les racines : f(x₁) = f(x₂) = 0. Ce sont les abscisses des points où la parabole coupe l'axe des abscisses.",
+    "L'abscisse du sommet est alors la moyenne des racines : (x₁ + x₂) ÷ 2."
+   ]
+  },
+  {
+   "h": "Signe",
+   "p": [
+    "Une fonction du second degré qui a deux racines est du signe de a à l'extérieur des racines et du signe contraire entre les racines.",
+    "Exemple : f(x) = 2(x − 1)(x − 3) est positive pour x < 1 et x > 3, et négative entre 1 et 3."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "f(x) = ax² + bx + c, a ≠ 0 : parabole.",
+   "a > 0 : minimum ; a < 0 : maximum.",
+   "Abscisse du sommet : −b ÷ (2a).",
+   "Forme factorisée a(x − x₁)(x − x₂) : racines x₁ et x₂.",
+   "Sommet au milieu des racines.",
+   "Signe de a à l'extérieur des racines, signe contraire entre elles."
+  ],
+  "notions": [
+   {
+    "t": "Parabole",
+    "d": "Courbe représentative d'une fonction du second degré."
+   },
+   {
+    "t": "Sommet",
+    "d": "Point de la parabole où f atteint son extremum."
+   },
+   {
+    "t": "Racine",
+    "d": "Nombre x tel que f(x) = 0."
+   },
+   {
+    "t": "Forme factorisée",
+    "d": "Écriture a(x − x₁)(x − x₂)."
+   },
+   {
+    "t": "Axe de symétrie",
+    "d": "Droite verticale passant par le sommet."
+   }
+  ],
+  "pieges": [
+   "Oublier le signe moins dans −b ÷ (2a).",
+   "Lire les racines de a(x − 1)(x + 3) comme 1 et 3 : ce sont 1 et −3.",
+   "Inverser le signe entre et à l'extérieur des racines.",
+   "Croire que a > 0 donne un maximum."
+  ],
+  "exemple": "Un bénéfice est modélisé par B(x) = −x² + 40x − 300. Comme a < 0, il y a un maximum en x = −40 ÷ (−2) = 20, et B(20) = −400 + 800 − 300 = 100."
+ },
+ "qcm": [
+  {
+   "q": "La courbe d'une fonction du second degré est…",
+   "o": [
+    "une droite",
+    "une parabole",
+    "une hyperbole",
+    "un cercle"
+   ],
+   "a": 1,
+   "e": "f(x) = ax² + bx + c est représentée par une parabole."
+  },
+  {
+   "q": "Si a > 0, la fonction admet…",
+   "o": [
+    "un maximum",
+    "un minimum",
+    "ni minimum ni maximum",
+    "deux maximums"
+   ],
+   "a": 1,
+   "e": "La parabole est tournée vers le haut."
+  },
+  {
+   "q": "Quelle est l'abscisse du sommet de f(x) = x² − 6x + 5 ?",
+   "o": [
+    "−3",
+    "3",
+    "6",
+    "5"
+   ],
+   "a": 1,
+   "e": "−b ÷ (2a) = 6 ÷ 2 = 3."
+  },
+  {
+   "q": "Quelles sont les racines de f(x) = 2(x − 1)(x − 3) ?",
+   "o": [
+    "2 et 3",
+    "1 et 3",
+    "−1 et −3",
+    "1 et 2"
+   ],
+   "a": 1,
+   "e": "f s'annule quand x = 1 ou x = 3."
+  },
+  {
+   "q": "Les racines de f(x) = 4(x − 2)(x + 5) sont…",
+   "o": [
+    "2 et 5",
+    "−2 et 5",
+    "2 et −5",
+    "4 et 2"
+   ],
+   "a": 2,
+   "e": "x − 2 = 0 donne 2 ; x + 5 = 0 donne −5."
+  },
+  {
+   "q": "Pour f(x) = 2(x − 1)(x − 3), le signe de f entre 1 et 3 est…",
+   "o": [
+    "positif",
+    "négatif",
+    "nul",
+    "variable"
+   ],
+   "a": 1,
+   "e": "Entre les racines, f est du signe contraire de a = 2."
+  },
+  {
+   "q": "Avec f(x) = 2(x − 1)(x − 3), que vaut f(2) ?",
+   "o": [
+    "2",
+    "−2",
+    "0",
+    "4"
+   ],
+   "a": 1,
+   "e": "f(2) = 2 × 1 × (−1) = −2 : c'est le minimum."
+  },
+  {
+   "q": "f(x) = −x² + 4 admet…",
+   "o": [
+    "un minimum égal à 4",
+    "un maximum égal à 4",
+    "un maximum égal à −4",
+    "aucun extremum"
+   ],
+   "a": 1,
+   "e": "a = −1 < 0 ; le sommet est en x = 0 et f(0) = 4."
+  }
+ ]
+}

@@ -1,0 +1,167 @@
+{
+ "id": "1-eco-questions-economiques",
+ "niveau": "Première",
+ "matiere": "Économie",
+ "titre": "Les grandes questions économiques",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Besoins, rareté et choix",
+   "p": [
+    "L'économie étudie la façon dont les sociétés utilisent des ressources rares pour satisfaire des besoins illimités. Parce que les ressources (temps, argent, matières premières) sont limitées, il faut faire des choix.",
+    "Le coût d'opportunité est la valeur de la meilleure option à laquelle on renonce en faisant un choix : passer une soirée à travailler, c'est renoncer à la sortie qu'on aurait pu faire."
+   ]
+  },
+  {
+   "h": "Les agents économiques",
+   "p": [
+    "Les agents économiques sont regroupés selon leur fonction principale : les ménages consomment et fournissent leur travail ; les entreprises (sociétés non financières) produisent des biens et services marchands ; les administrations publiques produisent des services non marchands et redistribuent ; les institutions financières financent l'économie ; le reste du monde regroupe les agents étrangers en relation avec le pays."
+   ]
+  },
+  {
+   "h": "Le circuit économique",
+   "p": [
+    "Les agents sont reliés par des flux. Les flux réels correspondent aux biens, aux services et au travail ; les flux monétaires sont leur contrepartie en argent (salaires, dépenses de consommation, impôts).",
+    "Par exemple, les ménages fournissent du travail aux entreprises (flux réel) et reçoivent un salaire (flux monétaire), qu'ils utilisent pour acheter des biens (flux monétaire) contre des produits (flux réel)."
+   ]
+  },
+  {
+   "h": "Les grandes questions",
+   "p": [
+    "Toute économie doit répondre à trois questions : que produire, comment produire, et pour qui produire. Le marché, l'État ou une combinaison des deux y répondent."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Besoins illimités, ressources rares : il faut choisir.",
+   "Coût d'opportunité : ce à quoi on renonce.",
+   "Agents : ménages, entreprises, administrations publiques, institutions financières, reste du monde.",
+   "Flux réels (biens, services, travail) et flux monétaires (leur contrepartie).",
+   "Trois questions : quoi, comment, pour qui produire."
+  ],
+  "notions": [
+   {
+    "t": "Rareté",
+    "d": "Insuffisance des ressources par rapport aux besoins."
+   },
+   {
+    "t": "Coût d'opportunité",
+    "d": "Valeur de la meilleure option abandonnée lors d'un choix."
+   },
+   {
+    "t": "Ménage",
+    "d": "Agent dont la fonction principale est de consommer."
+   },
+   {
+    "t": "Administrations publiques",
+    "d": "Agents qui produisent des services non marchands et redistribuent."
+   },
+   {
+    "t": "Flux réel",
+    "d": "Circulation de biens, de services ou de travail."
+   },
+   {
+    "t": "Flux monétaire",
+    "d": "Circulation de monnaie, contrepartie d'un flux réel."
+   }
+  ],
+  "pieges": [
+   "Confondre flux réels et flux monétaires.",
+   "Croire que seuls les ménages consomment : les entreprises consomment des biens intermédiaires.",
+   "Oublier le reste du monde parmi les agents.",
+   "Penser que le coût d'opportunité est forcément une somme d'argent."
+  ],
+  "exemple": "Une étudiante choisit de travailler le samedi plutôt que de faire du sport : elle gagne un salaire, mais son coût d'opportunité est le temps de sport perdu."
+ },
+ "qcm": [
+  {
+   "q": "Le problème économique fondamental vient…",
+   "o": [
+    "de l'abondance des ressources",
+    "de la rareté des ressources face à des besoins illimités",
+    "du manque de besoins",
+    "de la monnaie"
+   ],
+   "a": 1,
+   "e": "La rareté oblige à faire des choix."
+  },
+  {
+   "q": "Le coût d'opportunité est…",
+   "o": [
+    "le prix d'un bien",
+    "la valeur de la meilleure option à laquelle on renonce",
+    "le coût de production",
+    "une taxe"
+   ],
+   "a": 1,
+   "e": "Choisir une option, c'est renoncer aux autres."
+  },
+  {
+   "q": "Quel agent a pour fonction principale de produire des biens et services marchands ?",
+   "o": [
+    "Les ménages",
+    "Les entreprises",
+    "Les administrations publiques",
+    "Le reste du monde"
+   ],
+   "a": 1,
+   "e": "Les sociétés non financières produisent pour vendre."
+  },
+  {
+   "q": "Les administrations publiques produisent surtout…",
+   "o": [
+    "des services non marchands",
+    "des biens de luxe",
+    "des crédits",
+    "des exportations"
+   ],
+   "a": 0,
+   "e": "Éducation, sécurité, justice : services fournis gratuitement ou presque."
+  },
+  {
+   "q": "Le travail fourni par un salarié à une entreprise est un flux…",
+   "o": [
+    "monétaire",
+    "réel",
+    "financier",
+    "fiscal"
+   ],
+   "a": 1,
+   "e": "Le salaire versé en contrepartie est le flux monétaire."
+  },
+  {
+   "q": "Le salaire versé par l'entreprise au ménage est un flux…",
+   "o": [
+    "réel",
+    "monétaire",
+    "de marchandises",
+    "non marchand"
+   ],
+   "a": 1,
+   "e": "C'est la contrepartie en argent du travail."
+  },
+  {
+   "q": "Les banques font partie…",
+   "o": [
+    "des ménages",
+    "des institutions financières",
+    "des administrations publiques",
+    "du reste du monde"
+   ],
+   "a": 1,
+   "e": "Elles financent l'économie et gèrent la monnaie."
+  },
+  {
+   "q": "Laquelle n'est PAS une des trois grandes questions économiques ?",
+   "o": [
+    "Que produire ?",
+    "Comment produire ?",
+    "Pour qui produire ?",
+    "Pourquoi consommer ?"
+   ],
+   "a": 3,
+   "e": "Les trois questions portent sur la production et sa répartition."
+  }
+ ]
+}

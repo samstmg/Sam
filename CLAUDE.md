@@ -4,10 +4,10 @@ Site statique publié par GitHub Pages depuis la branche `main` (racine). Pas de
 
 ## Ajouter un chapitre
 1. Créer `reviser/cours/<id>.json` (id en minuscules et tirets, ex. `droit-responsabilite`) au même format que les fichiers existants :
-   `id, matiere, titre, maj (AAAA-MM-JJ), cours[{h,p[]}], fiche{essentiel[], notions[{t,d}], pieges[], exemple}, qcm[{q,o[4],a,e}]`.
+   `id, niveau ("Première" ou "Terminale"), matiere, titre, maj (AAAA-MM-JJ), cours[{h,p[]}], fiche{essentiel[], notions[{t,d}], pieges[], exemple}, qcm[{q,o[4],a,e}]`.
    `a` est l'indice (0 à 3) de la bonne réponse ; les options sont mélangées à l'affichage.
-2. Ajouter l'entrée dans `reviser/cours/index.json` : `{id, matiere, titre, questions, maj}`.
-3. Matières reconnues (couleurs) : Droit, Économie, Gestion et finance, Management, Mathématiques. Une autre matière s'affiche en violet.
+2. Ajouter l'entrée dans `reviser/cours/index.json` : `{id, niveau, matiere, titre, questions, maj}`, à sa place dans l'ordre du programme (Première d'abord, puis Terminale). Les id de première commencent par `1-`.
+3. Matières reconnues (couleurs) : Droit, Économie, Gestion et finance, Management, Sciences de gestion et numérique, Mathématiques. Une autre matière s'affiche en violet sur la page Chapitres.
 4. Ne jamais changer l'`id` ni l'ordre des questions d'un chapitre publié : les erreurs des élèves sont gardées sous la forme `id:indice`. Ajouter les nouvelles questions à la fin.
 
 ## Règles de contenu

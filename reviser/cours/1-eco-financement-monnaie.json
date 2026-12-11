@@ -1,0 +1,173 @@
+{
+ "id": "1-eco-financement-monnaie",
+ "niveau": "Première",
+ "matiere": "Économie",
+ "titre": "Comment financer l'activité économique ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Capacité et besoin de financement",
+   "p": [
+    "Un agent qui épargne plus qu'il n'investit a une capacité de financement (souvent les ménages). Un agent qui investit plus qu'il n'épargne a un besoin de financement (souvent les entreprises et les administrations publiques). Le financement fait circuler l'épargne des uns vers les autres."
+   ]
+  },
+  {
+   "h": "Financement direct et indirect",
+   "p": [
+    "Dans le financement direct, l'agent qui a besoin de fonds se finance sur les marchés financiers : en émettant des actions (titres de propriété qui donnent droit à des dividendes et à un droit de vote) ou des obligations (titres de dette qui rapportent des intérêts).",
+    "Dans le financement indirect, une banque sert d'intermédiaire : elle accorde des crédits. On parle d'intermédiation bancaire. Le taux d'intérêt est le prix de l'argent emprunté."
+   ]
+  },
+  {
+   "h": "La monnaie",
+   "p": [
+    "La monnaie a trois fonctions : unité de compte (elle mesure la valeur des biens), intermédiaire des échanges (elle facilite les échanges) et réserve de valeur (elle permet d'épargner).",
+    "Elle existe sous forme fiduciaire (billets et pièces) et scripturale (sommes inscrites sur des comptes bancaires, utilisées par carte ou virement). La monnaie scripturale est de loin la plus importante."
+   ]
+  },
+  {
+   "h": "La création monétaire",
+   "p": [
+    "Les banques commerciales créent de la monnaie lorsqu'elles accordent des crédits : le montant prêté est inscrit sur le compte de l'emprunteur. On dit que « les crédits font les dépôts ». Le remboursement du crédit détruit cette monnaie.",
+    "La banque centrale (la BCE pour la zone euro) encadre cette création, notamment par ses taux directeurs, pour garantir la stabilité des prix."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Capacité de financement : épargne > investissement ; besoin : l'inverse.",
+   "Financement direct (actions, obligations) ou indirect (crédit bancaire).",
+   "Action = titre de propriété ; obligation = titre de dette.",
+   "Monnaie : unité de compte, intermédiaire des échanges, réserve de valeur.",
+   "Fiduciaire (billets, pièces) et scripturale (comptes).",
+   "Les crédits font les dépôts ; la BCE encadre."
+  ],
+  "notions": [
+   {
+    "t": "Capacité de financement",
+    "d": "Situation d'un agent dont l'épargne dépasse l'investissement."
+   },
+   {
+    "t": "Action",
+    "d": "Titre de propriété d'une partie d'une société."
+   },
+   {
+    "t": "Obligation",
+    "d": "Titre de dette qui rapporte des intérêts."
+   },
+   {
+    "t": "Intermédiation bancaire",
+    "d": "Financement par l'intermédiaire d'une banque."
+   },
+   {
+    "t": "Monnaie scripturale",
+    "d": "Monnaie inscrite sur les comptes bancaires."
+   },
+   {
+    "t": "Création monétaire",
+    "d": "Création de monnaie par les banques lors de l'octroi de crédits."
+   },
+   {
+    "t": "Taux d'intérêt",
+    "d": "Prix de l'argent emprunté."
+   }
+  ],
+  "pieges": [
+   "Confondre action (propriété) et obligation (dette).",
+   "Croire que la monnaie est surtout constituée de billets.",
+   "Penser que la banque ne prête que l'argent déjà déposé.",
+   "Confondre financement direct (marchés) et indirect (banques)."
+  ],
+  "exemple": "Une start-up émet des actions pour lever des fonds (financement direct) et obtient un prêt bancaire pour acheter du matériel (financement indirect)."
+ },
+ "qcm": [
+  {
+   "q": "Un agent qui épargne plus qu'il n'investit a…",
+   "o": [
+    "un besoin de financement",
+    "une capacité de financement",
+    "une dette",
+    "un déficit"
+   ],
+   "a": 1,
+   "e": "Il peut prêter son épargne à d'autres agents."
+  },
+  {
+   "q": "Une action est…",
+   "o": [
+    "un titre de dette",
+    "un titre de propriété",
+    "un billet de banque",
+    "un crédit"
+   ],
+   "a": 1,
+   "e": "Elle donne droit à des dividendes et à un droit de vote."
+  },
+  {
+   "q": "Une obligation rapporte…",
+   "o": [
+    "des dividendes",
+    "des intérêts",
+    "un droit de vote",
+    "des loyers"
+   ],
+   "a": 1,
+   "e": "C'est un titre de dette : l'émetteur rembourse et paie des intérêts."
+  },
+  {
+   "q": "Un prêt bancaire est un financement…",
+   "o": [
+    "direct",
+    "indirect",
+    "interne",
+    "monétaire international"
+   ],
+   "a": 1,
+   "e": "La banque joue le rôle d'intermédiaire."
+  },
+  {
+   "q": "Quelle fonction de la monnaie permet d'épargner ?",
+   "o": [
+    "Unité de compte",
+    "Intermédiaire des échanges",
+    "Réserve de valeur",
+    "Création monétaire"
+   ],
+   "a": 2,
+   "e": "La monnaie conserve un pouvoir d'achat dans le temps."
+  },
+  {
+   "q": "L'argent sur un compte bancaire est de la monnaie…",
+   "o": [
+    "fiduciaire",
+    "scripturale",
+    "métallique",
+    "marchandise"
+   ],
+   "a": 1,
+   "e": "C'est la forme de monnaie la plus utilisée."
+  },
+  {
+   "q": "Les banques créent de la monnaie lorsqu'elles…",
+   "o": [
+    "reçoivent des dépôts",
+    "accordent des crédits",
+    "impriment des billets",
+    "paient des impôts"
+   ],
+   "a": 1,
+   "e": "Les crédits font les dépôts."
+  },
+  {
+   "q": "Qui encadre la création monétaire dans la zone euro ?",
+   "o": [
+    "Le gouvernement",
+    "La BCE",
+    "Les ménages",
+    "L'OMC"
+   ],
+   "a": 1,
+   "e": "La BCE agit notamment par ses taux directeurs."
+  }
+ ]
+}

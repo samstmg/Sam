@@ -1,0 +1,174 @@
+{
+ "id": "1-droit-personnes",
+ "niveau": "Première",
+ "matiere": "Droit",
+ "titre": "Qui peut faire valoir des droits ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "La personnalité juridique",
+   "p": [
+    "La personnalité juridique est l'aptitude à être titulaire de droits et d'obligations. Elle appartient aux personnes physiques (les êtres humains) et aux personnes morales (les groupements)."
+   ]
+  },
+  {
+   "h": "Les personnes physiques",
+   "p": [
+    "La personnalité juridique commence à la naissance, à condition que l'enfant naisse vivant et viable, et prend fin au décès. L'enfant simplement conçu peut être considéré comme né chaque fois que c'est dans son intérêt, par exemple pour hériter.",
+    "Une personne physique est identifiée par son nom, son domicile et sa nationalité."
+   ]
+  },
+  {
+   "h": "Les personnes morales",
+   "p": [
+    "Une personne morale est un groupement (société, association, collectivité) doté de la personnalité juridique. On distingue les personnes morales de droit privé (sociétés, associations) et de droit public (État, communes, établissements publics).",
+    "Elle est identifiée par sa dénomination, son siège social et sa nationalité. Une société acquiert la personnalité morale à son immatriculation ; une association loi 1901, à sa déclaration en préfecture."
+   ]
+  },
+  {
+   "h": "La capacité juridique",
+   "p": [
+    "La capacité de jouissance est l'aptitude à avoir des droits ; la capacité d'exercice est l'aptitude à les exercer seul.",
+    "Le mineur non émancipé est représenté par ses parents pour la plupart des actes, mais il peut faire seul les actes de la vie courante. Il peut être émancipé à partir de 16 ans.",
+    "Les majeurs dont les facultés sont altérées peuvent être protégés : la sauvegarde de justice (protection temporaire), la curatelle (la personne est assistée pour les actes importants) et la tutelle (la personne est représentée)."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Personnalité juridique : aptitude à avoir des droits et des obligations.",
+   "Personnes physiques : de la naissance (vivant et viable) au décès.",
+   "Personnes morales : groupements de droit privé ou public.",
+   "Identification : nom, domicile, nationalité (dénomination, siège social).",
+   "Capacité de jouissance et capacité d'exercice.",
+   "Majeurs protégés : sauvegarde de justice, curatelle (assistance), tutelle (représentation)."
+  ],
+  "notions": [
+   {
+    "t": "Personnalité juridique",
+    "d": "Aptitude à être titulaire de droits et d'obligations."
+   },
+   {
+    "t": "Personne morale",
+    "d": "Groupement doté de la personnalité juridique."
+   },
+   {
+    "t": "Capacité d'exercice",
+    "d": "Aptitude à exercer seul ses droits."
+   },
+   {
+    "t": "Émancipation",
+    "d": "Décision qui donne à un mineur d'au moins 16 ans la capacité d'un majeur."
+   },
+   {
+    "t": "Curatelle",
+    "d": "Régime où le majeur protégé est assisté pour les actes importants."
+   },
+   {
+    "t": "Tutelle",
+    "d": "Régime où le majeur protégé est représenté par un tuteur."
+   },
+   {
+    "t": "Siège social",
+    "d": "Domicile d'une personne morale."
+   }
+  ],
+  "pieges": [
+   "Confondre curatelle (assistance) et tutelle (représentation).",
+   "Croire qu'un mineur ne peut faire aucun acte : les actes courants sont permis.",
+   "Penser qu'une société a la personnalité morale dès la signature des statuts.",
+   "Confondre capacité de jouissance et capacité d'exercice."
+  ],
+  "exemple": "Lina, 15 ans, peut acheter seule un livre (acte de la vie courante), mais ne peut pas signer seule un contrat de location : ses parents la représentent."
+ },
+ "qcm": [
+  {
+   "q": "La personnalité juridique est…",
+   "o": [
+    "le caractère d'une personne",
+    "l'aptitude à être titulaire de droits et d'obligations",
+    "le droit de vote",
+    "le fait d'être majeur"
+   ],
+   "a": 1,
+   "e": "Elle appartient aux personnes physiques et morales."
+  },
+  {
+   "q": "Quand commence la personnalité juridique d'une personne physique ?",
+   "o": [
+    "À la conception, dans tous les cas",
+    "À la naissance, si l'enfant naît vivant et viable",
+    "À 18 ans",
+    "À l'inscription à l'état civil seulement"
+   ],
+   "a": 1,
+   "e": "L'enfant conçu peut toutefois être considéré comme né si c'est dans son intérêt."
+  },
+  {
+   "q": "Lequel est une personne morale de droit public ?",
+   "o": [
+    "Une SARL",
+    "Une association de quartier",
+    "Une commune",
+    "Un salarié"
+   ],
+   "a": 2,
+   "e": "L'État, les collectivités et les établissements publics sont des personnes morales de droit public."
+  },
+  {
+   "q": "Le domicile d'une personne morale s'appelle…",
+   "o": [
+    "son adresse fiscale",
+    "son siège social",
+    "son établissement secondaire",
+    "sa dénomination"
+   ],
+   "a": 1,
+   "e": "Le siège social sert à l'identifier, comme le domicile pour une personne physique."
+  },
+  {
+   "q": "À partir de quel âge un mineur peut-il être émancipé ?",
+   "o": [
+    "14 ans",
+    "16 ans",
+    "17 ans",
+    "18 ans"
+   ],
+   "a": 1,
+   "e": "L'émancipation est possible dès 16 ans."
+  },
+  {
+   "q": "Dans le régime de la tutelle, le majeur protégé est…",
+   "o": [
+    "assisté",
+    "représenté",
+    "totalement libre",
+    "émancipé"
+   ],
+   "a": 1,
+   "e": "Le tuteur agit à sa place ; en curatelle, il est seulement assisté."
+  },
+  {
+   "q": "Un mineur de 14 ans achète une place de cinéma. Cet acte est…",
+   "o": [
+    "nul",
+    "valable : c'est un acte de la vie courante",
+    "interdit sans ses parents",
+    "soumis au juge"
+   ],
+   "a": 1,
+   "e": "Le mineur peut accomplir seul les actes de la vie courante."
+  },
+  {
+   "q": "Une association loi 1901 obtient la personnalité morale…",
+   "o": [
+    "dès sa création orale",
+    "à sa déclaration en préfecture",
+    "à l'immatriculation au RCS",
+    "jamais"
+   ],
+   "a": 1,
+   "e": "La déclaration et la publication lui donnent la personnalité juridique."
+  }
+ ]
+}

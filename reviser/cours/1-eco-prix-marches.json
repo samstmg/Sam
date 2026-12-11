@@ -1,0 +1,172 @@
+{
+ "id": "1-eco-prix-marches",
+ "niveau": "Première",
+ "matiere": "Économie",
+ "titre": "Comment se fixent les prix sur les marchés ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Offre et demande",
+   "p": [
+    "Un marché est le lieu, réel ou virtuel, où se rencontrent l'offre (les vendeurs) et la demande (les acheteurs). En général, la demande diminue quand le prix augmente, et l'offre augmente quand le prix augmente.",
+    "Le prix d'équilibre est celui pour lequel la quantité offerte est égale à la quantité demandée. Si la demande dépasse l'offre, le prix a tendance à monter ; si l'offre dépasse la demande, il a tendance à baisser."
+   ]
+  },
+  {
+   "h": "L'élasticité-prix de la demande",
+   "p": [
+    "L'élasticité-prix mesure la sensibilité de la demande aux variations de prix : élasticité = variation en % de la quantité demandée ÷ variation en % du prix. Si le prix augmente de 10 % et que la quantité baisse de 20 %, l'élasticité est de −2 : la demande est très sensible au prix."
+   ]
+  },
+  {
+   "h": "Les structures de marché",
+   "p": [
+    "En concurrence pure et parfaite (un modèle théorique), il y a de nombreux vendeurs et acheteurs (atomicité), des produits identiques (homogénéité), une libre entrée sur le marché, une information parfaite (transparence) et une libre circulation des facteurs.",
+    "En réalité, la concurrence est souvent imparfaite : en monopole, un seul vendeur ; en oligopole, quelques vendeurs. Les entreprises peuvent aussi différencier leurs produits pour échapper à la concurrence par les prix."
+   ]
+  },
+  {
+   "h": "Réguler la concurrence",
+   "p": [
+    "L'Autorité de la concurrence et la Commission européenne sanctionnent les pratiques anticoncurrentielles : les ententes entre entreprises (par exemple pour fixer ensemble les prix) et les abus de position dominante. Elles contrôlent aussi les concentrations (fusions)."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Demande décroissante, offre croissante avec le prix.",
+   "Prix d'équilibre : offre = demande.",
+   "Demande > offre : le prix monte ; offre > demande : il baisse.",
+   "Élasticité-prix = % variation de quantité ÷ % variation de prix.",
+   "Concurrence pure et parfaite : atomicité, homogénéité, libre entrée, transparence, mobilité.",
+   "Ententes et abus de position dominante sont sanctionnés."
+  ],
+  "notions": [
+   {
+    "t": "Marché",
+    "d": "Lieu de rencontre de l'offre et de la demande."
+   },
+   {
+    "t": "Prix d'équilibre",
+    "d": "Prix qui égalise quantités offertes et demandées."
+   },
+   {
+    "t": "Élasticité-prix",
+    "d": "Sensibilité de la quantité demandée à une variation du prix."
+   },
+   {
+    "t": "Monopole",
+    "d": "Marché avec un seul vendeur."
+   },
+   {
+    "t": "Oligopole",
+    "d": "Marché avec quelques vendeurs."
+   },
+   {
+    "t": "Entente",
+    "d": "Accord illégal entre concurrents pour fausser la concurrence."
+   },
+   {
+    "t": "Abus de position dominante",
+    "d": "Utilisation abusive de sa puissance sur un marché."
+   }
+  ],
+  "pieges": [
+   "Croire que la demande augmente avec le prix.",
+   "Confondre monopole (un vendeur) et oligopole (quelques vendeurs).",
+   "Oublier le signe négatif de l'élasticité-prix de la demande.",
+   "Penser que la concurrence pure et parfaite est la situation habituelle."
+  ],
+  "exemple": "Avant un concert très attendu, la demande de billets dépasse largement l'offre : sur les sites de revente, les prix s'envolent."
+ },
+ "qcm": [
+  {
+   "q": "En général, quand le prix d'un bien augmente, sa demande…",
+   "o": [
+    "augmente",
+    "diminue",
+    "ne change pas",
+    "double"
+   ],
+   "a": 1,
+   "e": "La demande est une fonction décroissante du prix."
+  },
+  {
+   "q": "Si la demande dépasse l'offre, le prix a tendance à…",
+   "o": [
+    "baisser",
+    "monter",
+    "rester fixe",
+    "devenir nul"
+   ],
+   "a": 1,
+   "e": "La pénurie pousse les prix à la hausse."
+  },
+  {
+   "q": "Le prix d'équilibre est le prix pour lequel…",
+   "o": [
+    "l'offre est maximale",
+    "l'offre est égale à la demande",
+    "la demande est nulle",
+    "l'État fixe le prix"
+   ],
+   "a": 1,
+   "e": "Quantités offertes et demandées sont égales."
+  },
+  {
+   "q": "Le prix augmente de 10 % et la quantité demandée baisse de 20 %. L'élasticité-prix vaut…",
+   "o": [
+    "−0,5",
+    "−2",
+    "2",
+    "−20"
+   ],
+   "a": 1,
+   "e": "−20 % ÷ 10 % = −2."
+  },
+  {
+   "q": "Un marché avec un seul vendeur est…",
+   "o": [
+    "un oligopole",
+    "un monopole",
+    "une concurrence pure et parfaite",
+    "un monopsone"
+   ],
+   "a": 1,
+   "e": "Le monopole a un pouvoir important sur le prix."
+  },
+  {
+   "q": "Lequel n'est PAS une condition de la concurrence pure et parfaite ?",
+   "o": [
+    "L'atomicité",
+    "L'homogénéité des produits",
+    "La transparence",
+    "La différenciation des produits"
+   ],
+   "a": 3,
+   "e": "La différenciation rend la concurrence imparfaite."
+  },
+  {
+   "q": "Des concurrents qui s'accordent secrètement pour fixer leurs prix pratiquent…",
+   "o": [
+    "une entente illégale",
+    "une fusion",
+    "une différenciation",
+    "une stratégie de coût"
+   ],
+   "a": 0,
+   "e": "L'entente est une pratique anticoncurrentielle sanctionnée."
+  },
+  {
+   "q": "Quelle autorité française sanctionne les pratiques anticoncurrentielles ?",
+   "o": [
+    "La CNIL",
+    "L'Autorité de la concurrence",
+    "La Banque de France",
+    "L'INSEE"
+   ],
+   "a": 1,
+   "e": "Elle sanctionne ententes et abus de position dominante."
+  }
+ ]
+}

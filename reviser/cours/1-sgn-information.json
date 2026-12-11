@@ -1,0 +1,173 @@
+{
+ "id": "1-sgn-information",
+ "niveau": "Première",
+ "matiere": "Sciences de gestion et numérique",
+ "titre": "L'information et le système d'information",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Donnée, information, connaissance",
+   "p": [
+    "Une donnée est un élément brut (un chiffre, un nom, une date). Une information est une donnée mise en forme et interprétée, qui a du sens pour celui qui la reçoit. La connaissance est l'information assimilée et réutilisable par une personne ou une organisation.",
+    "Une information de qualité est pertinente (utile pour décider), fiable (exacte), disponible au bon moment et à jour."
+   ]
+  },
+  {
+   "h": "Le système d'information",
+   "p": [
+    "Le système d'information (SI) est l'ensemble organisé de ressources (matériels, logiciels, données, personnes, procédures) qui permet de collecter, stocker, traiter et diffuser l'information dans l'organisation.",
+    "Les données sont souvent rangées dans une base de données organisée en tables. Chaque ligne est un enregistrement, chaque colonne un champ. La clé primaire est un champ qui identifie chaque enregistrement de façon unique, comme un numéro client."
+   ]
+  },
+  {
+   "h": "Numérique et intelligence collective",
+   "p": [
+    "Les outils numériques (messagerie, espaces de stockage partagés, documents collaboratifs, visioconférence) permettent de travailler ensemble à distance et en même temps. L'intelligence collective est la capacité d'un groupe à produire de meilleures idées et décisions en mettant en commun les compétences de ses membres.",
+    "Le cloud (informatique en nuage) permet d'accéder à des données et à des logiciels depuis n'importe où par internet."
+   ]
+  },
+  {
+   "h": "Sécuriser l'information",
+   "p": [
+    "La sécurité du SI vise trois objectifs : la confidentialité (seules les personnes autorisées accèdent à l'information), l'intégrité (l'information n'est pas modifiée sans autorisation) et la disponibilité (elle est accessible quand on en a besoin). Mots de passe solides, sauvegardes et mises à jour en sont des moyens."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Donnée (brute) → information (interprétée) → connaissance (assimilée).",
+   "Information de qualité : pertinente, fiable, disponible, à jour.",
+   "SI : collecter, stocker, traiter, diffuser l'information.",
+   "Base de données : tables, enregistrements, champs, clé primaire.",
+   "Outils collaboratifs et cloud favorisent l'intelligence collective.",
+   "Sécurité : confidentialité, intégrité, disponibilité."
+  ],
+  "notions": [
+   {
+    "t": "Donnée",
+    "d": "Élément brut, sans interprétation."
+   },
+   {
+    "t": "Information",
+    "d": "Donnée mise en forme qui a du sens pour son destinataire."
+   },
+   {
+    "t": "Système d'information",
+    "d": "Ensemble des ressources qui gèrent l'information d'une organisation."
+   },
+   {
+    "t": "Clé primaire",
+    "d": "Champ qui identifie de façon unique chaque enregistrement d'une table."
+   },
+   {
+    "t": "Intelligence collective",
+    "d": "Capacité d'un groupe à produire plus que la somme de ses membres."
+   },
+   {
+    "t": "Cloud",
+    "d": "Stockage et logiciels accessibles à distance par internet."
+   },
+   {
+    "t": "Intégrité",
+    "d": "Garantie que l'information n'a pas été modifiée sans autorisation."
+   }
+  ],
+  "pieges": [
+   "Confondre donnée (brute) et information (interprétée).",
+   "Réduire le SI à l'informatique : il comprend aussi les personnes et les procédures.",
+   "Choisir un nom comme clé primaire alors que deux personnes peuvent avoir le même.",
+   "Confondre confidentialité et intégrité."
+  ],
+  "exemple": "« 38,5 » est une donnée. « Le patient de la chambre 12 a 38,5 °C ce matin » est une information. Savoir qu'il faut alors prévenir le médecin est une connaissance."
+ },
+ "qcm": [
+  {
+   "q": "« 2 450 » seul, sans contexte, est…",
+   "o": [
+    "une information",
+    "une donnée",
+    "une connaissance",
+    "une base de données"
+   ],
+   "a": 1,
+   "e": "Sans interprétation, c'est une donnée brute."
+  },
+  {
+   "q": "Le système d'information comprend…",
+   "o": [
+    "seulement les ordinateurs",
+    "matériels, logiciels, données, personnes et procédures",
+    "seulement les logiciels",
+    "seulement le site internet"
+   ],
+   "a": 1,
+   "e": "C'est un ensemble organisé de ressources."
+  },
+  {
+   "q": "Dans une table, chaque ligne est…",
+   "o": [
+    "un champ",
+    "un enregistrement",
+    "une clé",
+    "une requête"
+   ],
+   "a": 1,
+   "e": "Les colonnes sont les champs, les lignes les enregistrements."
+  },
+  {
+   "q": "Quel champ ferait la meilleure clé primaire d'une table Clients ?",
+   "o": [
+    "Le nom",
+    "La ville",
+    "Le numéro client",
+    "La date de naissance"
+   ],
+   "a": 2,
+   "e": "Il identifie chaque client de façon unique."
+  },
+  {
+   "q": "Une information pertinente est une information…",
+   "o": [
+    "ancienne",
+    "utile pour la décision à prendre",
+    "très longue",
+    "secrète"
+   ],
+   "a": 1,
+   "e": "La pertinence est un critère de qualité de l'information."
+  },
+  {
+   "q": "Garantir que seules les personnes autorisées accèdent à un fichier, c'est assurer sa…",
+   "o": [
+    "disponibilité",
+    "confidentialité",
+    "intégrité",
+    "pertinence"
+   ],
+   "a": 1,
+   "e": "La confidentialité limite l'accès aux personnes autorisées."
+  },
+  {
+   "q": "Plusieurs élèves modifient en même temps un même document en ligne. Ils utilisent…",
+   "o": [
+    "un outil collaboratif",
+    "une clé primaire",
+    "un PGI uniquement",
+    "une sauvegarde"
+   ],
+   "a": 0,
+   "e": "Les outils collaboratifs favorisent l'intelligence collective."
+  },
+  {
+   "q": "Faire régulièrement des sauvegardes protège surtout la…",
+   "o": [
+    "disponibilité des données",
+    "pertinence des données",
+    "confidentialité",
+    "rentabilité"
+   ],
+   "a": 0,
+   "e": "En cas de panne ou d'attaque, les données restent récupérables."
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "id": "1-management-organisations",
+ "niveau": "Première",
+ "matiere": "Management",
+ "titre": "À la rencontre du management des organisations",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Qu'est-ce qu'une organisation ?",
+   "p": [
+    "Une organisation est un groupe structuré de personnes qui coordonnent leurs actions et mobilisent des ressources (humaines, matérielles, financières, informationnelles) pour atteindre des buts communs."
+   ]
+  },
+  {
+   "h": "Trois grands types",
+   "p": [
+    "Les entreprises produisent des biens et services marchands dans un but lucratif : réaliser des bénéfices.",
+    "Les organisations publiques (État, collectivités, hôpitaux publics) agissent dans l'intérêt général et produisent surtout des services non marchands.",
+    "Les associations (loi de 1901) poursuivent un but non lucratif : elles ne partagent pas de bénéfices entre leurs membres. Elles sont souvent animées par des bénévoles."
+   ]
+  },
+  {
+   "h": "Le management",
+   "p": [
+    "Le management est l'ensemble des activités qui permettent de piloter une organisation : fixer des objectifs, organiser le travail, prendre des décisions, animer les équipes et contrôler les résultats.",
+    "On distingue trois niveaux de décision. Les décisions stratégiques engagent l'organisation sur le long terme et sont prises par la direction générale. Les décisions tactiques (ou de gestion) organisent les moyens à moyen terme. Les décisions opérationnelles concernent le fonctionnement courant, à court terme."
+   ]
+  },
+  {
+   "h": "La gouvernance",
+   "p": [
+    "La gouvernance désigne la façon dont le pouvoir est réparti et contrôlé au sommet de l'organisation : relations entre dirigeants, actionnaires ou membres, et prise en compte des parties prenantes."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Organisation : personnes + ressources + buts communs.",
+   "Entreprise (lucratif), organisation publique (intérêt général), association (non lucratif).",
+   "Management : fixer des objectifs, organiser, décider, animer, contrôler.",
+   "Décisions stratégiques (long terme), tactiques (moyen), opérationnelles (court).",
+   "Gouvernance : répartition et contrôle du pouvoir."
+  ],
+  "notions": [
+   {
+    "t": "Organisation",
+    "d": "Groupe structuré qui mobilise des ressources pour des buts communs."
+   },
+   {
+    "t": "But lucratif",
+    "d": "Recherche de bénéfices à partager entre les propriétaires."
+   },
+   {
+    "t": "Intérêt général",
+    "d": "Finalité des organisations publiques : servir la collectivité."
+   },
+   {
+    "t": "Management",
+    "d": "Pilotage de l'organisation vers ses objectifs."
+   },
+   {
+    "t": "Décision stratégique",
+    "d": "Décision de long terme qui engage l'avenir de l'organisation."
+   },
+   {
+    "t": "Décision opérationnelle",
+    "d": "Décision de court terme sur le fonctionnement courant."
+   },
+   {
+    "t": "Gouvernance",
+    "d": "Répartition et contrôle du pouvoir de direction."
+   }
+  ],
+  "pieges": [
+   "Croire qu'une association ne peut pas avoir de salariés ou de recettes.",
+   "Confondre décision tactique et opérationnelle.",
+   "Penser que le management ne concerne que les entreprises.",
+   "Confondre finalité (raison d'être) et objectif (cible chiffrée)."
+  ],
+  "exemple": "Un club de foot amateur (association) décide de construire un nouveau terrain (décision stratégique), d'organiser les créneaux d'entraînement (tactique) et de remplacer un ballon crevé (opérationnelle)."
+ },
+ "qcm": [
+  {
+   "q": "Une association loi 1901 poursuit un but…",
+   "o": [
+    "lucratif",
+    "non lucratif",
+    "militaire",
+    "uniquement commercial"
+   ],
+   "a": 1,
+   "e": "Elle ne partage pas de bénéfices entre ses membres."
+  },
+  {
+   "q": "Un hôpital public est…",
+   "o": [
+    "une entreprise privée",
+    "une organisation publique",
+    "une association",
+    "une coopérative"
+   ],
+   "a": 1,
+   "e": "Il agit dans l'intérêt général."
+  },
+  {
+   "q": "Une décision qui engage l'organisation sur le long terme est…",
+   "o": [
+    "opérationnelle",
+    "tactique",
+    "stratégique",
+    "quotidienne"
+   ],
+   "a": 2,
+   "e": "Elle est prise par la direction générale."
+  },
+  {
+   "q": "Commander des fournitures de bureau est une décision…",
+   "o": [
+    "stratégique",
+    "tactique",
+    "opérationnelle",
+    "de gouvernance"
+   ],
+   "a": 2,
+   "e": "Elle concerne le fonctionnement courant."
+  },
+  {
+   "q": "Lequel n'est PAS une ressource d'une organisation ?",
+   "o": [
+    "Les salariés",
+    "Les machines",
+    "Les informations",
+    "Les concurrents"
+   ],
+   "a": 3,
+   "e": "Les concurrents font partie de l'environnement, pas des ressources."
+  },
+  {
+   "q": "Le but principal d'une entreprise privée est…",
+   "o": [
+    "l'intérêt général",
+    "la réalisation de bénéfices",
+    "la défense de ses membres",
+    "le bénévolat"
+   ],
+   "a": 1,
+   "e": "Elle a un but lucratif."
+  },
+  {
+   "q": "La gouvernance concerne…",
+   "o": [
+    "la fabrication des produits",
+    "la répartition et le contrôle du pouvoir de direction",
+    "la publicité",
+    "le recrutement des stagiaires"
+   ],
+   "a": 1,
+   "e": "Elle organise les relations entre dirigeants, propriétaires et parties prenantes."
+  },
+  {
+   "q": "Le management consiste notamment à…",
+   "o": [
+    "fixer des objectifs et contrôler les résultats",
+    "voter les lois",
+    "juger les litiges",
+    "imprimer la monnaie"
+   ],
+   "a": 0,
+   "e": "Il pilote l'organisation vers ses buts."
+  }
+ ]
+}

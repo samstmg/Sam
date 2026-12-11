@@ -1,0 +1,173 @@
+{
+ "id": "1-droit-qu-est-ce-que-le-droit",
+ "niveau": "Première",
+ "matiere": "Droit",
+ "titre": "Qu'est-ce que le droit ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "La règle de droit",
+   "p": [
+    "La règle de droit organise la vie en société. Elle a quatre caractères : elle est générale et impersonnelle (elle s'applique à tous ceux qui sont dans la même situation, sans viser une personne précise), obligatoire (on doit la respecter) et coercitive (son non-respect est sanctionné par l'État, grâce aux tribunaux et à la force publique).",
+    "Elle se distingue des règles morales ou religieuses, dont la sanction relève de la conscience ou de la communauté, pas de l'État."
+   ]
+  },
+  {
+   "h": "Les sources du droit",
+   "p": [
+    "Les sources écrites sont hiérarchisées : la Constitution, puis les traités internationaux et le droit de l'Union européenne, puis les lois votées par le Parlement, puis les règlements pris par le pouvoir exécutif (décrets, arrêtés). Une norme doit respecter celles qui lui sont supérieures : c'est la hiérarchie des normes.",
+    "Dans le droit de l'Union européenne, le règlement s'applique directement dans les États membres, alors que la directive fixe un objectif que chaque État doit transposer dans son droit national.",
+    "Les autres sources sont la jurisprudence (ensemble des décisions des juridictions, notamment celles de la Cour de cassation et du Conseil d'État), la coutume (usage répété et ressenti comme obligatoire) et la doctrine (travaux des juristes)."
+   ]
+  },
+  {
+   "h": "Contrôler le respect de la hiérarchie",
+   "p": [
+    "Le Conseil constitutionnel vérifie que les lois respectent la Constitution. Depuis 2010, un justiciable peut, au cours d'un procès, contester une loi déjà en vigueur grâce à la question prioritaire de constitutionnalité (QPC)."
+   ]
+  },
+  {
+   "h": "Les branches du droit",
+   "p": [
+    "Le droit public régit les relations où intervient une personne publique (droit constitutionnel, droit administratif, droit fiscal). Le droit privé régit les relations entre particuliers (droit civil, droit commercial, droit du travail)."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "La règle de droit est générale, impersonnelle, obligatoire et coercitive.",
+   "Hiérarchie : Constitution > traités et droit de l'UE > lois > règlements.",
+   "Règlement européen : direct ; directive : à transposer.",
+   "Autres sources : jurisprudence, coutume, doctrine.",
+   "Le Conseil constitutionnel contrôle les lois ; QPC depuis 2010.",
+   "Droit public (personne publique) et droit privé (particuliers)."
+  ],
+  "notions": [
+   {
+    "t": "Règle de droit",
+    "d": "Règle générale et obligatoire dont le respect est garanti par l'État."
+   },
+   {
+    "t": "Hiérarchie des normes",
+    "d": "Classement des règles : chaque norme doit respecter les normes supérieures."
+   },
+   {
+    "t": "Loi",
+    "d": "Règle votée par le Parlement."
+   },
+   {
+    "t": "Règlement (national)",
+    "d": "Texte pris par le pouvoir exécutif : décret, arrêté."
+   },
+   {
+    "t": "Directive européenne",
+    "d": "Texte qui fixe un objectif que chaque État doit transposer."
+   },
+   {
+    "t": "Jurisprudence",
+    "d": "Ensemble des décisions rendues par les juridictions."
+   },
+   {
+    "t": "QPC",
+    "d": "Question prioritaire de constitutionnalité, posée lors d'un procès."
+   }
+  ],
+  "pieges": [
+   "Confondre règle de droit et règle morale : seule la première est sanctionnée par l'État.",
+   "Confondre règlement européen (directement applicable) et directive (à transposer).",
+   "Croire que la loi est au sommet : la Constitution est au-dessus.",
+   "Confondre loi (Parlement) et règlement national (gouvernement)."
+  ],
+  "exemple": "Le Code de la route interdit de téléphoner en conduisant : la règle vise tous les conducteurs (générale), s'impose à eux (obligatoire) et est sanctionnée par une amende (coercitive)."
+ },
+ "qcm": [
+  {
+   "q": "Quel caractère signifie que la règle de droit est sanctionnée par l'État ?",
+   "o": [
+    "Générale",
+    "Impersonnelle",
+    "Coercitive",
+    "Morale"
+   ],
+   "a": 2,
+   "e": "Le non-respect de la règle peut entraîner une sanction prononcée par les tribunaux."
+  },
+  {
+   "q": "Quelle norme est au sommet de la hiérarchie en France ?",
+   "o": [
+    "La loi",
+    "Le décret",
+    "La Constitution",
+    "La jurisprudence"
+   ],
+   "a": 2,
+   "e": "Toutes les autres normes doivent respecter la Constitution."
+  },
+  {
+   "q": "Qui vote la loi ?",
+   "o": [
+    "Le gouvernement",
+    "Le Parlement",
+    "Le Conseil constitutionnel",
+    "Le président de la République seul"
+   ],
+   "a": 1,
+   "e": "Le Parlement, composé de l'Assemblée nationale et du Sénat, vote la loi."
+  },
+  {
+   "q": "Un décret est…",
+   "o": [
+    "une loi",
+    "un règlement pris par le pouvoir exécutif",
+    "une décision de justice",
+    "un traité"
+   ],
+   "a": 1,
+   "e": "Les décrets et arrêtés sont des règlements."
+  },
+  {
+   "q": "Une directive européenne…",
+   "o": [
+    "s'applique directement sans démarche",
+    "doit être transposée dans le droit national",
+    "n'a aucune force obligatoire",
+    "est votée par le Parlement français"
+   ],
+   "a": 1,
+   "e": "Elle fixe un objectif ; chaque État choisit les moyens de l'atteindre."
+  },
+  {
+   "q": "L'ensemble des décisions rendues par les tribunaux s'appelle…",
+   "o": [
+    "la doctrine",
+    "la coutume",
+    "la jurisprudence",
+    "la Constitution"
+   ],
+   "a": 2,
+   "e": "La jurisprudence, notamment celle des cours suprêmes, précise et complète la loi."
+  },
+  {
+   "q": "Qui contrôle la conformité des lois à la Constitution ?",
+   "o": [
+    "Le Conseil d'État",
+    "La Cour de cassation",
+    "Le Conseil constitutionnel",
+    "Le Sénat"
+   ],
+   "a": 2,
+   "e": "Il peut être saisi avant la promulgation ou par une QPC."
+  },
+  {
+   "q": "Le droit du travail fait partie…",
+   "o": [
+    "du droit public",
+    "du droit privé",
+    "du droit constitutionnel",
+    "du droit fiscal"
+   ],
+   "a": 1,
+   "e": "Il régit les relations entre employeurs et salariés, qui sont des personnes privées."
+  }
+ ]
+}

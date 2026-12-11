@@ -1,0 +1,174 @@
+{
+ "id": "1-droit-regler-un-differend",
+ "niveau": "Première",
+ "matiere": "Droit",
+ "titre": "Comment le droit permet-il de régler un différend ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Les modes amiables",
+   "p": [
+    "Avant d'aller en justice, les parties peuvent chercher un accord : la négociation (directe entre les parties), la conciliation (un conciliateur aide à trouver une solution) ou la médiation (un médiateur facilite le dialogue et propose des pistes). Ces modes sont souvent plus rapides et moins coûteux.",
+    "L'arbitrage confie le litige à un ou plusieurs arbitres privés choisis par les parties ; leur décision, la sentence arbitrale, s'impose aux parties."
+   ]
+  },
+  {
+   "h": "L'ordre judiciaire",
+   "p": [
+    "Il juge les litiges entre personnes privées et les infractions. En matière civile : le tribunal judiciaire (compétence générale), le tribunal de commerce (litiges entre commerçants) et le conseil de prud'hommes (litiges du travail).",
+    "En matière pénale : le tribunal de police juge les contraventions, le tribunal correctionnel les délits et la cour d'assises les crimes.",
+    "La cour d'appel rejuge l'affaire en fait et en droit : c'est le double degré de juridiction. La Cour de cassation, au sommet, ne rejuge pas les faits : elle vérifie que le droit a été correctement appliqué."
+   ]
+  },
+  {
+   "h": "L'ordre administratif",
+   "p": [
+    "Il juge les litiges entre les particuliers et l'administration : tribunal administratif, cour administrative d'appel, puis Conseil d'État au sommet."
+   ]
+  },
+  {
+   "h": "La preuve et le procès",
+   "p": [
+    "C'est à celui qui réclame l'exécution d'une obligation de la prouver : la charge de la preuve pèse sur le demandeur. Les modes de preuve sont l'écrit, le témoignage, l'aveu, le serment et les présomptions.",
+    "Le procès respecte des principes : chaque partie doit pouvoir connaître et discuter les arguments de l'autre (principe du contradictoire), le juge doit être impartial, et chacun a droit à un procès équitable."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Modes amiables : négociation, conciliation, médiation ; l'arbitrage confie le litige à un arbitre privé.",
+   "Ordre judiciaire : tribunal judiciaire, tribunal de commerce, prud'hommes ; police, correctionnel, assises.",
+   "Cour d'appel : double degré de juridiction.",
+   "Cour de cassation : contrôle du droit, pas des faits.",
+   "Ordre administratif : TA, CAA, Conseil d'État.",
+   "La preuve incombe au demandeur ; principe du contradictoire."
+  ],
+  "notions": [
+   {
+    "t": "Médiation",
+    "d": "Mode amiable où un tiers aide les parties à trouver un accord."
+   },
+   {
+    "t": "Arbitrage",
+    "d": "Règlement d'un litige par un arbitre privé dont la sentence s'impose."
+   },
+   {
+    "t": "Tribunal correctionnel",
+    "d": "Juridiction pénale qui juge les délits."
+   },
+   {
+    "t": "Cour d'assises",
+    "d": "Juridiction pénale qui juge les crimes."
+   },
+   {
+    "t": "Double degré de juridiction",
+    "d": "Possibilité de faire rejuger l'affaire par une cour d'appel."
+   },
+   {
+    "t": "Cour de cassation",
+    "d": "Juridiction suprême de l'ordre judiciaire qui contrôle l'application du droit."
+   },
+   {
+    "t": "Charge de la preuve",
+    "d": "Obligation de prouver ce qu'on affirme, en principe pour le demandeur."
+   }
+  ],
+  "pieges": [
+   "Croire que la Cour de cassation rejuge les faits.",
+   "Confondre tribunal correctionnel (délits) et cour d'assises (crimes).",
+   "Saisir le juge judiciaire pour un litige avec l'administration.",
+   "Penser que c'est à la personne attaquée de prouver qu'elle ne doit rien."
+  ],
+  "exemple": "Un client conteste une facture de garage. Il tente d'abord une médiation ; faute d'accord, il saisit le tribunal judiciaire. S'il perd, il peut faire appel."
+ },
+ "qcm": [
+  {
+   "q": "Quelle juridiction juge les délits ?",
+   "o": [
+    "Le tribunal de police",
+    "Le tribunal correctionnel",
+    "La cour d'assises",
+    "Le conseil de prud'hommes"
+   ],
+   "a": 1,
+   "e": "Le tribunal correctionnel juge les délits ; la cour d'assises les crimes."
+  },
+  {
+   "q": "Un litige entre un salarié et son employeur est jugé par…",
+   "o": [
+    "le tribunal de commerce",
+    "le conseil de prud'hommes",
+    "le tribunal administratif",
+    "la cour d'assises"
+   ],
+   "a": 1,
+   "e": "Le conseil de prud'hommes est spécialisé dans les litiges du travail."
+  },
+  {
+   "q": "Que fait la Cour de cassation ?",
+   "o": [
+    "Elle rejuge les faits",
+    "Elle vérifie l'application du droit",
+    "Elle juge les crimes",
+    "Elle vote les lois"
+   ],
+   "a": 1,
+   "e": "Elle ne rejuge pas les faits : elle contrôle le respect du droit."
+  },
+  {
+   "q": "Le principe du double degré de juridiction permet…",
+   "o": [
+    "d'être jugé deux fois pour un même délit",
+    "de faire rejuger l'affaire par une cour d'appel",
+    "d'avoir deux avocats",
+    "de choisir son juge"
+   ],
+   "a": 1,
+   "e": "La cour d'appel réexamine l'affaire en fait et en droit."
+  },
+  {
+   "q": "Un particulier conteste une décision de sa mairie. Quel juge saisir ?",
+   "o": [
+    "Le tribunal judiciaire",
+    "Le tribunal administratif",
+    "Le tribunal de commerce",
+    "La cour d'assises"
+   ],
+   "a": 1,
+   "e": "Les litiges avec l'administration relèvent de l'ordre administratif."
+  },
+  {
+   "q": "Quel mode de règlement confie le litige à un juge privé choisi par les parties ?",
+   "o": [
+    "La négociation",
+    "La médiation",
+    "L'arbitrage",
+    "La conciliation"
+   ],
+   "a": 2,
+   "e": "La sentence arbitrale s'impose aux parties."
+  },
+  {
+   "q": "En principe, la charge de la preuve pèse sur…",
+   "o": [
+    "le défendeur",
+    "le demandeur",
+    "le juge",
+    "l'avocat"
+   ],
+   "a": 1,
+   "e": "Celui qui réclame l'exécution d'une obligation doit la prouver."
+  },
+  {
+   "q": "Le principe du contradictoire signifie que…",
+   "o": [
+    "chaque partie peut discuter les arguments de l'autre",
+    "le juge contredit les parties",
+    "le procès est secret",
+    "il n'y a pas d'appel"
+   ],
+   "a": 0,
+   "e": "C'est une garantie d'un procès équitable."
+  }
+ ]
+}

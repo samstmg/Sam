@@ -1,0 +1,174 @@
+{
+ "id": "1-droit-droits-des-personnes",
+ "niveau": "Première",
+ "matiere": "Droit",
+ "titre": "Quels sont les droits reconnus aux personnes ?",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Le patrimoine",
+   "p": [
+    "Le patrimoine est l'ensemble des droits et des obligations d'une personne qui ont une valeur en argent. Il comprend un actif (les biens et les créances) et un passif (les dettes). Les droits sont classés en droits patrimoniaux et extrapatrimoniaux."
+   ]
+  },
+  {
+   "h": "Les droits extrapatrimoniaux",
+   "p": [
+    "Les droits extrapatrimoniaux n'ont pas de valeur en argent : droits de la personnalité (droit au respect de la vie privée, prévu par l'article 9 du Code civil, droit à l'image, droit à l'intégrité physique), droits familiaux.",
+    "Ils sont incessibles (on ne peut pas les vendre), intransmissibles (ils ne se transmettent pas aux héritiers) et insaisissables. Leur atteinte peut toutefois donner lieu à des dommages et intérêts."
+   ]
+  },
+  {
+   "h": "Les droits patrimoniaux",
+   "p": [
+    "Les droits patrimoniaux ont une valeur en argent ; ils peuvent être vendus, transmis et saisis.",
+    "Les droits réels portent sur une chose. Le principal est le droit de propriété (article 544 du Code civil), qui donne trois prérogatives : l'usus (utiliser le bien), le fructus (en percevoir les fruits, par exemple des loyers) et l'abusus (en disposer : le vendre, le donner, le détruire).",
+    "Les droits personnels, ou droits de créance, permettent d'exiger d'une personne une prestation : payer, livrer, faire ou ne pas faire quelque chose."
+   ]
+  },
+  {
+   "h": "Les biens",
+   "p": [
+    "Les biens sont meubles (ils peuvent être déplacés : voiture, ordinateur) ou immeubles (terrain, bâtiment). Ils sont corporels (matériels) ou incorporels (immatériels : marque, brevet, droit d'auteur, fonds de commerce).",
+    "À l'ère numérique, les données personnelles sont protégées (RGPD) et chacun peut demander le déréférencement d'informations le concernant : on parle de droit à l'oubli."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Patrimoine = actif (biens, créances) et passif (dettes).",
+   "Droits extrapatrimoniaux : sans valeur en argent, incessibles, intransmissibles.",
+   "Droit au respect de la vie privée (art. 9) et droit à l'image.",
+   "Droits réels (sur une chose) et droits personnels (créances).",
+   "Propriété : usus, fructus, abusus.",
+   "Biens meubles/immeubles, corporels/incorporels."
+  ],
+  "notions": [
+   {
+    "t": "Patrimoine",
+    "d": "Ensemble des droits et obligations évaluables en argent d'une personne."
+   },
+   {
+    "t": "Droit extrapatrimonial",
+    "d": "Droit sans valeur pécuniaire, comme le droit à l'image."
+   },
+   {
+    "t": "Droit réel",
+    "d": "Droit qui porte directement sur une chose, comme la propriété."
+   },
+   {
+    "t": "Droit personnel",
+    "d": "Droit d'exiger une prestation d'une autre personne : une créance."
+   },
+   {
+    "t": "Usus",
+    "d": "Droit d'utiliser le bien."
+   },
+   {
+    "t": "Fructus",
+    "d": "Droit de percevoir les fruits du bien."
+   },
+   {
+    "t": "Abusus",
+    "d": "Droit de disposer du bien : vendre, donner, détruire."
+   }
+  ],
+  "pieges": [
+   "Confondre fructus (percevoir les revenus) et abusus (disposer du bien).",
+   "Croire qu'on peut vendre son droit à la vie privée.",
+   "Classer une marque parmi les biens corporels.",
+   "Confondre droit réel (sur une chose) et droit personnel (contre une personne)."
+  ],
+  "exemple": "Un propriétaire loue son appartement : il perçoit les loyers (fructus). S'il le vend, il exerce son abusus. Son locataire, lui, a un droit personnel contre le propriétaire."
+ },
+ "qcm": [
+  {
+   "q": "Le droit à l'image est un droit…",
+   "o": [
+    "patrimonial",
+    "extrapatrimonial",
+    "réel",
+    "de créance"
+   ],
+   "a": 1,
+   "e": "C'est un droit de la personnalité, sans valeur en argent en lui-même."
+  },
+  {
+   "q": "Quel article du Code civil protège la vie privée ?",
+   "o": [
+    "Article 9",
+    "Article 544",
+    "Article 1103",
+    "Article 1240"
+   ],
+   "a": 0,
+   "e": "Chacun a droit au respect de sa vie privée (article 9)."
+  },
+  {
+   "q": "Percevoir les loyers d'un appartement correspond à…",
+   "o": [
+    "l'usus",
+    "le fructus",
+    "l'abusus",
+    "un droit extrapatrimonial"
+   ],
+   "a": 1,
+   "e": "Le fructus est le droit de percevoir les fruits du bien."
+  },
+  {
+   "q": "Vendre son vélo, c'est exercer…",
+   "o": [
+    "l'usus",
+    "le fructus",
+    "l'abusus",
+    "un droit personnel"
+   ],
+   "a": 2,
+   "e": "L'abusus est le droit de disposer du bien."
+  },
+  {
+   "q": "Le droit d'un prêteur d'être remboursé est un droit…",
+   "o": [
+    "réel",
+    "personnel (de créance)",
+    "extrapatrimonial",
+    "de propriété"
+   ],
+   "a": 1,
+   "e": "Il permet d'exiger une prestation d'une personne : rembourser."
+  },
+  {
+   "q": "Une marque déposée est un bien…",
+   "o": [
+    "corporel immeuble",
+    "incorporel",
+    "corporel meuble",
+    "extrapatrimonial"
+   ],
+   "a": 1,
+   "e": "Elle est immatérielle : c'est un bien incorporel."
+  },
+  {
+   "q": "Les droits extrapatrimoniaux sont…",
+   "o": [
+    "cessibles",
+    "incessibles et intransmissibles",
+    "saisissables",
+    "évaluables en argent"
+   ],
+   "a": 1,
+   "e": "On ne peut ni les vendre ni les transmettre."
+  },
+  {
+   "q": "Le passif du patrimoine comprend…",
+   "o": [
+    "les biens",
+    "les créances",
+    "les dettes",
+    "les droits de la personnalité"
+   ],
+   "a": 2,
+   "e": "L'actif contient les biens et créances ; le passif, les dettes."
+  }
+ ]
+}

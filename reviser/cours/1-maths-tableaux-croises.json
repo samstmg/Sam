@@ -1,0 +1,164 @@
+{
+ "id": "1-maths-tableaux-croises",
+ "niveau": "Première",
+ "matiere": "Mathématiques",
+ "titre": "Tableaux croisés et fréquences conditionnelles",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Le tableau croisé d'effectifs",
+   "p": [
+    "Un tableau croisé répartit une population selon deux caractères (par exemple sexe et pratique d'un sport). La dernière ligne et la dernière colonne donnent les totaux : ce sont les effectifs marginaux."
+   ]
+  },
+  {
+   "h": "Fréquences",
+   "p": [
+    "La fréquence d'une modalité est son effectif divisé par l'effectif total. Une fréquence marginale porte sur un seul caractère : par exemple la part des sportifs dans toute la population.",
+    "La fréquence de l'intersection A et B est l'effectif de A et B divisé par l'effectif total."
+   ]
+  },
+  {
+   "h": "Fréquences conditionnelles",
+   "p": [
+    "La fréquence conditionnelle de B parmi A, notée f_A(B), est la part de B dans la sous-population A : f_A(B) = effectif de A et B ÷ effectif de A.",
+    "Attention : f_A(B) et f_B(A) sont différentes. La part des sportifs parmi les filles n'est pas la part des filles parmi les sportifs."
+   ]
+  },
+  {
+   "h": "Exemple",
+   "p": [
+    "Dans un lycée de 200 élèves : 120 filles dont 30 sportives, 80 garçons dont 40 sportifs, soit 70 sportifs. Fréquence marginale des sportifs : 70 ÷ 200 = 0,35. Part des sportifs parmi les garçons : 40 ÷ 80 = 0,5. Part des filles parmi les sportifs : 30 ÷ 70 ≈ 0,43."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Tableau croisé : deux caractères, totaux en marge.",
+   "Fréquence = effectif ÷ effectif total.",
+   "Fréquence marginale : un seul caractère.",
+   "f_A(B) = effectif de A et B ÷ effectif de A.",
+   "f_A(B) ≠ f_B(A) en général.",
+   "Bien repérer la population de référence avant de diviser."
+  ],
+  "notions": [
+   {
+    "t": "Tableau croisé",
+    "d": "Tableau d'effectifs selon deux caractères."
+   },
+   {
+    "t": "Effectif marginal",
+    "d": "Total d'une ligne ou d'une colonne."
+   },
+   {
+    "t": "Fréquence marginale",
+    "d": "Proportion d'une modalité d'un seul caractère dans toute la population."
+   },
+   {
+    "t": "Fréquence conditionnelle",
+    "d": "Proportion d'une modalité au sein d'une sous-population."
+   },
+   {
+    "t": "Population de référence",
+    "d": "Groupe par lequel on divise pour calculer une fréquence."
+   }
+  ],
+  "pieges": [
+   "Diviser par l'effectif total au lieu de l'effectif de la sous-population.",
+   "Confondre f_A(B) et f_B(A).",
+   "Oublier de vérifier que les totaux sont cohérents.",
+   "Confondre fréquence de « A et B » et fréquence de B sachant A."
+  ],
+  "exemple": "Sur 500 clients, 200 ont payé par carte et 60 d'entre eux étaient satisfaits. Parmi les clients carte, la fréquence des satisfaits est 60 ÷ 200 = 0,3."
+ },
+ "qcm": [
+  {
+   "q": "200 élèves dont 70 sportifs. Fréquence marginale des sportifs ?",
+   "o": [
+    "0,7",
+    "0,35",
+    "0,07",
+    "70"
+   ],
+   "a": 1,
+   "e": "70 ÷ 200 = 0,35."
+  },
+  {
+   "q": "80 garçons dont 40 sportifs. Part des sportifs parmi les garçons ?",
+   "o": [
+    "0,2",
+    "0,4",
+    "0,5",
+    "0,8"
+   ],
+   "a": 2,
+   "e": "40 ÷ 80 = 0,5."
+  },
+  {
+   "q": "70 sportifs dont 30 filles. Part des filles parmi les sportifs ?",
+   "o": [
+    "0,3",
+    "environ 0,43",
+    "0,25",
+    "0,15"
+   ],
+   "a": 1,
+   "e": "30 ÷ 70 ≈ 0,43."
+  },
+  {
+   "q": "120 filles dont 30 sportives, sur 200 élèves. Fréquence de « fille et sportive » ?",
+   "o": [
+    "0,15",
+    "0,25",
+    "0,6",
+    "0,3"
+   ],
+   "a": 0,
+   "e": "30 ÷ 200 = 0,15."
+  },
+  {
+   "q": "La fréquence conditionnelle f_A(B) se calcule en divisant par…",
+   "o": [
+    "l'effectif total",
+    "l'effectif de A",
+    "l'effectif de B",
+    "l'effectif de A et B"
+   ],
+   "a": 1,
+   "e": "On se place dans la sous-population A."
+  },
+  {
+   "q": "Dans un tableau croisé, les totaux des lignes et des colonnes sont…",
+   "o": [
+    "des effectifs marginaux",
+    "des fréquences conditionnelles",
+    "des moyennes",
+    "des médianes"
+   ],
+   "a": 0,
+   "e": "Ils sont écrits dans les marges du tableau."
+  },
+  {
+   "q": "En général, f_A(B) et f_B(A) sont…",
+   "o": [
+    "toujours égales",
+    "différentes",
+    "toujours nulles",
+    "toujours égales à 1"
+   ],
+   "a": 1,
+   "e": "Les populations de référence ne sont pas les mêmes."
+  },
+  {
+   "q": "120 filles dont 30 sportives. Part des sportives parmi les filles ?",
+   "o": [
+    "0,15",
+    "0,25",
+    "0,30",
+    "0,43"
+   ],
+   "a": 1,
+   "e": "30 ÷ 120 = 0,25."
+  }
+ ]
+}

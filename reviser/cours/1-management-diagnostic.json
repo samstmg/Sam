@@ -1,0 +1,171 @@
+{
+ "id": "1-management-diagnostic",
+ "niveau": "Première",
+ "matiere": "Management",
+ "titre": "Le diagnostic stratégique et la fixation des objectifs",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Finalités et objectifs",
+   "p": [
+    "Les finalités expriment la raison d'être de l'organisation (faire des bénéfices, servir l'intérêt général, défendre une cause). Les objectifs traduisent ces finalités en cibles concrètes. Un bon objectif est SMART : spécifique, mesurable, atteignable, réaliste et défini dans le temps."
+   ]
+  },
+  {
+   "h": "Le diagnostic externe",
+   "p": [
+    "Il analyse l'environnement pour repérer les opportunités et les menaces. On utilise souvent la grille PESTEL : facteurs politiques, économiques, socioculturels, technologiques, écologiques et légaux. On étudie aussi la concurrence, les clients et les fournisseurs."
+   ]
+  },
+  {
+   "h": "Le diagnostic interne",
+   "p": [
+    "Il analyse l'organisation elle-même pour repérer ses forces et ses faiblesses : ressources (financières, humaines, matérielles, immatérielles comme la marque) et compétences (savoir-faire, capacité d'innovation)."
+   ]
+  },
+  {
+   "h": "La matrice SWOT",
+   "p": [
+    "La matrice SWOT résume le diagnostic : Strengths (forces) et Weaknesses (faiblesses) pour l'interne, Opportunities (opportunités) et Threats (menaces) pour l'externe.",
+    "La stratégie cherche à s'appuyer sur les forces pour saisir les opportunités, et à réduire les faiblesses face aux menaces, afin de construire un avantage concurrentiel durable."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Finalité = raison d'être ; objectif = cible concrète.",
+   "Objectifs SMART : spécifiques, mesurables, atteignables, réalistes, temporels.",
+   "Diagnostic externe : opportunités et menaces (PESTEL).",
+   "Diagnostic interne : forces et faiblesses (ressources et compétences).",
+   "SWOT : forces, faiblesses, opportunités, menaces.",
+   "Objectif : un avantage concurrentiel durable."
+  ],
+  "notions": [
+   {
+    "t": "Finalité",
+    "d": "Raison d'être de l'organisation."
+   },
+   {
+    "t": "Objectif SMART",
+    "d": "Objectif spécifique, mesurable, atteignable, réaliste et temporellement défini."
+   },
+   {
+    "t": "PESTEL",
+    "d": "Grille d'analyse de l'environnement en six dimensions."
+   },
+   {
+    "t": "Force",
+    "d": "Atout interne de l'organisation."
+   },
+   {
+    "t": "Menace",
+    "d": "Évolution externe défavorable."
+   },
+   {
+    "t": "SWOT",
+    "d": "Matrice qui croise forces, faiblesses, opportunités et menaces."
+   },
+   {
+    "t": "Avantage concurrentiel",
+    "d": "Ce qui permet de faire mieux que les concurrents de façon durable."
+   }
+  ],
+  "pieges": [
+   "Classer une évolution de l'environnement parmi les forces ou faiblesses : c'est une opportunité ou une menace.",
+   "Écrire un objectif non mesurable comme « vendre plus ».",
+   "Confondre finalité et objectif.",
+   "Oublier que le diagnostic interne porte sur l'organisation elle-même."
+  ],
+  "exemple": "Une marque de vélos électriques : force = brevets sur ses batteries ; faiblesse = petit réseau de vente ; opportunité = aides publiques à la mobilité douce ; menace = arrivée de concurrents asiatiques."
+ },
+ "qcm": [
+  {
+   "q": "Dans une matrice SWOT, une nouvelle réglementation favorable est…",
+   "o": [
+    "une force",
+    "une faiblesse",
+    "une opportunité",
+    "une menace"
+   ],
+   "a": 2,
+   "e": "C'est un élément externe favorable."
+  },
+  {
+   "q": "Une marque très connue est, pour l'entreprise, …",
+   "o": [
+    "une force",
+    "une menace",
+    "une opportunité",
+    "une faiblesse"
+   ],
+   "a": 0,
+   "e": "C'est une ressource interne qui constitue un atout."
+  },
+  {
+   "q": "Le diagnostic externe identifie…",
+   "o": [
+    "les forces et faiblesses",
+    "les opportunités et menaces",
+    "les salaires",
+    "les statuts"
+   ],
+   "a": 1,
+   "e": "Il analyse l'environnement."
+  },
+  {
+   "q": "Dans PESTEL, le E de « écologique » renvoie à…",
+   "o": [
+    "l'économie",
+    "l'environnement naturel",
+    "l'éducation",
+    "l'emploi"
+   ],
+   "a": 1,
+   "e": "PESTEL contient deux E : économique et écologique."
+  },
+  {
+   "q": "Lequel est un objectif SMART ?",
+   "o": [
+    "Devenir meilleurs",
+    "Augmenter les ventes de 10 % d'ici décembre",
+    "Être plus connus",
+    "Satisfaire tout le monde"
+   ],
+   "a": 1,
+   "e": "Il est précis, mesurable et daté."
+  },
+  {
+   "q": "La raison d'être d'une organisation est sa…",
+   "o": [
+    "finalité",
+    "menace",
+    "faiblesse",
+    "tactique"
+   ],
+   "a": 0,
+   "e": "Les objectifs déclinent ensuite cette finalité."
+  },
+  {
+   "q": "L'arrivée d'un concurrent puissant sur le marché est…",
+   "o": [
+    "une force",
+    "une faiblesse",
+    "une opportunité",
+    "une menace"
+   ],
+   "a": 3,
+   "e": "C'est un élément externe défavorable."
+  },
+  {
+   "q": "Le but du diagnostic stratégique est de…",
+   "o": [
+    "construire un avantage concurrentiel",
+    "calculer la TVA",
+    "recruter des stagiaires",
+    "fixer les salaires"
+   ],
+   "a": 0,
+   "e": "Il éclaire les choix stratégiques."
+  }
+ ]
+}

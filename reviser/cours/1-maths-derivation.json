@@ -1,0 +1,165 @@
+{
+ "id": "1-maths-derivation",
+ "niveau": "Première",
+ "matiere": "Mathématiques",
+ "titre": "Dérivation et sens de variation",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Nombre dérivé et tangente",
+   "p": [
+    "Le nombre dérivé de f en a, noté f'(a), est le coefficient directeur de la tangente à la courbe de f au point d'abscisse a. Il mesure la vitesse de variation de f en ce point.",
+    "L'équation de la tangente en a est : y = f'(a)(x − a) + f(a)."
+   ]
+  },
+  {
+   "h": "Fonctions dérivées usuelles",
+   "p": [
+    "Une fonction constante a pour dérivée 0. La dérivée de x est 1, celle de x² est 2x, celle de x³ est 3x².",
+    "Pour k un nombre, la dérivée de k × u est k × u', et la dérivée de u + v est u' + v'. Ainsi, la dérivée de f(x) = 3x² − 5x + 2 est f'(x) = 6x − 5."
+   ]
+  },
+  {
+   "h": "Dérivée et sens de variation",
+   "p": [
+    "Si f'(x) > 0 sur un intervalle, f est croissante sur cet intervalle. Si f'(x) < 0, f est décroissante. On étudie donc le signe de f' pour dresser le tableau de variations.",
+    "Si f' s'annule en changeant de signe en x₀, f admet un extremum (minimum ou maximum) en x₀."
+   ]
+  },
+  {
+   "h": "Exemple complet",
+   "p": [
+    "f(x) = x² − 4x + 1. f'(x) = 2x − 4, qui s'annule en x = 2. f' est négative avant 2 et positive après : f est décroissante puis croissante, avec un minimum f(2) = 4 − 8 + 1 = −3."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "f'(a) = coefficient directeur de la tangente en a.",
+   "Tangente : y = f'(a)(x − a) + f(a).",
+   "(x)' = 1 ; (x²)' = 2x ; (x³)' = 3x² ; constante : 0.",
+   "(ku)' = ku' et (u + v)' = u' + v'.",
+   "f' > 0 : f croissante ; f' < 0 : f décroissante.",
+   "f' s'annule en changeant de signe : extremum."
+  ],
+  "notions": [
+   {
+    "t": "Nombre dérivé",
+    "d": "Coefficient directeur de la tangente en un point."
+   },
+   {
+    "t": "Tangente",
+    "d": "Droite qui « touche » la courbe en un point avec la même direction."
+   },
+   {
+    "t": "Fonction dérivée",
+    "d": "Fonction qui à x associe f'(x)."
+   },
+   {
+    "t": "Tableau de variations",
+    "d": "Tableau qui résume le signe de f' et le sens de variation de f."
+   },
+   {
+    "t": "Extremum",
+    "d": "Minimum ou maximum d'une fonction."
+   }
+  ],
+  "pieges": [
+   "Dériver x² en x au lieu de 2x.",
+   "Oublier que la dérivée d'une constante est 0.",
+   "Lire les variations de f sur le signe de f au lieu de f'.",
+   "Oublier f(a) dans l'équation de la tangente."
+  ],
+  "exemple": "Le coût de production est C(x) = x³ − 6x² + 15x. C'(x) = 3x² − 12x + 15. En x = 1, C'(1) = 6 : produire une unité de plus coûte environ 6 € à ce niveau."
+ },
+ "qcm": [
+  {
+   "q": "Quelle est la dérivée de f(x) = x² ?",
+   "o": [
+    "x",
+    "2x",
+    "x²",
+    "2"
+   ],
+   "a": 1,
+   "e": "(x²)' = 2x."
+  },
+  {
+   "q": "Quelle est la dérivée de f(x) = 5x + 2 ?",
+   "o": [
+    "5",
+    "2",
+    "5x",
+    "7"
+   ],
+   "a": 0,
+   "e": "(5x)' = 5 et la dérivée de 2 est 0."
+  },
+  {
+   "q": "Quelle est la dérivée de f(x) = x³ ?",
+   "o": [
+    "3x",
+    "x²",
+    "3x²",
+    "3x³"
+   ],
+   "a": 2,
+   "e": "(x³)' = 3x²."
+  },
+  {
+   "q": "La dérivée de f(x) = 3x² − 5x + 2 est…",
+   "o": [
+    "6x − 5",
+    "3x − 5",
+    "6x + 2",
+    "6x² − 5"
+   ],
+   "a": 0,
+   "e": "3 × 2x − 5 + 0 = 6x − 5."
+  },
+  {
+   "q": "Si f'(x) > 0 sur un intervalle, f y est…",
+   "o": [
+    "décroissante",
+    "croissante",
+    "constante",
+    "négative"
+   ],
+   "a": 1,
+   "e": "Le signe de f' donne le sens de variation de f."
+  },
+  {
+   "q": "f(x) = x² − 4x + 1. Que vaut f'(1) ?",
+   "o": [
+    "−2",
+    "2",
+    "−3",
+    "1"
+   ],
+   "a": 0,
+   "e": "f'(x) = 2x − 4, donc f'(1) = −2."
+  },
+  {
+   "q": "Avec la même fonction, f admet un minimum en x = …",
+   "o": [
+    "1",
+    "2",
+    "4",
+    "−3"
+   ],
+   "a": 1,
+   "e": "f'(x) = 0 pour x = 2, et f' passe du négatif au positif."
+  },
+  {
+   "q": "f'(a) correspond graphiquement…",
+   "o": [
+    "à l'ordonnée du point",
+    "au coefficient directeur de la tangente en a",
+    "à l'aire sous la courbe",
+    "à la racine de f"
+   ],
+   "a": 1,
+   "e": "C'est la pente de la tangente."
+  }
+ ]
+}

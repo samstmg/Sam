@@ -1,0 +1,174 @@
+{
+ "id": "1-sgn-projet-temps-risque",
+ "niveau": "Première",
+ "matiere": "Sciences de gestion et numérique",
+ "titre": "Gérer un projet : temps et risque",
+ "maj": "2026-12-11",
+ "cours": [
+  {
+   "h": "Qu'est-ce qu'un projet ?",
+   "p": [
+    "Un projet est un ensemble d'actions temporaires et uniques, menées pour atteindre un objectif précis, dans un délai et avec un budget donnés. Il doit respecter le triangle qualité-coût-délai.",
+    "Le maître d'ouvrage est le commanditaire : il exprime le besoin et finance. Le maître d'œuvre réalise le projet. Le chef de projet coordonne les tâches et l'équipe."
+   ]
+  },
+  {
+   "h": "Planifier le temps",
+   "p": [
+    "On découpe le projet en tâches, on estime leur durée et on repère les antériorités (une tâche qui doit être terminée avant qu'une autre commence).",
+    "Le diagramme de Gantt représente chaque tâche par une barre sur un calendrier. Les jalons marquent des étapes clés.",
+    "Le chemin critique est la suite de tâches dont le moindre retard retarde tout le projet ; elles n'ont aucune marge. Les autres tâches ont une marge : elles peuvent prendre un peu de retard sans décaler la fin du projet."
+   ]
+  },
+  {
+   "h": "Gérer le risque",
+   "p": [
+    "Un risque est un événement incertain qui pourrait nuire au projet (retard d'un fournisseur, absence d'un membre, dépassement de budget). On l'évalue souvent par sa criticité = probabilité × gravité.",
+    "On prévoit des actions de prévention (réduire la probabilité) et de protection (réduire les conséquences), et on suit les risques tout au long du projet."
+   ]
+  },
+  {
+   "h": "Décider dans l'incertitude",
+   "p": [
+    "Les décisions se prennent souvent sans connaître toutes les informations. Le décideur peut s'appuyer sur des indicateurs, des scénarios et l'avis de l'équipe, et réviser ses choix au fil du projet."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Projet : temporaire, unique, objectif, délai, budget.",
+   "Triangle qualité-coût-délai.",
+   "Maître d'ouvrage (commanditaire) et maître d'œuvre (réalisateur).",
+   "Gantt : tâches en barres sur un calendrier ; jalons.",
+   "Chemin critique : tâches sans marge.",
+   "Criticité d'un risque = probabilité × gravité."
+  ],
+  "notions": [
+   {
+    "t": "Maître d'ouvrage",
+    "d": "Commanditaire du projet, qui exprime le besoin."
+   },
+   {
+    "t": "Maître d'œuvre",
+    "d": "Personne ou entité qui réalise le projet."
+   },
+   {
+    "t": "Antériorité",
+    "d": "Tâche qui doit être terminée avant qu'une autre commence."
+   },
+   {
+    "t": "Diagramme de Gantt",
+    "d": "Planning où chaque tâche est représentée par une barre."
+   },
+   {
+    "t": "Chemin critique",
+    "d": "Suite de tâches dont le retard retarde la fin du projet."
+   },
+   {
+    "t": "Marge",
+    "d": "Retard possible d'une tâche sans décaler la fin du projet."
+   },
+   {
+    "t": "Criticité",
+    "d": "Mesure d'un risque : probabilité × gravité."
+   }
+  ],
+  "pieges": [
+   "Confondre maître d'ouvrage (commande) et maître d'œuvre (réalise).",
+   "Additionner toutes les durées alors que certaines tâches se font en parallèle.",
+   "Croire qu'une tâche du chemin critique a une marge.",
+   "Ignorer les risques peu probables mais très graves."
+  ],
+  "exemple": "Tâches : A (3 jours), puis B (2 jours) et C (4 jours) en parallèle après A, puis D (1 jour) après B et C. Durée minimale : 3 + 4 + 1 = 8 jours. Chemin critique : A, C, D. B a 2 jours de marge."
+ },
+ "qcm": [
+  {
+   "q": "Le commanditaire qui exprime le besoin et finance le projet est…",
+   "o": [
+    "le maître d'œuvre",
+    "le maître d'ouvrage",
+    "le chef d'équipe",
+    "le fournisseur"
+   ],
+   "a": 1,
+   "e": "Le maître d'œuvre réalise ce que le maître d'ouvrage commande."
+  },
+  {
+   "q": "Lequel n'est PAS une caractéristique d'un projet ?",
+   "o": [
+    "Il est temporaire",
+    "Il a un objectif précis",
+    "Il est répétitif à l'identique chaque jour",
+    "Il a un budget"
+   ],
+   "a": 2,
+   "e": "Un projet est unique ; une activité répétitive relève du fonctionnement courant."
+  },
+  {
+   "q": "Le diagramme de Gantt représente…",
+   "o": [
+    "les tâches sous forme de barres sur un calendrier",
+    "l'organigramme de l'entreprise",
+    "le bilan comptable",
+    "les risques par couleur"
+   ],
+   "a": 0,
+   "e": "Il visualise la durée et l'enchaînement des tâches."
+  },
+  {
+   "q": "Une tâche du chemin critique a une marge de…",
+   "o": [
+    "0 jour",
+    "1 jour",
+    "2 jours",
+    "une semaine"
+   ],
+   "a": 0,
+   "e": "Tout retard sur une tâche critique retarde le projet."
+  },
+  {
+   "q": "A dure 3 j ; B (2 j) et C (4 j) suivent A en parallèle ; D (1 j) suit B et C. Durée minimale du projet ?",
+   "o": [
+    "7 jours",
+    "8 jours",
+    "10 jours",
+    "6 jours"
+   ],
+   "a": 1,
+   "e": "3 + max(2 ; 4) + 1 = 8 jours."
+  },
+  {
+   "q": "Dans le même projet, quelle est la marge de la tâche B ?",
+   "o": [
+    "0 jour",
+    "1 jour",
+    "2 jours",
+    "4 jours"
+   ],
+   "a": 2,
+   "e": "C dure 4 jours, B seulement 2 : B peut prendre 2 jours de retard."
+  },
+  {
+   "q": "La criticité d'un risque se calcule par…",
+   "o": [
+    "probabilité + gravité",
+    "probabilité × gravité",
+    "coût − délai",
+    "gravité ÷ durée"
+   ],
+   "a": 1,
+   "e": "Plus un risque est probable et grave, plus il est critique."
+  },
+  {
+   "q": "Le triangle du projet relie…",
+   "o": [
+    "qualité, coût et délai",
+    "prix, produit et promotion",
+    "forces, faiblesses et menaces",
+    "travail, capital et terre"
+   ],
+   "a": 0,
+   "e": "Améliorer l'un peut dégrader les autres."
+  }
+ ]
+}
