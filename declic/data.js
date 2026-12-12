@@ -7,7 +7,7 @@ window.DECLIC = (function () {
     ["college", "Au collège", "", "Je suis au collège"],
     ["lycee", "Au lycée", "Général, technologique ou professionnel", "Je suis au lycée"],
     ["sup", "En études supérieures", "BTS, BUT, licence, prépa, école…", "Je fais des études supérieures"],
-    ["salarie", "Salarié·e", "", "Je suis salarié·e"],
+    ["salarie", "Salarié·e", "", "J'ai un emploi salarié"],
     ["indep", "À mon compte", "Indépendant·e, entrepreneur·e, freelance", "Je travaille à mon compte"],
     ["recherche", "En recherche", "D'emploi, de formation, de voie", "Je suis en recherche d'emploi ou de formation"],
     ["autre", "Autre situation", "", ""]
@@ -59,7 +59,7 @@ window.DECLIC = (function () {
     ],
     projet: [
       { id: "p_type", type: "one", q: "Quel genre de projet ?", opts: [["jeu", "Un jeu ou une application"], ["site", "Un site web"], ["contenu", "Une chaîne, un compte, des vidéos"], ["business", "Une activité qui rapporte de l'argent"], ["event", "Un événement", "Soirée, tournoi, voyage, association"], ["crea", "Une création", "Livre, musique, BD, film"]] },
-      { id: "p_av", type: "one", q: "Tu en es où ?", opts: [["envie", "J'ai juste envie de faire quelque chose"], ["idee", "J'ai une idée précise"], ["commence", "J'ai déjà commencé"], ["bloque", "Je suis bloqué·e"]] },
+      { id: "p_av", type: "one", q: "Tu en es où ?", opts: [["envie", "J'ai juste envie de faire quelque chose"], ["idee", "J'ai une idée précise"], ["commence", "J'ai déjà commencé"], ["bloque", "Je bloque"]] },
       { id: "p_desc", type: "area", opt: 1, q: "Décris ton projet en une ou deux phrases.", hint: "Facultatif, mais ça change tout dans la qualité des réponses.", ph: "Ex. : un jeu de course en 3D jouable dans le navigateur" }
     ],
     emploi: [
@@ -108,13 +108,13 @@ window.DECLIC = (function () {
 
   const CONTEXT = {
     reviser: c => `Je travaille sur ${c.mat || "une matière"}${c.ech ? ", pour " + c.ech : ""}. ` + ({ comprendre: "Je ne comprends pas bien le cours.", exos: "Je comprends le cours, mais je bloque sur les exercices.", retenir: "Je comprends, mais je n'arrive pas à retenir.", methode: "Je ne sais pas comment réviser efficacement.", motiv: "J'ai du mal à me mettre au travail." }[c.a.r_blo] || ""),
-    projet: c => ({ envie: "J'ai envie de lancer un projet", idee: "J'ai une idée précise de projet", commence: "J'ai déjà commencé un projet", bloque: "Je suis bloqué·e sur un projet" }[c.a.p_av] || "J'ai un projet") + " : " + (c.a.p_desc ? c.a.p_desc.replace(/\.$/, "") : ({ jeu: "un jeu ou une application", site: "un site web", contenu: "une chaîne ou un compte de contenu", business: "une activité qui rapporte de l'argent", event: "un événement", crea: "une création artistique" }[c.a.p_type] || "à préciser")) + ".",
+    projet: c => ({ envie: "J'ai envie de lancer un projet", idee: "J'ai une idée précise de projet", commence: "J'ai déjà commencé un projet", bloque: "Je bloque sur un projet" }[c.a.p_av] || "J'ai un projet") + " : " + (c.a.p_desc ? c.a.p_desc.replace(/\.$/, "") : ({ jeu: "un jeu ou une application", site: "un site web", contenu: "une chaîne ou un compte de contenu", business: "une activité qui rapporte de l'argent", event: "un événement", crea: "une création artistique" }[c.a.p_type] || "à préciser")) + ".",
     emploi: c => `Je cherche ${c.cible || "un poste"}${c.a.e_sect ? " dans le domaine suivant : " + c.a.e_sect : ""}. ` + ({ viser: "Je ne sais pas encore quoi viser.", cv: "J'ai besoin d'aide pour mon CV et ma lettre.", offres: "J'ai du mal à trouver des offres et des contacts.", entretien: "Je veux préparer mes entretiens." }[c.a.e_etape] || ""),
-    decider: c => `Je dois prendre une décision : ${(c.a.d_desc || "à préciser").replace(/\.$/, "")}. ` + ({ infos: "Il me manque des informations.", options: "Il y a trop d'options.", peur: "J'ai peur de me tromper.", avis: "Les avis autour de moi se contredisent." }[c.a.d_blo] || ""),
+    decider: c => `Je dois prendre une décision : « ${(c.a.d_desc || "à préciser").trim().replace(/\.$/, "")} ». ` + ({ infos: "Il me manque des informations.", options: "Il y a trop d'options.", peur: "J'ai peur de me tromper.", avis: "Les avis autour de moi se contredisent." }[c.a.d_blo] || ""),
     ecrire: c => `Je dois écrire ${c.wtype || "un texte"}. ` + ({ zero: "Je pars d'une page blanche.", ameliorer: "J'ai déjà une version à améliorer.", corriger: "J'ai un texte à corriger.", court: "J'ai un texte trop long ou pas assez clair." }[c.a.w_bes] || ""),
     organiser: c => ({ trop: "J'ai trop de choses à faire et je ne sais pas par où commencer.", procra: "Je repousse tout au lendemain.", routine: "Je n'ai pas de rythme régulier.", tel: "Mon téléphone me prend trop de temps.", equilibre: "Je n'arrive pas à tout concilier." }[c.a.o_pb] || "") + (c.hor ? ` Je veux m'organiser pour ${c.hor}.` : ""),
     argent: c => ({ budget: "Je veux faire un budget.", epargne: "Je veux économiser pour un objectif.", gagner: "Je veux gagner un peu d'argent.", comprendre: "Je veux comprendre comment fonctionnent la banque, l'épargne et les impôts." }[c.a.m_bes] || "") + (c.a.m_obj ? ` Mon objectif : ${c.a.m_obj.replace(/\.$/, "")}.` : ""),
-    competence: c => `Je veux apprendre : ${c.a.k_quoi || "une compétence"}. Pour l'instant, ${c.kniv || "je débute"}.`,
+    competence: c => `Ce que je veux apprendre : ${c.a.k_quoi || "une compétence"}. Pour l'instant, ${c.kniv || "je débute"}.`,
     explorer: c => ({ decouvrir: "J'ai envie de découvrir des choses étonnantes.", jouer: "J'ai envie de jouer et de me divertir.", creer: "J'ai envie de créer quelque chose pour le plaisir.", debattre: "J'ai envie de réfléchir et de débattre." }[c.a.x_mode] || "")
   };
 
@@ -122,7 +122,7 @@ window.DECLIC = (function () {
     reviser: c => `Maîtriser ${c.mat || "le chapitre"}${c.ech ? " avant " + c.ech : ""}.`,
     projet: () => "Avancer concrètement sur ce projet, avec des étapes claires.",
     emploi: c => `Décrocher ${c.cible || "un poste"}.`,
-    decider: () => "Prendre une décision dont je suis sûr·e, en connaissance de cause.",
+    decider: () => "Prendre une décision en connaissance de cause, et sans regret.",
     ecrire: () => "Obtenir un texte clair, efficace, qui me ressemble.",
     organiser: () => "Avoir un plan réaliste et m'y tenir.",
     argent: () => "Avoir les idées claires et un plan concret.",
@@ -189,7 +189,7 @@ window.DECLIC = (function () {
     reviser: c => [
       ["Faire le point", `Avant de commencer, pose-moi 5 questions rapides sur ${c.mat || "le chapitre"} pour évaluer mon niveau, une à la fois. À la fin, dis-moi clairement ce que je maîtrise et ce qui me manque.`],
       ["Comprendre", "Reprends les points qui me manquent, du plus important au moins important. Pour chacun : une explication simple, un exemple, puis une question pour vérifier."],
-      ["S'entraîner", "Donne-moi un exercice du niveau de l'examen. Je le fais seul·e, puis je t'envoie ma réponse. Corrige-la comme un correcteur : note, points perdus, et comment les récupérer."],
+      ["S'entraîner", "Donne-moi un exercice du niveau de l'examen. Je le fais sans aide, puis je t'envoie ma réponse. Corrige-la comme un correcteur : note, points perdus, et comment les récupérer."],
       ["Mémoriser", "Fais une fiche d'une page sur ce qu'on a vu, puis 10 questions flash pour me tester demain."],
       ["Planifier", `Propose un planning de révision ${c.ech ? "jusqu'à " + c.ech : "sur deux semaines"}, avec des séances de ${c.dur}. Mets mes points faibles en priorité.`]
     ],
@@ -466,7 +466,7 @@ window.DECLIC = (function () {
       "Je n'ai que [durée] par jour de libre. Comment l'utiliser au mieux pour avancer sur [objectif] ?",
       "Aide-moi à préparer un exam ou un projet en partant de la date limite ([date]) et en remontant jusqu'à aujourd'hui.",
       "Crée un tableau de suivi d'habitudes pour [habitudes], que je peux recopier dans un carnet ou un tableur.",
-      "Je suis débordé·e. Pose-moi des questions pour trouver ce que je peux dire non, reporter ou faire plus vite."
+      "J'ai trop de choses à faire. Pose-moi des questions pour trouver ce que je peux dire non, reporter ou faire plus vite."
     ],
     argent: [
       "Compare ces deux options pour [achat] : [option A] et [option B], en coût total sur [durée].",
