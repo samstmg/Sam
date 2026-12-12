@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Déclic : trouve quoi demander à une IA</title>
-<meta name="description" content="Réponds à quelques questions : Déclic rédige pour toi un prompt complet, un plan de conversation et des questions à poser à une IA, adaptés à ta situation. Gratuit, sans compte.">
-<meta name="claude:search" content="Déclic : questionnaire adaptatif (situation, objectif et questions de suivi, centres d'intérêt, temps, niveau, ton) qui génère un prompt structuré (rôle, contexte, objectif, déroulé, format), un plan de conversation en 5 étapes, une sélection de prompts à trous, des activités et des conseils. Analyseur de prompt (note sur 100, critères manquants, version améliorée, alerte données personnelles). Bibliothèque de plus de 120 prompts en 12 catégories et page Méthode. Tout tourne dans le navigateur.">
+<title>Déclic : quoi demander à une IA pour améliorer ta vie</title>
+<meta name="description" content="Tu ne sais pas quoi demander à une IA ? Réponds à 5 questions et reçois des idées concrètes pour ta forme, ton argent, ton boulot, tes projets et tes loisirs, avec la question exacte à copier. Gratuit, sans compte.">
+<meta name="claude:search" content="Déclic : questionnaire de 5 questions (âge, domaines à améliorer, centres d'intérêt, temps, niveau) qui sélectionne des idées concrètes de choses à demander à une IA, avec la question prête à copier. 75 idées dans 12 domaines (santé, argent, boulot, organisation, relations, moral, culture, apprendre, créativité, projets, quotidien, fun), analyseur de prompt noté sur 100, méthode. Tout tourne dans le navigateur.">
 <meta name="theme-color" content="#f2efe7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -13,8 +13,8 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="canonical" href="https://samstmg.github.io/Sam/declic/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Déclic : trouve quoi demander à une IA">
-<meta property="og:description" content="Un questionnaire de 2 minutes, et Déclic rédige pour toi le prompt complet, le plan de conversation et les questions à poser. Gratuit, sans compte.">
+<meta property="og:title" content="Déclic : quoi demander à une IA pour améliorer ta vie">
+<meta property="og:description" content="5 questions, et des idées concrètes de choses à demander à une IA, avec la phrase exacte à copier. Gratuit, sans compte.">
 <meta property="og:image" content="https://samstmg.github.io/Sam/declic/og.png">
 <meta property="og:url" content="https://samstmg.github.io/Sam/declic/">
 <meta property="og:locale" content="fr_FR">
@@ -391,6 +391,55 @@ body[data-view=questionnaire] footer{display:none}
 .legal .btn{margin-top:12px}
 .done-flash{color:var(--ok)!important}
 footer a{color:inherit}
+/* Cartes d'idées */
+.samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:8px}
+.sample{display:block;text-decoration:none;border:1px solid var(--rule);background:var(--card);border-radius:18px;padding:22px;transition:border-color .15s,transform .15s}
+.sample:hover{border-color:var(--ink);transform:translateY(-2px)}
+.sample h3{font:400 27px/1.1 var(--serif);margin:12px 0 8px}
+.sample p{color:var(--ink-2);font-size:15px}
+.idea-area{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+@media (max-width:860px){.samples{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.samples{grid-template-columns:1fr}}
+.ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.ideas{grid-template-columns:1fr}}
+.idea{border:1px solid var(--rule);background:var(--card);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.idea-meta{display:flex;justify-content:space-between;gap:12px}
+.idea-time{font:400 11.5px/1 var(--mono);color:var(--mut)}
+.idea h3{font:400 30px/1.08 var(--serif);letter-spacing:-.01em;margin:14px 0 8px}
+.idea-desc{color:var(--ink-2);font-size:15.5px}
+.idea-p{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--rule);flex:1}
+.idea-p .mini-lab{display:block;margin-bottom:8px}
+.idea-p .ptxt{color:var(--ink);font-size:15.5px}
+.idea-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.idea-act .icon-btn{margin-left:auto}
+.btn-sm.primary{background:var(--ink);color:var(--paper);box-shadow:none}
+.btn-sm.primary:hover{background:var(--acc);color:#fff}
+.idea-top{background:var(--ink);color:var(--paper);border-color:var(--ink);padding:clamp(24px,4vw,40px)}
+.idea-top h3{font-size:clamp(36px,5vw,56px);margin:18px 0 10px}
+.idea-top .idea-desc{color:color-mix(in srgb,var(--paper) 75%,transparent);font-size:17px}
+.idea-top .idea-area{color:#ff7a4d}
+.idea-top .idea-time{color:color-mix(in srgb,var(--paper) 60%,transparent)}
+.idea-top .idea-p{background:color-mix(in srgb,var(--paper) 8%,transparent);border-color:color-mix(in srgb,var(--paper) 18%,transparent);margin-top:22px}
+.idea-top .idea-p .mini-lab{color:color-mix(in srgb,var(--paper) 60%,transparent)}
+.idea-top .idea-p .ptxt{color:var(--paper);font-size:17px}
+.idea-top .slot{color:#ff9a75;border-color:#ff9a75}
+.idea-top .slot.filled{color:var(--paper)}
+.idea-top .slot:hover,.idea-top .slot:focus{background:color-mix(in srgb,#ff7a4d 22%,transparent)}
+.idea-top .btn-sm{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--paper) 30%,transparent);color:var(--paper)}
+.idea-top .btn-sm.primary{background:var(--paper);color:var(--ink)}
+.idea-top .btn-sm.primary:hover{background:#ff7a4d;color:#fff}
+.idea-top .icon-btn{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.idea-top .icon-btn:hover{background:color-mix(in srgb,var(--paper) 12%,transparent);color:var(--paper)}
+.idea-top .icon-btn.save[aria-pressed=true]{color:#ff7a4d}
+.res-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.res-actions .sp{flex:1}
+.res-actions .link{font-size:14px}
+.rblock{padding:28px 0 40px;border-top:1px solid var(--rule)}
+.rblock>.kicker,.rblock-h .kicker{margin-bottom:18px}
+.kicker.acc{color:var(--acc)}
+.rblock-h .chips{margin-bottom:22px}
+.chip small{font:400 11px/1 var(--mono);opacity:.7}
+.lib-wrap .ideas{padding-top:20px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:var(--ink);color:var(--paper);font-size:14.5px;padding:13px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s cubic-bezier(.2,.7,.2,1);z-index:50;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -401,78 +450,47 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
 
 <header class="bar" id="bar"><div class="wrap">
   <a class="brand" href="#">Déclic<i></i></a>
-  <nav class="nav"><a href="#analyseur">Analyseur</a><a href="#bibliotheque">Bibliothèque</a><a href="#methode">Méthode</a></nav>
-  <a class="btn" href="#questionnaire" data-start>Commencer</a>
+  <nav class="nav"><a href="#bibliotheque">Toutes les idées</a><a href="#analyseur">Analyseur</a><a href="#methode">Méthode</a></nav>
+  <a class="btn" href="#questionnaire" data-start>Trouver mes idées</a>
 </div></header>
 
 <!-- ACCUEIL -->
 <main id="v-accueil">
   <section class="hero"><div class="wrap">
-    <p class="kicker">Pour mieux utiliser l'IA</p>
-    <h1>Tout part de la bonne <em>question.</em></h1>
+    <p class="kicker">L'IA, pour de vrai</p>
+    <h1>Tu as une IA. Mais tu lui demandes <em>quoi&nbsp;?</em></h1>
     <div class="hero-low">
-      <p class="lead">On ouvre une IA, on tape trois mots, et on obtient une réponse générique. Déclic te pose quelques questions sur ta situation, puis rédige pour toi ce qu'il faut demander, et dans quel ordre.</p>
+      <p class="lead">Ta forme, ton argent, ton boulot, tes projets, ta culture : l'IA peut t'aider dans plein de domaines, encore faut-il savoir quoi lui demander. Réponds à 5 questions, Déclic te donne des idées concrètes, avec la phrase exacte à copier.</p>
       <div class="hero-cta">
-        <a class="btn" href="#questionnaire" data-start>Commencer le questionnaire <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-line" href="#resultats" id="resume" hidden>Revoir mon dossier</a>
-        <span class="meta">2 minutes · gratuit · sans compte · rien n'est envoyé</span>
-      </div>
-    </div>
-  </div></section>
-
-  <section class="sec" id="hDossiers" hidden><div class="wrap">
-    <div class="sec-head"><p class="kicker">Tes dossiers</p><div><h2>Reprendre là où tu en étais.</h2><p>Enregistrés sur cet appareil uniquement.</p></div></div>
-    <ol class="dossiers" id="dList"></ol>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <div class="sec-head"><p class="kicker">La différence</p><div><h2>Même IA, même sujet.</h2><p>Ce qui change, c'est ce qu'on lui donne. Une demande précise donne une réponse utilisable.</p></div></div>
-    <div class="compare">
-      <div class="cmp">
-        <span class="mini-lab">Ce qu'on tape d'habitude</span>
-        <p class="cmp-q">« donne moi des idées de business »</p>
-        <div class="cmp-r"><b>Résultat</b>Une liste de dix idées vues partout (dropshipping, blog, chaîne YouTube…), sans rapport avec ta situation ni ton budget.</div>
-      </div>
-      <div class="cmp cmp-after">
-        <span class="mini-lab">Ce que Déclic prépare</span>
-        <dl>
-          <dt>Rôle</dt><dd>Tu es un entrepreneur qui a lancé plusieurs petites activités.</dd>
-          <dt>Contexte</dt><dd>J'ai 19 ans, je travaille à mi-temps et j'ai 500 € de côté. Je m'y connais en sneakers et en réseaux sociaux.</dd>
-          <dt>Objectif</dt><dd>Gagner 300 € de plus par mois d'ici l'été.</dd>
-          <dt>Déroulé</dt><dd>Pose-moi 3 questions, puis propose 5 idées réalistes, avec le budget de départ et le temps nécessaire pour chacune.</dd>
-          <dt>Format</dt><dd>Un tableau, puis ta recommandation en trois lignes.</dd>
-        </dl>
-        <div class="cmp-r">Des idées faites pour toi, chiffrées, dès le premier message.</div>
+        <a class="btn" href="#questionnaire" data-start>Trouver mes idées <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-line" href="#resultats" id="resume" hidden>Revoir mes idées</a>
+        <span class="meta">5 questions · 30 secondes · gratuit · sans compte</span>
       </div>
     </div>
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-head"><p class="kicker">Comment ça marche</p><div><h2>Trois étapes, deux minutes.</h2></div></div>
+    <div class="sec-head"><p class="kicker">Des idées comme celles-ci</p><div><h2>Des trucs utiles, pas des gadgets.</h2><p>Chaque idée vient avec la question prête à envoyer. Tu complètes deux ou trois mots, tu copies, c'est parti.</p></div></div>
+    <div class="samples" id="hSamples"></div>
+    <a class="more-link" href="#bibliotheque">Voir les 75 idées <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-head"><p class="kicker">Comment ça marche</p><div><h2>Trois étapes, trente secondes.</h2></div></div>
     <ol class="how">
-      <li><span class="n">1</span><h3>Tu réponds à quelques questions</h3><p>Ta situation, ce que tu veux faire, ce qui bloque, le temps que tu as. Les questions s'adaptent à tes réponses.</p></li>
-      <li><span class="n">2</span><h3>Déclic rédige ton dossier</h3><p>Un prompt complet, un plan de conversation, des questions à poser et des idées d'activités, faits pour ta situation.</p></li>
-      <li><span class="n">3</span><h3>Tu copies, tu colles, tu avances</h3><p>Dans Claude, ChatGPT, Gemini, Le Chat ou une autre IA. Tu peux tout modifier avant de copier.</p></li>
-    </ol>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <div class="sec-head"><p class="kicker">Ce que tu obtiens</p><div><h2>Un dossier, pas une liste.</h2></div></div>
-    <ol class="gets">
-      <li><span class="n">01</span><h3>Le prompt complet</h3><p>Rôle, contexte, objectif, déroulé, format : les cinq éléments d'une bonne demande, déjà remplis avec tes réponses.</p></li>
-      <li><span class="n">02</span><h3>Le plan de conversation</h3><p>Cinq messages à envoyer dans l'ordre pour aller au bout : faire le point, avancer, vérifier, planifier.</p></li>
-      <li><span class="n">03</span><h3>Des questions à compléter</h3><p>Des formulations éprouvées, avec des champs à remplir directement sur la page avant de copier.</p></li>
-      <li><span class="n">04</span><h3>Des activités</h3><p>Entretien simulé, négociation, pitch devant un investisseur… des façons d'utiliser l'IA auxquelles on ne pense pas.</p></li>
+      <li><span class="n">1</span><h3>Tu réponds à 5 questions</h3><p>Ton âge, ce que tu veux améliorer, ce qui te plaît, ton temps. Que des boutons, rien à écrire.</p></li>
+      <li><span class="n">2</span><h3>Tu reçois tes idées</h3><p>Une sélection faite pour toi, avec pour chacune la question exacte à poser à l'IA.</p></li>
+      <li><span class="n">3</span><h3>Tu copies, tu colles</h3><p>Dans ChatGPT, Claude, Gemini, Le Chat ou une autre IA. Un bouton ouvre même directement ChatGPT ou Claude.</p></li>
     </ol>
   </div></section>
 
   <section class="sec"><div class="wrap">
     <div class="teaser">
       <div>
-        <p class="kicker">Nouveau · Analyseur</p>
-        <h2>Ton prompt vaut <em>combien ?</em></h2>
-        <p>Colle n'importe quelle demande. Déclic lui donne une note sur 100, te montre ce qui manque, et te propose une version améliorée. En direct, sans rien envoyer.</p>
-        <a class="btn" href="#analyseur">Tester mon prompt <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+        <p class="kicker">Bonus · Analyseur</p>
+        <h2>Ta question vaut <em>combien ?</em></h2>
+        <p>Colle n'importe quelle demande que tu fais à une IA. Déclic lui donne une note sur 100, te montre ce qui manque, et te propose une version améliorée.</p>
+        <a class="btn" href="#analyseur">Tester ma question <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
       </div>
       <div class="teaser-demo" aria-hidden="true">
         <div class="td-row"><span class="td-q">« fais moi un cv »</span><span class="td-s bad">2</span></div>
@@ -481,16 +499,16 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
       </div>
     </div>
     <div class="stats">
-      <div><b>121</b><span>questions prêtes à l'emploi</span></div>
-      <div><b>8</b><span>objectifs, chacun avec son parcours</span></div>
-      <div><b>16</b><span>activités pour aller plus loin</span></div>
+      <div><b>75</b><span>idées concrètes, prêtes à copier</span></div>
+      <div><b>12</b><span>domaines de ta vie</span></div>
+      <div><b>5</b><span>questions, que des boutons</span></div>
       <div><b>0</b><span>donnée envoyée : tout reste sur ton appareil</span></div>
     </div>
   </div></section>
 
   <section class="end"><div class="wrap">
-    <h2>La prochaine fois, tu sauras <em>quoi demander.</em></h2>
-    <a class="btn" href="#questionnaire" data-start>Commencer <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    <h2>Arrête de demander l'heure à <em>une IA.</em></h2>
+    <a class="btn" href="#questionnaire" data-start>Trouver mes idées <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
   </div></section>
 </main>
 
@@ -512,63 +530,30 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
 <main id="v-resultats" hidden>
   <div class="wrap">
     <header class="res-head">
-      <p class="kicker">Ton dossier</p>
+      <p class="kicker">Tes idées</p>
       <h1 id="rTitle"></h1>
       <div class="sum" id="rSum"></div>
-      <div class="res-tools"><button id="rEdit">Modifier mes réponses</button><button id="rShare">Partager mon dossier</button><button id="rPrint">Exporter en PDF</button><a href="#analyseur">Analyser un prompt</a></div>
-    </header>
-    <nav class="mtoc" aria-label="Sections du dossier"><a href="#s-prompt">Prompt</a><a href="#s-plan">Plan</a><a href="#s-questions">Questions</a><a href="#s-acts">À essayer</a><a href="#s-tips">Conseils</a></nav>
-    <div class="res-grid">
-      <nav class="toc" aria-label="Sommaire">
-        <a href="#s-prompt"><span>01</span>Le prompt</a>
-        <a href="#s-plan"><span>02</span>Le plan</a>
-        <a href="#s-questions"><span>03</span>Questions</a>
-        <a href="#s-acts"><span>04</span>À essayer</a>
-        <a href="#s-tips"><span>05</span>Conseils</a>
-      </nav>
-      <div>
-        <section class="rsec" id="s-prompt">
-          <div class="rsec-h"><span class="kicker">01</span><h2>Ton prompt complet</h2></div>
-          <p class="intro">À coller tel quel au début d'une nouvelle conversation. Clique sur un passage pour le modifier.</p>
-          <div class="pblock">
-            <div id="pBlock"></div>
-            <div class="p-actions">
-              <button class="btn" id="pCopy"><svg viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>Copier le prompt</button>
-              <button class="btn btn-line" id="pClaude">Ouvrir dans Claude <svg viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5l-9 9M17.5 13.5v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1h5"/></svg></button>
-              <button class="btn btn-line" id="pGpt">Ouvrir dans ChatGPT <svg viewBox="0 0 24 24"><path d="M13.5 4.5h6v6M19.5 4.5l-9 9M17.5 13.5v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1h5"/></svg></button>
-              <span class="sp"></span><button class="link" id="pReset">Rétablir</button>
-            </div>
-          </div>
-          <p class="note">Les boutons « Ouvrir » copient aussi le prompt : si le texte n'apparaît pas dans la conversation, il suffit de le coller.</p>
-        </section>
-
-        <section class="rsec" id="s-plan">
-          <div class="rsec-h"><span class="kicker">02</span><h2>Le plan de conversation</h2></div>
-          <p class="intro">Une fois la conversation lancée, envoie ces messages dans l'ordre, dans la même discussion. Chacun s'appuie sur les réponses précédentes.</p>
-          <ol class="steps" id="plan"></ol>
-        </section>
-
-        <section class="rsec" id="s-questions">
-          <div class="rsec-h"><span class="kicker">03</span><h2>Questions à poser</h2></div>
-          <p class="intro">Des formulations prêtes à l'emploi. Remplis les champs soulignés en orange directement ici, puis copie.</p>
-          <div class="chips" id="rFilters"></div>
-          <ol class="items" id="rQ"></ol>
-        </section>
-
-        <section class="rsec" id="s-acts">
-          <div class="rsec-h"><span class="kicker">04</span><h2>À essayer</h2></div>
-          <p class="intro">Des façons d'utiliser l'IA qui vont plus loin que poser une question, choisies selon ton objectif et ton temps.</p>
-          <div class="acts" id="acts"></div>
-        </section>
-
-        <section class="rsec" id="s-tips">
-          <div class="rsec-h"><span class="kicker">05</span><h2>Conseils pour toi</h2></div>
-          <p class="intro">Selon ton expérience avec les assistants IA.</p>
-          <div class="tips" id="tips"></div>
-          <a class="more-link" href="#methode">Lire la méthode complète <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
-        </section>
+      <div class="res-actions">
+        <button class="btn" id="rSurprise">Surprends-moi</button>
+        <button class="btn btn-line" id="rMore">D'autres idées</button>
+        <span class="sp"></span>
+        <button class="link" id="rEdit">Changer mes réponses</button>
+        <button class="link" id="rShare">Partager</button>
       </div>
-    </div>
+    </header>
+    <section class="rblock">
+      <p class="kicker acc">Par où commencer</p>
+      <div id="rTop"></div>
+    </section>
+    <section class="rblock">
+      <div class="rblock-h"><p class="kicker acc">Et aussi</p><div class="chips" id="rFilters"></div></div>
+      <div class="ideas" id="rList"></div>
+    </section>
+    <section class="rblock">
+      <p class="kicker acc">Pour de meilleures réponses</p>
+      <div class="tips" id="tips"></div>
+      <a class="more-link" href="#analyseur">Tester une de tes questions dans l'analyseur <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    </section>
   </div>
 </main>
 
@@ -613,15 +598,15 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
 <main id="v-bibliotheque" hidden>
   <div class="wrap lib-wrap">
     <header class="page-head">
-      <p class="kicker">Bibliothèque</p>
-      <h1>Des questions qui <em>marchent.</em></h1>
-      <p>Classées par usage. Remplis les champs soulignés, copie, colle. Enregistre celles que tu réutilises avec le signet.</p>
+      <p class="kicker">Toutes les idées</p>
+      <h1>Ce que l'IA peut <em>faire pour toi.</em></h1>
+      <p>Classées par domaine. Complète les passages soulignés, copie, colle. Enregistre celles que tu veux garder avec le signet.</p>
     </header>
     <div class="lib-tools">
-      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="lSearch" type="search" placeholder="Rechercher : CV, budget, exposé…" autocomplete="off"><span id="lCount"></span></label>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="lSearch" type="search" placeholder="Rechercher : sport, budget, cadeau…" autocomplete="off"><span id="lCount"></span></label>
       <div class="chips" id="lFilters"></div>
     </div>
-    <div id="lList"></div>
+    <div class="ideas" id="lList"></div>
   </div>
 </main>
 
@@ -635,13 +620,13 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
     </header>
     <section>
       <h2>Ce que Déclic enregistre</h2>
-      <p>Tes réponses au questionnaire, tes dossiers, les questions que tu enregistres et le dernier texte saisi dans l'analyseur sont stockés dans le navigateur de ton appareil (stockage local). Ils ne sont envoyés à aucun serveur : tout le calcul se fait sur ton appareil.</p>
+      <p>Tes réponses au questionnaire, les idées que tu enregistres et le dernier texte saisi dans l'analyseur sont stockés dans le navigateur de ton appareil (stockage local). Ils ne sont envoyés à aucun serveur : tout le calcul se fait sur ton appareil.</p>
       <h2>Ce que Déclic n'utilise pas</h2>
       <p>Pas de compte, pas de cookie publicitaire, pas d'outil de mesure d'audience, pas de revente de données. Le site est hébergé par GitHub Pages, qui peut conserver des journaux techniques de connexion (comme tout hébergeur) selon sa propre politique de confidentialité.</p>
       <h2>Les liens de partage</h2>
-      <p>Quand tu partages un dossier, tes réponses sont inscrites dans le lien lui-même. Toute personne qui reçoit ce lien peut les voir. Ne partage pas un dossier qui contient des informations que tu veux garder pour toi.</p>
+      <p>Quand tu partages tes idées, tes réponses au questionnaire (âge, goûts, domaines) sont inscrites dans le lien lui-même. Toute personne qui reçoit ce lien peut les voir.</p>
       <h2>Les boutons « Ouvrir dans Claude » et « Ouvrir dans ChatGPT »</h2>
-      <p>Ils ouvrent le service choisi avec ton prompt. À partir de là, ce que tu écris est soumis aux conditions de ce service. Évite d'y mettre des données personnelles sensibles.</p>
+      <p>Ils ouvrent le service choisi avec la question copiée. À partir de là, ce que tu écris est soumis aux conditions de ce service. Évite d'y mettre des données personnelles sensibles.</p>
       <h2>Tout effacer</h2>
       <p>Tu peux supprimer toutes les données de Déclic sur cet appareil en un clic.</p>
       <button class="btn btn-line" id="wipe">Effacer mes données Déclic</button>

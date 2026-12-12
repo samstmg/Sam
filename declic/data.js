@@ -1,25 +1,26 @@
-/* Déclic : contenu. Les passages entre [crochets] deviennent des champs à remplir. */
+/* Déclic : contenu. Les passages entre [crochets] deviennent des champs à remplir.
+   {int} est remplacé par un des centres d'intérêt choisis. */
 window.DECLIC = (function () {
   "use strict";
 
-  /* ---------- Questionnaire : tronc commun ---------- */
-  const SITUATIONS = [
-    ["etudes", "En études", "Ou en formation", "Je fais des études"],
-    ["salarie", "Salarié·e", "", "J'ai un emploi salarié"],
-    ["indep", "À mon compte", "Indépendant·e, entrepreneur·e, freelance", "Je travaille à mon compte"],
-    ["recherche", "En recherche", "D'emploi, de formation, de voie", "Je suis en recherche d'emploi ou de formation"],
-    ["autre", "Autre situation", "", ""]
+  const AGES = [
+    ["m", "Moins de 18 ans"], ["a", "18 à 25 ans"], ["b", "26 à 40 ans"], ["c", "Plus de 40 ans"]
   ];
 
-  const GOALS = [
-    ["projet", "Lancer ou faire avancer un projet", "Jeu, site, chaîne, business, événement"],
-    ["emploi", "Trouver un stage, un job, une alternance", "Cibler, candidater, passer l'entretien"],
-    ["decider", "Prendre une décision", "Orientation, achat, choix pro ou perso"],
-    ["ecrire", "Écrire quelque chose", "Mail, lettre, discours, post, texte"],
-    ["organiser", "Mieux m'organiser", "Priorités, procrastination, rythme"],
-    ["argent", "Gérer mon argent", "Budget, épargne, petits revenus"],
-    ["competence", "Apprendre une compétence", "Langue, code, instrument, logiciel…"],
-    ["explorer", "Explorer, me cultiver, me divertir", "Sans objectif précis"]
+  // [clé, nom court, libellé dans le questionnaire]
+  const AREAS = [
+    ["sante", "Santé et forme", "Ma forme et ma santé"],
+    ["argent", "Argent", "Mon argent"],
+    ["travail", "Boulot", "Mon boulot, mon avenir pro"],
+    ["orga", "Organisation", "Mon organisation"],
+    ["relations", "Relations", "Mes relations avec les autres"],
+    ["moral", "Moral", "Mon moral, ma confiance"],
+    ["culture", "Culture", "Ma culture générale"],
+    ["apprendre", "Apprendre", "Apprendre un nouveau truc"],
+    ["crea", "Créativité", "Créer des choses"],
+    ["projets", "Projets", "Lancer un projet"],
+    ["quotidien", "Quotidien", "Mon quotidien (cuisine, maison, démarches)"],
+    ["fun", "Fun", "M'amuser"]
   ];
 
   const INTERESTS = [
@@ -27,331 +28,141 @@ window.DECLIC = (function () {
     ["cinema", "Cinéma et séries", "le cinéma et les séries"], ["mode", "Mode", "la mode"], ["cuisine", "Cuisine", "la cuisine"],
     ["auto", "Voitures et mécanique", "les voitures"], ["tech", "Tech et informatique", "la tech"], ["business", "Business", "le business"],
     ["sciences", "Sciences", "les sciences"], ["histoire", "Histoire", "l'histoire"], ["art", "Art et design", "l'art et le design"],
-    ["nature", "Nature et animaux", "la nature"], ["voyage", "Voyages", "les voyages"], ["lecture", "Lecture", "la lecture"], ["actu", "Actualité et société", "l'actualité"]
+    ["nature", "Nature et animaux", "la nature et les animaux"], ["voyage", "Voyages", "les voyages"], ["lecture", "Lecture", "la lecture"], ["actu", "Actualité et société", "l'actualité"]
   ];
 
   const TIMES = [
-    ["10", "Une dizaine de minutes", "Une question rapide", "J'ai une dizaine de minutes devant moi.", "10 minutes"],
-    ["60", "Une heure environ", "Une vraie séance de travail", "J'ai environ une heure devant moi.", "45 minutes"],
-    ["long", "Plusieurs semaines", "Un suivi dans la durée", "Je veux un suivi sur plusieurs semaines, à raison de quelques séances par semaine.", "30 minutes"]
+    ["vite", "Quelques minutes", "Un truc rapide, tout de suite"],
+    ["moyen", "Une petite heure", "Je peux m'y mettre un moment"],
+    ["long", "Plusieurs semaines", "Un vrai changement, petit à petit"]
   ];
   const LEVELS = [
     ["jamais", "Jamais ou presque", "Je ne sais pas trop comment m'y prendre"],
     ["parfois", "De temps en temps", "Pour des questions simples"],
-    ["souvent", "Régulièrement", "Je veux aller plus loin"]
-  ];
-  const STYLES = [
-    ["pedago", "Pédagogue", "Des explications simples, avec des exemples", "Explique simplement, avec des exemples, et vérifie que je suis avant d'avancer."],
-    ["direct", "Direct", "L'essentiel, sans détour", "Va droit au but : pas d'introduction ni de résumé inutile."],
-    ["exigeant", "Exigeant", "Qu'on me pousse et qu'on me corrige", "Sois exigeant : signale mes erreurs franchement et pousse-moi à faire mieux."],
-    ["detendu", "Détendu", "Un ton de conversation", "Garde un ton détendu, comme une conversation, sans perdre en précision."]
+    ["souvent", "Souvent", "Je veux aller plus loin"]
   ];
 
-  /* ---------- Questions qui dépendent de l'objectif ---------- */
-  const FOLLOW = {
-    projet: [
-      { id: "p_type", type: "one", q: "Quel genre de projet ?", opts: [["jeu", "Un jeu ou une application"], ["site", "Un site web"], ["contenu", "Une chaîne, un compte, des vidéos"], ["business", "Une activité qui rapporte de l'argent"], ["event", "Un événement", "Soirée, tournoi, voyage, association"], ["crea", "Une création", "Livre, musique, BD, film"]] },
-      { id: "p_av", type: "one", q: "Tu en es où ?", opts: [["envie", "J'ai juste envie de faire quelque chose"], ["idee", "J'ai une idée précise"], ["commence", "J'ai déjà commencé"], ["bloque", "Je bloque"]] },
-      { id: "p_desc", type: "area", opt: 1, q: "Décris ton projet en une ou deux phrases.", hint: "Facultatif, mais ça change tout dans la qualité des réponses.", ph: "Ex. : un jeu de course en 3D jouable dans le navigateur" }
+  /* ---------- Les idées ----------
+     [domaine, titre, description, question à copier, durée, intérêts liés, âge]
+     âge : "adulte" = 18 ans et plus, "jeune" = moins de 26 ans */
+  const IDEAS = [
+    // Santé et forme
+    ["sante", "Un programme de sport fait pour toi", "Adapté à ton niveau, à ton matériel et à ton temps.", "Fais-moi un programme de sport de [nombre] séances par semaine, à faire [chez moi, en salle ou dehors]. Mon niveau : [débutant, moyen…]. Mon objectif : [être en forme, prendre du muscle…]. Présente-le dans un tableau, semaine par semaine.", "long", "sport"],
+    ["sante", "Courir 5 km en partant de zéro", "Huit semaines, trois sorties par semaine.", "Je ne cours jamais. Fais-moi un plan pour courir 5 km sans m'arrêter dans 8 semaines, avec 3 sorties par semaine, dans un tableau. Dis-moi aussi comment éviter de me blesser.", "long", "sport"],
+    ["sante", "Mieux dormir", "Repérer ce qui gâche tes nuits, et le changer.", "Pose-moi 6 questions sur mes habitudes de sommeil, une par une. Ensuite, propose-moi 3 petits changements faciles à tester cette semaine. Précise que tu n'es pas médecin.", "moyen"],
+    ["sante", "Manger mieux sans se ruiner", "Une semaine de repas simples, avec la liste de courses.", "Propose-moi 7 repas simples, équilibrés et pas chers pour la semaine, avec la liste de courses. Je n'aime pas : [aliments].", "moyen", "cuisine"],
+    ["sante", "Décrypter une étiquette", "Savoir ce que tu manges en deux minutes.", "Explique-moi comment lire une étiquette nutritionnelle, puis analyse celle-ci : [colle la liste des ingrédients].", "vite"],
+    ["sante", "Cinq minutes pour ton dos", "Des étirements quand on passe sa journée assis ou sur son téléphone.", "Propose-moi une routine d'étirements de 5 minutes pour quelqu'un qui passe beaucoup de temps assis ou sur son téléphone. Décris chaque mouvement simplement.", "vite"],
+    ["sante", "Préparer un rendez-vous médical", "Arriver avec les bonnes questions.", "J'ai rendez-vous chez [quel médecin] pour [sujet]. Aide-moi à préparer les questions à poser et les informations à donner. Ne fais pas de diagnostic.", "vite"],
+
+    // Argent
+    ["argent", "Savoir où part ton argent", "Un budget clair en dix minutes.", "Aide-moi à faire mon budget du mois. Ce qui rentre : [montants]. Ce que je dépense : [liste]. Fais un tableau, montre ce qui reste, et dis-moi où je peux économiser.", "moyen"],
+    ["argent", "Économiser pour un objectif", "Un plan réaliste, mois par mois.", "Je veux mettre de côté [montant] pour [objectif] d'ici [date]. Fais-moi un plan réaliste, avec la somme à économiser chaque mois et des astuces pour y arriver.", "moyen"],
+    ["argent", "Gagner un peu d'argent en plus", "Des idées adaptées à ton âge et à ton temps libre.", "J'ai [âge] ans et environ [nombre] heures de libre par semaine. Propose-moi 8 façons réalistes et légales de gagner de l'argent en plus, avec ce que ça rapporte à peu près et comment commencer.", "moyen", "business"],
+    ["argent", "Repérer les arnaques", "Faux SMS, faux vendeurs, fausses offres.", "Quelles sont les arnaques les plus courantes en France (SMS, réseaux sociaux, sites de vente entre particuliers) ? Pour chacune : comment la reconnaître, et quoi faire si je me suis fait avoir.", "vite"],
+    ["argent", "Comprendre l'épargne", "Livret, placement, intérêts : enfin clair.", "Explique-moi simplement la différence entre un compte courant, un livret d'épargne et un placement, avec un exemple chiffré pour chacun.", "vite"],
+    ["argent", "Lire sa fiche de paie", "Ligne par ligne, avec des mots simples.", "Explique-moi ma fiche de paie ligne par ligne, avec des mots simples. Voici les lignes : [colle-les, sans ton nom ni ton numéro de sécurité sociale].", "vite", "", "adulte"],
+    ["argent", "Bien acheter d'occasion", "Savoir quoi vérifier et si le prix est correct.", "Je veux acheter [objet] d'occasion avec un budget de [montant]. Quels points vérifier, quelles questions poser au vendeur, et comment savoir si le prix est correct ?", "moyen", "auto tech"],
+    ["argent", "T'entraîner à négocier", "L'IA joue le vendeur qui ne veut rien lâcher.", "Joue un vendeur qui ne veut pas baisser son prix pour [objet]. Je vais essayer de négocier. À la fin, dis-moi ce que j'ai bien fait et ce que j'aurais pu obtenir de plus.", "moyen", "business"],
+
+    // Boulot
+    ["travail", "Trouver le métier qui te correspond", "À partir de ce que tu aimes vraiment.", "Pose-moi 8 questions, une par une, sur ce que j'aime, ce que je sais faire et ce qui compte pour moi. Ensuite, propose 5 métiers qui pourraient me plaire, avec une journée type et le chemin pour y arriver.", "long"],
+    ["travail", "Un CV qui donne envie", "Même si tu n'as pas beaucoup d'expérience.", "Pose-moi des questions une par une sur mon parcours, mes expériences et mes qualités. Ensuite, rédige un CV d'une page qui met en avant des choses concrètes.", "moyen"],
+    ["travail", "Passer un entretien blanc", "Un recruteur exigeant, et une note à la fin.", "Joue un recruteur pour un poste de [poste]. Pose-moi 8 questions, une à la fois, et attends mes réponses. À la fin, note chaque réponse et dis-moi comment l'améliorer.", "moyen"],
+    ["travail", "Trouver un job rapidement", "Où chercher, et un message prêt à envoyer.", "J'ai [âge] ans et j'habite près de [ville]. Quels jobs je peux trouver facilement, où chercher, et peux-tu écrire un message de candidature court que je peux envoyer ?", "moyen", "", "jeune"],
+    ["travail", "Demander une augmentation", "Les bons arguments, puis l'entraînement.", "Aide-moi à préparer une demande d'augmentation : les arguments à mettre en avant et ce qu'il faut éviter. Ensuite, joue mon responsable pour que je m'entraîne.", "moyen", "", "adulte"],
+    ["travail", "Répondre à un message délicat", "Poli mais ferme, sans y passer une heure.", "Aide-moi à répondre à ce message de façon polie mais ferme : [colle le message]. Propose deux versions : une douce et une plus directe.", "vite"],
+    ["travail", "Parler devant du monde", "Structurer ce que tu vas dire et gérer le stress.", "Je dois présenter [sujet] devant [qui] pendant [durée]. Aide-moi à structurer ce que je vais dire, et donne-moi 5 astuces pour gérer le stress.", "moyen"],
+
+    // Organisation
+    ["orga", "Arrêter de tout repousser", "Comprendre pourquoi, et une méthode qui marche pour toi.", "Je repousse souvent [tâche]. Pose-moi des questions pour comprendre pourquoi, puis propose 3 techniques simples à tester dès aujourd'hui.", "vite"],
+    ["orga", "Une semaine sous contrôle", "Tout ce que tu as à faire, rangé et priorisé.", "Voici tout ce que j'ai à faire cette semaine : [liste]. Classe par priorité et fais-moi un planning réaliste jour par jour, avec des pauses.", "moyen"],
+    ["orga", "Lâcher un peu ton téléphone", "Sans tout supprimer.", "Je passe environ [durée] par jour sur mon téléphone, surtout sur [applis]. Propose-moi un plan sur 2 semaines pour réduire, avec des règles simples.", "long"],
+    ["orga", "Une routine du matin qui te va", "Commencer la journée moins pressé.", "Crée-moi une routine du matin de [durée] minutes. Je me lève à [heure] et je dois partir à [heure]. Je veux être plus en forme et moins pressé.", "vite"],
+    ["orga", "La checklist d'un gros événement", "Déménagement, voyage, fête : rien d'oublié.", "Fais-moi une checklist complète, dans l'ordre, pour préparer [déménagement, voyage, fête…] prévu le [date].", "vite"],
+    ["orga", "Les démarches sans galère", "Étape par étape, avec les bons sites officiels.", "Explique-moi étape par étape comment [démarche : passer le permis, faire une carte d'identité…], quels documents prévoir et sur quel site officiel aller.", "vite"],
+
+    // Relations
+    ["relations", "Préparer une conversation difficile", "Trouver les bons mots, et t'entraîner.", "Je dois parler à [personne] de [sujet] et j'appréhende. Aide-moi à préparer ce que je vais dire, puis joue cette personne pour que je m'entraîne.", "moyen"],
+    ["relations", "Trouver le cadeau parfait", "Fini les idées bof.", "Aide-moi à trouver un cadeau pour [personne], qui aime [ses goûts]. Budget : [montant]. Propose 10 idées originales, de la plus simple à la plus marquante.", "vite"],
+    ["relations", "Écrire un message qui compte", "Anniversaire, excuses, merci : sincère et pas cliché.", "Aide-moi à écrire un message pour [personne] pour [occasion]. Je veux que ce soit sincère et pas cliché. Voici ce qu'on a vécu ensemble : [souvenirs].", "vite"],
+    ["relations", "Régler un conflit", "Voir la situation de l'autre côté.", "J'ai un conflit avec [personne] : [ce qui se passe]. Aide-moi à comprendre son point de vue, puis propose une façon de régler ça calmement.", "moyen"],
+    ["relations", "Organiser une soirée", "Thème, menu, activités et budget.", "Organise une soirée pour [nombre] personnes avec [budget] €. Propose un thème, un menu, des activités et une liste de courses.", "moyen", "cuisine musique"],
+    ["relations", "Être plus à l'aise avec les gens", "Un petit défi par jour, du plus facile au plus dur.", "Je suis plutôt timide quand [situation]. Propose-moi un petit défi par jour pendant 2 semaines pour être plus à l'aise, du plus facile au plus dur.", "long"],
+
+    // Moral
+    ["moral", "Faire le point quand ça ne va pas", "Poser les choses à plat, calmement.", "Je ne me sens pas très bien en ce moment. Pose-moi quelques questions, une par une, pour m'aider à y voir plus clair, et propose des petites choses qui pourraient m'aider. Si ça a l'air sérieux, dis-moi vers qui me tourner.", "moyen"],
+    ["moral", "Se calmer en deux minutes", "Des techniques concrètes contre le stress.", "Je stresse à cause de [situation]. Donne-moi 3 techniques concrètes pour me calmer en 2 minutes, et explique pourquoi elles marchent.", "vite"],
+    ["moral", "Prendre confiance en toi", "Trois semaines de petits défis.", "Propose-moi un programme de 3 semaines pour prendre confiance en moi, avec un petit défi par jour. Là où je manque le plus de confiance : [situation].", "long"],
+    ["moral", "Retrouver la motivation", "Comprendre ce qui coince, et repartir.", "Je n'ai plus envie de [chose]. Pose-moi des questions pour comprendre pourquoi, puis aide-moi à trouver une raison et une toute petite étape pour repartir.", "moyen"],
+    ["moral", "Finir la journée sur du positif", "Trois questions, deux minutes.", "Pose-moi 3 questions pour m'aider à voir ce qui s'est bien passé aujourd'hui. Fais-le comme une conversation, pas comme un questionnaire.", "vite"],
+
+    // Culture
+    ["culture", "Comprendre une actu", "Le contexte, les différents avis, ce qui reste flou.", "Explique-moi simplement [sujet d'actualité] : le contexte, ce que pensent les différents camps, et ce qui reste incertain. Dis-moi où vérifier.", "vite", "actu"],
+    ["culture", "Une histoire vraie incroyable", "Racontée comme un bon documentaire.", "Raconte-moi une histoire vraie incroyable liée à {int}, comme un bon documentaire. Termine par 3 sources où je peux vérifier.", "vite", "histoire sciences nature"],
+    ["culture", "Cinq faits qui vont te surprendre", "Sur un sujet que tu aimes.", "Donne-moi 5 faits surprenants sur {int}, et dis-moi comment vérifier chacun.", "vite"],
+    ["culture", "Comprendre comment ça marche", "Internet, un moteur, un avion, ton téléphone…", "Explique-moi comment fonctionne [chose] avec une comparaison de la vie de tous les jours, puis pose-moi une question pour voir si j'ai compris.", "vite", "tech sciences auto"],
+    ["culture", "Des films, séries ou livres pour toi", "Dans l'esprit de ce que tu as aimé, sans spoiler.", "J'ai adoré [titre]. Recommande-moi 5 films, séries ou livres dans le même esprit, en expliquant pourquoi, sans spoiler.", "vite", "cinema lecture"],
+    ["culture", "Devenir calé en un mois", "Dix minutes par jour sur le sujet de ton choix.", "Je veux devenir calé sur [sujet] en un mois, avec 10 minutes par jour. Fais-moi un programme jour par jour, avec une chose à lire, à regarder ou à faire.", "long"],
+    ["culture", "Débattre pour de vrai", "L'IA défend l'avis contraire au tien.", "Sur la question « [sujet] », je pense que [mon avis]. Défends l'avis opposé avec tes meilleurs arguments, et ne cède que si les miens sont solides.", "moyen", "actu histoire"],
+
+    // Apprendre
+    ["apprendre", "Parler une langue en discutant", "Dix minutes de conversation, corrigée à la fin.", "Discutons en [langue] pendant 10 minutes sur {int}. Adapte-toi à mon niveau et corrige mes erreurs à la fin.", "vite", "voyage"],
+    ["apprendre", "Apprendre à coder", "Un premier mini-projet fini en une heure.", "Apprends-moi à coder en partant de zéro. Propose un premier mini-projet que je peux finir en une heure, et guide-moi étape par étape.", "long", "tech jeux"],
+    ["apprendre", "Jouer de la musique", "Ton premier morceau en quatre semaines.", "Je veux apprendre [instrument]. Fais-moi un programme de 4 semaines, 20 minutes par jour, pour jouer mon premier morceau.", "long", "musique"],
+    ["apprendre", "Maîtriser une appli", "Excel, Canva, CapCut… par la pratique.", "Je veux apprendre à utiliser [appli : Excel, Canva, CapCut…]. Propose 5 mini-projets du plus simple au plus avancé, et guide-moi sur le premier.", "moyen", "tech art"],
+    ["apprendre", "Le code de la route", "Dix questions, avec l'explication quand tu te trompes.", "Entraîne-moi au code de la route : pose-moi 10 questions, une à la fois, et explique-moi la règle quand je me trompe.", "moyen", "auto", "jeune"],
+    ["apprendre", "Comprendre n'importe quoi en 5 minutes", "En une phrase, puis en détail, puis avec un exemple.", "Explique-moi [sujet] en 5 minutes : d'abord en une phrase, puis en un paragraphe, puis avec un exemple concret.", "vite"],
+
+    // Créativité
+    ["crea", "Créer ton propre jeu", "Même si tu n'as jamais codé.", "Aide-moi à créer un petit jeu jouable dans le navigateur, même si je n'ai jamais codé. Pose-moi d'abord 3 questions sur le jeu que j'imagine.", "long", "jeux tech"],
+    ["crea", "Écrire une chanson", "On écrit ensemble, couplet par couplet.", "Aide-moi à écrire une chanson sur [thème], dans le style de [artiste]. On écrit ensemble : propose un refrain, puis je te dis ce que j'en pense.", "moyen", "musique"],
+    ["crea", "Lancer ton compte ou ta chaîne", "Idées de vidéos, nom, rythme de publication.", "Je veux lancer un compte [TikTok, YouTube, Insta…] sur {int}. Propose 10 idées de vidéos, 5 noms de compte et un rythme de publication réaliste.", "long"],
+    ["crea", "Un défi créatif par jour", "Dessin, photo, écriture : deux semaines d'idées.", "Donne-moi un défi créatif par jour pendant 2 semaines (dessin, photo, écriture…), du plus simple au plus ambitieux.", "long", "art"],
+    ["crea", "Trouver un nom qui claque", "Pour un projet, un compte, une marque.", "Trouve 15 noms pour [projet], courts et faciles à retenir. Puis dis-moi tes 3 préférés et pourquoi.", "vite", "business"],
+    ["crea", "Créer un look", "Une garde-robe qui va ensemble, à ton budget.", "Mon style : [décris-le]. Budget : [montant]. Aide-moi à composer une garde-robe de 15 pièces qui vont toutes ensemble.", "moyen", "mode"],
+
+    // Projets
+    ["projets", "Transformer une idée en projet", "Les étapes, le temps, l'argent, et quoi faire aujourd'hui.", "J'ai une idée : [idée]. Aide-moi à en faire un projet concret : les étapes, le temps et l'argent nécessaires, et la première chose à faire aujourd'hui.", "long", "business"],
+    ["projets", "Tester ton idée avant de te lancer", "L'IA joue l'avocat du diable.", "Joue l'avocat du diable sur mon idée : [idée]. Trouve les 5 plus gros problèmes, et comment les éviter.", "moyen", "business"],
+    ["projets", "Le pitch en 60 secondes", "Face à un investisseur pressé et sceptique.", "Joue un investisseur pressé et sceptique. Je vais te présenter mon projet : [projet]. Pose-moi les questions difficiles une par une, puis aide-moi à réécrire mon pitch en 60 secondes.", "moyen", "business"],
+    ["projets", "Créer ton site", "Simple, gratuit, étape par étape.", "Aide-moi à créer un site simple pour [projet], même si je débute. Explique chaque étape et dis-moi quels outils gratuits utiliser.", "long", "tech"],
+
+    // Quotidien
+    ["quotidien", "Cuisiner avec ce que tu as", "Trois recettes avec le contenu de ton frigo.", "J'ai dans mon frigo : [ingrédients]. Propose-moi 3 recettes faciles en moins de 30 minutes.", "vite", "cuisine"],
+    ["quotidien", "Préparer un voyage", "Transport, logement, programme et budget.", "Prépare-moi un voyage de [nombre] jours à [destination] avec un budget de [montant] : transport, logement, programme jour par jour et astuces pour économiser.", "moyen", "voyage"],
+    ["quotidien", "Réparer au lieu de racheter", "Trouver la panne, étape par étape.", "Mon [objet] a ce problème : [problème]. Aide-moi à trouver la cause et à le réparer moi-même, étape par étape. Dis-moi quand il vaut mieux appeler un pro.", "moyen", "auto tech"],
+    ["quotidien", "Choisir le bon abonnement", "Forfait, box, streaming : sans te faire avoir.", "Compare ces offres pour moi : [offres]. Mon usage : [comment je l'utilise]. Laquelle est la plus intéressante sur un an ?", "vite"],
+    ["quotidien", "Un chez-toi rangé, sans y passer des heures", "Quinze minutes par jour, partagées.", "Fais-moi un planning de ménage de 15 minutes par jour pour [taille du logement], partagé entre [nombre] personnes.", "vite"],
+    ["quotidien", "Prendre soin d'un animal", "Les bons gestes, selon l'espèce.", "J'ai [animal]. Quels sont les bons gestes au quotidien, les erreurs fréquentes, et les signes qui doivent m'inquiéter ?", "vite", "nature"],
+
+    // Fun
+    ["fun", "L'aventure dont tu es le héros", "Une histoire où tu choisis la suite.", "Lance une histoire interactive dont je suis le héros, dans un univers lié à {int}. À chaque étape, propose-moi 3 choix.", "vite", "jeux lecture cinema"],
+    ["fun", "Le jeu des 20 questions", "L'IA doit deviner à quoi tu penses.", "Je pense à quelque chose lié à {int}. Devine ce que c'est en me posant des questions auxquelles je réponds par oui ou non, 20 au maximum.", "vite"],
+    ["fun", "Un quiz sur ce qui te passionne", "Une question à la fois, et ton score à la fin.", "Fais-moi un quiz de 10 questions sur {int}, une question à la fois. Attends ma réponse, explique quand je me trompe, et donne-moi mon score à la fin.", "vite"],
+    ["fun", "Des défis entre potes", "Pour le week-end, sans dépenser un euro.", "Invente 5 défis drôles à faire entre amis ce week-end, sans dépenser d'argent.", "vite"],
+    ["fun", "Ton perso de jeu vidéo", "Toi, version héros.", "Crée un personnage de jeu vidéo basé sur moi. Je suis [3 traits de caractère]. Donne-lui des compétences, un équipement et une histoire.", "vite", "jeux"],
+    ["fun", "Et si l'histoire avait changé ?", "Imaginer la suite, en séparant le vrai de l'inventé.", "Et si [événement historique] s'était passé autrement ? Imagine la suite, en séparant bien les faits réels et la fiction.", "vite", "histoire"],
+    ["fun", "Analyser un match", "Forme, points forts, avis argumenté.", "Analyse le prochain match de [équipe] : forme du moment, points forts, points faibles. Donne ton avis, en précisant que c'est juste pour le plaisir.", "vite", "sport"]
+  ];
+
+  const TIPS = {
+    jamais: [
+      ["Parle-lui comme à quelqu'un", "Pas besoin de mots-clés. Écris des phrases normales, comme dans un message."],
+      ["Remplis les trous", "Les passages soulignés, c'est à toi de les compléter : plus c'est précis, meilleure est la réponse."],
+      ["Si la réponse ne va pas, dis-le", "« Plus simple », « plus court », « autre idée » : elle recommence sans problème."]
     ],
-    emploi: [
-      { id: "e_cible", type: "one", q: "Tu cherches quoi ?", opts: [["stage", "Un stage", "", "un stage"], ["job", "Un job étudiant ou d'été", "", "un job étudiant"], ["alt", "Une alternance", "", "une alternance"], ["emploi", "Un emploi", "", "un emploi"], ["changer", "Une reconversion", "Changer de poste ou de métier", "une reconversion"]] },
-      { id: "e_etape", type: "one", q: "Où est-ce que ça coince ?", opts: [["viser", "Je ne sais pas quoi viser"], ["cv", "Le CV et la lettre de motivation"], ["offres", "Trouver des offres ou des contacts"], ["entretien", "Préparer les entretiens"]] },
-      { id: "e_sect", type: "text", opt: 1, q: "Dans quel domaine ?", hint: "Facultatif.", ph: "Ex. : comptabilité", sugg: ["Commerce", "Comptabilité", "Marketing", "Communication", "Restauration", "Logistique", "Informatique", "Santé", "Banque", "Ressources humaines"] }
+    parfois: [
+      ["Donne du contexte", "Ton âge, ta situation, ce que tu as déjà essayé : ça change tout."],
+      ["Demande plusieurs versions", "« Propose trois versions différentes », puis garde la meilleure."],
+      ["Continue la conversation", "Une première réponse, c'est un point de départ. Pose des questions, demande des précisions."]
     ],
-    decider: [
-      { id: "d_type", type: "one", q: "C'est quel genre de décision ?", opts: [["orient", "Orientation, reconversion"], ["pro", "Travail, carrière"], ["achat", "Un achat important"], ["perso", "Vie personnelle"]] },
-      { id: "d_desc", type: "area", q: "Résume le choix en une phrase.", hint: "Les options entre lesquelles tu hésites.", ph: "Ex. : accepter ce nouveau job ou rester où je suis ?" },
-      { id: "d_blo", type: "one", q: "Qu'est-ce qui rend le choix difficile ?", opts: [["infos", "Il me manque des informations"], ["options", "Il y a trop d'options"], ["peur", "J'ai peur de me tromper"], ["avis", "Les avis autour de moi se contredisent"]] }
-    ],
-    ecrire: [
-      { id: "w_type", type: "one", q: "Tu dois écrire quoi ?", opts: [["mail", "Un mail ou un message important", "", "un mail important"], ["cv", "Un CV ou une lettre de motivation", "", "une lettre de motivation"], ["oral", "Un discours ou une présentation", "", "un discours"], ["crea", "Un texte créatif", "Nouvelle, chanson, scénario", "un texte créatif"], ["reseau", "Un post pour les réseaux", "", "un post pour les réseaux sociaux"]] },
-      { id: "w_bes", type: "one", q: "Tu as besoin de quoi ?", opts: [["zero", "Partir d'une page blanche"], ["ameliorer", "Améliorer un texte que j'ai écrit"], ["corriger", "Corriger les fautes"], ["court", "Raccourcir, rendre plus clair"]] }
-    ],
-    organiser: [
-      { id: "o_pb", type: "one", q: "Qu'est-ce qui te pose problème ?", opts: [["trop", "J'ai trop de choses à faire"], ["procra", "Je repousse tout au lendemain"], ["routine", "Je n'ai pas de rythme régulier"], ["tel", "Mon téléphone me prend trop de temps"], ["equilibre", "Je n'arrive pas à tout concilier", "Travail, vie perso, sport…"]] },
-      { id: "o_hor", type: "one", q: "Sur quelle période ?", opts: [["jour", "Aujourd'hui", "", "aujourd'hui"], ["semaine", "Cette semaine", "", "cette semaine"], ["mois", "Les prochains mois", "", "les prochains mois"]] }
-    ],
-    argent: [
-      { id: "m_bes", type: "one", q: "De quoi as-tu besoin ?", opts: [["budget", "Faire un budget"], ["epargne", "Économiser pour un objectif"], ["gagner", "Gagner un peu d'argent"], ["comprendre", "Comprendre la banque, l'épargne, les impôts"]] },
-      { id: "m_obj", type: "text", opt: 1, q: "Un montant ou un objectif en tête ?", hint: "Facultatif.", ph: "Ex. : 800 € pour le permis d'ici juin" }
-    ],
-    competence: [
-      { id: "k_quoi", type: "text", q: "Quelle compétence ?", ph: "Ex. : le montage vidéo", sugg: ["Programmation", "Anglais", "Espagnol", "Excel", "Montage vidéo", "Dessin", "Guitare", "Piano", "Photographie", "Prise de parole", "Cuisine"] },
-      { id: "k_niv", type: "one", q: "Ton niveau actuel ?", opts: [["deb", "Je pars de zéro", "", "je pars de zéro"], ["inter", "Je me débrouille", "", "je me débrouille déjà un peu"], ["avance", "J'ai déjà un bon niveau", "", "j'ai déjà un bon niveau"]] }
-    ],
-    explorer: [
-      { id: "x_mode", type: "one", q: "Tu as envie de quoi ?", opts: [["decouvrir", "Découvrir des choses étonnantes"], ["jouer", "Jouer, me divertir"], ["creer", "Créer quelque chose pour le plaisir"], ["debattre", "Réfléchir, débattre"]] }
+    souvent: [
+      ["Donne-lui un rôle", "« Tu es un coach, un recruteur, un chef cuisinier… » : le ton et le niveau changent."],
+      ["Fais-la se relire", "« Critique ta réponse et améliore-la » : la deuxième version est souvent meilleure."],
+      ["Demande ce qui est sûr", "« Dis-moi ce dont tu es sûr et ce qui reste à vérifier. » Utile pour repérer les erreurs."]
     ]
   };
-
-  /* ---------- Rôles, déroulés et plans ---------- */
-  const ROLE = {
-    projet: c => "Tu es " + ({ jeu: "un développeur de jeux expérimenté, habitué à accompagner des débutants", site: "un développeur web qui sait expliquer simplement", contenu: "un créateur de contenu qui connaît bien les réseaux sociaux", business: "un entrepreneur qui a lancé plusieurs petites activités", event: "un organisateur d'événements méthodique", crea: "un directeur artistique bienveillant mais franc" }[c.a.p_type] || "un chef de projet expérimenté") + ".",
-    emploi: () => "Tu es un conseiller en recrutement qui a lu des milliers de candidatures. Tes conseils sont francs et concrets.",
-    decider: () => "Tu es un conseiller neutre et méthodique. Tu ne décides pas à ma place : tu m'aides à y voir clair.",
-    ecrire: c => "Tu es " + ({ oral: "un coach en prise de parole", crea: "un éditeur littéraire", reseau: "un community manager", cv: "un recruteur" }[c.a.w_type] || "un éditeur exigeant") + ", et tu respectes mon style.",
-    organiser: () => "Tu es un coach en organisation pragmatique. Tu proposes des solutions simples à appliquer tout de suite, pas des théories.",
-    argent: () => "Tu es un conseiller financier pédagogue. Tu expliques sans jargon et tu me préviens quand une question mérite l'avis d'un professionnel.",
-    competence: () => "Tu es un formateur expérimenté dans ce domaine, habitué à faire progresser des gens en peu de temps.",
-    explorer: () => "Tu es un guide curieux et cultivé, capable de rendre n'importe quel sujet passionnant."
-  };
-
-  const CONTEXT = {
-    projet: c => ({ envie: "J'ai envie de lancer un projet", idee: "J'ai une idée précise de projet", commence: "J'ai déjà commencé un projet", bloque: "Je bloque sur un projet" }[c.a.p_av] || "J'ai un projet") + " : " + (c.a.p_desc ? c.a.p_desc.replace(/\.$/, "") : ({ jeu: "un jeu ou une application", site: "un site web", contenu: "une chaîne ou un compte de contenu", business: "une activité qui rapporte de l'argent", event: "un événement", crea: "une création artistique" }[c.a.p_type] || "à préciser")) + ".",
-    emploi: c => `Je cherche ${c.cible || "un poste"}${c.a.e_sect ? " dans le domaine suivant : " + c.a.e_sect : ""}. ` + ({ viser: "Je ne sais pas encore quoi viser.", cv: "J'ai besoin d'aide pour mon CV et ma lettre.", offres: "J'ai du mal à trouver des offres et des contacts.", entretien: "Je veux préparer mes entretiens." }[c.a.e_etape] || ""),
-    decider: c => `Je dois prendre une décision : « ${(c.a.d_desc || "à préciser").trim().replace(/\.$/, "")} ». ` + ({ infos: "Il me manque des informations.", options: "Il y a trop d'options.", peur: "J'ai peur de me tromper.", avis: "Les avis autour de moi se contredisent." }[c.a.d_blo] || ""),
-    ecrire: c => `Je dois écrire ${c.wtype || "un texte"}. ` + ({ zero: "Je pars d'une page blanche.", ameliorer: "J'ai déjà une version à améliorer.", corriger: "J'ai un texte à corriger.", court: "J'ai un texte trop long ou pas assez clair." }[c.a.w_bes] || ""),
-    organiser: c => ({ trop: "J'ai trop de choses à faire et je ne sais pas par où commencer.", procra: "Je repousse tout au lendemain.", routine: "Je n'ai pas de rythme régulier.", tel: "Mon téléphone me prend trop de temps.", equilibre: "Je n'arrive pas à tout concilier." }[c.a.o_pb] || "") + (c.hor ? ` Je veux m'organiser pour ${c.hor}.` : ""),
-    argent: c => ({ budget: "Je veux faire un budget.", epargne: "Je veux économiser pour un objectif.", gagner: "Je veux gagner un peu d'argent.", comprendre: "Je veux comprendre comment fonctionnent la banque, l'épargne et les impôts." }[c.a.m_bes] || "") + (c.a.m_obj ? ` Mon objectif : ${c.a.m_obj.replace(/\.$/, "")}.` : ""),
-    competence: c => `Ce que je veux apprendre : ${c.a.k_quoi || "une compétence"}. Pour l'instant, ${c.kniv || "je débute"}.`,
-    explorer: c => ({ decouvrir: "J'ai envie de découvrir des choses étonnantes.", jouer: "J'ai envie de jouer et de me divertir.", creer: "J'ai envie de créer quelque chose pour le plaisir.", debattre: "J'ai envie de réfléchir et de débattre." }[c.a.x_mode] || "")
-  };
-
-  const GOAL_TXT = {
-    projet: () => "Avancer concrètement sur ce projet, avec des étapes claires.",
-    emploi: c => `Décrocher ${c.cible || "un poste"}.`,
-    decider: () => "Prendre une décision en connaissance de cause, et sans regret.",
-    ecrire: () => "Obtenir un texte clair, efficace, qui me ressemble.",
-    organiser: () => "Avoir un plan réaliste et m'y tenir.",
-    argent: () => "Avoir les idées claires et un plan concret.",
-    competence: () => "Progresser vraiment, avec des résultats visibles.",
-    explorer: () => "Passer un bon moment et apprendre quelque chose."
-  };
-
-  const STEPS = {
-    projet: c => ({
-      envie: "Pose-moi des questions sur mes goûts, mon temps et mes moyens, puis propose 5 idées de projets réalisables, de la plus simple à la plus ambitieuse.",
-      idee: "Challenge mon idée : points forts, risques, ce qui existe déjà. Propose ensuite un plan en étapes, avec une première action pour aujourd'hui.",
-      commence: "Demande-moi où j'en suis exactement, puis aide-moi à choisir les prochaines étapes et à les classer par priorité.",
-      bloque: "Pose-moi des questions pour comprendre ce qui bloque, puis propose 3 façons différentes de débloquer la situation."
-    }[c.a.p_av] || "Aide-moi à définir les prochaines étapes."),
-    emploi: c => ({
-      viser: "Pose-moi des questions sur ce que j'aime, ce que je sais faire et mes contraintes, puis propose 5 pistes de postes ou d'entreprises à viser, en expliquant comment vérifier chacune.",
-      cv: "Pose-moi des questions une par une sur mon parcours, puis rédige un CV d'une page et une lettre adaptée. Je te dirai ce qui ne me ressemble pas.",
-      offres: "Propose une stratégie de recherche sur deux semaines : où chercher, qui contacter, et un modèle de candidature spontanée.",
-      entretien: "Fais-moi passer un entretien : pose les questions une par une, attends mes réponses, puis donne-moi un retour honnête avec des pistes d'amélioration."
-    }[c.a.e_etape] || "Aide-moi à avancer étape par étape."),
-    decider: c => ({
-      infos: "Liste les informations qui me manquent pour décider, et où les trouver de façon fiable.",
-      options: "Aide-moi à fixer 4 ou 5 critères qui comptent vraiment pour moi, puis à éliminer les options une par une.",
-      peur: "Aide-moi à évaluer ce que je risque vraiment avec chaque option, et ce qui serait réversible ou non.",
-      avis: "Aide-moi à séparer ce que je veux, moi, de ce que les autres attendent de moi."
-    }[c.a.d_blo] || "") + " Ne donne pas ton avis tant que tu ne m'as pas posé tes questions.",
-    ecrire: c => ({
-      zero: "Pose-moi d'abord des questions sur le destinataire, le but et le ton. Propose ensuite un plan, puis une première version.",
-      ameliorer: "Je vais te coller mon texte. Garde mon style, mais rends-le plus clair et plus percutant, puis explique tes principales modifications.",
-      corriger: "Je vais te coller mon texte. Corrige les fautes sans changer le style, puis liste mes 3 erreurs les plus fréquentes avec la règle à retenir.",
-      court: "Je vais te coller mon texte. Réduis-le de moitié sans perdre l'essentiel, puis propose une version encore plus courte."
-    }[c.a.w_bes] || ""),
-    organiser: c => ({
-      trop: "Aide-moi à lister tout ce que j'ai à faire, à choisir les priorités, puis à faire un planning réaliste.",
-      procra: "Pose-moi des questions pour comprendre pourquoi je repousse, puis propose 3 techniques adaptées à mon cas, à tester dès aujourd'hui.",
-      routine: "Aide-moi à construire une routine simple, que je peux tenir même les mauvais jours.",
-      tel: "Aide-moi à comprendre quand et pourquoi je prends mon téléphone, puis propose des règles concrètes, sans tout supprimer.",
-      equilibre: "Aide-moi à faire le point sur ce qui compte pour moi, puis à répartir mon temps de façon réaliste."
-    }[c.a.o_pb] || ""),
-    argent: c => ({
-      budget: "Pose-moi des questions sur mes rentrées d'argent et mes dépenses, puis construis un budget mensuel simple.",
-      epargne: "Pose-moi des questions sur ma situation, puis propose un plan d'épargne réaliste, avec un montant à mettre de côté chaque mois.",
-      gagner: "Propose des moyens réalistes et légaux de gagner de l'argent dans ma situation, en tenant compte de mon âge et de mon temps disponible.",
-      comprendre: "Explique-moi les bases, une notion à la fois, avec des exemples chiffrés simples. Vérifie que j'ai compris avant de continuer."
-    }[c.a.m_bes] || ""),
-    competence: () => "Évalue d'abord mon niveau, puis propose un programme progressif. Fais-moi beaucoup pratiquer et explique peu à la fois.",
-    explorer: c => ({
-      decouvrir: "Pose-moi 3 questions sur mes goûts, puis propose des sujets surprenants. Raconte celui que je choisis comme un bon documentaire.",
-      jouer: "Propose 3 jeux qu'on peut faire ensemble par écrit (quiz, énigmes, histoire interactive), puis lance celui que je choisis.",
-      creer: "Propose 5 idées de créations rapides adaptées à mes goûts, puis accompagne-moi sur celle que je choisis.",
-      debattre: "Propose une question de débat intéressante, défends une position et laisse-moi te contredire. Sois honnête sur les points où j'ai raison."
-    }[c.a.x_mode] || "")
-  };
-
-  // Plan de conversation : [titre, prompt]
-  const PLAN = {
-    projet: c => [
-      ["Clarifier", "Pose-moi 6 questions, une par une, pour bien comprendre mon projet : pour qui, pourquoi, avec quels moyens et en combien de temps."],
-      ["Challenger", "Fais l'avocat du diable : quels sont les 5 plus gros risques de ce projet, et comment les réduire ?"],
-      ["Découper", "Découpe le projet en étapes, chacune avec un résultat concret et une durée estimée. Commence par une version minimale que je peux finir vite."],
-      ["Démarrer", "Guide-moi pas à pas sur la première étape. Attends que j'aie terminé chaque action avant de passer à la suivante."],
-      ["Faire le point", "Voici où j'en suis : [ce que j'ai fait]. Qu'est-ce qui marche, qu'est-ce qui doit changer, et quelle est la prochaine étape ?"]
-    ],
-    emploi: c => [
-      ["Mes atouts", "Pose-moi 8 questions pour identifier mes points forts, y compris ceux que je ne vois pas : sport, associations, petits boulots, projets perso."],
-      ["La cible", `À partir de mes atouts, propose les types de ${c.cibleCourt || "postes"} les plus adaptés, et explique ce que les recruteurs y attendent.`],
-      ["Le CV", "Rédige un CV d'une page avec ce que je t'ai dit. Mets en avant des résultats concrets plutôt que des qualités vagues."],
-      ["La candidature", "Écris un message de candidature court et personnalisé pour [entreprise], sans formules toutes faites."],
-      ["L'entretien", "Joue le recruteur de [entreprise] et fais-moi passer un entretien de 10 questions. Note chaque réponse sur 5 et dis-moi comment l'améliorer."]
-    ],
-    decider: () => [
-      ["Poser le problème", "Pose-moi des questions une par une pour comprendre ma situation et ce qui compte pour moi. Ne donne pas encore ton avis."],
-      ["Les critères", "Propose une liste de critères pour comparer les options, puis demande-moi de les classer par importance."],
-      ["Le tableau", "Fais un tableau qui compare les options selon mes critères. Distingue ce qui est certain de ce qui reste à vérifier."],
-      ["Se projeter", "Pour chaque option, décris à quoi pourrait ressembler ma vie dans un an. Puis demande-moi lequel de ces scénarios me donne le plus envie, et pourquoi."],
-      ["Vérifier", "Quelles sont les 3 informations à vérifier auprès de vraies personnes (professionnels, proches, gens passés par là) avant de décider ? Rédige les questions à leur poser."]
-    ],
-    ecrire: () => [
-      ["Cadrer", "Avant d'écrire, pose-moi des questions sur le destinataire, l'objectif et le ton attendu."],
-      ["Le plan", "Propose deux plans différents, avec l'idée principale de chaque partie. Je choisirai."],
-      ["Le premier jet", "Rédige une première version à partir du plan choisi. Laisse entre crochets les endroits où il te manque une information."],
-      ["La critique", "Relis ce texte comme le ferait son destinataire. Qu'est-ce qui est flou, trop long ou peu convaincant ?"],
-      ["La version finale", "Intègre mes remarques : [mes remarques]. Donne la version finale, puis une variante plus courte."]
-    ],
-    organiser: c => [
-      ["L'état des lieux", "Pose-moi des questions sur une journée type et sur tout ce que j'ai à faire, une à la fois."],
-      ["Les priorités", "Classe mes tâches en trois groupes : important et urgent, important mais pas urgent, le reste. Dis-moi ce que je peux abandonner ou déléguer."],
-      ["Le planning", `Fais-moi un planning réaliste pour ${c.hor || "la semaine"}, avec des pauses et une marge pour les imprévus.`],
-      ["Le démarrage", "Quelle est la plus petite action que je peux faire dans les 5 prochaines minutes pour avancer ?"],
-      ["Le bilan", "Voici comment ça s'est passé : [mon bilan]. Qu'est-ce qu'on garde, qu'est-ce qu'on ajuste ?"]
-    ],
-    argent: c => [
-      ["La situation", "Pose-moi des questions sur mes rentrées d'argent et mes dépenses régulières, une à la fois."],
-      ["Le budget", "Fais un budget mensuel clair à partir de mes réponses, avec ce qui reste à la fin du mois."],
-      c.a.m_bes === "gagner"
-        ? ["Les pistes", "Propose 8 moyens réalistes et légaux de gagner de l'argent dans ma situation. Pour chacun : ce que ça rapporte à peu près, le temps nécessaire, et les démarches à faire."]
-        : ["Les marges", "Où sont mes marges de manœuvre ? Propose 5 économies réalistes, avec ce qu'elles rapportent sur un an."],
-      ["Le plan", `Propose un plan pour atteindre mon objectif${c.a.m_obj ? " (" + c.a.m_obj.replace(/\.$/, "") + ")" : " : [mon objectif]"}, avec ce que je dois faire chaque mois.`],
-      ["Les pièges", "Quelles erreurs et quelles arnaques guettent quelqu'un dans ma situation ? Comment les reconnaître ?"]
-    ],
-    competence: c => [
-      ["Le niveau", "Évalue mon niveau actuel avec quelques questions ou un petit exercice pratique."],
-      ["Le programme", `Construis un programme sur 4 semaines, avec des séances de ${c.dur} et un objectif concret à la fin de chaque semaine.`],
-      ["La première séance", "Lance la première séance maintenant. Explique peu, fais-moi pratiquer beaucoup."],
-      ["Les erreurs", "Quelles sont les erreurs classiques à mon niveau, et comment les repérer moi-même ?"],
-      ["Les ressources", "Quels types de ressources gratuites utiliser en complément ? Explique comment juger si une ressource est fiable."]
-    ],
-    explorer: () => [
-      ["Le point de départ", "Pose-moi 3 questions sur ce qui me passionne, puis propose 5 sujets surprenants liés à mes goûts."],
-      ["L'exploration", "Raconte-moi le sujet choisi comme un bon documentaire : une accroche, une histoire, des faits vérifiables."],
-      ["Le quiz", "Fais-moi un quiz de 10 questions sur ce qu'on vient de voir, une question à la fois."],
-      ["Le débat", "Défends une position surprenante sur ce sujet et laisse-moi te contredire."],
-      ["Hors de l'écran", "Propose 3 façons d'aller plus loin sans écran : un livre, un lieu à visiter, une activité."]
-    ]
-  };
-
-  /* ---------- Bibliothèque ---------- */
-  const CATS = [
-    ["projet", "Projets"], ["emploi", "Emploi et stages"], ["decider", "Décider"],
-    ["ecrire", "Écrire"], ["organiser", "S'organiser"], ["argent", "Argent"], ["competence", "Apprendre"],
-    ["explorer", "Curiosité"], ["sante", "Santé et sport"], ["quotidien", "Quotidien"], ["numerique", "Numérique"]
-  ];
-  const LIB = {
-    projet: [
-      "Propose 10 idées de projets autour de [passion], du plus simple au plus ambitieux, avec le temps nécessaire pour chacun.",
-      "Mon idée : [idée]. Joue l'avocat du diable : quels sont les 5 plus gros problèmes, et comment les éviter ?",
-      "Qu'est-ce qui existe déjà qui ressemble à [idée] ? Qu'est-ce qui pourrait rendre la mienne différente ?",
-      "Aide-moi à créer un petit jeu jouable dans le navigateur sur le thème de [thème]. Commence par me poser des questions.",
-      "Trouve 10 noms pour [projet], puis explique lesquels sont les plus faciles à retenir et pourquoi.",
-      "Écris le script d'une vidéo de 45 secondes sur [sujet], avec une accroche forte dans les 3 premières secondes.",
-      "Je veux lancer [projet] mais je ne sais pas par où commencer. Donne-moi les 5 premières étapes, la première faisable aujourd'hui.",
-      "Fais le budget prévisionnel de [projet] : ce que ça coûte, ce que ça peut rapporter, et à partir de quand c'est rentable."
-    ],
-    emploi: [
-      "Pose-moi des questions une par une sur mon parcours, puis rédige un CV d'une page pour [poste].",
-      "Voici une offre : [colle l'offre]. Quelles compétences sont vraiment attendues, et comment les mettre en avant avec mon profil ?",
-      "Écris une lettre de motivation pour [poste] chez [entreprise], à partir de ces infos sur moi : [points forts]. Ton naturel, pas trop formel.",
-      "Joue le recruteur pour un poste de [poste]. Pose-moi les questions une par une, puis fais un bilan honnête de mes réponses.",
-      "Quelles questions intelligentes poser à la fin d'un entretien pour [poste] ?",
-      "Quels métiers pourraient me plaire si j'aime [ce que tu aimes] ? Pour chacun : formations, une journée type, et où vérifier ces infos.",
-      "Rédige un message court pour demander un stage à [entreprise], que je peux envoyer par mail ou sur LinkedIn.",
-      "Comment parler de [point faible ou trou dans le CV] en entretien, honnêtement mais sans me pénaliser ?"
-    ],
-    decider: [
-      "J'hésite entre [option A] et [option B]. Pose-moi des questions pour clarifier ce qui compte pour moi, puis fais un tableau comparatif.",
-      "Quels critères prendre en compte avant d'acheter [objet] ? Quelles questions poser au vendeur ?",
-      "Aide-moi à réfléchir à mon orientation. J'aime [matières ou activités]. Pose-moi des questions avant de proposer des pistes.",
-      "Pour ma décision [décision], imagine ma vie dans un an avec chaque option. Qu'est-ce qui serait réversible et qu'est-ce qui ne le serait pas ?",
-      "Joue deux conseillers qui ne sont pas d'accord sur [décision]. Chacun défend une option avec ses meilleurs arguments.",
-      "Quelles informations dois-je vérifier avant de choisir [formation ou offre] ? Où les trouver de façon fiable ?"
-    ],
-    ecrire: [
-      "Relis ce texte, corrige les fautes, puis explique-moi mes 3 erreurs les plus fréquentes : [ton texte].",
-      "Écris un mail à [destinataire] pour [objectif]. Propose une version formelle et une version plus directe.",
-      "Rends ce texte plus clair et plus percutant, sans changer mon style : [ton texte].",
-      "Écris une bio de 3 lignes pour mon profil [réseau social], qui donne envie de me suivre. Je fais : [ce que tu fais].",
-      "Je dois présenter [sujet] en [durée] devant [public]. Propose une structure, une accroche et une conclusion qui marque.",
-      "Résume ce texte en 5 lignes, puis en une seule phrase : [texte].",
-      "Je dois répondre à ce message délicat : [message]. Aide-moi à formuler une réponse ferme mais respectueuse.",
-      "Écris le début d'une nouvelle sur [thème]. Arrête-toi au moment le plus tendu et demande-moi la suite."
-    ],
-    organiser: [
-      "Voici tout ce que j'ai à faire cette semaine : [liste]. Aide-moi à choisir les priorités et fais un planning réaliste.",
-      "Je repousse toujours [tâche]. Pose-moi des questions pour comprendre pourquoi, puis propose 3 techniques adaptées.",
-      "Crée une routine du matin et une du soir de 20 minutes chacune, adaptées à mes horaires : [horaires].",
-      "Fais-moi une checklist complète pour préparer [événement, voyage ou rentrée].",
-      "Explique la méthode Pomodoro et la matrice d'Eisenhower avec des exemples tirés de ma semaine : [ta semaine].",
-      "Je passe [durée] par jour sur mon téléphone. Propose des règles concrètes pour réduire, sans tout supprimer.",
-      "Aide-moi à préparer ma semaine en 10 minutes : pose-moi 5 questions, puis donne-moi mes 3 priorités."
-    ],
-    argent: [
-      "Aide-moi à faire un budget mensuel. Mes rentrées : [montants]. Mes dépenses : [liste].",
-      "Explique-moi les intérêts composés avec un exemple chiffré : [montant] placé pendant [durée].",
-      "Je veux économiser [montant] pour [objectif] d'ici [date]. Fais-moi un plan réaliste.",
-      "Explique-moi la différence entre un compte courant, un livret d'épargne et un placement, simplement.",
-      "Mon idée de petite activité : [idée]. Calcule si elle peut être rentable : coûts, prix, nombre de ventes nécessaires.",
-      "Quelles arnaques en ligne visent les gens de mon âge, et comment les reconnaître ?",
-      "Explique-moi ma fiche de paie, ligne par ligne, avec des mots simples."
-    ],
-    competence: [
-      "Construis-moi un programme de 30 jours pour apprendre [compétence], à raison de 20 minutes par jour.",
-      "Apprends-moi à coder en partant de zéro : propose un premier mini-projet que je peux terminer en une heure.",
-      "Parle avec moi en [langue] pendant 10 minutes sur [sujet], puis corrige mes erreurs à la fin.",
-      "Quelles sont les 20 % de notions de [compétence] qui donnent 80 % des résultats ?",
-      "Donne-moi un exercice de [compétence] à mon niveau, puis un plus difficile si je réussis.",
-      "Explique-moi comment progresser en [compétence] quand on a peu de temps et pas d'argent."
-    ],
-    explorer: [
-      "Raconte-moi 5 faits surprenants sur [sujet], et dis-moi comment vérifier chacun.",
-      "Lance une histoire interactive dont je suis le héros, dans l'univers de [univers]. Propose 3 choix à chaque étape.",
-      "Recommande-moi 5 films, livres ou albums si j'ai aimé [œuvre], en expliquant pourquoi, sans spoiler.",
-      "Explique-moi [phénomène] avec une expérience simple que je peux faire chez moi.",
-      "Jouons aux 20 questions : je pense à quelque chose lié à [thème], devine en posant des questions oui ou non.",
-      "Et si [événement historique] s'était passé autrement ? Imagine la suite en séparant bien les faits et la fiction.",
-      "Explique-moi comment une entreprise comme [marque] gagne de l'argent."
-    ],
-    sante: [
-      "Propose un programme de sport de 20 minutes, sans matériel, pour mon niveau : [niveau].",
-      "Donne-moi 7 idées de repas simples, pas chers et équilibrés, avec la liste de courses.",
-      "Je stresse avant [événement]. Donne-moi des techniques concrètes pour me calmer en 2 minutes.",
-      "Construis un programme de 6 semaines pour progresser en [sport], avec 3 séances par semaine.",
-      "Pose-moi des questions sur mes habitudes de sommeil, puis propose 3 petits changements à tester. Précise que ce ne sont pas des conseils médicaux."
-    ],
-    quotidien: [
-      "J'ai dans mon frigo : [ingrédients]. Que puis-je cuisiner en moins de 30 minutes ?",
-      "Prépare un itinéraire de [nombre] jours à [destination] avec un budget de [montant].",
-      "Aide-moi à choisir un cadeau pour [personne], qui aime [ses goûts], avec un budget de [montant].",
-      "Explique-moi comment faire [démarche administrative], étape par étape, et quels documents prévoir.",
-      "Aide-moi à préparer une conversation difficile avec [personne] à propos de [sujet]."
-    ],
-    numerique: [
-      "Fais-moi une checklist pour sécuriser mes comptes en ligne, du plus important au moins important.",
-      "Explique-moi comment fonctionne [technologie] avec une analogie de la vie courante.",
-      "J'ai ce message d'erreur : [erreur]. Explique-moi ce qu'il veut dire et comment le corriger, étape par étape.",
-      "Écris une formule Excel qui [ce que tu veux calculer], et explique chaque partie.",
-      "Comment savoir si une information vue sur les réseaux est vraie ? Donne-moi une méthode en 5 étapes, puis applique-la à : [info]."
-    ]
-  };
-  const INT_CAT = { sport: "sante", jeux: "projet", musique: "explorer", cinema: "explorer", mode: "quotidien", cuisine: "quotidien", auto: "explorer", tech: "numerique", business: "argent", sciences: "explorer", histoire: "explorer", art: "projet", nature: "explorer", voyage: "quotidien", lecture: "ecrire", actu: "explorer" };
-
-  /* ---------- Activités ---------- */
-  // [titre, description, durée, objectifs, prompt de départ]
-  const ACTS = [
-    ["Le pitch en 60 secondes", "Tu présentes ton projet à l'IA comme à un investisseur pressé. Elle te coupe, te pose les questions qui fâchent, puis t'aide à réécrire ton pitch.", "10 60", "projet emploi", "Joue un investisseur pressé et sceptique. Je vais te présenter mon projet : [projet]. Pose-moi les questions difficiles, une par une, puis aide-moi à réécrire mon pitch en 60 secondes."],
-    ["La négociation simulée", "Augmentation, prix d'une voiture d'occasion, loyer : tu t'entraînes à négocier face à l'IA, qui joue l'autre partie sans te faire de cadeau.", "10 60", "argent emploi", "Joue [l'autre partie : mon patron, un vendeur…] dans une négociation sur [sujet]. Ne me fais pas de cadeau. À la fin, dis-moi ce que j'ai bien fait et ce que j'aurais pu obtenir de plus."],
-    ["L'entretien simulé", "Quinze minutes face à un recruteur exigeant, puis un bilan franc : trois points forts, trois points à travailler.", "60", "emploi", "Joue un recruteur exigeant pour un poste de [poste]. Pose-moi 10 questions, une à la fois. À la fin, donne-moi 3 points forts et 3 points à travailler."],
-    ["Trente jours pour progresser", "Une compétence, quinze minutes par jour pendant un mois. Tu reviens chaque jour raconter tes progrès à l'IA, qui ajuste le programme.", "long", "competence", "Je veux progresser en [compétence] en 30 jours, 15 minutes par jour. Donne-moi la séance du jour 1. Chaque jour, je te raconterai comment ça s'est passé et tu ajusteras la suite."],
-    ["Le prototype en une soirée", "Avec l'IA, tu fabriques une première version de ton idée (jeu, site, outil) en une soirée, étape par étape.", "60", "projet competence", "On va construire ensemble une première version de [projet] ce soir. Pose-moi 3 questions, puis guide-moi étape par étape. Je n'ai pas d'expérience."],
-    ["Le débat contradictoire", "Tu choisis un sujet. L'IA défend l'avis opposé au tien avec ses meilleurs arguments. À toi de la faire changer d'avis.", "10 60", "decider explorer", "Sur la question « [sujet] », je pense que [ton avis]. Défends l'avis opposé avec les meilleurs arguments possibles, et ne cède que si mes arguments sont vraiment solides."],
-    ["La revue du dimanche", "Chaque semaine, dix minutes pour raconter ta semaine à l'IA et repartir avec trois priorités claires.", "10 long", "organiser", "Voici ma semaine : [ce qui s'est passé]. Qu'est-ce qui a bien marché, qu'est-ce qui a coincé ? Donne-moi 3 priorités pour la semaine prochaine."],
-    ["Le défi budget", "Tu notes toutes tes dépenses pendant une semaine, puis l'IA les analyse et repère où part ton argent.", "long", "argent organiser", "Voici toutes mes dépenses de la semaine : [liste]. Classe-les par catégorie, repère ce qui pèse le plus, et propose 3 changements réalistes."],
-    ["La chasse aux erreurs", "L'IA écrit un texte sur un sujet que tu connais, avec cinq erreurs cachées. Tu dois toutes les trouver.", "10", "explorer", "Écris un court texte sur [sujet que je connais], avec 5 erreurs cachées (faits, dates, raisonnements). Je dois les trouver. Ne me donne la solution que quand je te la demande."],
-    ["Tester l'IA", "Pose-lui cinq questions dont tu connais la réponse et note ses erreurs. Tu apprendras à repérer quand elle invente.", "10", "explorer decider", "Je vais te poser 5 questions sur [domaine que je connais bien]. Réponds, et indique pour chaque réponse ton niveau de certitude."],
-    ["La conversation étrangère", "Dix minutes de discussion dans une autre langue, sur un sujet qui te plaît. L'IA corrige tout à la fin.", "10", "competence", "Discutons en [langue] pendant 10 minutes sur [sujet]. Adapte-toi à mon niveau. À la fin, liste mes erreurs avec la correction."],
-    ["Le dossier de décision", "Une heure pour poser une décision à plat : critères, options, risques, et les questions à poser à de vraies personnes.", "60", "decider", "Aide-moi à préparer un dossier de décision sur : [décision]. Étapes : mes critères, les options, un tableau comparatif, les risques, puis les questions à poser à des personnes concernées."],
-    ["La lettre au futur toi", "Tu écris avec l'IA ce que tu veux avoir accompli dans un an, et les premières étapes pour y arriver.", "60", "decider organiser ecrire", "Aide-moi à écrire une lettre à moi-même dans un an : ce que je veux avoir accompli, ce que je veux avoir changé. Pose-moi des questions avant d'écrire."],
-    ["L'histoire à quatre mains", "Tu écris un paragraphe, l'IA écrit le suivant, et ainsi de suite. Elle doit relancer l'intrigue à chaque tour.", "10 60", "ecrire explorer", "Écrivons une histoire à tour de rôle, sur le thème [thème]. J'écris le premier paragraphe, tu écris le suivant en relançant l'intrigue. Voici le mien : [paragraphe]."],
-    ["Le portfolio", "Une page web qui présente ce que tu fais, construite avec l'IA, à montrer pour un stage ou une candidature.", "long", "emploi projet", "Aide-moi à créer une page web simple qui présente mes projets et mes compétences : [liste]. Explique chaque étape, je débute."],
-    ["Le décryptage d'actu", "Un titre d'actualité, et l'IA t'explique le contexte, les positions en présence et ce qui reste incertain. Puis tu vérifies avec deux sources.", "10", "explorer decider", "Explique-moi le contexte de cette actualité : [titre]. Présente les différentes positions et ce qui reste incertain. Dis-moi quelles sources consulter pour vérifier."]
-  ];
 
   /* ---------- Méthode ---------- */
   const FORMULA = [
@@ -361,105 +172,12 @@ window.DECLIC = (function () {
     ["Déroulé", "Comment l'IA doit s'y prendre.", "Pose-moi 3 questions, puis propose un programme."],
     ["Format", "La forme de la réponse.", "Un tableau, semaine par semaine."]
   ];
-  const TIPS = {
-    jamais: [
-      ["Parle-lui comme à une personne", "Pas besoin de mots-clés. Écris des phrases complètes, comme dans un message à quelqu'un qui ne te connaît pas."],
-      ["Demande-lui de te poser des questions", "Ajoute « pose-moi des questions avant de répondre ». Elle comprendra mieux ce que tu veux, et toi aussi."],
-      ["Si la réponse ne va pas, dis-le", "« Trop long », « plus simple », « autre exemple » : elle recommence sans se vexer. La première réponse est rarement la meilleure."]
-    ],
-    parfois: [
-      ["Donne un exemple de ce que tu veux", "« Écris dans ce style : [exemple] » marche mieux qu'une longue description."],
-      ["Demande plusieurs versions", "« Propose trois versions différentes », puis choisis la meilleure et fais-la améliorer."],
-      ["Une étape à la fois", "Pour un sujet long, précise « une étape à la fois, attends ma réponse ». La conversation devient un vrai accompagnement sur mesure."]
-    ],
-    souvent: [
-      ["Fais-la se relire", "« Critique ta réponse, trouve trois faiblesses, puis corrige-les. » La deuxième version est souvent bien meilleure."],
-      ["Découpe les gros projets", "Une conversation par partie, avec un court résumé du projet à coller au début de chacune."],
-      ["Demande son niveau de certitude", "« Indique ce dont tu es sûr et ce qui reste à vérifier. » Utile pour repérer les inventions."]
-    ]
-  };
   const RULES = [
     ["Vérifie ce qui compte", "Une IA peut affirmer une erreur avec assurance, surtout sur les chiffres, les dates, les lois et les sources. Pour tout ce qui a des conséquences, vérifie ailleurs."],
     ["Garde tes données pour toi", "Ne donne jamais de mot de passe, de numéro de carte, d'adresse précise ou d'informations très personnelles sur toi ou sur d'autres."],
     ["Elle t'aide, elle ne décide pas pour toi", "Sers-toi d'elle pour réfléchir, comparer et préparer tes questions, mais garde le dernier mot. Ce que tu comprends par toi-même, tu sauras le refaire."],
     ["Santé, droit, argent : prudence", "Elle peut t'aider à comprendre et à préparer tes questions, mais elle ne remplace pas un médecin, un avocat ou un conseiller."]
   ];
-
-  /* ---------- Bibliothèque : compléments ---------- */
-  const MORE = {
-    projet: [
-      "Décris l'utilisateur idéal de [projet] : qui il est, ce qu'il veut, ce qui l'agace. Puis dis-moi comment le trouver.",
-      "Liste tout ce qu'il faut pour lancer [projet] la semaine prochaine : outils, budget, autorisations, contacts.",
-      "Voici mon projet : [description]. Propose 3 versions : une faisable en un week-end, une en un mois, une ambitieuse.",
-      "Écris une présentation de [projet] en 30 secondes, que je peux dire à l'oral sans papier.",
-      "Propose un calendrier de publication sur 4 semaines pour [compte ou chaîne], avec une idée de contenu par publication.",
-      "Analyse ce que font bien [concurrents ou créateurs que j'aime] et ce que je pourrais faire différemment."
-    ],
-    emploi: [
-      "Transforme ces expériences en lignes de CV percutantes, avec des verbes d'action et des résultats : [expériences].",
-      "Aide-moi à répondre à « Parlez-moi de vous » en 1 minute, pour un poste de [poste]. Pose-moi d'abord des questions.",
-      "Quelles sont les 10 questions les plus probables en entretien pour [poste] ? Aide-moi à préparer une réponse à chacune.",
-      "Rédige une relance polie pour une candidature envoyée il y a [durée] à [entreprise], sans réponse.",
-      "Je n'ai aucune expérience professionnelle. Aide-moi à trouver ce que je peux valoriser : projets perso, sport, bénévolat, vie de famille.",
-      "Compare ces deux offres pour moi : [offre A] et [offre B]. Quelles questions poser avant d'accepter ?"
-    ],
-    decider: [
-      "Je dois choisir avant le [date]. Fais-moi un plan pour récolter les informations nécessaires d'ici là.",
-      "Quels biais pourraient fausser ma décision sur [sujet] ? Pose-moi des questions pour les repérer.",
-      "Si mon meilleur ami était dans ma situation ([situation]), qu'est-ce que je lui conseillerais ? Aide-moi à y réfléchir.",
-      "Pour [formation ou métier], décris les débouchés, les salaires de départ et la réalité du quotidien. Indique tes sources et ce qui est à vérifier."
-    ],
-    ecrire: [
-      "Écris 5 titres accrocheurs pour [sujet], puis explique pourquoi le meilleur fonctionne.",
-      "Transforme ces notes en paragraphe clair et fluide : [mes notes].",
-      "Écris un message d'excuse sincère à [personne] pour [situation], sans en faire trop.",
-      "Prépare un discours de [durée] pour [occasion], avec une ouverture qui capte l'attention et une fin qui marque.",
-      "Réécris ce texte pour un enfant de 10 ans, puis pour un professionnel : [texte].",
-      "Corrige ce message et rends-le plus professionnel, sans le rendre froid : [message]."
-    ],
-    organiser: [
-      "Je n'ai que [durée] par jour de libre. Comment l'utiliser au mieux pour avancer sur [objectif] ?",
-      "Aide-moi à préparer [projet ou événement] en partant de la date limite ([date]) et en remontant jusqu'à aujourd'hui.",
-      "Crée un tableau de suivi d'habitudes pour [habitudes], que je peux recopier dans un carnet ou un tableur.",
-      "J'ai trop de choses à faire. Pose-moi des questions pour trouver ce que je peux dire non, reporter ou faire plus vite."
-    ],
-    argent: [
-      "Compare ces deux options pour [achat] : [option A] et [option B], en coût total sur [durée].",
-      "Comment fonctionne un crédit ? Explique-moi le taux, la durée et le coût total avec l'exemple de [montant] sur [durée].",
-      "Je pars en [voyage ou projet] avec [budget]. Fais-moi un budget détaillé et dis-moi où économiser.",
-      "Quelles aides ou réductions existent pour quelqu'un dans ma situation : [situation] ? Dis-moi où vérifier sur les sites officiels."
-    ],
-    competence: [
-      "Fais-moi une dictée adaptée à mon niveau en [langue], puis corrige-la.",
-      "Explique-moi ce code ligne par ligne, comme à un débutant : [code].",
-      "Je veux apprendre [logiciel]. Propose 5 mini-projets, du plus simple au plus avancé.",
-      "Prépare-moi un exercice de prise de parole : un sujet, 2 minutes de préparation, puis je t'envoie ce que je dirais et tu me fais un retour."
-    ],
-    explorer: [
-      "Explique-moi un concept de philosophie qui change la façon de voir [sujet du quotidien].",
-      "Raconte-moi l'histoire de [objet du quotidien] : qui l'a inventé, comment il a évolué.",
-      "Organise un quiz de culture générale de 15 questions sur [thème], avec un score à la fin.",
-      "Fais le portrait de [personnage historique ou célèbre] en 10 faits, en séparant ce qui est sûr de ce qui est discuté."
-    ],
-    sante: [
-      "Propose 5 étirements de 5 minutes pour quelqu'un qui passe la journée assis.",
-      "Aide-moi à préparer une liste de questions à poser à mon médecin à propos de [sujet].",
-      "Propose une routine pour mieux gérer le stress pendant [période], en 10 minutes par jour."
-    ],
-    quotidien: [
-      "Aide-moi à comparer ces deux forfaits ou abonnements : [option A] et [option B].",
-      "Organise une soirée pour [nombre] personnes avec [budget] : menu, liste de courses, activités.",
-      "Propose un planning de ménage et de courses pour [nombre] personnes, réparti équitablement.",
-      "Aide-moi à rédiger une annonce pour vendre [objet] : titre, description, prix conseillé et comment le vérifier."
-    ],
-    numerique: [
-      "Écris un script simple qui [tâche répétitive], et explique comment le lancer.",
-      "Compare [outil A] et [outil B] pour [usage], dans un tableau.",
-      "Aide-moi à créer un tableur pour suivre [dépenses, notes ou projet], avec les formules utiles.",
-      "Explique-moi comment fonctionne une IA comme toi : ce que tu sais faire, ce que tu fais mal, et pourquoi tu peux te tromper."
-    ]
-  };
-  Object.keys(MORE).forEach(k => { LIB[k] = LIB[k].concat(MORE[k]); });
 
   /* ---------- Analyseur ---------- */
   const CRITERIA = [
@@ -483,5 +201,5 @@ window.DECLIC = (function () {
     "Tu es un recruteur. Je suis vendeur depuis 3 ans et je vise un poste de responsable de magasin. Je veux un CV d'une page qui donne envie. Pose-moi d'abord tes questions une par une, puis propose une version courte, sans jargon."
   ];
 
-  return { SITUATIONS, GOALS, INTERESTS, TIMES, LEVELS, STYLES, FOLLOW, ROLE, CONTEXT, GOAL_TXT, STEPS, PLAN, CATS, LIB, INT_CAT, ACTS, FORMULA, TIPS, RULES, CRITERIA, SENSITIVE, SAMPLES };
+  return { AGES, AREAS, INTERESTS, TIMES, LEVELS, IDEAS, FORMULA, TIPS, RULES, CRITERIA, SENSITIVE, SAMPLES };
 })();
