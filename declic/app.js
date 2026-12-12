@@ -17,11 +17,12 @@
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
-  const TIME_L = { vite: "5 min", moyen: "1 h environ", long: "Sur plusieurs semaines" };
+  const TIME_L = { vite: "5 min", moyen: "1 h", long: "Plusieurs semaines" };
   const AREA = k => D.AREAS.find(a => a[0] === k) || [k, k, k];
 
   let A = ld("answers", {});
   let saved = ld("saved", []);
+  let done = ld("done", []);
   let step = 0;
   let resFilter = "all", libFilter = "all", libSearch = "";
   let picks = [];
@@ -93,9 +94,13 @@
   function ideaHTML(idea, opts) {
     opts = opts || {};
     const prompt = opts.prompt || fillPrompt(idea);
-    const isSaved = saved.includes(idea[1]);
-    return `<article class="idea${opts.top ? " idea-top" : ""}" data-id="${esc(idea[1])}">
-      <div class="idea-meta"><span class="idea-area">${esc(AREA(idea[0])[1])}</span><span class="idea-time">${TIME_L[idea[4]]}</span></div>
+    const isSaved = saved.includes(idea[1]), isDone = done.includes(idea[1]);
+    return `<article class="idea${opts.top ? " idea-top" : ""}${isDone ? " is-done" : ""}" data-id="${esc(idea[1])}">
+      <div class="idea-meta"><span class="idea-area">${esc(AREA(idea[0])[1])}<span class="idea-time"> · ${TIME_L[idea[4]]}</span></span>
+        <span class="idea-marks">
+          <button class="mark done" data-act="done" aria-pressed="${isDone}" title="Je l'ai testée">${ICON.check}<span>${isDone ? "Testée" : "Testée ?"}</span></button>
+          <button class="icon-btn save" data-act="save" aria-pressed="${isSaved}" aria-label="${isSaved ? "Retirer des enregistrées" : "Enregistrer"}" title="Enregistrer">${ICON.save}</button>
+        </span></div>
       <h3>${esc(idea[1])}</h3>
       <p class="idea-desc">${esc(idea[2])}</p>
       <div class="idea-p"><span class="mini-lab">À demander</span><p class="ptxt">${slots(prompt)}</p></div>
@@ -103,7 +108,6 @@
         <button class="btn-sm primary" data-act="copy">${ICON.copy}Copier</button>
         <button class="btn-sm" data-act="gpt">ChatGPT ${ICON.out}</button>
         <button class="btn-sm" data-act="claude">Claude ${ICON.out}</button>
-        <button class="icon-btn save" data-act="save" aria-pressed="${isSaved}" aria-label="${isSaved ? "Retirer des enregistrées" : "Enregistrer"}">${ICON.save}</button>
       </div></article>`;
   }
   document.addEventListener("click", e => {
@@ -123,7 +127,24 @@
       updSaved();
       if (current === "bibliotheque" && libFilter === "saved") renderLib();
     }
+    if (act === "done") {
+      const id = card.dataset.id, was = done.includes(id);
+      done = was ? done.filter(x => x !== id) : [id].concat(done);
+      sv("done", done);
+      $$(`[data-id="${CSS.escape(id)}"]`).forEach(c => {
+        c.classList.toggle("is-done", !was);
+        const m = $("[data-act=done]", c); m.setAttribute("aria-pressed", !was); $("span", m).textContent = was ? "Testée ?" : "Testée";
+      });
+      if (!was) toast(done.length === 1 ? "Première idée testée, bravo" : `${done.length} idées testées`);
+      updDone();
+      if (current === "bibliotheque" && libFilter === "done") renderLib();
+    }
   });
+  function updDone() {
+    $$(".done-n").forEach(x => { x.textContent = done.length ? done.length : ""; });
+    const n = done.length, tot = D.IDEAS.length, el = $("#rDone");
+    if (el) { el.hidden = !n; el.innerHTML = n ? `<b>${n}</b> idée${n > 1 ? "s" : ""} testée${n > 1 ? "s" : ""} sur ${tot}<i style="--p:${Math.round(n / tot * 100)}%"></i>` : ""; }
+  }
   function updSaved() { $$(".saved-n").forEach(x => { x.textContent = saved.length ? saved.length : ""; }); }
 
   /* ---------- Questionnaire ---------- */
@@ -207,7 +228,7 @@
     const areas = A.areas && A.areas.length ? A.areas : D.AREAS.map(a => a[0]);
     const ints = A.ints || [];
     const scored = D.IDEAS.filter(allowed).map(i => ({
-      i, s: (areas.includes(i[0]) ? 10 : 0) + 3 * (i[5] || "").split(" ").filter(t => ints.includes(t)).length + (i[4] === A.time ? 2 : 0) + Math.random() * 2.5
+      i, s: (areas.includes(i[0]) ? 10 : 0) + 3 * (i[5] || "").split(" ").filter(t => ints.includes(t)).length + (i[4] === A.time ? 2 : 0) + Math.random() * 2.5 - (done.includes(i[1]) ? 6 : 0)
     })).sort((a, b) => b.s - a.s);
     // Alterner les domaines pour varier
     const byArea = {};
@@ -222,7 +243,7 @@
     // Compléter avec les idées liées aux goûts, si peu de domaines
     if (out.length < 12) scored.forEach(o => { if (out.length < 12 && !out.includes(o.i)) out.push(o.i); });
     // La première : celle qui colle le mieux au temps disponible
-    const best = out.findIndex(i => i[4] === A.time);
+    const best = out.findIndex(i => i[4] === A.time && !done.includes(i[1]));
     if (best > 0) out.unshift(out.splice(best, 1)[0]);
     return out;
   }
@@ -244,7 +265,7 @@
     $("#rFilters").innerHTML = `<button class="chip" data-f="all">Tout <small>${picks.length - 1}</small></button>` + inPicks.map(k => `<button class="chip" data-f="${k}">${esc(AREA(k)[1])} <small>${picks.slice(1).filter(o => o.i[0] === k).length}</small></button>`).join("");
     renderResList();
     $("#tips").innerHTML = (D.TIPS[A.lvl] || D.TIPS.parfois).map((x, i) => `<div class="tip"><span class="tip-n">${pad(i + 1)}</span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join("");
-    updSaved();
+    updSaved(); updDone();
   }
   function renderResList() {
     const items = picks.slice(1).filter(o => resFilter === "all" || o.i[0] === resFilter);
@@ -271,17 +292,18 @@
   /* ---------- Toutes les idées ---------- */
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   function renderLib() {
-    $("#lFilters").innerHTML = `<button class="chip" data-f="all">Tout</button>` + D.AREAS.map(a => `<button class="chip" data-f="${a[0]}">${esc(a[1])}</button>`).join("") + `<button class="chip" data-f="saved">${ICON.save}Enregistrées <span class="saved-n"></span></button>`;
+    $("#lFilters").innerHTML = `<button class="chip" data-f="all">Tout</button>` + D.AREAS.map(a => `<button class="chip" data-f="${a[0]}">${esc(a[1])}</button>`).join("") + `<button class="chip" data-f="saved">${ICON.save}Enregistrées <span class="saved-n"></span></button><button class="chip" data-f="done">${ICON.check}Testées <span class="done-n"></span></button>`;
     $$("#lFilters .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === libFilter));
     const q = norm(libSearch.trim());
     const match = i => !q || norm(i[1] + " " + i[2] + " " + i[3]).includes(q);
     let items = D.IDEAS.filter(match);
     if (libFilter === "saved") items = saved.map(t => D.IDEAS.find(i => i[1] === t)).filter(Boolean).filter(match);
+    else if (libFilter === "done") items = done.map(t => D.IDEAS.find(i => i[1] === t)).filter(Boolean).filter(match);
     else if (libFilter !== "all") items = items.filter(i => i[0] === libFilter);
     $("#lList").innerHTML = items.length ? items.map(i => ideaHTML(i)).join("")
-      : `<p class="empty">${libFilter === "saved" && !saved.length ? "Rien d'enregistré pour l'instant. Utilise le signet sur une idée pour la retrouver ici." : "Aucune idée ne correspond."}</p>`;
+      : `<p class="empty">${libFilter === "saved" && !saved.length ? "Rien d'enregistré pour l'instant. Utilise le signet sur une idée pour la retrouver ici." : libFilter === "done" && !done.length ? "Aucune idée testée pour l'instant. Quand tu en as essayé une, clique sur « Testée ? » pour suivre tes progrès." : "Aucune idée ne correspond."}</p>`;
     $("#lCount").textContent = items.length + (items.length > 1 ? " idées" : " idée");
-    updSaved();
+    updSaved(); updDone();
   }
   $("#lFilters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; libFilter = b.dataset.f; renderLib(); });
   $("#lSearch").addEventListener("input", e => { libSearch = e.target.value; renderLib(); });
@@ -291,6 +313,13 @@
     const titles = ["Un programme de sport fait pour toi", "Savoir où part ton argent", "Trouver le cadeau parfait", "Passer un entretien blanc", "Cuisiner avec ce que tu as", "L'aventure dont tu es le héros"];
     $("#hSamples").innerHTML = titles.map(t => D.IDEAS.find(i => i[1] === t)).filter(Boolean).map(i =>
       `<a class="sample" href="#bibliotheque" data-area="${i[0]}"><span class="idea-area">${esc(AREA(i[0])[1])}</span><h3>${esc(i[1])}</h3><p>${esc(i[2])}</p></a>`).join("");
+  }
+  function renderDay() {
+    const pool = D.IDEAS.filter(allowed);
+    const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+    const i = pool[(day * 37) % pool.length];
+    $("#hDay").innerHTML = ideaHTML(i, { top: 1 });
+    $("#hDayDate").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
   }
   $("#hSamples").addEventListener("click", e => { const a = e.target.closest(".sample"); if (a) libFilter = a.dataset.area; });
 
@@ -351,7 +380,7 @@
   $("#wipe").addEventListener("click", () => {
     if (!confirm("Effacer toutes tes données Déclic sur cet appareil ?")) return;
     Object.keys(localStorage).filter(k => k.startsWith("declic")).forEach(k => localStorage.removeItem(k));
-    A = {}; saved = []; picks = []; $("#aIn").value = ""; toast("Données effacées"); updSaved();
+    A = {}; saved = []; done = []; picks = []; $("#aIn").value = ""; toast("Données effacées"); updSaved(); updDone();
   });
 
   /* ---------- Navigation ---------- */
@@ -369,7 +398,7 @@
     if (h === "bibliotheque") renderLib();
     if (h === "methode") renderMethod();
     if (h === "analyseur") { analyse(); if (matchMedia("(pointer:fine)").matches) setTimeout(() => $("#aIn").focus(), 50); }
-    if (h === "accueil") $("#resume").hidden = !(A.time && A.lvl);
+    if (h === "accueil") { $("#resume").hidden = !(A.time && A.lvl); renderDay(); }
     document.title = { accueil: "Déclic : quoi demander à une IA pour améliorer ta vie", questionnaire: "5 questions · Déclic", resultats: "Tes idées · Déclic", analyseur: "Analyseur · Déclic", bibliotheque: "Toutes les idées · Déclic", methode: "Méthode · Déclic", confidentialite: "Confidentialité · Déclic" }[h];
     if (prev !== h) window.scrollTo(0, 0);
   }
@@ -388,6 +417,6 @@
   $("#qQuit").addEventListener("click", () => { location.hash = ""; });
   renderSamples();
   route();
-  updSaved();
+  updSaved(); updDone();
   window.__declic = { get A() { return A; }, questions, pickIdeas, D };
 })();

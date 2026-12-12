@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Déclic : quoi demander à une IA pour améliorer ta vie</title>
 <meta name="description" content="Tu ne sais pas quoi demander à une IA ? Réponds à 5 questions et reçois des idées concrètes pour ta forme, ton argent, ton boulot, tes projets et tes loisirs, avec la question exacte à copier. Gratuit, sans compte.">
-<meta name="claude:search" content="Déclic : questionnaire de 5 questions (âge, domaines à améliorer, centres d'intérêt, temps, niveau) qui sélectionne des idées concrètes de choses à demander à une IA, avec la question prête à copier. 75 idées dans 12 domaines (santé, argent, boulot, organisation, relations, moral, culture, apprendre, créativité, projets, quotidien, fun), analyseur de prompt noté sur 100, méthode. Tout tourne dans le navigateur.">
+<meta name="claude:search" content="Déclic : questionnaire de 5 questions (âge, domaines à améliorer, centres d'intérêt, temps, niveau) qui sélectionne des idées concrètes de choses à demander à une IA, avec la question prête à copier. 99 idées dans 12 domaines (santé, argent, boulot, organisation, relations, moral, culture, apprendre, créativité, projets, quotidien, fun), analyseur de prompt noté sur 100, méthode. Tout tourne dans le navigateur.">
 <meta name="theme-color" content="#f2efe7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -403,8 +403,27 @@ footer a{color:inherit}
 .ideas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media (max-width:760px){.ideas{grid-template-columns:1fr}}
 .idea{border:1px solid var(--rule);background:var(--card);border-radius:20px;padding:24px;display:flex;flex-direction:column}
-.idea-meta{display:flex;justify-content:space-between;gap:12px}
-.idea-time{font:400 11.5px/1 var(--mono);color:var(--mut)}
+.idea-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px}
+.idea-time{color:var(--mut);letter-spacing:.04em}
+.idea-marks{flex:none;display:flex;align-items:center;gap:2px;margin:-6px -8px -6px 0}
+.idea-marks .icon-btn{width:34px;height:34px}
+.mark{white-space:nowrap;flex:none;display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--mut);padding:6px 10px;border-radius:999px;transition:.15s}
+.mark svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2}
+.mark:hover{color:var(--ink);background:var(--acc-soft)}
+.mark[aria-pressed=true]{color:#fff;background:var(--ok)}
+.idea.is-done{border-color:color-mix(in srgb,var(--ok) 45%,var(--rule))}
+.idea-top .mark{color:color-mix(in srgb,var(--paper) 65%,transparent)}
+.idea-top .mark:hover{color:var(--paper);background:color-mix(in srgb,var(--paper) 12%,transparent)}
+.idea-top .mark[aria-pressed=true]{color:#fff;background:var(--ok)}
+.rdone{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--ink-2)}
+.rdone b{font-weight:600;color:var(--ok)}
+.rdone i{display:block;width:120px;height:6px;border-radius:9px;background:var(--rule);overflow:hidden;position:relative}
+.rdone i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);min-width:6px;background:var(--ok);border-radius:9px}
+.day{padding-top:0;border-top:0}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
+.day-head .meta{font:400 12px/1 var(--mono);color:var(--mut);text-transform:capitalize}
+.day-note{margin-top:14px;font-size:14px;color:var(--mut)}
+@media (max-width:560px){.idea{padding:20px}.idea-act{gap:6px}.idea-act .btn-sm{padding:8px 12px;font-size:13.5px}.idea h3{font-size:27px}.idea-top h3{font-size:34px}}
 .idea h3{font:400 30px/1.08 var(--serif);letter-spacing:-.01em;margin:14px 0 8px}
 .idea-desc{color:var(--ink-2);font-size:15.5px}
 .idea-p{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--rule);flex:1}
@@ -469,10 +488,16 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
     </div>
   </div></section>
 
+  <section class="sec day"><div class="wrap">
+    <div class="day-head"><p class="kicker acc">L'idée du jour</p><span class="meta" id="hDayDate"></span></div>
+    <div id="hDay"></div>
+    <p class="day-note">Une nouvelle idée chaque jour. Reviens demain.</p>
+  </div></section>
+
   <section class="sec"><div class="wrap">
     <div class="sec-head"><p class="kicker">Des idées comme celles-ci</p><div><h2>Des trucs utiles, pas des gadgets.</h2><p>Chaque idée vient avec la question prête à envoyer. Tu complètes deux ou trois mots, tu copies, c'est parti.</p></div></div>
     <div class="samples" id="hSamples"></div>
-    <a class="more-link" href="#bibliotheque">Voir les 75 idées <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
+    <a class="more-link" href="#bibliotheque">Voir les 99 idées <svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></a>
   </div></section>
 
   <section class="sec"><div class="wrap">
@@ -499,7 +524,7 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
       </div>
     </div>
     <div class="stats">
-      <div><b>75</b><span>idées concrètes, prêtes à copier</span></div>
+      <div><b>99</b><span>idées concrètes, prêtes à copier</span></div>
       <div><b>12</b><span>domaines de ta vie</span></div>
       <div><b>5</b><span>questions, que des boutons</span></div>
       <div><b>0</b><span>donnée envoyée : tout reste sur ton appareil</span></div>
@@ -533,6 +558,7 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
       <p class="kicker">Tes idées</p>
       <h1 id="rTitle"></h1>
       <div class="sum" id="rSum"></div>
+      <p class="rdone" id="rDone" hidden></p>
       <div class="res-actions">
         <button class="btn" id="rSurprise">Surprends-moi</button>
         <button class="btn btn-line" id="rMore">D'autres idées</button>

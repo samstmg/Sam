@@ -54,6 +54,8 @@ window.DECLIC = (function () {
     ["sante", "Décrypter une étiquette", "Savoir ce que tu manges en deux minutes.", "Explique-moi comment lire une étiquette nutritionnelle, puis analyse celle-ci : [colle la liste des ingrédients].", "vite"],
     ["sante", "Cinq minutes pour ton dos", "Des étirements quand on passe sa journée assis ou sur son téléphone.", "Propose-moi une routine d'étirements de 5 minutes pour quelqu'un qui passe beaucoup de temps assis ou sur son téléphone. Décris chaque mouvement simplement.", "vite"],
     ["sante", "Préparer un rendez-vous médical", "Arriver avec les bonnes questions.", "J'ai rendez-vous chez [quel médecin] pour [sujet]. Aide-moi à préparer les questions à poser et les informations à donner. Ne fais pas de diagnostic.", "vite"],
+    ["sante", "Reprendre le sport après une pause", "Repartir doucement, sans se blesser.", "J'ai arrêté [sport] depuis [durée]. Fais-moi un plan de reprise sur 4 semaines, progressif, avec ce que je dois surveiller pour ne pas me blesser.", "long", "sport"],
+    ["sante", "Moins de sucre, sans frustration", "Des remplacements simples, petit à petit.", "Je mange trop sucré, surtout [quand : le goûter, le soir…]. Propose-moi des remplacements simples et un plan sur 2 semaines. Précise que tu n'es pas diététicien.", "long", "cuisine"],
 
     // Argent
     ["argent", "Savoir où part ton argent", "Un budget clair en dix minutes.", "Aide-moi à faire mon budget du mois. Ce qui rentre : [montants]. Ce que je dépense : [liste]. Fais un tableau, montre ce qui reste, et dis-moi où je peux économiser.", "moyen"],
@@ -64,6 +66,7 @@ window.DECLIC = (function () {
     ["argent", "Lire sa fiche de paie", "Ligne par ligne, avec des mots simples.", "Explique-moi ma fiche de paie ligne par ligne, avec des mots simples. Voici les lignes : [colle-les, sans ton nom ni ton numéro de sécurité sociale].", "vite", "", "adulte"],
     ["argent", "Bien acheter d'occasion", "Savoir quoi vérifier et si le prix est correct.", "Je veux acheter [objet] d'occasion avec un budget de [montant]. Quels points vérifier, quelles questions poser au vendeur, et comment savoir si le prix est correct ?", "moyen", "auto tech"],
     ["argent", "T'entraîner à négocier", "L'IA joue le vendeur qui ne veut rien lâcher.", "Joue un vendeur qui ne veut pas baisser son prix pour [objet]. Je vais essayer de négocier. À la fin, dis-moi ce que j'ai bien fait et ce que j'aurais pu obtenir de plus.", "moyen", "business"],
+    ["argent", "Budgéter ton premier appart", "Loyer, charges, frais de départ : tout compter.", "Je veux prendre mon premier appartement à [ville] avec [revenu] € par mois. Aide-moi à calculer mon budget, liste les frais du départ et les démarches, et dis-moi quelles aides existent et où vérifier si j'y ai droit.", "moyen"],
 
     // Boulot
     ["travail", "Trouver le métier qui te correspond", "À partir de ce que tu aimes vraiment.", "Pose-moi 8 questions, une par une, sur ce que j'aime, ce que je sais faire et ce qui compte pour moi. Ensuite, propose 5 métiers qui pourraient me plaire, avec une journée type et le chemin pour y arriver.", "long"],
@@ -73,6 +76,8 @@ window.DECLIC = (function () {
     ["travail", "Demander une augmentation", "Les bons arguments, puis l'entraînement.", "Aide-moi à préparer une demande d'augmentation : les arguments à mettre en avant et ce qu'il faut éviter. Ensuite, joue mon responsable pour que je m'entraîne.", "moyen", "", "adulte"],
     ["travail", "Répondre à un message délicat", "Poli mais ferme, sans y passer une heure.", "Aide-moi à répondre à ce message de façon polie mais ferme : [colle le message]. Propose deux versions : une douce et une plus directe.", "vite"],
     ["travail", "Parler devant du monde", "Structurer ce que tu vas dire et gérer le stress.", "Je dois présenter [sujet] devant [qui] pendant [durée]. Aide-moi à structurer ce que je vais dire, et donne-moi 5 astuces pour gérer le stress.", "moyen"],
+    ["travail", "Une lettre de motivation qui sonne vrai", "Courte, précise, pas copiée-collée.", "Aide-moi à écrire une lettre de motivation pour [poste] chez [entreprise]. Mes points forts : [qualités, expériences]. Pose-moi d'abord des questions, puis écris une lettre courte et naturelle.", "moyen"],
+    ["travail", "Décrocher un stage ou une alternance", "Un plan d'action sur deux semaines.", "Je cherche [un stage, une alternance] dans [domaine] près de [ville]. Fais-moi un plan d'action sur 2 semaines : où chercher, comment contacter les entreprises, et un modèle de message.", "long", "", "jeune"],
 
     // Organisation
     ["orga", "Arrêter de tout repousser", "Comprendre pourquoi, et une méthode qui marche pour toi.", "Je repousse souvent [tâche]. Pose-moi des questions pour comprendre pourquoi, puis propose 3 techniques simples à tester dès aujourd'hui.", "vite"],
@@ -81,6 +86,7 @@ window.DECLIC = (function () {
     ["orga", "Une routine du matin qui te va", "Commencer la journée moins pressé.", "Crée-moi une routine du matin de [durée] minutes. Je me lève à [heure] et je dois partir à [heure]. Je veux être plus en forme et moins pressé.", "vite"],
     ["orga", "La checklist d'un gros événement", "Déménagement, voyage, fête : rien d'oublié.", "Fais-moi une checklist complète, dans l'ordre, pour préparer [déménagement, voyage, fête…] prévu le [date].", "vite"],
     ["orga", "Les démarches sans galère", "Étape par étape, avec les bons sites officiels.", "Explique-moi étape par étape comment [démarche : passer le permis, faire une carte d'identité…], quels documents prévoir et sur quel site officiel aller.", "vite"],
+    ["orga", "Prendre une décision difficile", "Y voir clair quand tu hésites.", "J'hésite entre [option A] et [option B]. Pose-moi des questions, une par une, pour comprendre ce qui compte pour moi. Ensuite, fais un tableau des pour et des contre, et dis-moi ce que tu en retiens.", "moyen"],
 
     // Relations
     ["relations", "Préparer une conversation difficile", "Trouver les bons mots, et t'entraîner.", "Je dois parler à [personne] de [sujet] et j'appréhende. Aide-moi à préparer ce que je vais dire, puis joue cette personne pour que je m'entraîne.", "moyen"],
@@ -89,6 +95,7 @@ window.DECLIC = (function () {
     ["relations", "Régler un conflit", "Voir la situation de l'autre côté.", "J'ai un conflit avec [personne] : [ce qui se passe]. Aide-moi à comprendre son point de vue, puis propose une façon de régler ça calmement.", "moyen"],
     ["relations", "Organiser une soirée", "Thème, menu, activités et budget.", "Organise une soirée pour [nombre] personnes avec [budget] €. Propose un thème, un menu, des activités et une liste de courses.", "moyen", "cuisine musique"],
     ["relations", "Être plus à l'aise avec les gens", "Un petit défi par jour, du plus facile au plus dur.", "Je suis plutôt timide quand [situation]. Propose-moi un petit défi par jour pendant 2 semaines pour être plus à l'aise, du plus facile au plus dur.", "long"],
+    ["relations", "Rencontrer du monde dans une nouvelle ville", "Dix façons concrètes, des plus faciles aux plus ambitieuses.", "Je viens d'arriver à [ville] et je ne connais presque personne. J'aime {int}. Propose-moi 10 façons concrètes de rencontrer des gens, des plus faciles aux plus ambitieuses.", "moyen"],
 
     // Moral
     ["moral", "Faire le point quand ça ne va pas", "Poser les choses à plat, calmement.", "Je ne me sens pas très bien en ce moment. Pose-moi quelques questions, une par une, pour m'aider à y voir plus clair, et propose des petites choses qui pourraient m'aider. Si ça a l'air sérieux, dis-moi vers qui me tourner.", "moyen"],
@@ -105,6 +112,10 @@ window.DECLIC = (function () {
     ["culture", "Des films, séries ou livres pour toi", "Dans l'esprit de ce que tu as aimé, sans spoiler.", "J'ai adoré [titre]. Recommande-moi 5 films, séries ou livres dans le même esprit, en expliquant pourquoi, sans spoiler.", "vite", "cinema lecture"],
     ["culture", "Devenir calé en un mois", "Dix minutes par jour sur le sujet de ton choix.", "Je veux devenir calé sur [sujet] en un mois, avec 10 minutes par jour. Fais-moi un programme jour par jour, avec une chose à lire, à regarder ou à faire.", "long"],
     ["culture", "Débattre pour de vrai", "L'IA défend l'avis contraire au tien.", "Sur la question « [sujet] », je pense que [mon avis]. Défends l'avis opposé avec tes meilleurs arguments, et ne cède que si les miens sont solides.", "moyen", "actu histoire"],
+    ["culture", "Vérifier une info vue sur les réseaux", "Avant de la partager.", "J'ai vu passer cette info : « [info] ». Aide-moi à vérifier si elle est vraie : quelles questions me poser, quelles sources consulter, et quels signes montrent souvent qu'une info est fausse.", "vite", "actu"],
+    ["culture", "Une visite qui a du sens", "Musée, monument, ville : les 5 choses à ne pas rater.", "Je vais visiter [musée, monument ou ville]. Prépare-moi une visite d'une heure avec les 5 choses à ne pas rater et une anecdote pour chacune. Dis-moi aussi ce que je dois vérifier avant d'y aller (horaires, prix).", "moyen", "art histoire voyage"],
+    ["culture", "Découvrir un nouveau style de musique", "Son histoire en bref, et dix morceaux pour commencer.", "J'écoute surtout [artistes]. Fais-moi découvrir un style de musique que je ne connais sans doute pas : son histoire en quelques lignes et 10 morceaux pour commencer, du plus accessible au plus pointu.", "vite", "musique"],
+    ["culture", "Comprendre une œuvre", "Un film, un livre, un tableau : ce qu'on rate souvent.", "Explique-moi [film, livre, tableau, album] : le contexte, ce que l'auteur a voulu dire, et les détails qu'on rate souvent. Préviens-moi avant de dévoiler la fin.", "vite", "cinema lecture art"],
 
     // Apprendre
     ["apprendre", "Parler une langue en discutant", "Dix minutes de conversation, corrigée à la fin.", "Discutons en [langue] pendant 10 minutes sur {int}. Adapte-toi à mon niveau et corrige mes erreurs à la fin.", "vite", "voyage"],
@@ -113,6 +124,12 @@ window.DECLIC = (function () {
     ["apprendre", "Maîtriser une appli", "Excel, Canva, CapCut… par la pratique.", "Je veux apprendre à utiliser [appli : Excel, Canva, CapCut…]. Propose 5 mini-projets du plus simple au plus avancé, et guide-moi sur le premier.", "moyen", "tech art"],
     ["apprendre", "Le code de la route", "Dix questions, avec l'explication quand tu te trompes.", "Entraîne-moi au code de la route : pose-moi 10 questions, une à la fois, et explique-moi la règle quand je me trompe.", "moyen", "auto", "jeune"],
     ["apprendre", "Comprendre n'importe quoi en 5 minutes", "En une phrase, puis en détail, puis avec un exemple.", "Explique-moi [sujet] en 5 minutes : d'abord en une phrase, puis en un paragraphe, puis avec un exemple concret.", "vite"],
+    ["apprendre", "Un prof particulier, quand tu veux", "Il explique, puis vérifie que tu as compris.", "Explique-moi [sujet] simplement. Ensuite, pose-moi 3 questions pour vérifier que j'ai compris. Si je me trompe, réexplique d'une autre façon.", "vite"],
+    ["apprendre", "Retenir pour de bon", "Des questions-réponses, et on revient sur ce que tu rates.", "Je veux retenir ceci : [colle ce que tu veux retenir]. Transforme-le en 15 questions-réponses courtes, puis interroge-moi une par une en revenant sur celles que je rate.", "moyen"],
+    ["apprendre", "Les phrases utiles avant un voyage", "Les 30 plus utiles, avec la prononciation.", "Je pars en [pays] dans [durée]. Apprends-moi les 30 phrases les plus utiles en [langue], avec la prononciation écrite simplement, puis fais-moi réviser.", "moyen", "voyage"],
+    ["apprendre", "Les bases de la cuisine", "Dix recettes à savoir faire, en un mois.", "Je ne sais presque pas cuisiner. Fais-moi un programme d'un mois pour apprendre 10 recettes de base, de la plus simple à la plus difficile, avec la liste de courses de chaque semaine.", "long", "cuisine"],
+    ["apprendre", "Faire de belles photos avec ton téléphone", "Un conseil et un exercice par jour, pendant une semaine.", "Apprends-moi les bases de la photo avec mon téléphone : un conseil par jour pendant 7 jours, avec un petit exercice à faire à chaque fois. J'aime photographier [sujets].", "long", "art voyage nature"],
+    ["apprendre", "Comprendre l'argent et l'économie", "Inflation, crédit, impôts : avec des exemples de la vie.", "Explique-moi simplement [notion : l'inflation, un crédit, les impôts…] avec un exemple de la vie de tous les jours, puis pose-moi 3 questions pour vérifier que j'ai compris.", "vite", "business actu"],
 
     // Créativité
     ["crea", "Créer ton propre jeu", "Même si tu n'as jamais codé.", "Aide-moi à créer un petit jeu jouable dans le navigateur, même si je n'ai jamais codé. Pose-moi d'abord 3 questions sur le jeu que j'imagine.", "long", "jeux tech"],
@@ -121,12 +138,14 @@ window.DECLIC = (function () {
     ["crea", "Un défi créatif par jour", "Dessin, photo, écriture : deux semaines d'idées.", "Donne-moi un défi créatif par jour pendant 2 semaines (dessin, photo, écriture…), du plus simple au plus ambitieux.", "long", "art"],
     ["crea", "Trouver un nom qui claque", "Pour un projet, un compte, une marque.", "Trouve 15 noms pour [projet], courts et faciles à retenir. Puis dis-moi tes 3 préférés et pourquoi.", "vite", "business"],
     ["crea", "Créer un look", "Une garde-robe qui va ensemble, à ton budget.", "Mon style : [décris-le]. Budget : [montant]. Aide-moi à composer une garde-robe de 15 pièces qui vont toutes ensemble.", "moyen", "mode"],
+    ["crea", "Écrire une histoire à deux", "Tu écris, l'IA te guide et te fait des retours.", "Aide-moi à écrire une nouvelle sur {int}. Propose 3 idées de départ, puis on l'écrit ensemble : tu me poses des questions, j'écris un paragraphe, tu me fais un retour honnête.", "long", "lecture cinema"],
 
     // Projets
     ["projets", "Transformer une idée en projet", "Les étapes, le temps, l'argent, et quoi faire aujourd'hui.", "J'ai une idée : [idée]. Aide-moi à en faire un projet concret : les étapes, le temps et l'argent nécessaires, et la première chose à faire aujourd'hui.", "long", "business"],
     ["projets", "Tester ton idée avant de te lancer", "L'IA joue l'avocat du diable.", "Joue l'avocat du diable sur mon idée : [idée]. Trouve les 5 plus gros problèmes, et comment les éviter.", "moyen", "business"],
     ["projets", "Le pitch en 60 secondes", "Face à un investisseur pressé et sceptique.", "Joue un investisseur pressé et sceptique. Je vais te présenter mon projet : [projet]. Pose-moi les questions difficiles une par une, puis aide-moi à réécrire mon pitch en 60 secondes.", "moyen", "business"],
     ["projets", "Créer ton site", "Simple, gratuit, étape par étape.", "Aide-moi à créer un site simple pour [projet], même si je débute. Explique chaque étape et dis-moi quels outils gratuits utiliser.", "long", "tech"],
+    ["projets", "Monter un projet avec d'autres", "Un club, une collecte, un événement : les étapes.", "Je veux lancer [projet : un club, une collecte, un événement…]. Fais-moi la liste des étapes, de ce qu'il faut prévoir et des personnes à contacter, puis un planning sur un mois.", "long"],
 
     // Quotidien
     ["quotidien", "Cuisiner avec ce que tu as", "Trois recettes avec le contenu de ton frigo.", "J'ai dans mon frigo : [ingrédients]. Propose-moi 3 recettes faciles en moins de 30 minutes.", "vite", "cuisine"],
@@ -135,6 +154,8 @@ window.DECLIC = (function () {
     ["quotidien", "Choisir le bon abonnement", "Forfait, box, streaming : sans te faire avoir.", "Compare ces offres pour moi : [offres]. Mon usage : [comment je l'utilise]. Laquelle est la plus intéressante sur un an ?", "vite"],
     ["quotidien", "Un chez-toi rangé, sans y passer des heures", "Quinze minutes par jour, partagées.", "Fais-moi un planning de ménage de 15 minutes par jour pour [taille du logement], partagé entre [nombre] personnes.", "vite"],
     ["quotidien", "Prendre soin d'un animal", "Les bons gestes, selon l'espèce.", "J'ai [animal]. Quels sont les bons gestes au quotidien, les erreurs fréquentes, et les signes qui doivent m'inquiéter ?", "vite", "nature"],
+    ["quotidien", "Comprendre un courrier compliqué", "Ce qu'on te demande, et avant quand.", "Explique-moi simplement ce courrier : [colle le texte en retirant ton nom, ton adresse et tes numéros]. Qu'est-ce qu'on me demande, avant quelle date, et qu'est-ce que je dois faire ?", "vite"],
+    ["quotidien", "Faire pousser quelque chose", "Même sur un rebord de fenêtre.", "J'ai [un balcon, un jardin, un rebord de fenêtre] et je n'y connais rien. Que puis-je faire pousser facilement en [mois], et comment m'en occuper semaine par semaine ?", "moyen", "nature cuisine"],
 
     // Fun
     ["fun", "L'aventure dont tu es le héros", "Une histoire où tu choisis la suite.", "Lance une histoire interactive dont je suis le héros, dans un univers lié à {int}. À chaque étape, propose-moi 3 choix.", "vite", "jeux lecture cinema"],
@@ -143,7 +164,10 @@ window.DECLIC = (function () {
     ["fun", "Des défis entre potes", "Pour le week-end, sans dépenser un euro.", "Invente 5 défis drôles à faire entre amis ce week-end, sans dépenser d'argent.", "vite"],
     ["fun", "Ton perso de jeu vidéo", "Toi, version héros.", "Crée un personnage de jeu vidéo basé sur moi. Je suis [3 traits de caractère]. Donne-lui des compétences, un équipement et une histoire.", "vite", "jeux"],
     ["fun", "Et si l'histoire avait changé ?", "Imaginer la suite, en séparant le vrai de l'inventé.", "Et si [événement historique] s'était passé autrement ? Imagine la suite, en séparant bien les faits réels et la fiction.", "vite", "histoire"],
-    ["fun", "Analyser un match", "Forme, points forts, avis argumenté.", "Analyse le prochain match de [équipe] : forme du moment, points forts, points faibles. Donne ton avis, en précisant que c'est juste pour le plaisir.", "vite", "sport"]
+    ["fun", "Analyser un match", "Forme, points forts, avis argumenté.", "Analyse le prochain match de [équipe] : forme du moment, points forts, points faibles. Donne ton avis, en précisant que c'est juste pour le plaisir.", "vite", "sport"],
+    ["fun", "Une murder party entre amis", "Un rôle et des indices pour chacun.", "Crée une enquête policière à jouer à [nombre] amis : un personnage et des indices pour chacun, et la solution à part, rien que pour moi.", "moyen", "cinema lecture jeux"],
+    ["fun", "Un escape game dans la discussion", "Tu décris ce que tu fais, l'IA réagit.", "Fais-moi jouer à un escape game en texte : décris la pièce, je te dis ce que je fais, et donne-moi un indice seulement si je bloque.", "vite", "jeux"],
+    ["fun", "Ton week-end idéal", "Selon ta ville, ton budget et ton humeur.", "Propose-moi un week-end sympa à [ville ou région] avec [budget] €, pour quelqu'un qui aime {int}. Une activité par demi-journée, et une idée de secours s'il pleut.", "moyen", "voyage"],
   ];
 
   const TIPS = {
