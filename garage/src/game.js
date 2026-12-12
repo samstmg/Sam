@@ -46,7 +46,9 @@ const TX = {
   }
 };
 const Q = new URLSearchParams(location.search);
-let lang = (Q.get('lang') || ld('lang', '') || navigator.language || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
+// sur les portails, l'anglais est la langue par défaut (le joueur peut changer dans ⚙️)
+const PORTAL = !!(window.CrazyGames || window.PokiSDK);
+let lang = (Q.get('lang') || ld('lang', '') || (PORTAL ? 'en' : navigator.language) || 'en').slice(0, 2) === 'fr' ? 'fr' : 'en';
 const t = (k, v) => { let s = TX[lang][k]; if (v) for (const n in v) s = s.split('{' + n + '}').join(v[n]); return s; };
 function fmt(n) {
   if (!isFinite(n)) n = 0; let u = 0; n = Math.max(0, n);
