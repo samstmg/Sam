@@ -1,5 +1,5 @@
 // Déclic : réseau d'abord, cache en secours (fonctionne hors ligne après une première visite)
-const C = "declic-v3";
+const C = "declic-v4";
 const FILES = ["./", "index.html", "app.js", "data.js", "fonts/serif.woff2", "fonts/serif-italic.woff2", "fonts/geist.woff2", "fonts/geist-mono.woff2", "icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

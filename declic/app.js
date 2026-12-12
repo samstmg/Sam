@@ -79,7 +79,7 @@
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-act]"); if (!b) return;
     const item = b.closest("[data-t]");
-    if (b.dataset.act === "copy" && item) copyText(readText($(".ptxt", item)));
+    if (b.dataset.act === "copy" && item) { copyText(readText($(".ptxt", item))); flash(b); }
     if (b.dataset.act === "save" && item) {
       const t = item.dataset.t;
       if (saved.includes(t)) { saved = saved.filter(x => x !== t); toast("Retirée des enregistrées"); }
@@ -90,6 +90,62 @@
       if (current === "bibliotheque" && libFilter === "saved") renderLib();
     }
   });
+  function flash(b) {
+    if (b._t) clearTimeout(b._t); else b._h = b.innerHTML;
+    b.innerHTML = b._h.replace(/<svg[\s\S]*?<\/svg>/, ICON.check); b.classList.add("done-flash");
+    b._t = setTimeout(() => { b.innerHTML = b._h; b.classList.remove("done-flash"); b._t = null; }, 1400);
+  }
+
+  /* ---------- Mes dossiers ---------- */
+  function dossierTitle(a) {
+    const g = D.GOALS.find(x => x[0] === a.goal); if (!g) return "Dossier";
+    const extra = a.r_mat || a.p_desc || a.k_quoi || a.d_desc || a.e_sect || "";
+    return g[1] + (extra ? " · " + (extra.length > 48 ? extra.slice(0, 46) + "…" : extra) : "");
+  }
+  function saveDossier() {
+    let ds = ld("dossiers", []);
+    const key = JSON.stringify(A);
+    ds = ds.filter(d => JSON.stringify(d.a) !== key);
+    ds.unshift({ t: Date.now(), a: JSON.parse(key) });
+    sv("dossiers", ds.slice(0, 8));
+  }
+  function renderDossiers() {
+    const ds = ld("dossiers", []);
+    $("#hDossiers").hidden = !ds.length;
+    $("#dList").innerHTML = ds.map((d, i) => {
+      const dt = new Date(d.t);
+      const s = D.SITUATIONS.find(x => x[0] === d.a.sit);
+      return `<li class="dossier"><time datetime="${dt.toISOString()}">${dt.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" })}</time>
+        <div><h3>${esc(dossierTitle(d.a))}</h3><p>${esc([s ? s[1] : "", d.a.det || ""].filter(Boolean).join(", "))}</p></div>
+        <div class="row"><button class="btn" data-open="${i}">Ouvrir</button><button class="icon-btn" data-del="${i}" aria-label="Supprimer ce dossier"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 11v6M14 11v6M6.5 7l1 12h9l1-12M9.5 7V4.5h5V7"/></svg></button></div></li>`;
+    }).join("");
+  }
+  $("#dList").addEventListener("click", e => {
+    const o = e.target.closest("[data-open]"), d = e.target.closest("[data-del]");
+    const ds = ld("dossiers", []);
+    if (o) { A = JSON.parse(JSON.stringify(ds[+o.dataset.open].a)); sv("answers", A); sv("done", 1); location.hash = "#resultats"; }
+    if (d) { ds.splice(+d.dataset.del, 1); sv("dossiers", ds); renderDossiers(); toast("Dossier supprimé"); }
+  });
+  $("#wipe").addEventListener("click", () => {
+    if (!confirm("Effacer toutes tes données Déclic sur cet appareil ?")) return;
+    Object.keys(localStorage).filter(k => k.startsWith("declic")).forEach(k => localStorage.removeItem(k));
+    A = {}; saved = []; $("#aIn").value = ""; toast("Données effacées"); updSaved();
+  });
+  // Section active dans les sommaires
+  function setTocOn(h) {
+    $$(".toc a, .mtoc a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === h));
+    const m = $(`.mtoc a[href="${h}"]`); if (m && getComputedStyle($(".mtoc")).display !== "none") m.parentNode.scrollTo({ left: m.offsetLeft - 20, behavior: "smooth" });
+  }
+  const secObs = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+    if (Date.now() - lockToc < 1200) return; es.forEach(en => { if (en.isIntersecting) setTocOn("#" + en.target.id); });
+  }, { rootMargin: "-30% 0px -60% 0px" }) : null;
+  if (secObs) $$(".rsec").forEach(s => secObs.observe(s));
+  let lockToc = 0;
+  $$(".toc a, .mtoc a").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); const h = a.getAttribute("href"), t = $(h); if (!t) return;
+    lockToc = Date.now(); setTocOn(h); t.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+
   function updSaved() { $$(".saved-n").forEach(x => { x.textContent = saved.length ? saved.length : ""; }); }
 
   /* ---------- Questionnaire ---------- */
@@ -179,7 +235,7 @@
     const qs = questions();
     if ($("#qNext").disabled) return;
     sv("answers", A);
-    if (step >= qs.length - 1) { sv("done", 1); location.hash = "#resultats"; return; }
+    if (step >= qs.length - 1) { sv("done", 1); saveDossier(); location.hash = "#resultats"; return; }
     step++; drawQ(); window.scrollTo(0, 0);
   }
   function back() { if (step > 0) { step--; drawQ(); } }
@@ -294,7 +350,7 @@
     $$("#rFilters .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === resFilter));
   }
   $("#rFilters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; resFilter = b.dataset.f; renderResQ(); });
-  $("#pCopy").addEventListener("click", () => copyText(promptText(), "Prompt copié. Colle-le dans ton IA."));
+  $("#pCopy").addEventListener("click", e => { copyText(promptText(), "Prompt copié. Colle-le dans ton IA."); flash(e.currentTarget); });
   function openIn(base, name) {
     const txt = promptText();
     copyText(txt, `Prompt copié. Ouverture de ${name}…`);
@@ -328,7 +384,7 @@
       : ["Excellente demande", "Tout y est. L'IA a ce qu'il faut pour te répondre précisément."];
     $("#aScore").textContent = score;
     $("#aRing").style.strokeDashoffset = 301.6 * (1 - score / 100);
-    $("#aRing").style.stroke = !words ? "var(--rule-2)" : score < 40 ? "#c43d1a" : score < 70 ? "#d98a1a" : "#2f8f5b";
+    $("#aRing").style.stroke = !words ? "var(--rule-2)" : score < 40 ? "var(--acc)" : score < 70 ? "#b5650d" : "var(--ok)";
     $("#aVerdict").textContent = verdict[0]; $("#aVerdictP").textContent = verdict[1];
     $("#aWords").textContent = words + (words > 1 ? " mots" : " mot");
     $("#aCrit").innerHTML = res.map(r => `<li class="${r.ok ? "ok" : "ko"}"><span class="crit-i">${r.ok ? ICON.check : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'}</span><div><h4>${r.c[1]}</h4><p>${r.ok ? "Présent." : esc(r.c[3])}</p></div></li>`).join("")
@@ -395,7 +451,7 @@
 
   /* ---------- Navigation ---------- */
   let current = "";
-  const VIEWS = ["accueil", "questionnaire", "resultats", "analyseur", "bibliotheque", "methode"];
+  const VIEWS = ["accueil", "questionnaire", "resultats", "analyseur", "bibliotheque", "methode", "confidentialite"];
   function route() {
     let h = location.hash.replace("#", "") || "accueil";
     if (!VIEWS.includes(h)) h = "accueil";
@@ -408,8 +464,8 @@
     if (h === "bibliotheque") renderLib();
     if (h === "methode") renderMethod();
     if (h === "analyseur") { analyse(); if (matchMedia("(pointer:fine)").matches) setTimeout(() => $("#aIn").focus(), 50); }
-    if (h === "accueil") $("#resume").hidden = !ld("done", 0);
-    document.title = { accueil: "Déclic : trouve quoi demander à une IA", questionnaire: "Questionnaire · Déclic", resultats: "Ton dossier · Déclic", analyseur: "Analyseur de prompt · Déclic", bibliotheque: "Bibliothèque de prompts · Déclic", methode: "Méthode · Déclic" }[h];
+    if (h === "accueil") { $("#resume").hidden = !ld("done", 0); renderDossiers(); }
+    document.title = { accueil: "Déclic : trouve quoi demander à une IA", questionnaire: "Questionnaire · Déclic", resultats: "Ton dossier · Déclic", analyseur: "Analyseur de prompt · Déclic", confidentialite: "Confidentialité · Déclic", bibliotheque: "Bibliothèque de prompts · Déclic", methode: "Méthode · Déclic" }[h];
     if (prev !== h) window.scrollTo(0, 0);
   }
   // Lien partagé : #d=...
