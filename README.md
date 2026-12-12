@@ -9,6 +9,6 @@ En ligne : https://samstmg.github.io/Sam/
 - `reviser/app.js`, `reviser/app.css` : le code commun de ces deux pages
 - `reviser/cours/index.json` : liste des chapitres
 - `reviser/cours/<id>.json` : contenu d'un chapitre
-- `sudoku/`, `pigeon/` : deux petits jeux
+- `sudoku/`, `pigeon/`, `garage/` : petits jeux (Garage Tycoon : jeu de gestion, sauvegarde `gtc-*` dans localStorage)
 
 Les contenus sont rédigés avec l'aide de Claude à partir du programme officiel. Ils peuvent contenir des erreurs : le cours du professeur fait foi.
