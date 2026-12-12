@@ -4,9 +4,7 @@ window.DECLIC = (function () {
 
   /* ---------- Questionnaire : tronc commun ---------- */
   const SITUATIONS = [
-    ["college", "Au collège", "", "Je suis au collège"],
-    ["lycee", "Au lycée", "Général, technologique ou professionnel", "Je suis au lycée"],
-    ["sup", "En études supérieures", "BTS, BUT, licence, prépa, école…", "Je fais des études supérieures"],
+    ["etudes", "En études", "Ou en formation", "Je fais des études"],
     ["salarie", "Salarié·e", "", "J'ai un emploi salarié"],
     ["indep", "À mon compte", "Indépendant·e, entrepreneur·e, freelance", "Je travaille à mon compte"],
     ["recherche", "En recherche", "D'emploi, de formation, de voie", "Je suis en recherche d'emploi ou de formation"],
@@ -14,11 +12,10 @@ window.DECLIC = (function () {
   ];
 
   const GOALS = [
-    ["reviser", "Réviser, comprendre un cours", "Contrôle, examen, notion qui bloque"],
     ["projet", "Lancer ou faire avancer un projet", "Jeu, site, chaîne, business, événement"],
     ["emploi", "Trouver un stage, un job, une alternance", "Cibler, candidater, passer l'entretien"],
     ["decider", "Prendre une décision", "Orientation, achat, choix pro ou perso"],
-    ["ecrire", "Écrire quelque chose", "Mail, lettre, devoir, discours, texte"],
+    ["ecrire", "Écrire quelque chose", "Mail, lettre, discours, post, texte"],
     ["organiser", "Mieux m'organiser", "Priorités, procrastination, rythme"],
     ["argent", "Gérer mon argent", "Budget, épargne, petits revenus"],
     ["competence", "Apprendre une compétence", "Langue, code, instrument, logiciel…"],
@@ -52,11 +49,6 @@ window.DECLIC = (function () {
 
   /* ---------- Questions qui dépendent de l'objectif ---------- */
   const FOLLOW = {
-    reviser: [
-      { id: "r_mat", type: "text", q: "Quelle matière, quel chapitre ?", hint: "Plus c'est précis, meilleures seront les questions : « les suites en maths », « la responsabilité civile en droit ».", ph: "Ex. : les fonctions exponentielles", sugg: ["Mathématiques", "Français", "Philosophie", "Histoire-géographie", "Anglais", "Espagnol", "Économie", "Droit", "Management", "SES", "SVT", "Physique-chimie"] },
-      { id: "r_ech", type: "one", q: "C'est pour quand ?", opts: [["semaine", "Un contrôle cette semaine", "", "un contrôle cette semaine"], ["mois", "Un examen dans quelques semaines", "", "un examen dans quelques semaines"], ["fin", "L'examen de fin d'année", "Bac, brevet, partiels", "l'examen de fin d'année"], ["aucune", "Pas d'échéance", "Je veux juste comprendre", ""]] },
-      { id: "r_blo", type: "one", q: "Qu'est-ce qui coince ?", opts: [["comprendre", "Je ne comprends pas le cours"], ["exos", "Je comprends le cours, mais je bloque sur les exercices"], ["retenir", "Je n'arrive pas à retenir"], ["methode", "Je ne sais pas comment réviser efficacement"], ["motiv", "J'ai du mal à m'y mettre"]] }
-    ],
     projet: [
       { id: "p_type", type: "one", q: "Quel genre de projet ?", opts: [["jeu", "Un jeu ou une application"], ["site", "Un site web"], ["contenu", "Une chaîne, un compte, des vidéos"], ["business", "Une activité qui rapporte de l'argent"], ["event", "Un événement", "Soirée, tournoi, voyage, association"], ["crea", "Une création", "Livre, musique, BD, film"]] },
       { id: "p_av", type: "one", q: "Tu en es où ?", opts: [["envie", "J'ai juste envie de faire quelque chose"], ["idee", "J'ai une idée précise"], ["commence", "J'ai déjà commencé"], ["bloque", "Je bloque"]] },
@@ -68,16 +60,16 @@ window.DECLIC = (function () {
       { id: "e_sect", type: "text", opt: 1, q: "Dans quel domaine ?", hint: "Facultatif.", ph: "Ex. : comptabilité", sugg: ["Commerce", "Comptabilité", "Marketing", "Communication", "Restauration", "Logistique", "Informatique", "Santé", "Banque", "Ressources humaines"] }
     ],
     decider: [
-      { id: "d_type", type: "one", q: "C'est quel genre de décision ?", opts: [["orient", "Orientation, études"], ["pro", "Travail, carrière"], ["achat", "Un achat important"], ["perso", "Vie personnelle"]] },
-      { id: "d_desc", type: "area", q: "Résume le choix en une phrase.", hint: "Les options entre lesquelles tu hésites.", ph: "Ex. : BTS en alternance ou licence à la fac après le bac ?" },
+      { id: "d_type", type: "one", q: "C'est quel genre de décision ?", opts: [["orient", "Orientation, reconversion"], ["pro", "Travail, carrière"], ["achat", "Un achat important"], ["perso", "Vie personnelle"]] },
+      { id: "d_desc", type: "area", q: "Résume le choix en une phrase.", hint: "Les options entre lesquelles tu hésites.", ph: "Ex. : accepter ce nouveau job ou rester où je suis ?" },
       { id: "d_blo", type: "one", q: "Qu'est-ce qui rend le choix difficile ?", opts: [["infos", "Il me manque des informations"], ["options", "Il y a trop d'options"], ["peur", "J'ai peur de me tromper"], ["avis", "Les avis autour de moi se contredisent"]] }
     ],
     ecrire: [
-      { id: "w_type", type: "one", q: "Tu dois écrire quoi ?", opts: [["mail", "Un mail ou un message important", "", "un mail important"], ["cv", "Un CV ou une lettre de motivation", "", "une lettre de motivation"], ["devoir", "Un devoir", "Dissertation, commentaire, rapport", "un devoir"], ["oral", "Un exposé ou un discours", "", "un exposé"], ["crea", "Un texte créatif", "Nouvelle, chanson, scénario", "un texte créatif"], ["reseau", "Un post pour les réseaux", "", "un post pour les réseaux sociaux"]] },
+      { id: "w_type", type: "one", q: "Tu dois écrire quoi ?", opts: [["mail", "Un mail ou un message important", "", "un mail important"], ["cv", "Un CV ou une lettre de motivation", "", "une lettre de motivation"], ["oral", "Un discours ou une présentation", "", "un discours"], ["crea", "Un texte créatif", "Nouvelle, chanson, scénario", "un texte créatif"], ["reseau", "Un post pour les réseaux", "", "un post pour les réseaux sociaux"]] },
       { id: "w_bes", type: "one", q: "Tu as besoin de quoi ?", opts: [["zero", "Partir d'une page blanche"], ["ameliorer", "Améliorer un texte que j'ai écrit"], ["corriger", "Corriger les fautes"], ["court", "Raccourcir, rendre plus clair"]] }
     ],
     organiser: [
-      { id: "o_pb", type: "one", q: "Qu'est-ce qui te pose problème ?", opts: [["trop", "J'ai trop de choses à faire"], ["procra", "Je repousse tout au lendemain"], ["routine", "Je n'ai pas de rythme régulier"], ["tel", "Mon téléphone me prend trop de temps"], ["equilibre", "Je n'arrive pas à tout concilier", "Cours ou travail, vie perso, sport…"]] },
+      { id: "o_pb", type: "one", q: "Qu'est-ce qui te pose problème ?", opts: [["trop", "J'ai trop de choses à faire"], ["procra", "Je repousse tout au lendemain"], ["routine", "Je n'ai pas de rythme régulier"], ["tel", "Mon téléphone me prend trop de temps"], ["equilibre", "Je n'arrive pas à tout concilier", "Travail, vie perso, sport…"]] },
       { id: "o_hor", type: "one", q: "Sur quelle période ?", opts: [["jour", "Aujourd'hui", "", "aujourd'hui"], ["semaine", "Cette semaine", "", "cette semaine"], ["mois", "Les prochains mois", "", "les prochains mois"]] }
     ],
     argent: [
@@ -95,11 +87,10 @@ window.DECLIC = (function () {
 
   /* ---------- Rôles, déroulés et plans ---------- */
   const ROLE = {
-    reviser: () => "Tu es un professeur particulier, patient mais exigeant, qui connaît bien le programme de mon niveau.",
     projet: c => "Tu es " + ({ jeu: "un développeur de jeux expérimenté, habitué à accompagner des débutants", site: "un développeur web qui sait expliquer simplement", contenu: "un créateur de contenu qui connaît bien les réseaux sociaux", business: "un entrepreneur qui a lancé plusieurs petites activités", event: "un organisateur d'événements méthodique", crea: "un directeur artistique bienveillant mais franc" }[c.a.p_type] || "un chef de projet expérimenté") + ".",
     emploi: () => "Tu es un conseiller en recrutement qui a lu des milliers de candidatures. Tes conseils sont francs et concrets.",
     decider: () => "Tu es un conseiller neutre et méthodique. Tu ne décides pas à ma place : tu m'aides à y voir clair.",
-    ecrire: c => "Tu es " + ({ devoir: "un professeur de lettres qui corrige des copies", oral: "un coach en prise de parole", crea: "un éditeur littéraire", reseau: "un community manager", cv: "un recruteur" }[c.a.w_type] || "un éditeur exigeant") + ", et tu respectes mon style.",
+    ecrire: c => "Tu es " + ({ oral: "un coach en prise de parole", crea: "un éditeur littéraire", reseau: "un community manager", cv: "un recruteur" }[c.a.w_type] || "un éditeur exigeant") + ", et tu respectes mon style.",
     organiser: () => "Tu es un coach en organisation pragmatique. Tu proposes des solutions simples à appliquer tout de suite, pas des théories.",
     argent: () => "Tu es un conseiller financier pédagogue. Tu expliques sans jargon et tu me préviens quand une question mérite l'avis d'un professionnel.",
     competence: () => "Tu es un formateur expérimenté dans ce domaine, habitué à faire progresser des gens en peu de temps.",
@@ -107,7 +98,6 @@ window.DECLIC = (function () {
   };
 
   const CONTEXT = {
-    reviser: c => `Je travaille sur ${c.mat || "une matière"}${c.ech ? ", pour " + c.ech : ""}. ` + ({ comprendre: "Je ne comprends pas bien le cours.", exos: "Je comprends le cours, mais je bloque sur les exercices.", retenir: "Je comprends, mais je n'arrive pas à retenir.", methode: "Je ne sais pas comment réviser efficacement.", motiv: "J'ai du mal à me mettre au travail." }[c.a.r_blo] || ""),
     projet: c => ({ envie: "J'ai envie de lancer un projet", idee: "J'ai une idée précise de projet", commence: "J'ai déjà commencé un projet", bloque: "Je bloque sur un projet" }[c.a.p_av] || "J'ai un projet") + " : " + (c.a.p_desc ? c.a.p_desc.replace(/\.$/, "") : ({ jeu: "un jeu ou une application", site: "un site web", contenu: "une chaîne ou un compte de contenu", business: "une activité qui rapporte de l'argent", event: "un événement", crea: "une création artistique" }[c.a.p_type] || "à préciser")) + ".",
     emploi: c => `Je cherche ${c.cible || "un poste"}${c.a.e_sect ? " dans le domaine suivant : " + c.a.e_sect : ""}. ` + ({ viser: "Je ne sais pas encore quoi viser.", cv: "J'ai besoin d'aide pour mon CV et ma lettre.", offres: "J'ai du mal à trouver des offres et des contacts.", entretien: "Je veux préparer mes entretiens." }[c.a.e_etape] || ""),
     decider: c => `Je dois prendre une décision : « ${(c.a.d_desc || "à préciser").trim().replace(/\.$/, "")} ». ` + ({ infos: "Il me manque des informations.", options: "Il y a trop d'options.", peur: "J'ai peur de me tromper.", avis: "Les avis autour de moi se contredisent." }[c.a.d_blo] || ""),
@@ -119,7 +109,6 @@ window.DECLIC = (function () {
   };
 
   const GOAL_TXT = {
-    reviser: c => `Maîtriser ${c.mat || "le chapitre"}${c.ech ? " avant " + c.ech : ""}.`,
     projet: () => "Avancer concrètement sur ce projet, avec des étapes claires.",
     emploi: c => `Décrocher ${c.cible || "un poste"}.`,
     decider: () => "Prendre une décision en connaissance de cause, et sans regret.",
@@ -131,13 +120,6 @@ window.DECLIC = (function () {
   };
 
   const STEPS = {
-    reviser: c => ({
-      comprendre: "Commence par me poser 3 questions pour voir ce que je sais déjà. Ensuite, explique la notion pas à pas, avec un exemple concret, et vérifie que j'ai compris avant de passer à la suite.",
-      exos: "Donne-moi un exercice typique, laisse-moi chercher, puis corrige ma démarche étape par étape. Ne me donne pas la réponse : guide-moi avec des indices, un à la fois.",
-      retenir: "Fais une fiche courte de l'essentiel, puis interroge-moi avec des questions de plus en plus difficiles. Reviens sur celles que je rate.",
-      methode: "Propose une méthode de révision adaptée et un planning jusqu'à l'échéance, puis lance la première séance avec moi.",
-      motiv: "Découpe le travail en séances courtes et faciles à démarrer, puis propose une première séance de 20 minutes à faire tout de suite."
-    }[c.a.r_blo] || "Explique la notion pas à pas, puis entraîne-moi."),
     projet: c => ({
       envie: "Pose-moi des questions sur mes goûts, mon temps et mes moyens, puis propose 5 idées de projets réalisables, de la plus simple à la plus ambitieuse.",
       idee: "Challenge mon idée : points forts, risques, ce qui existe déjà. Propose ensuite un plan en étapes, avec une première action pour aujourd'hui.",
@@ -186,13 +168,6 @@ window.DECLIC = (function () {
 
   // Plan de conversation : [titre, prompt]
   const PLAN = {
-    reviser: c => [
-      ["Faire le point", `Avant de commencer, pose-moi 5 questions rapides sur ${c.mat || "le chapitre"} pour évaluer mon niveau, une à la fois. À la fin, dis-moi clairement ce que je maîtrise et ce qui me manque.`],
-      ["Comprendre", "Reprends les points qui me manquent, du plus important au moins important. Pour chacun : une explication simple, un exemple, puis une question pour vérifier."],
-      ["S'entraîner", "Donne-moi un exercice du niveau de l'examen. Je le fais sans aide, puis je t'envoie ma réponse. Corrige-la comme un correcteur : note, points perdus, et comment les récupérer."],
-      ["Mémoriser", "Fais une fiche d'une page sur ce qu'on a vu, puis 10 questions flash pour me tester demain."],
-      ["Planifier", `Propose un planning de révision ${c.ech ? "jusqu'à " + c.ech : "sur deux semaines"}, avec des séances de ${c.dur}. Mets mes points faibles en priorité.`]
-    ],
     projet: c => [
       ["Clarifier", "Pose-moi 6 questions, une par une, pour bien comprendre mon projet : pour qui, pourquoi, avec quels moyens et en combien de temps."],
       ["Challenger", "Fais l'avocat du diable : quels sont les 5 plus gros risques de ce projet, et comment les réduire ?"],
@@ -212,7 +187,7 @@ window.DECLIC = (function () {
       ["Les critères", "Propose une liste de critères pour comparer les options, puis demande-moi de les classer par importance."],
       ["Le tableau", "Fais un tableau qui compare les options selon mes critères. Distingue ce qui est certain de ce qui reste à vérifier."],
       ["Se projeter", "Pour chaque option, décris à quoi pourrait ressembler ma vie dans un an. Puis demande-moi lequel de ces scénarios me donne le plus envie, et pourquoi."],
-      ["Vérifier", "Quelles sont les 3 informations à vérifier auprès de vraies personnes (profs, professionnels, anciens élèves) avant de décider ? Rédige les questions à leur poser."]
+      ["Vérifier", "Quelles sont les 3 informations à vérifier auprès de vraies personnes (professionnels, proches, gens passés par là) avant de décider ? Rédige les questions à leur poser."]
     ],
     ecrire: () => [
       ["Cadrer", "Avant d'écrire, pose-moi des questions sur le destinataire, l'objectif et le ton attendu."],
@@ -255,23 +230,11 @@ window.DECLIC = (function () {
 
   /* ---------- Bibliothèque ---------- */
   const CATS = [
-    ["reviser", "Réviser"], ["projet", "Projets"], ["emploi", "Emploi et stages"], ["decider", "Décider"],
+    ["projet", "Projets"], ["emploi", "Emploi et stages"], ["decider", "Décider"],
     ["ecrire", "Écrire"], ["organiser", "S'organiser"], ["argent", "Argent"], ["competence", "Apprendre"],
     ["explorer", "Curiosité"], ["sante", "Santé et sport"], ["quotidien", "Quotidien"], ["numerique", "Numérique"]
   ];
   const LIB = {
-    reviser: [
-      "Explique-moi [notion] comme si j'avais 12 ans, puis comme à un élève de mon niveau, puis comme à un expert.",
-      "Voici mon cours : [colle ton cours]. Fais-en une fiche d'une page : l'essentiel, les définitions, et 3 pièges à éviter.",
-      "Fais-moi un quiz de 10 questions sur [chapitre]. Une question à la fois. Attends ma réponse et explique quand je me trompe.",
-      "Aide-moi à résoudre cet exercice sans me donner la réponse. Guide-moi avec des indices, un à la fois : [énoncé].",
-      "Je n'arrive pas à retenir [notion]. Propose un moyen mnémotechnique, une image ou une histoire pour m'en souvenir.",
-      "Voici ma copie : [ta réponse]. Corrige-la comme un correcteur d'examen : note, points perdus, et comment les récupérer.",
-      "Transforme [chapitre] en 15 flashcards question-réponse, de la plus facile à la plus difficile.",
-      "Quelles sont les questions qui tombent le plus souvent sur [chapitre] à l'examen ? Entraîne-moi sur la plus classique.",
-      "Je ne comprends pas [notion]. Pose-moi des questions pour trouver exactement ce qui bloque, puis réexplique à partir de là.",
-      "Fais-moi un planning de révision pour [matières] d'ici le [date], avec des séances de [durée]."
-    ],
     projet: [
       "Propose 10 idées de projets autour de [passion], du plus simple au plus ambitieux, avec le temps nécessaire pour chacun.",
       "Mon idée : [idée]. Joue l'avocat du diable : quels sont les 5 plus gros problèmes, et comment les éviter ?",
@@ -304,8 +267,8 @@ window.DECLIC = (function () {
       "Relis ce texte, corrige les fautes, puis explique-moi mes 3 erreurs les plus fréquentes : [ton texte].",
       "Écris un mail à [destinataire] pour [objectif]. Propose une version formelle et une version plus directe.",
       "Rends ce texte plus clair et plus percutant, sans changer mon style : [ton texte].",
-      "Propose un plan détaillé en trois parties pour [sujet de dissertation], avec un exemple pour chaque partie.",
-      "Je dois faire un exposé de [durée] sur [sujet]. Propose une structure, une accroche et une conclusion qui marque.",
+      "Écris une bio de 3 lignes pour mon profil [réseau social], qui donne envie de me suivre. Je fais : [ce que tu fais].",
+      "Je dois présenter [sujet] en [durée] devant [public]. Propose une structure, une accroche et une conclusion qui marque.",
       "Résume ce texte en 5 lignes, puis en une seule phrase : [texte].",
       "Je dois répondre à ce message délicat : [message]. Aide-moi à formuler une réponse ferme mais respectueuse.",
       "Écris le début d'une nouvelle sur [thème]. Arrête-toi au moment le plus tendu et demande-moi la suite."
@@ -372,16 +335,16 @@ window.DECLIC = (function () {
   /* ---------- Activités ---------- */
   // [titre, description, durée, objectifs, prompt de départ]
   const ACTS = [
-    ["Le prof inversé", "Tu expliques une notion à l'IA comme à un élève. Elle joue un élève curieux qui pose des questions pièges. Le meilleur moyen de savoir si tu as compris.", "60", "reviser competence", "Joue un élève de mon niveau qui ne connaît pas [notion]. Je vais te l'expliquer. Pose-moi des questions difficiles, comme un élève curieux, et à la fin dis-moi ce qui était flou dans mes explications."],
-    ["L'examen blanc", "L'IA prépare un sujet du niveau de l'examen. Tu le fais en temps limité, sans aide, puis elle corrige avec un barème.", "60", "reviser", "Prépare un sujet d'examen sur [chapitre], à faire en [durée]. Je te renvoie ma copie ensuite : corrige-la avec un barème détaillé."],
+    ["Le pitch en 60 secondes", "Tu présentes ton projet à l'IA comme à un investisseur pressé. Elle te coupe, te pose les questions qui fâchent, puis t'aide à réécrire ton pitch.", "10 60", "projet emploi", "Joue un investisseur pressé et sceptique. Je vais te présenter mon projet : [projet]. Pose-moi les questions difficiles, une par une, puis aide-moi à réécrire mon pitch en 60 secondes."],
+    ["La négociation simulée", "Augmentation, prix d'une voiture d'occasion, loyer : tu t'entraînes à négocier face à l'IA, qui joue l'autre partie sans te faire de cadeau.", "10 60", "argent emploi", "Joue [l'autre partie : mon patron, un vendeur…] dans une négociation sur [sujet]. Ne me fais pas de cadeau. À la fin, dis-moi ce que j'ai bien fait et ce que j'aurais pu obtenir de plus."],
     ["L'entretien simulé", "Quinze minutes face à un recruteur exigeant, puis un bilan franc : trois points forts, trois points à travailler.", "60", "emploi", "Joue un recruteur exigeant pour un poste de [poste]. Pose-moi 10 questions, une à la fois. À la fin, donne-moi 3 points forts et 3 points à travailler."],
-    ["Trente jours pour progresser", "Une compétence, quinze minutes par jour pendant un mois. Tu reviens chaque jour raconter tes progrès à l'IA, qui ajuste le programme.", "long", "competence reviser", "Je veux progresser en [compétence] en 30 jours, 15 minutes par jour. Donne-moi la séance du jour 1. Chaque jour, je te raconterai comment ça s'est passé et tu ajusteras la suite."],
+    ["Trente jours pour progresser", "Une compétence, quinze minutes par jour pendant un mois. Tu reviens chaque jour raconter tes progrès à l'IA, qui ajuste le programme.", "long", "competence", "Je veux progresser en [compétence] en 30 jours, 15 minutes par jour. Donne-moi la séance du jour 1. Chaque jour, je te raconterai comment ça s'est passé et tu ajusteras la suite."],
     ["Le prototype en une soirée", "Avec l'IA, tu fabriques une première version de ton idée (jeu, site, outil) en une soirée, étape par étape.", "60", "projet competence", "On va construire ensemble une première version de [projet] ce soir. Pose-moi 3 questions, puis guide-moi étape par étape. Je n'ai pas d'expérience."],
     ["Le débat contradictoire", "Tu choisis un sujet. L'IA défend l'avis opposé au tien avec ses meilleurs arguments. À toi de la faire changer d'avis.", "10 60", "decider explorer", "Sur la question « [sujet] », je pense que [ton avis]. Défends l'avis opposé avec les meilleurs arguments possibles, et ne cède que si mes arguments sont vraiment solides."],
     ["La revue du dimanche", "Chaque semaine, dix minutes pour raconter ta semaine à l'IA et repartir avec trois priorités claires.", "10 long", "organiser", "Voici ma semaine : [ce qui s'est passé]. Qu'est-ce qui a bien marché, qu'est-ce qui a coincé ? Donne-moi 3 priorités pour la semaine prochaine."],
     ["Le défi budget", "Tu notes toutes tes dépenses pendant une semaine, puis l'IA les analyse et repère où part ton argent.", "long", "argent organiser", "Voici toutes mes dépenses de la semaine : [liste]. Classe-les par catégorie, repère ce qui pèse le plus, et propose 3 changements réalistes."],
-    ["La chasse aux erreurs", "L'IA écrit un texte sur un sujet que tu connais, avec cinq erreurs cachées. Tu dois toutes les trouver.", "10", "reviser explorer", "Écris un court texte sur [sujet que je connais], avec 5 erreurs cachées (faits, dates, raisonnements). Je dois les trouver. Ne me donne la solution que quand je te la demande."],
-    ["Tester l'IA", "Pose-lui cinq questions dont tu connais la réponse et note ses erreurs. Tu apprendras à repérer quand elle invente.", "10", "explorer reviser", "Je vais te poser 5 questions sur [domaine que je connais bien]. Réponds, et indique pour chaque réponse ton niveau de certitude."],
+    ["La chasse aux erreurs", "L'IA écrit un texte sur un sujet que tu connais, avec cinq erreurs cachées. Tu dois toutes les trouver.", "10", "explorer", "Écris un court texte sur [sujet que je connais], avec 5 erreurs cachées (faits, dates, raisonnements). Je dois les trouver. Ne me donne la solution que quand je te la demande."],
+    ["Tester l'IA", "Pose-lui cinq questions dont tu connais la réponse et note ses erreurs. Tu apprendras à repérer quand elle invente.", "10", "explorer decider", "Je vais te poser 5 questions sur [domaine que je connais bien]. Réponds, et indique pour chaque réponse ton niveau de certitude."],
     ["La conversation étrangère", "Dix minutes de discussion dans une autre langue, sur un sujet qui te plaît. L'IA corrige tout à la fin.", "10", "competence", "Discutons en [langue] pendant 10 minutes sur [sujet]. Adapte-toi à mon niveau. À la fin, liste mes erreurs avec la correction."],
     ["Le dossier de décision", "Une heure pour poser une décision à plat : critères, options, risques, et les questions à poser à de vraies personnes.", "60", "decider", "Aide-moi à préparer un dossier de décision sur : [décision]. Étapes : mes critères, les options, un tableau comparatif, les risques, puis les questions à poser à des personnes concernées."],
     ["La lettre au futur toi", "Tu écris avec l'IA ce que tu veux avoir accompli dans un an, et les premières étapes pour y arriver.", "60", "decider organiser ecrire", "Aide-moi à écrire une lettre à moi-même dans un an : ce que je veux avoir accompli, ce que je veux avoir changé. Pose-moi des questions avant d'écrire."],
@@ -392,11 +355,11 @@ window.DECLIC = (function () {
 
   /* ---------- Méthode ---------- */
   const FORMULA = [
-    ["Rôle", "Qui doit répondre ?", "Tu es un professeur de mathématiques patient."],
-    ["Contexte", "Qui tu es, où tu en es.", "Je suis en Terminale, je bloque sur les suites."],
-    ["Objectif", "Ce que tu veux obtenir.", "Réussir les exercices du prochain contrôle."],
-    ["Déroulé", "Comment l'IA doit s'y prendre.", "Donne-moi un exercice, puis guide-moi avec des indices."],
-    ["Format", "La forme de la réponse.", "Une étape à la fois, des réponses courtes."]
+    ["Rôle", "Qui doit répondre ?", "Tu es un coach sportif bienveillant."],
+    ["Contexte", "Qui tu es, où tu en es.", "Je débute : je cours 10 minutes sans m'arrêter."],
+    ["Objectif", "Ce que tu veux obtenir.", "Courir 5 km dans deux mois."],
+    ["Déroulé", "Comment l'IA doit s'y prendre.", "Pose-moi 3 questions, puis propose un programme."],
+    ["Format", "La forme de la réponse.", "Un tableau, semaine par semaine."]
   ];
   const TIPS = {
     jamais: [
@@ -407,7 +370,7 @@ window.DECLIC = (function () {
     parfois: [
       ["Donne un exemple de ce que tu veux", "« Écris dans ce style : [exemple] » marche mieux qu'une longue description."],
       ["Demande plusieurs versions", "« Propose trois versions différentes », puis choisis la meilleure et fais-la améliorer."],
-      ["Une étape à la fois", "Pour un sujet long, précise « une étape à la fois, attends ma réponse ». La conversation devient un vrai cours particulier."]
+      ["Une étape à la fois", "Pour un sujet long, précise « une étape à la fois, attends ma réponse ». La conversation devient un vrai accompagnement sur mesure."]
     ],
     souvent: [
       ["Fais-la se relire", "« Critique ta réponse, trouve trois faiblesses, puis corrige-les. » La deuxième version est souvent bien meilleure."],
@@ -418,20 +381,12 @@ window.DECLIC = (function () {
   const RULES = [
     ["Vérifie ce qui compte", "Une IA peut affirmer une erreur avec assurance, surtout sur les chiffres, les dates, les lois et les sources. Pour tout ce qui a des conséquences, vérifie ailleurs."],
     ["Garde tes données pour toi", "Ne donne jamais de mot de passe, de numéro de carte, d'adresse précise ou d'informations très personnelles sur toi ou sur d'autres."],
-    ["Elle t'aide, elle ne pense pas à ta place", "Pour les devoirs, demande-lui d'expliquer et de guider plutôt que de faire. C'est ce qui te fera progresser, et c'est ce que tu sauras refaire le jour de l'examen."],
+    ["Elle t'aide, elle ne décide pas pour toi", "Sers-toi d'elle pour réfléchir, comparer et préparer tes questions, mais garde le dernier mot. Ce que tu comprends par toi-même, tu sauras le refaire."],
     ["Santé, droit, argent : prudence", "Elle peut t'aider à comprendre et à préparer tes questions, mais elle ne remplace pas un médecin, un avocat ou un conseiller."]
   ];
 
   /* ---------- Bibliothèque : compléments ---------- */
   const MORE = {
-    reviser: [
-      "Compare [notion A] et [notion B] dans un tableau : définition, exemple, piège classique.",
-      "Donne-moi le plan type d'une réponse à une question de [matière] au bac, avec un exemple rédigé.",
-      "Pose-moi 5 questions de cours sur [chapitre], de plus en plus difficiles. Si je me trompe deux fois, reprends la notion depuis le début.",
-      "Résume [chapitre] en 10 phrases clés que je dois absolument savoir par cœur.",
-      "Invente 3 exercices sur [notion] avec un contexte tiré de [ce qui me passionne], puis donne les corrigés à part.",
-      "Je vais t'expliquer [notion] avec mes mots. Dis-moi ce qui est juste, ce qui est faux et ce qui manque : [mon explication]."
-    ],
     projet: [
       "Décris l'utilisateur idéal de [projet] : qui il est, ce qu'il veut, ce qui l'agace. Puis dis-moi comment le trouver.",
       "Liste tout ce qu'il faut pour lancer [projet] la semaine prochaine : outils, budget, autorisations, contacts.",
@@ -445,7 +400,7 @@ window.DECLIC = (function () {
       "Aide-moi à répondre à « Parlez-moi de vous » en 1 minute, pour un poste de [poste]. Pose-moi d'abord des questions.",
       "Quelles sont les 10 questions les plus probables en entretien pour [poste] ? Aide-moi à préparer une réponse à chacune.",
       "Rédige une relance polie pour une candidature envoyée il y a [durée] à [entreprise], sans réponse.",
-      "Je n'ai aucune expérience professionnelle. Aide-moi à trouver ce que je peux valoriser : cours, projets, sport, bénévolat, vie de famille.",
+      "Je n'ai aucune expérience professionnelle. Aide-moi à trouver ce que je peux valoriser : projets perso, sport, bénévolat, vie de famille.",
       "Compare ces deux offres pour moi : [offre A] et [offre B]. Quelles questions poser avant d'accepter ?"
     ],
     decider: [
@@ -464,7 +419,7 @@ window.DECLIC = (function () {
     ],
     organiser: [
       "Je n'ai que [durée] par jour de libre. Comment l'utiliser au mieux pour avancer sur [objectif] ?",
-      "Aide-moi à préparer un exam ou un projet en partant de la date limite ([date]) et en remontant jusqu'à aujourd'hui.",
+      "Aide-moi à préparer [projet ou événement] en partant de la date limite ([date]) et en remontant jusqu'à aujourd'hui.",
       "Crée un tableau de suivi d'habitudes pour [habitudes], que je peux recopier dans un carnet ou un tableur.",
       "J'ai trop de choses à faire. Pose-moi des questions pour trouver ce que je peux dire non, reporter ou faire plus vite."
     ],
@@ -522,10 +477,10 @@ window.DECLIC = (function () {
     [/\b[12]\s?\d{2}\s?\d{2}\s?\d{2}\s?\d{3}\s?\d{3}\s?\d{2}\b/, "ce qui ressemble à un numéro de sécurité sociale"]
   ];
   const SAMPLES = [
-    "aide moi en maths",
+    "trouve moi un cadeau",
     "fais moi un cv",
     "donne moi des idées de business",
-    "Tu es un recruteur. Je suis en BTS commerce et je cherche une alternance en vente. Je veux un CV d'une page qui donne envie. Pose-moi d'abord tes questions une par une, puis propose une version courte, sans jargon."
+    "Tu es un recruteur. Je suis vendeur depuis 3 ans et je vise un poste de responsable de magasin. Je veux un CV d'une page qui donne envie. Pose-moi d'abord tes questions une par une, puis propose une version courte, sans jargon."
   ];
 
   return { SITUATIONS, GOALS, INTERESTS, TIMES, LEVELS, STYLES, FOLLOW, ROLE, CONTEXT, GOAL_TXT, STEPS, PLAN, CATS, LIB, INT_CAT, ACTS, FORMULA, TIPS, RULES, CRITERIA, SENSITIVE, SAMPLES };

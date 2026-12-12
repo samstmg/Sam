@@ -99,7 +99,7 @@
   /* ---------- Mes dossiers ---------- */
   function dossierTitle(a) {
     const g = D.GOALS.find(x => x[0] === a.goal); if (!g) return "Dossier";
-    const extra = a.r_mat || a.p_desc || a.k_quoi || a.d_desc || a.e_sect || "";
+    const extra = a.p_desc || a.k_quoi || a.d_desc || a.e_sect || "";
     return g[1] + (extra ? " · " + (extra.length > 48 ? extra.slice(0, 46) + "…" : extra) : "");
   }
   function saveDossier() {
@@ -110,7 +110,8 @@
     sv("dossiers", ds.slice(0, 8));
   }
   function renderDossiers() {
-    const ds = ld("dossiers", []);
+    const ds = ld("dossiers", []).filter(d => d.a && D.FOLLOW[d.a.goal]);
+    sv("dossiers", ds);
     $("#hDossiers").hidden = !ds.length;
     $("#dList").innerHTML = ds.map((d, i) => {
       const dt = new Date(d.t);
@@ -149,12 +150,12 @@
   function updSaved() { $$(".saved-n").forEach(x => { x.textContent = saved.length ? saved.length : ""; }); }
 
   /* ---------- Questionnaire ---------- */
-  const DETAIL_PH = { college: "Ex. : 4e, 3e", lycee: "Ex. : Terminale STMG, Seconde, 1re pro", sup: "Ex. : BTS comptabilité, L2 droit", salarie: "Ex. : comptable, vendeuse, technicien", indep: "Ex. : graphiste, artisan, e-commerce", recherche: "Ex. : après un bac pro commerce", autre: "Décris ta situation en quelques mots" };
+  const DETAIL_PH = { etudes: "Ex. : commerce, informatique, santé", salarie: "Ex. : comptable, vendeuse, technicien", indep: "Ex. : graphiste, artisan, e-commerce", recherche: "Ex. : après un bac pro commerce", autre: "Décris ta situation en quelques mots" };
   function questions() {
     const g = A.goal;
     const qs = [
       { id: "sit", sec: "Toi", type: "one", q: "Où en es-tu en ce moment ?", opts: D.SITUATIONS.map(s => [s[0], s[1], s[2]]) },
-      { id: "det", sec: "Toi", type: "text", opt: A.sit !== "autre", q: A.sit === "college" || A.sit === "lycee" ? "En quelle classe, quelle filière ?" : A.sit === "sup" ? "Quelles études ?" : A.sit === "autre" ? "Quelle est ta situation ?" : "Dans quel métier, quel domaine ?", hint: "Ça permet d'adapter le niveau des réponses.", ph: DETAIL_PH[A.sit] || "" },
+      { id: "det", sec: "Toi", type: "text", opt: A.sit !== "autre", q: A.sit === "etudes" ? "Dans quel domaine ?" : A.sit === "autre" ? "Quelle est ta situation ?" : "Dans quel métier, quel domaine ?", hint: "Ça permet d'adapter le niveau des réponses.", ph: DETAIL_PH[A.sit] || "" },
       { id: "goal", sec: "Ton objectif", type: "one", q: "Qu'est-ce que tu veux faire avec l'IA ?", hint: "Choisis le plus important pour toi aujourd'hui. Tu pourras refaire le questionnaire pour un autre objectif.", opts: D.GOALS }
     ];
     if (g && D.FOLLOW[g]) D.FOLLOW[g].forEach(f => qs.push(Object.assign({ sec: "Ton objectif" }, f)));
@@ -163,7 +164,7 @@
       { id: "time", sec: "Tes préférences", type: "one", q: "Combien de temps veux-tu y consacrer ?", opts: D.TIMES.map(x => [x[0], x[1], x[2]]) },
       { id: "lvl", sec: "Tes préférences", type: "one", q: "Tu utilises déjà une IA ?", opts: D.LEVELS },
       { id: "style", sec: "Tes préférences", type: "one", q: "Quel ton de réponse préfères-tu ?", opts: D.STYLES.map(x => [x[0], x[1], x[2]]) },
-      { id: "obj", sec: "Pour finir", type: "area", opt: 1, q: "En une phrase, quel résultat veux-tu obtenir ?", hint: "Facultatif, mais c'est ce qui rend le prompt vraiment personnel.", ph: "Ex. : avoir au moins 14 en maths au bac" }
+      { id: "obj", sec: "Pour finir", type: "area", opt: 1, q: "En une phrase, quel résultat veux-tu obtenir ?", hint: "Facultatif, mais c'est ce qui rend le prompt vraiment personnel.", ph: "Ex. : gagner 300 € de plus par mois d'ici l'été" }
     );
     return qs;
   }
@@ -264,7 +265,6 @@
     const a = A, c = { a };
     const s = D.SITUATIONS.find(x => x[0] === a.sit);
     c.who = s && s[3] ? s[3] + (a.det ? " (" + a.det.replace(/\.$/, "") + ")" : "") + "." : (a.det ? "Ma situation : " + a.det.replace(/\.$/, "") + "." : "");
-    c.mat = a.r_mat || "";
     const o3 = (id) => { const o = optOf(id, a[id]); return o && o[3] ? o[3] : ""; };
     c.ech = o3("r_ech"); c.cible = o3("e_cible"); c.wtype = o3("w_type"); c.hor = o3("o_hor"); c.kniv = o3("k_niv");
     c.cibleCourt = { stage: "stages", job: "jobs", alt: "alternances", emploi: "postes", changer: "métiers" }[a.e_cible] || "";
@@ -295,7 +295,7 @@
 
   /* ---------- Résultats ---------- */
   function renderRes() {
-    if (!A.goal || !A.time) { location.hash = "#questionnaire"; return; }
+    if (!A.goal || !A.time || !D.FOLLOW[A.goal]) { A = {}; step = 0; location.hash = "#questionnaire"; return; }
     const c = ctx(), g = A.goal;
     const goal = D.GOALS.find(x => x[0] === g);
     // Résumé
@@ -305,7 +305,7 @@
     D.FOLLOW[g].forEach(f => { const v = A[f.id]; if (!v) return; if (f.type === "one") { const o = f.opts.find(x => x[0] === v); if (o) bits.push(o[1]); } else bits.push(v); });
     const t = D.TIMES.find(x => x[0] === A.time); if (t) bits.push(t[1]);
     $("#rSum").innerHTML = bits.map(b => `<span>${esc(b)}</span>`).join("");
-    $("#rTitle").innerHTML = { reviser: "Ton plan pour <em>réviser</em>.", projet: "Ton plan pour faire <em>avancer</em> ton projet.", emploi: "Ton plan pour <em>décrocher</em> la place.", decider: "Ton plan pour <em>décider</em> sereinement.", ecrire: "Ton plan pour <em>écrire</em> mieux.", organiser: "Ton plan pour <em>t'organiser</em>.", argent: "Ton plan pour tes <em>finances</em>.", competence: "Ton plan pour <em>progresser</em>.", explorer: "De quoi <em>explorer</em> sans t'ennuyer." }[g];
+    $("#rTitle").innerHTML = { projet: "Ton plan pour faire <em>avancer</em> ton projet.", emploi: "Ton plan pour <em>décrocher</em> la place.", decider: "Ton plan pour <em>décider</em> sereinement.", ecrire: "Ton plan pour <em>écrire</em> mieux.", organiser: "Ton plan pour <em>t'organiser</em>.", argent: "Ton plan pour tes <em>finances</em>.", competence: "Ton plan pour <em>progresser</em>.", explorer: "De quoi <em>explorer</em> sans t'ennuyer." }[g];
 
     // 01 Prompt
     $("#pBlock").innerHTML = buildPrompt().map(([l, v]) => `<div class="p-row"><span class="p-lab">${l}</span><div class="p-val" contenteditable="true" spellcheck="false">${esc(v)}</div></div>`).join("");

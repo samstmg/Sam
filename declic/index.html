@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Déclic : trouve quoi demander à une IA</title>
 <meta name="description" content="Réponds à quelques questions : Déclic rédige pour toi un prompt complet, un plan de conversation et des questions à poser à une IA, adaptés à ta situation. Gratuit, sans compte.">
-<meta name="claude:search" content="Déclic : questionnaire adaptatif (situation, objectif et questions de suivi, centres d'intérêt, temps, niveau, ton) qui génère un prompt structuré (rôle, contexte, objectif, déroulé, format), un plan de conversation en 5 étapes, une sélection de prompts à trous, des activités et des conseils. Analyseur de prompt (note sur 100, critères manquants, version améliorée, alerte données personnelles). Bibliothèque de plus de 130 prompts en 12 catégories et page Méthode. Tout tourne dans le navigateur.">
+<meta name="claude:search" content="Déclic : questionnaire adaptatif (situation, objectif et questions de suivi, centres d'intérêt, temps, niveau, ton) qui génère un prompt structuré (rôle, contexte, objectif, déroulé, format), un plan de conversation en 5 étapes, une sélection de prompts à trous, des activités et des conseils. Analyseur de prompt (note sur 100, critères manquants, version améliorée, alerte données personnelles). Bibliothèque de plus de 120 prompts en 12 catégories et page Méthode. Tout tourne dans le navigateur.">
 <meta name="theme-color" content="#f2efe7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -430,19 +430,19 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
     <div class="compare">
       <div class="cmp">
         <span class="mini-lab">Ce qu'on tape d'habitude</span>
-        <p class="cmp-q">« aide moi en maths stp »</p>
-        <div class="cmp-r"><b>Résultat</b>Un rappel général sur « les mathématiques », trois conseils vagues, et une question en retour. Il faut tout réexpliquer.</div>
+        <p class="cmp-q">« donne moi des idées de business »</p>
+        <div class="cmp-r"><b>Résultat</b>Une liste de dix idées vues partout (dropshipping, blog, chaîne YouTube…), sans rapport avec ta situation ni ton budget.</div>
       </div>
       <div class="cmp cmp-after">
         <span class="mini-lab">Ce que Déclic prépare</span>
         <dl>
-          <dt>Rôle</dt><dd>Tu es un professeur particulier de maths, patient mais exigeant.</dd>
-          <dt>Contexte</dt><dd>Je suis en Terminale STMG. Je travaille sur les suites, pour un contrôle cette semaine. Je comprends le cours, mais je bloque sur les exercices.</dd>
-          <dt>Objectif</dt><dd>Avoir au moins 14 au contrôle.</dd>
-          <dt>Déroulé</dt><dd>Donne-moi un exercice typique, laisse-moi chercher, puis guide-moi avec des indices, un à la fois.</dd>
-          <dt>Format</dt><dd>Je dispose d'une heure. Va droit au but.</dd>
+          <dt>Rôle</dt><dd>Tu es un entrepreneur qui a lancé plusieurs petites activités.</dd>
+          <dt>Contexte</dt><dd>J'ai 19 ans, je travaille à mi-temps et j'ai 500 € de côté. Je m'y connais en sneakers et en réseaux sociaux.</dd>
+          <dt>Objectif</dt><dd>Gagner 300 € de plus par mois d'ici l'été.</dd>
+          <dt>Déroulé</dt><dd>Pose-moi 3 questions, puis propose 5 idées réalistes, avec le budget de départ et le temps nécessaire pour chacune.</dd>
+          <dt>Format</dt><dd>Un tableau, puis ta recommandation en trois lignes.</dd>
         </dl>
-        <div class="cmp-r">Un vrai cours particulier, au bon niveau, dès le premier message.</div>
+        <div class="cmp-r">Des idées faites pour toi, chiffrées, dès le premier message.</div>
       </div>
     </div>
   </div></section>
@@ -462,7 +462,7 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
       <li><span class="n">01</span><h3>Le prompt complet</h3><p>Rôle, contexte, objectif, déroulé, format : les cinq éléments d'une bonne demande, déjà remplis avec tes réponses.</p></li>
       <li><span class="n">02</span><h3>Le plan de conversation</h3><p>Cinq messages à envoyer dans l'ordre pour aller au bout : faire le point, avancer, vérifier, planifier.</p></li>
       <li><span class="n">03</span><h3>Des questions à compléter</h3><p>Des formulations éprouvées, avec des champs à remplir directement sur la page avant de copier.</p></li>
-      <li><span class="n">04</span><h3>Des activités</h3><p>Examen blanc, entretien simulé, débat contradictoire… des façons d'utiliser l'IA auxquelles on ne pense pas.</p></li>
+      <li><span class="n">04</span><h3>Des activités</h3><p>Entretien simulé, négociation, pitch devant un investisseur… des façons d'utiliser l'IA auxquelles on ne pense pas.</p></li>
     </ol>
   </div></section>
 
@@ -476,13 +476,13 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
       </div>
       <div class="teaser-demo" aria-hidden="true">
         <div class="td-row"><span class="td-q">« fais moi un cv »</span><span class="td-s bad">2</span></div>
-        <div class="td-row"><span class="td-q">« Tu es un recruteur. Je suis en BTS commerce et je cherche une alternance en vente. Je veux un CV d'une page… »</span><span class="td-s good">100</span></div>
+        <div class="td-row"><span class="td-q">« Tu es un recruteur. Je suis vendeur depuis 3 ans et je vise un poste de responsable de magasin… »</span><span class="td-s good">100</span></div>
         <ul class="td-crit"><li class="ok">Rôle</li><li class="ok">Contexte</li><li class="ok">Objectif</li><li class="ok">Déroulé</li><li class="ok">Format</li></ul>
       </div>
     </div>
     <div class="stats">
-      <div><b>137</b><span>questions prêtes à l'emploi</span></div>
-      <div><b>9</b><span>objectifs, chacun avec son parcours</span></div>
+      <div><b>121</b><span>questions prêtes à l'emploi</span></div>
+      <div><b>8</b><span>objectifs, chacun avec son parcours</span></div>
       <div><b>16</b><span>activités pour aller plus loin</span></div>
       <div><b>0</b><span>donnée envoyée : tout reste sur ton appareil</span></div>
     </div>
@@ -583,7 +583,7 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
     <div class="an-grid">
       <div class="an-left">
         <label class="mini-lab" for="aIn">Ta demande</label>
-        <textarea id="aIn" class="an-in" rows="7" placeholder="Ex. : aide moi à réviser l'histoire"></textarea>
+        <textarea id="aIn" class="an-in" rows="7" placeholder="Ex. : aide moi à préparer mon voyage au Portugal"></textarea>
         <div class="an-meta"><span id="aWords">0 mot</span><button class="link" id="aClear">Effacer</button></div>
         <p class="mini-lab" style="margin:22px 0 10px">Essayer avec un exemple</p>
         <div class="chips" id="aSamples"></div>
