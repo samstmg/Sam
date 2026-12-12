@@ -304,6 +304,59 @@
   $("#pGpt").addEventListener("click", () => openIn("https://chatgpt.com/?q=", "ChatGPT"));
   $("#pReset").addEventListener("click", () => { renderRes(); toast("Texte d'origine rétabli"); });
   $("#rEdit").addEventListener("click", () => { step = 0; location.hash = "#questionnaire"; });
+  $("#rShare").addEventListener("click", () => {
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(A)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const url = location.origin + location.pathname + "#d=" + code;
+    if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: "Mon dossier Déclic", url }).catch(() => {});
+    else copyText(url, "Lien du dossier copié");
+  });
+  $("#rPrint").addEventListener("click", () => window.print());
+
+  /* ---------- Analyseur ---------- */
+  function analyse() {
+    const raw = $("#aIn").value;
+    const txt = raw.replace(/[’‘]/g, "'");
+    const words = (txt.match(/[\p{L}\p{N}]+/gu) || []).length;
+    const res = D.CRITERIA.map(c => ({ c, ok: c[2].test(txt) }));
+    let score = res.filter(r => r.ok).length * 16 + (words >= 40 ? 20 : words >= 20 ? 12 : words >= 8 ? 6 : 2);
+    if (!words) score = 0;
+    const warn = D.SENSITIVE.filter(x => x[0].test(txt)).map(x => x[1]);
+    const verdict = !words ? ["Colle ou écris un prompt", "L'analyse se fait en direct, sur ton appareil. Rien n'est envoyé."]
+      : score < 40 ? ["Trop vague", "L'IA va deviner ce que tu veux. Ajoute les éléments ci-dessous pour une réponse vraiment utile."]
+      : score < 70 ? ["Correct, mais incomplet", "Il manque des éléments qui changeraient beaucoup la qualité de la réponse."]
+      : score < 90 ? ["Bonne demande", "Presque parfait. Un ou deux ajouts et c'est une demande de pro."]
+      : ["Excellente demande", "Tout y est. L'IA a ce qu'il faut pour te répondre précisément."];
+    $("#aScore").textContent = score;
+    $("#aRing").style.strokeDashoffset = 301.6 * (1 - score / 100);
+    $("#aRing").style.stroke = !words ? "var(--rule-2)" : score < 40 ? "#c43d1a" : score < 70 ? "#d98a1a" : "#2f8f5b";
+    $("#aVerdict").textContent = verdict[0]; $("#aVerdictP").textContent = verdict[1];
+    $("#aWords").textContent = words + (words > 1 ? " mots" : " mot");
+    $("#aCrit").innerHTML = res.map(r => `<li class="${r.ok ? "ok" : "ko"}"><span class="crit-i">${r.ok ? ICON.check : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'}</span><div><h4>${r.c[1]}</h4><p>${r.ok ? "Présent." : esc(r.c[3])}</p></div></li>`).join("")
+      + `<li class="${words >= 20 ? "ok" : "ko"}"><span class="crit-i">${words >= 20 ? ICON.check : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'}</span><div><h4>Précision</h4><p>${words >= 20 ? "Assez détaillé." : "Trop court : une bonne demande fait souvent 30 à 80 mots."}</p></div></li>`;
+    $("#aWarn").hidden = !warn.length;
+    if (warn.length) $("#aWarn").innerHTML = `<b>Attention à tes données.</b> Ton texte semble contenir ${list(warn)}. Ne partage jamais ce genre d'information avec une IA.`;
+    const missing = res.filter(r => !r.ok).map(r => r.c);
+    const box = $("#aBetter");
+    if (!words || !missing.length) { box.hidden = true; return; }
+    box.hidden = false;
+    const order = ["role", "ctx", "goal", "steps", "format"];
+    const parts = [];
+    order.forEach(k => {
+      const m = missing.find(c => c[0] === k);
+      if (k === "goal" && !m) return;
+      if (m) parts.push(`<p class="ab-add"><span class="ab-tag">+ ${m[1]}</span><span class="ptxt">${slots(m[4])}</span></p>`);
+      if (k === "ctx") parts.push(`<p class="ab-orig"><span class="ab-tag">Ta demande</span><span class="ptxt">${esc(sentenceUp(raw.trim()))}</span></p>`);
+    });
+    $("#aBetterTxt").innerHTML = parts.join("");
+  }
+  const sentenceUp = s => s ? s[0].toUpperCase() + s.slice(1) + (/[.!?]$/.test(s) ? "" : ".") : s;
+  let aT;
+  $("#aIn").addEventListener("input", () => { clearTimeout(aT); aT = setTimeout(analyse, 120); sv("analyse", $("#aIn").value); });
+  $("#aIn").value = ld("analyse", "");
+  $("#aSamples").innerHTML = D.SAMPLES.map((x, i) => `<button class="chip" data-i="${i}">${esc(x.length > 38 ? x.slice(0, 36) + "…" : x)}</button>`).join("");
+  $("#aSamples").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; $("#aIn").value = D.SAMPLES[+b.dataset.i]; analyse(); sv("analyse", $("#aIn").value); });
+  $("#aCopy").addEventListener("click", () => copyText($$("#aBetterTxt .ptxt").map(readText).join("\n\n"), "Version améliorée copiée"));
+  $("#aClear").addEventListener("click", () => { $("#aIn").value = ""; sv("analyse", ""); analyse(); $("#aIn").focus(); });
 
   /* ---------- Bibliothèque ---------- */
   const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
@@ -342,7 +395,7 @@
 
   /* ---------- Navigation ---------- */
   let current = "";
-  const VIEWS = ["accueil", "questionnaire", "resultats", "bibliotheque", "methode"];
+  const VIEWS = ["accueil", "questionnaire", "resultats", "analyseur", "bibliotheque", "methode"];
   function route() {
     let h = location.hash.replace("#", "") || "accueil";
     if (!VIEWS.includes(h)) h = "accueil";
@@ -354,11 +407,25 @@
     if (h === "resultats") renderRes();
     if (h === "bibliotheque") renderLib();
     if (h === "methode") renderMethod();
+    if (h === "analyseur") { analyse(); if (matchMedia("(pointer:fine)").matches) setTimeout(() => $("#aIn").focus(), 50); }
     if (h === "accueil") $("#resume").hidden = !ld("done", 0);
-    document.title = { accueil: "Déclic : trouve quoi demander à une IA", questionnaire: "Questionnaire · Déclic", resultats: "Ton dossier · Déclic", bibliotheque: "Bibliothèque de prompts · Déclic", methode: "Méthode · Déclic" }[h];
+    document.title = { accueil: "Déclic : trouve quoi demander à une IA", questionnaire: "Questionnaire · Déclic", resultats: "Ton dossier · Déclic", analyseur: "Analyseur de prompt · Déclic", bibliotheque: "Bibliothèque de prompts · Déclic", methode: "Méthode · Déclic" }[h];
     if (prev !== h) window.scrollTo(0, 0);
   }
-  window.addEventListener("hashchange", route);
+  // Lien partagé : #d=...
+  function readShared() {
+    const m = location.hash.match(/^#d=([\w-]+)/);
+    if (!m) return false;
+    try {
+      const b = m[1].replace(/-/g, "+").replace(/_/g, "/");
+      const obj = JSON.parse(decodeURIComponent(escape(atob(b))));
+      if (obj && obj.goal) { A = obj; sv("answers", A); sv("done", 1); }
+    } catch (e) {}
+    history.replaceState(null, "", location.pathname + "#resultats");
+    return true;
+  }
+  window.addEventListener("hashchange", () => { readShared(); route(); });
+  readShared();
   $$("[data-start]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); step = 0; if (location.hash === "#questionnaire") route(); else location.hash = "#questionnaire"; }));
   $("#qQuit").addEventListener("click", () => { location.hash = ld("done", 0) ? "#resultats" : ""; });
   route();

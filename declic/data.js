@@ -422,5 +422,111 @@ window.DECLIC = (function () {
     ["Santé, droit, argent : prudence", "Elle peut t'aider à comprendre et à préparer tes questions, mais elle ne remplace pas un médecin, un avocat ou un conseiller."]
   ];
 
-  return { SITUATIONS, GOALS, INTERESTS, TIMES, LEVELS, STYLES, FOLLOW, ROLE, CONTEXT, GOAL_TXT, STEPS, PLAN, CATS, LIB, INT_CAT, ACTS, FORMULA, TIPS, RULES };
+  /* ---------- Bibliothèque : compléments ---------- */
+  const MORE = {
+    reviser: [
+      "Compare [notion A] et [notion B] dans un tableau : définition, exemple, piège classique.",
+      "Donne-moi le plan type d'une réponse à une question de [matière] au bac, avec un exemple rédigé.",
+      "Pose-moi 5 questions de cours sur [chapitre], de plus en plus difficiles. Si je me trompe deux fois, reprends la notion depuis le début.",
+      "Résume [chapitre] en 10 phrases clés que je dois absolument savoir par cœur.",
+      "Invente 3 exercices sur [notion] avec un contexte tiré de [ce qui me passionne], puis donne les corrigés à part.",
+      "Je vais t'expliquer [notion] avec mes mots. Dis-moi ce qui est juste, ce qui est faux et ce qui manque : [mon explication]."
+    ],
+    projet: [
+      "Décris l'utilisateur idéal de [projet] : qui il est, ce qu'il veut, ce qui l'agace. Puis dis-moi comment le trouver.",
+      "Liste tout ce qu'il faut pour lancer [projet] la semaine prochaine : outils, budget, autorisations, contacts.",
+      "Voici mon projet : [description]. Propose 3 versions : une faisable en un week-end, une en un mois, une ambitieuse.",
+      "Écris une présentation de [projet] en 30 secondes, que je peux dire à l'oral sans papier.",
+      "Propose un calendrier de publication sur 4 semaines pour [compte ou chaîne], avec une idée de contenu par publication.",
+      "Analyse ce que font bien [concurrents ou créateurs que j'aime] et ce que je pourrais faire différemment."
+    ],
+    emploi: [
+      "Transforme ces expériences en lignes de CV percutantes, avec des verbes d'action et des résultats : [expériences].",
+      "Aide-moi à répondre à « Parlez-moi de vous » en 1 minute, pour un poste de [poste]. Pose-moi d'abord des questions.",
+      "Quelles sont les 10 questions les plus probables en entretien pour [poste] ? Aide-moi à préparer une réponse à chacune.",
+      "Rédige une relance polie pour une candidature envoyée il y a [durée] à [entreprise], sans réponse.",
+      "Je n'ai aucune expérience professionnelle. Aide-moi à trouver ce que je peux valoriser : cours, projets, sport, bénévolat, vie de famille.",
+      "Compare ces deux offres pour moi : [offre A] et [offre B]. Quelles questions poser avant d'accepter ?"
+    ],
+    decider: [
+      "Je dois choisir avant le [date]. Fais-moi un plan pour récolter les informations nécessaires d'ici là.",
+      "Quels biais pourraient fausser ma décision sur [sujet] ? Pose-moi des questions pour les repérer.",
+      "Si mon meilleur ami était dans ma situation ([situation]), qu'est-ce que je lui conseillerais ? Aide-moi à y réfléchir.",
+      "Pour [formation ou métier], décris les débouchés, les salaires de départ et la réalité du quotidien. Indique tes sources et ce qui est à vérifier."
+    ],
+    ecrire: [
+      "Écris 5 titres accrocheurs pour [sujet], puis explique pourquoi le meilleur fonctionne.",
+      "Transforme ces notes en paragraphe clair et fluide : [mes notes].",
+      "Écris un message d'excuse sincère à [personne] pour [situation], sans en faire trop.",
+      "Prépare un discours de [durée] pour [occasion], avec une ouverture qui capte l'attention et une fin qui marque.",
+      "Réécris ce texte pour un enfant de 10 ans, puis pour un professionnel : [texte].",
+      "Corrige ce message et rends-le plus professionnel, sans le rendre froid : [message]."
+    ],
+    organiser: [
+      "Je n'ai que [durée] par jour de libre. Comment l'utiliser au mieux pour avancer sur [objectif] ?",
+      "Aide-moi à préparer un exam ou un projet en partant de la date limite ([date]) et en remontant jusqu'à aujourd'hui.",
+      "Crée un tableau de suivi d'habitudes pour [habitudes], que je peux recopier dans un carnet ou un tableur.",
+      "Je suis débordé·e. Pose-moi des questions pour trouver ce que je peux dire non, reporter ou faire plus vite."
+    ],
+    argent: [
+      "Compare ces deux options pour [achat] : [option A] et [option B], en coût total sur [durée].",
+      "Comment fonctionne un crédit ? Explique-moi le taux, la durée et le coût total avec l'exemple de [montant] sur [durée].",
+      "Je pars en [voyage ou projet] avec [budget]. Fais-moi un budget détaillé et dis-moi où économiser.",
+      "Quelles aides ou réductions existent pour quelqu'un dans ma situation : [situation] ? Dis-moi où vérifier sur les sites officiels."
+    ],
+    competence: [
+      "Fais-moi une dictée adaptée à mon niveau en [langue], puis corrige-la.",
+      "Explique-moi ce code ligne par ligne, comme à un débutant : [code].",
+      "Je veux apprendre [logiciel]. Propose 5 mini-projets, du plus simple au plus avancé.",
+      "Prépare-moi un exercice de prise de parole : un sujet, 2 minutes de préparation, puis je t'envoie ce que je dirais et tu me fais un retour."
+    ],
+    explorer: [
+      "Explique-moi un concept de philosophie qui change la façon de voir [sujet du quotidien].",
+      "Raconte-moi l'histoire de [objet du quotidien] : qui l'a inventé, comment il a évolué.",
+      "Organise un quiz de culture générale de 15 questions sur [thème], avec un score à la fin.",
+      "Fais le portrait de [personnage historique ou célèbre] en 10 faits, en séparant ce qui est sûr de ce qui est discuté."
+    ],
+    sante: [
+      "Propose 5 étirements de 5 minutes pour quelqu'un qui passe la journée assis.",
+      "Aide-moi à préparer une liste de questions à poser à mon médecin à propos de [sujet].",
+      "Propose une routine pour mieux gérer le stress pendant [période], en 10 minutes par jour."
+    ],
+    quotidien: [
+      "Aide-moi à comparer ces deux forfaits ou abonnements : [option A] et [option B].",
+      "Organise une soirée pour [nombre] personnes avec [budget] : menu, liste de courses, activités.",
+      "Propose un planning de ménage et de courses pour [nombre] personnes, réparti équitablement.",
+      "Aide-moi à rédiger une annonce pour vendre [objet] : titre, description, prix conseillé et comment le vérifier."
+    ],
+    numerique: [
+      "Écris un script simple qui [tâche répétitive], et explique comment le lancer.",
+      "Compare [outil A] et [outil B] pour [usage], dans un tableau.",
+      "Aide-moi à créer un tableur pour suivre [dépenses, notes ou projet], avec les formules utiles.",
+      "Explique-moi comment fonctionne une IA comme toi : ce que tu sais faire, ce que tu fais mal, et pourquoi tu peux te tromper."
+    ]
+  };
+  Object.keys(MORE).forEach(k => { LIB[k] = LIB[k].concat(MORE[k]); });
+
+  /* ---------- Analyseur ---------- */
+  const CRITERIA = [
+    ["role", "Rôle", /(tu es |agis comme|agis en|en tant que|joue le rôle|joue un|joue une|imagine que tu es|comporte-toi|mets-toi à la place)/i, "Dis à l'IA qui elle doit être : un prof, un recruteur, un coach…", "Tu es [rôle, par exemple un professeur patient et exigeant]."],
+    ["ctx", "Contexte", /(je suis |j'ai |je travaille|je fais |je dois|je prépare|mon |ma |mes |niveau|je débute|en terminale|en seconde|en première|au lycée|au collège)/i, "Explique ta situation : qui tu es, où tu en es, ce qui bloque.", "Contexte : je suis [ta situation]. [Où tu en es, ce qui bloque]."],
+    ["goal", "Objectif", /(je veux|je voudrais|j'aimerais|objectif|mon but|afin de|pour que|j'ai besoin|aide-moi à|le résultat)/i, "Dis précisément le résultat que tu veux obtenir.", "Mon objectif : [le résultat précis que tu veux]."],
+    ["steps", "Déroulé", /(d'abord|ensuite|puis |étape|une par une|une à la fois|un à la fois|pose-moi|avant de|commence par|attends ma|guide-moi)/i, "Indique comment l'IA doit s'y prendre, et dans quel ordre.", "Avant de répondre, pose-moi tes questions une par une. Ensuite, [comment procéder]."],
+    ["format", "Format", /(liste|tableau|lignes|ligne |mots|paragraphe|court|bref|brève|détaillé|ton |style|format|résum|points|exemple|plan |sans jargon|simple)/i, "Précise la forme de la réponse : longueur, liste, tableau, ton.", "Format : [liste, tableau, 10 lignes maximum, ton direct…]."]
+  ];
+  const SENSITIVE = [
+    [/[\w.+-]+@[\w-]+\.[\w.]+/, "une adresse e-mail"],
+    [/(\+33|0)\s?[1-9]([\s.-]?\d{2}){4}/, "un numéro de téléphone"],
+    [/\b(?:\d[ -]?){13,19}\b/, "ce qui ressemble à un numéro de carte"],
+    [/mot de passe|password|mdp\s*:/i, "un mot de passe"],
+    [/\b[12]\s?\d{2}\s?\d{2}\s?\d{2}\s?\d{3}\s?\d{3}\s?\d{2}\b/, "ce qui ressemble à un numéro de sécurité sociale"]
+  ];
+  const SAMPLES = [
+    "aide moi en maths",
+    "fais moi un cv",
+    "donne moi des idées de business",
+    "Tu es un recruteur. Je suis en BTS commerce et je cherche une alternance en vente. Je veux un CV d'une page qui donne envie. Pose-moi d'abord tes questions une par une, puis propose une version courte, sans jargon."
+  ];
+
+  return { SITUATIONS, GOALS, INTERESTS, TIMES, LEVELS, STYLES, FOLLOW, ROLE, CONTEXT, GOAL_TXT, STEPS, PLAN, CATS, LIB, INT_CAT, ACTS, FORMULA, TIPS, RULES, CRITERIA, SENSITIVE, SAMPLES };
 })();
