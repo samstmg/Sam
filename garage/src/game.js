@@ -18,6 +18,7 @@ const TX = {
     engine: 'Moteur', engineP: 'Vitesse max : {v} km/h', clients: 'Clients', clientsP: '{n} voitures en panne en même temps dans la ville',
     modeShop: 'Atelier', modeCity: 'Ville', noCar: 'Aucune voiture dans cet atelier. Va en chercher en ville !', repDone: 'Réparé à la main ! +50 %', tipShop: 'Astuce : appuie sur « Atelier » pour réparer toi-même (+50 %)', free2: 'libre',
     reps: ['Frotte les taches de boue', 'Dévisse les 4 roues (2 coups chacune)', 'Vidange : touche les bidons d\'huile', 'Tape sur les bosses (2 coups)', 'Peins chaque partie de la voiture', 'Installe les pièces de tuning', 'Branche tous les câbles', 'Fais briller chaque détail (2 coups)'],
+    kb: ' (flèches ou ZQSD)',
     hint0: 'Suis la flèche jaune et va chercher la voiture en panne', hint1: 'Ramène la voiture au garage (flèche)', hint2: 'Ouvre le garage pour améliorer tes ateliers',
     hooked: 'Voiture accrochée ! Ramène-la au garage', full: 'Garage plein ! Améliore tes ateliers', delivered: 'Voiture déposée : {s}',
     towing: 'En remorque : {s} · {v}', free: 'Libre', away: 'Pendant ton absence', awayP: 'Tes dépanneurs ont travaillé {t}.', take: 'Récupérer', double: 'x2 avec une vidéo',
@@ -34,6 +35,7 @@ const TX = {
     engine: 'Engine', engineP: 'Top speed: {v} km/h', clients: 'Customers', clientsP: '{n} broken cars in the city at once',
     modeShop: 'Workshop', modeCity: 'City', noCar: 'No car in this workshop. Go get one in the city!', repDone: 'Repaired by hand! +50%', tipShop: 'Tip: tap “Workshop” to repair cars yourself (+50%)', free2: 'free',
     reps: ['Scrub off the mud stains', 'Unscrew the 4 wheels (2 taps each)', 'Oil change: tap the oil cans', 'Hammer out the dents (2 taps)', 'Paint every part of the car', 'Fit the tuning parts', 'Plug in all the cables', 'Polish every detail (2 taps)'],
+    kb: ' (arrow keys or WASD)',
     hint0: 'Follow the yellow arrow and pick up the broken car', hint1: 'Bring the car back to the garage (arrow)', hint2: 'Open the garage to upgrade your workshops',
     hooked: 'Car hooked! Bring it to the garage', full: 'Garage full! Upgrade your workshops', delivered: 'Car dropped: {s}',
     towing: 'Towing: {s} · {v}', free: 'Free', away: 'While you were away', awayP: 'Your drivers worked for {t}.', take: 'Collect', double: 'x2 with an ad',
@@ -117,7 +119,13 @@ const SFX = {
   no() { tn(180, .14, 'sawtooth', .08, 0, 120); },
   horn() { tn(415, .35, 'square', .07); tn(523, .35, 'square', .05); },
   beep() { tn(700, .12, 'square', .04); tn(560, .14, 'square', .04, .14); },
-  bump() { tn(90, .18, 'sawtooth', .12, 0, 50); }
+  bump() { tn(90, .18, 'sawtooth', .12, 0, 50); },
+  crash() {
+    if (!AC || !snd) return; const n = Math.floor(AC.sampleRate * .4), buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2.2);
+    const src = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 2200; g.gain.value = .6;
+    src.connect(f); f.connect(g); g.connect(out); src.start(); tn(65, .35, 'sawtooth', .2, 0, 35); tn(1400, .08, 'square', .04, .02, 900);
+  }
 };
 
 /* ================= Rendu ================= */
@@ -377,7 +385,7 @@ function makeCar(type, color) {
   [-1, 1].forEach(s => { const h = new THREE.Mesh(hl, headMat); h.position.set(T.L / 2 - .02, T.r + T.H * .62, s * (T.W / 2 - .38)); body.add(h); const tl = new THREE.Mesh(hl, tailMat); tl.position.set(-T.L / 2 + .02, T.r + T.H * .62, s * (T.W / 2 - .38)); body.add(tl); });
   const bump = new THREE.Mesh(geo('bp' + type, () => new THREE.BoxGeometry(T.L + .1, .22, T.W - .1)), darkMat); bump.position.y = T.r + .2; body.add(bump);
   const wheels = addWheels(g, T.L, T.W, T.wb, T.r);
-  g.userData = { body, wheels, r: T.r, L: T.L }; g.scale.setScalar(1.12);
+  g.userData = { body, wheels, r: T.r, L: T.L, W: T.W }; g.scale.setScalar(1.12);
   return g;
 }
 function makeTruck(color = 0xff7a1a) {
@@ -648,17 +656,23 @@ function stepPlayer(dt) {
     const turn = clamp(d, -rate * dt, rate * dt); PL.h += turn; PL.steer = lerp(PL.steer, clamp(d, -.6, .6), .2);
     desired = ms * im * Math.max(.35, Math.cos(d) * .5 + .5);
   } else PL.steer = lerp(PL.steer, 0, .2);
+  if (PL.stun > 0) { PL.stun -= dt; desired = 0; }
   PL.v += clamp(desired - PL.v, -32 * dt, (desired > PL.v ? 22 : 32) * dt);
-  let nx = PL.x + Math.cos(PL.h) * PL.v * dt, nz = PL.z + Math.sin(PL.h) * PL.v * dt;
-  const rad = 2.3; let hit = false;
-  for (const [x0, z0, x1, z1] of solids) {
-    const cx = clamp(nx, x0, x1), cz = clamp(nz, z0, z1), dx = nx - cx, dz = nz - cz, d = Math.hypot(dx, dz);
-    if (d < rad) { hit = true; if (d > 1e-4) { nx = cx + dx / d * rad; nz = cz + dz / d * rad; } else { nx = PL.x; nz = PL.z; } }
+  const c = Math.cos(PL.h), s = Math.sin(PL.h);
+  const A = { x: PL.x + c * PL.v * dt, z: PL.z + s * PL.v * dt, c, s, hl: 4.3, hw: 1.45 };
+  let hitN = null, hitD = 0, hitO = null;
+  const resolve = (B, o) => { const r = sat(A, B); if (!r) return; A.x -= r.nx * r.d; A.z -= r.nz * r.d; if (!hitN || r.d > hitD) { hitN = [r.nx, r.nz]; hitD = r.d; hitO = o; } };
+  const obs = obstacles();
+  for (let pass = 0; pass < 2; pass++) {
+    for (const [x0, z0, x1, z1] of solids) { const hx = (x1 - x0) / 2, hz = (z1 - z0) / 2, cx = x0 + hx, cz = z0 + hz; if (Math.abs(cx - A.x) < hx + 5 && Math.abs(cz - A.z) < hz + 5) resolve({ x: cx, z: cz, c: 1, s: 0, hl: hx, hw: hz }, null); }
+    for (const o of obs) if (Math.abs(o.x - A.x) < 13 && Math.abs(o.z - A.z) < 13) resolve(o, o);
   }
-  for (const a of traffic) { const dx = nx - a.x, dz = nz - a.z, d = Math.hypot(dx, dz); if (d < 4) { hit = true; nx = a.x + dx / (d || 1) * 4; nz = a.z + dz / (d || 1) * 4; } }
-  nx = clamp(nx, -RW / 2 + rad, SIZE + RW / 2 - rad); nz = clamp(nz, -RW / 2 + rad, SIZE + RW / 2 - rad);
-  if (hit && Math.abs(PL.v) > 7) { SFX.bump(); shake = .25; }
-  if (hit) PL.v *= .9;
+  let nx = clamp(A.x, -RW / 2 + 2, SIZE + RW / 2 - 2), nz = clamp(A.z, -RW / 2 + 2, SIZE + RW / 2 - 2);
+  if (hitN) {
+    const into = c * hitN[0] + s * hitN[1], impact = PL.v * into;
+    if (impact > 7) crash(impact, hitO, nx + hitN[0] * 3, nz + hitN[1] * 3);
+    else if (impact > 0) PL.v *= 1 - .9 * Math.min(1, Math.abs(into));
+  }
   PL.x = nx; PL.z = nz;
   PL.y = lerp(PL.y || 0, groundY(PL.x, PL.z), .35);
   truck.position.set(PL.x, PL.y, PL.z); truck.rotation.y = -PL.h;
@@ -673,7 +687,7 @@ function stepPlayer(dt) {
   }
   // accrocher une voiture
   if (!PL.tow) for (let k = 0; k < broken.length; k++) {
-    const b = broken[k]; if (Math.hypot(b.x - PL.x, b.z - PL.z) < 7 && Math.abs(PL.v) < 9) {
+    const b = broken[k]; if (Math.hypot(b.x - PL.x, b.z - PL.z) < 9.5 && Math.abs(PL.v) < 12) {
       broken.splice(k, 1); removeBrokenMarkers(b); b.mesh.children.filter(c => c.material === hazardMat).forEach(c => b.mesh.remove(c));
       PL.tow = b; SFX.hook(); toast(b.vip ? t('vip') : t('hooked')); if (G.tut === 0) G.tut = 1; break;
     }
@@ -687,7 +701,39 @@ function stepPlayer(dt) {
     } else if (!fullWarn) { fullWarn = 3; toast(t('full')); SFX.no(); }
   }
 }
-let fullWarn = 0, shake = 0;
+let fullWarn = 0, shake = 0, crashCd = 0;
+// collisions : boîtes orientées (axes séparateurs)
+function sat(A, B) {
+  const dx = B.x - A.x, dz = B.z - A.z; let best = 1e9, nx = 0, nz = 0;
+  for (const [ax, az] of [[A.c, A.s], [-A.s, A.c], [B.c, B.s], [-B.s, B.c]]) {
+    const rA = A.hl * Math.abs(A.c * ax + A.s * az) + A.hw * Math.abs(-A.s * ax + A.c * az);
+    const rB = B.hl * Math.abs(B.c * ax + B.s * az) + B.hw * Math.abs(-B.s * ax + B.c * az);
+    const dist = dx * ax + dz * az, ov = rA + rB - Math.abs(dist);
+    if (ov <= 0) return null;
+    if (ov < best) { best = ov; const sg = dist < 0 ? -1 : 1; nx = ax * sg; nz = az * sg; }
+  }
+  return { d: best, nx, nz };
+}
+function carBox(mesh, h, x, z) { const u = mesh.userData; return { x, z, c: Math.cos(h), s: Math.sin(h), hl: u.L * .56, hw: u.W * .56 }; }
+function obstacles() {
+  const o = [];
+  for (const a of traffic) {
+    if (a.helper) { const c = Math.cos(a.h), s = Math.sin(a.h); o.push({ x: a.x - c * 2.65, z: a.z - s * 2.65, c, s, hl: 6.25, hw: 1.3, agent: a }); }
+    else { const b = carBox(a.mesh, a.h, a.x, a.z); b.agent = a; o.push(b); }
+  }
+  for (const b of broken) o.push(carBox(b.mesh, b.h, b.x, b.z));
+  const lot = m => { if (!moving.some(t => t.mesh === m)) o.push(carBox(m, -m.rotation.y, m.position.x, m.position.z)); };
+  waiting.forEach(w => lot(w.mesh)); bays.forEach(b => b.car && lot(b.car.mesh));
+  return o;
+}
+function crash(impact, o, px, pz) {
+  PL.v = -Math.min(5, impact * .22); PL.stun = .6; shake = Math.min(.7, .2 + impact / 50);
+  if (crashCd > 0) return; crashCd = .4;
+  SFX.crash();
+  for (let k = 0; k < 18; k++) { const m = new THREE.Mesh(sparkGeo, new THREE.MeshBasicMaterial({ color: k % 3 ? 0xffb020 : 0xffffff })); m.position.set(px, 1.2 + Math.random(), pz); m.userData.v = new THREE.Vector3((Math.random() - .5) * 14, 3 + Math.random() * 6, (Math.random() - .5) * 14); m.userData.t = .5 + Math.random() * .3; scene.add(m); sparks.push(m); }
+  if (o && o.agent) { o.agent.v = 0; setTimeout(() => SFX.horn(), 350); }
+  if (impact > 14) { const el = document.createElement('div'); el.className = 'pop'; el.textContent = '💥'; el.style.fontSize = '44px'; document.body.appendChild(el); pops.push({ el, pos: new THREE.Vector3(px, 3, pz), t: 0 }); }
+}
 
 /* ---------- Guide (flèche) ---------- */
 const arrow = new THREE.Group();
@@ -829,7 +875,7 @@ function hud() {
   else if (G.turboCd > now && P.kind === 'none') { tb.className = 'tb'; tb.disabled = true; tb.textContent = '⚡ ' + Math.ceil((G.turboCd - now) / 1000) + ' s'; }
   else { tb.className = 'tb'; tb.disabled = false; tb.textContent = '⚡ ' + (P.kind === 'none' ? t('turbo') : t('turboAd')); }
   const sb = bays[selBay];
-  const hint = mode === 'shop' ? (sb && sb.car ? TX[lang].reps[selBay] : t('noCar')) : G.tut === 0 ? t('hint0') : G.tut === 1 ? t('hint1') : G.tut === 2 && G.m >= 15 ? t('hint2') : '';
+  const hint = mode === 'shop' ? (sb && sb.car ? TX[lang].reps[selBay] : t('noCar')) : G.tut === 0 ? t('hint0') + (mobile ? '' : t('kb')) : G.tut === 1 ? t('hint1') : G.tut === 2 && G.m >= 15 ? t('hint2') : '';
   document.body.classList.toggle('shop', mode === 'shop');
   $('bModeI').textContent = mode === 'shop' ? '🚛' : '🔧'; $('bModeT').textContent = mode === 'shop' ? t('modeCity') : t('modeShop');
   const nCars = bays.filter(b => b.car).length; $('mdot').textContent = nCars; $('mdot').hidden = !nCars || mode === 'shop';
@@ -881,7 +927,7 @@ const v3 = new THREE.Vector3();
 function frame(now) {
   const dt = Math.min(.05, (now - lastT) / 1000); lastT = now;
   stepPlayer(dt); stepAgents(dt); stepGarage(dt); stepShop(dt); stepSky(dt); camOv ? camOv(camera) : stepCamera(dt);
-  if (hornT > 0) hornT -= dt; if (fullWarn > 0) fullWarn -= dt;
+  if (hornT > 0) hornT -= dt; if (crashCd > 0) crashCd -= dt; if (fullWarn > 0) fullWarn -= dt;
   spawnT -= dt; if (spawnT <= 0) { spawnT = 1.5; if (broken.length < maxBroken()) spawnBroken(); }
   const tm = now / 1000;
   hazardMat.emissiveIntensity = Math.sin(tm * 8) > 0 ? 2 : 0;
