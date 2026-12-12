@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Mathématiques",
  "titre": "Dérivation et sens de variation",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Nombre dérivé et tangente",
@@ -160,6 +160,105 @@
    ],
    "a": 1,
    "e": "C'est la pente de la tangente."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Calculer des dérivées",
+   "e": [
+    "Calcule la fonction dérivée de :",
+    "f(x) = 3x² − 5x + 2 ; g(x) = x³ − 4x ; h(x) = −2x² + 7 ; k(x) = 5x − 1."
+   ],
+   "q": [
+    "Donne f'(x), g'(x), h'(x) et k'(x)."
+   ],
+   "c": [
+    "f'(x) = 6x − 5. g'(x) = 3x² − 4. h'(x) = −4x. k'(x) = 5."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Nombre dérivé et tangente",
+   "e": [
+    "On considère f(x) = x² − 3x."
+   ],
+   "q": [
+    "Calcule f(2) et f'(2).",
+    "Donne l'équation de la tangente à la courbe au point d'abscisse 2."
+   ],
+   "c": [
+    "f(2) = 4 − 6 = −2. f'(x) = 2x − 3, donc f'(2) = 1.",
+    "y = f'(2)(x − 2) + f(2) = 1 × (x − 2) − 2, soit y = x − 4."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Variations d'un polynôme du second degré",
+   "e": [
+    "On considère f(x) = x² − 4x + 1 sur ℝ."
+   ],
+   "q": [
+    "Calcule f'(x) et étudie son signe.",
+    "Dresse le tableau de variations de f.",
+    "Quel est le minimum de f ?"
+   ],
+   "c": [
+    "f'(x) = 2x − 4. f'(x) < 0 si x < 2, f'(x) = 0 si x = 2, f'(x) > 0 si x > 2.",
+    "f est décroissante sur ]−∞ ; 2] et croissante sur [2 ; +∞[.",
+    "f(2) = 4 − 8 + 1 = −3 : le minimum est −3, atteint en x = 2."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Variations d'un polynôme de degré 3",
+   "e": [
+    "On considère f(x) = x³ − 3x sur [−2 ; 2]."
+   ],
+   "q": [
+    "Calcule f'(x) et montre que f'(x) = 3(x − 1)(x + 1).",
+    "Étudie le signe de f'(x).",
+    "Dresse le tableau de variations avec les valeurs de f."
+   ],
+   "c": [
+    "f'(x) = 3x² − 3 = 3(x² − 1) = 3(x − 1)(x + 1).",
+    "f'(x) > 0 sur [−2 ; −1[ et ]1 ; 2], f'(x) < 0 sur ]−1 ; 1[, et f'(x) = 0 en −1 et 1.",
+    "f(−2) = −2 ; f(−1) = 2 ; f(1) = −2 ; f(2) = 2. f est croissante sur [−2 ; −1], décroissante sur [−1 ; 1], croissante sur [1 ; 2]."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Problème : maximiser un bénéfice",
+   "e": [
+    "Un artisan fabrique x dizaines de lampes (0 ≤ x ≤ 50). Coût total : C(x) = x² + 10x + 400 (en euros). Chaque dizaine est vendue 60 €."
+   ],
+   "q": [
+    "Montre que le bénéfice est B(x) = −x² + 50x − 400.",
+    "Calcule B'(x) et dresse le tableau de variations de B.",
+    "Combien de lampes fabriquer pour un bénéfice maximal ? Quel est ce bénéfice ?"
+   ],
+   "c": [
+    "Recette R(x) = 60x. B(x) = R(x) − C(x) = 60x − x² − 10x − 400 = −x² + 50x − 400.",
+    "B'(x) = −2x + 50, positif pour x < 25 et négatif pour x > 25. B est croissante sur [0 ; 25] et décroissante sur [25 ; 50].",
+    "x = 25, soit 250 lampes. B(25) = −625 + 1 250 − 400 = 225 € de bénéfice maximal."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Problème : étude complète",
+   "e": [
+    "Le bénéfice d'une entreprise, en milliers d'euros, pour x centaines d'articles (0 ≤ x ≤ 12) est B(x) = −2x³ + 30x² − 96x − 50."
+   ],
+   "q": [
+    "Calcule B'(x) et vérifie que B'(x) = −6(x − 2)(x − 8).",
+    "Étudie le signe de B'(x) et dresse le tableau de variations de B (avec B(0), B(2), B(8), B(12)).",
+    "Quelle production conseiller ? L'entreprise peut-elle être rentable ?"
+   ],
+   "c": [
+    "B'(x) = −6x² + 60x − 96 = −6(x² − 10x + 16). Or (x − 2)(x − 8) = x² − 10x + 16. Donc B'(x) = −6(x − 2)(x − 8).",
+    "−6 < 0 : B'(x) < 0 sur [0 ; 2[, > 0 sur ]2 ; 8[, < 0 sur ]8 ; 12]. B décroît de B(0) = −50 à B(2) = −138, croît jusqu'à B(8) = 78, puis décroît jusqu'à B(12) = −338.",
+    "Produire 800 articles : le bénéfice est alors maximal, 78 000 €. L'entreprise est rentable seulement autour de cette production : en dessous ou au-dessus, elle perd de l'argent."
+   ]
   }
  ]
 }

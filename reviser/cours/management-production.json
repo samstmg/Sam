@@ -2,7 +2,7 @@
  "id": "management-production",
  "matiere": "Management",
  "titre": "Produire des biens et des services",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Biens et services",
@@ -169,5 +169,101 @@
    "e": "Elle anticipe la demande et constitue des stocks."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Bien ou service ?",
+   "e": [
+    "Classe en bien ou service, et donne une caractéristique des services : une séance chez le coiffeur, un smartphone, un abonnement de streaming, une baguette de pain, une consultation chez le médecin, un trajet en train."
+   ],
+   "q": [
+    "Classe chaque production.",
+    "Cite les caractéristiques d'un service."
+   ],
+   "c": [
+    "Biens : smartphone, baguette. Services : coiffeur, streaming, consultation, trajet en train.",
+    "Un service est immatériel (on ne peut pas le stocker ni le toucher), il est souvent produit et consommé en même temps (simultanéité), le client participe souvent à sa production (coproduction), et sa qualité peut varier d'une fois à l'autre."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Calculer une productivité",
+   "e": [
+    "L'atelier Bois&Co fabrique 1 200 chaises par mois avec 8 salariés qui travaillent chacun 150 heures. Le mois suivant, avec les mêmes salariés et le même temps de travail, il fabrique 1 320 chaises grâce à une nouvelle machine."
+   ],
+   "q": [
+    "Calcule la productivité horaire du travail des deux mois.",
+    "Calcule l'évolution de la productivité en %."
+   ],
+   "c": [
+    "Mois 1 : 1 200 ÷ (8 × 150) = 1 200 ÷ 1 200 = 1 chaise par heure. Mois 2 : 1 320 ÷ 1 200 = 1,1 chaise par heure.",
+    "(1,1 − 1) ÷ 1 × 100 = +10 %."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Flux poussés ou flux tirés ?",
+   "e": [
+    "Atelier A : un fabricant de meubles produit 500 tables par mois selon ses prévisions, puis les stocke en attendant les ventes. Atelier B : un fabricant de vélos sur mesure ne lance la production qu'après la commande du client."
+   ],
+   "q": [
+    "Identifie le mode de production de chaque atelier.",
+    "Donne un avantage et un inconvénient de chacun."
+   ],
+   "c": [
+    "A : production en flux poussés (sur stock, à partir des prévisions). B : production en flux tirés (à la commande, déclenchée par la demande).",
+    "Flux poussés : avantage, la livraison est rapide et les coûts sont bas grâce aux grandes séries. Inconvénient, le stock coûte cher et risque d'être invendu si les prévisions sont fausses. Flux tirés : avantage, peu de stock et un produit adapté au client. Inconvénient, le délai de livraison est plus long et l'entreprise doit être très réactive."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Faire ou faire faire",
+   "e": [
+    "La start-up Vélia conçoit des vélos électriques. Elle se demande si elle doit fabriquer elle-même ses batteries ou les acheter à un sous-traitant spécialisé."
+   ],
+   "q": [
+    "Définis l'externalisation.",
+    "Donne deux avantages et deux risques de l'externalisation pour Vélia."
+   ],
+   "c": [
+    "L'externalisation consiste à confier à une entreprise extérieure une activité que l'organisation réalisait ou pourrait réaliser elle-même.",
+    "Avantages : profiter du savoir-faire et des économies d'échelle d'un spécialiste ; se concentrer sur son cœur de métier (conception) et éviter de gros investissements. Risques : dépendance au fournisseur (prix, délais, retards) ; perte de maîtrise de la qualité d'un composant clé, et risque de fuite de savoir-faire."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : la démarche qualité",
+   "e": [
+    "Le restaurant collectif Cantina reçoit de nombreuses plaintes : repas froids, erreurs de commande, attente. Le directeur veut lancer une démarche qualité et envisage la certification ISO 9001."
+   ],
+   "q": [
+    "Qu'est-ce qu'une démarche qualité ?",
+    "Propose trois actions concrètes pour Cantina.",
+    "Quel intérêt et quelle limite à la certification ISO 9001 ?"
+   ],
+   "c": [
+    "C'est une démarche qui vise à satisfaire durablement les clients en améliorant en continu l'organisation : on mesure la qualité, on cherche les causes des problèmes et on corrige, puis on recommence (amélioration continue).",
+    "1) Mesurer : questionnaire de satisfaction et relevé des réclamations. 2) Chercher les causes : temps entre la cuisine et le service, procédure de prise de commande. 3) Corriger : armoires chauffantes, borne de commande, formation du personnel, et suivi d'indicateurs (temps d'attente, taux d'erreur).",
+    "Intérêt : la certification, délivrée par un organisme indépendant, prouve que l'organisation applique une démarche de management de la qualité. Cela rassure les clients et les partenaires. Limite : elle coûte cher, impose beaucoup de procédures et de documents, et certifie l'organisation, pas directement la qualité de chaque repas."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : le juste-à-temps",
+   "e": [
+    "Une usine de plats cuisinés adopte le juste-à-temps : les ingrédients sont livrés chaque matin en petite quantité, juste avant la production. Lors d'une grève des transporteurs, l'usine s'arrête deux jours."
+   ],
+   "q": [
+    "Explique le principe du juste-à-temps.",
+    "Quels avantages l'usine en attendait-elle ?",
+    "Quel risque l'exemple met-il en évidence, et comment le limiter ?"
+   ],
+   "c": [
+    "Produire ce qui est demandé, au moment où c'est demandé, dans la quantité demandée, avec le moins de stock possible (objectif « zéro stock »).",
+    "Réduire les coûts de stockage et les pertes (produits frais périmés), libérer de la trésorerie, et repérer plus vite les dysfonctionnements.",
+    "Sans stock de sécurité, l'usine dépend totalement de ses fournisseurs et des transports : le moindre aléa arrête la production. Pour limiter ce risque : garder un petit stock de sécurité pour les ingrédients essentiels, diversifier les fournisseurs, choisir des fournisseurs proches."
+   ]
+  }
+ ]
 }

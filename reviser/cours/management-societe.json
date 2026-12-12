@@ -2,7 +2,7 @@
  "id": "management-societe",
  "matiere": "Management",
  "titre": "Responsabilité sociétale et écosystème",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Les parties prenantes",
@@ -168,5 +168,105 @@
    "e": "Il favorise l'innovation par la coopération locale."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Les parties prenantes",
+   "e": [
+    "Pour un supermarché, classe en parties prenantes internes ou externes : salariés, clients, fournisseurs, actionnaires, riverains, État, banques, dirigeants, associations de consommateurs."
+   ],
+   "q": [
+    "Classe chaque partie prenante.",
+    "Donne une attente d'un client et une attente d'un riverain."
+   ],
+   "c": [
+    "Internes : salariés, dirigeants, actionnaires (certains les placent à part comme propriétaires). Externes : clients, fournisseurs, riverains, État, banques, associations de consommateurs.",
+    "Client : des produits de qualité à bon prix. Riverain : peu de nuisances (bruit des livraisons, circulation, déchets)."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les organisations de l'ESS",
+   "e": [
+    "Classe : une association d'aide aux devoirs, une mutuelle santé, une coopérative agricole, une SA cotée en bourse, une fondation de recherche médicale."
+   ],
+   "q": [
+    "Lesquelles relèvent de l'économie sociale et solidaire (ESS) ?",
+    "Cite deux principes de l'ESS."
+   ],
+   "c": [
+    "Association, mutuelle, coopérative et fondation relèvent de l'ESS. La SA cotée n'en fait pas partie : elle recherche le profit pour ses actionnaires.",
+    "Une lucrativité limitée : les bénéfices sont surtout réinvestis dans le projet. Une gouvernance démocratique : « une personne = une voix », quel que soit le capital apporté. L'ESS poursuit aussi un but d'utilité sociale."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La RSE en pratique",
+   "e": [
+    "Une entreprise de transport de marchandises veut s'engager dans la RSE."
+   ],
+   "q": [
+    "Définis la RSE.",
+    "Propose deux actions pour chacun des trois piliers : économique, social, environnemental.",
+    "Pourquoi une entreprise a-t-elle intérêt à le faire ?"
+   ],
+   "c": [
+    "La responsabilité sociétale des entreprises : l'intégration volontaire de préoccupations sociales et environnementales dans leurs activités et dans leurs relations avec les parties prenantes, au-delà des obligations légales.",
+    "Économique : travailler avec des fournisseurs locaux ; payer ses fournisseurs dans les délais. Social : former les chauffeurs, améliorer leur sécurité et leurs horaires ; favoriser l'égalité entre femmes et hommes. Environnemental : camions électriques ou au biogaz ; optimiser les tournées pour réduire les kilomètres à vide.",
+    "Elle améliore son image et attire des clients sensibles à l'environnement ; elle motive et fidélise ses salariés ; elle peut faire des économies (carburant) ; elle anticipe les futures réglementations. Il faut cependant éviter le greenwashing : des engagements affichés mais non tenus nuisent à la réputation."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les attentes contradictoires",
+   "e": [
+    "Une usine de jouets veut délocaliser sa production en Asie. Les actionnaires y voient une baisse des coûts, les salariés craignent pour leurs emplois, la mairie redoute la perte de recettes fiscales, les clients veulent des prix bas mais aussi des jouets « made in France »."
+   ],
+   "q": [
+    "Repère les attentes de chaque partie prenante.",
+    "Montre qu'elles sont contradictoires.",
+    "Propose un compromis."
+   ],
+   "c": [
+    "Actionnaires : rentabilité. Salariés : sécurité de l'emploi. Mairie : activité économique et recettes fiscales locales. Clients : prix bas et production locale.",
+    "Délocaliser satisferait les actionnaires et l'envie de prix bas, mais pas les salariés, la mairie, ni le souhait de « made in France ». Garder la production en France ferait l'inverse. La direction ne peut pas satisfaire tout le monde en même temps.",
+    "Par exemple : garder en France une gamme haut de gamme « made in France » vendue plus cher, et délocaliser seulement une partie de la production ; accompagner les salariés concernés (formation, reclassement) ; automatiser pour rester compétitif en France."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : devenir entreprise à mission",
+   "e": [
+    "La PME Natur'Cosmé fabrique des cosmétiques bio. Elle veut inscrire dans ses statuts une « raison d'être » et des objectifs sociaux et environnementaux, et devenir « société à mission »."
+   ],
+   "q": [
+    "Qu'est-ce qu'une société à mission ? Quelle loi l'a créée ?",
+    "Propose une raison d'être et deux objectifs pour Natur'Cosmé.",
+    "Quels avantages et quelles contraintes ?"
+   ],
+   "c": [
+    "C'est une société qui inscrit dans ses statuts une raison d'être et des objectifs sociaux et environnementaux qu'elle s'engage à poursuivre. Un comité de mission et un organisme tiers indépendant vérifient qu'elle les respecte. Elle a été créée par la loi PACTE de 2019.",
+    "Raison d'être : « Prendre soin des personnes et de la nature grâce à des cosmétiques sains et responsables. » Objectifs : 100 % d'emballages recyclables dans les trois ans ; s'approvisionner auprès de producteurs locaux rémunérés équitablement.",
+    "Avantages : crédibilité de l'engagement, image, attractivité pour les clients, les salariés et certains investisseurs. Contraintes : coût du contrôle, obligation de résultats vérifiés, risque pour l'image si les objectifs ne sont pas atteints."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : l'écosystème",
+   "e": [
+    "Trois PME de la région (un fabricant de cadres de vélo, un spécialiste des batteries, un designer) s'allient pour concevoir ensemble un vélo cargo électrique. Elles rejoignent aussi un pôle de compétitivité régional qui réunit entreprises, laboratoires et écoles."
+   ],
+   "q": [
+    "Qu'est-ce que l'écosystème d'une organisation ?",
+    "Quels intérêts ont ces PME à coopérer ?",
+    "Quels risques présente ce partenariat et comment les limiter ?"
+   ],
+   "c": [
+    "C'est l'ensemble des acteurs avec lesquels l'organisation est en relation et en interdépendance : clients, fournisseurs, partenaires, concurrents, institutions, collectivités, centres de recherche.",
+    "Partager les coûts et les risques de la recherche, combiner des compétences complémentaires, accéder à des marchés plus grands et innover plus vite. Le pôle de compétitivité facilite l'accès à la recherche, aux financements et aux recrutements.",
+    "Risques : désaccords sur le partage des bénéfices, fuite de savoir-faire, dépendance entre partenaires, lenteur des décisions. Pour les limiter : un contrat clair (répartition des rôles, propriété des brevets, confidentialité), une gouvernance commune et des objectifs partagés."
+   ]
+  }
+ ]
 }

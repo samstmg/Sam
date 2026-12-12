@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Sciences de gestion et numérique",
  "titre": "Gérer un projet : temps et risque",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Qu'est-ce qu'un projet ?",
@@ -169,6 +169,103 @@
    ],
    "a": 0,
    "e": "Améliorer l'un peut dégrader les autres."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Les acteurs du projet",
+   "e": [
+    "Une mairie confie à une entreprise de BTP la construction d'une médiathèque. Mme Diaz, de l'entreprise, coordonne le chantier."
+   ],
+   "q": [
+    "Identifie le maître d'ouvrage, le maître d'œuvre et le chef de projet."
+   ],
+   "c": [
+    "Maître d'ouvrage : la mairie (elle exprime le besoin et finance). Maître d'œuvre : l'entreprise de BTP (elle réalise). Chef de projet : Mme Diaz (elle coordonne)."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les caractéristiques d'un projet",
+   "e": [
+    "a) Organiser la fête de fin d'année du lycée.",
+    "b) Faire la paie des salariés chaque mois."
+   ],
+   "q": [
+    "Lequel est un projet ? Justifie.",
+    "Cite les trois contraintes du triangle d'un projet."
+   ],
+   "c": [
+    "a) : action temporaire, unique, avec un objectif, un délai et un budget. b) est une activité récurrente, pas un projet.",
+    "Qualité, coût, délai."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Antériorités et durée",
+   "e": [
+    "Tâches pour lancer un site web : A Cahier des charges (3 j) ; B Design (5 j, après A) ; C Rédaction des textes (4 j, après A) ; D Développement (6 j, après B) ; E Mise en ligne (1 j, après C et D)."
+   ],
+   "q": [
+    "Construis le tableau des antériorités.",
+    "Calcule la durée minimale du projet.",
+    "Quel est le chemin critique ?"
+   ],
+   "c": [
+    "A : aucune. B : A. C : A. D : B. E : C et D.",
+    "Chemin A-B-D-E : 3 + 5 + 6 + 1 = 15 jours. Chemin A-C-E : 3 + 4 + 1 = 8 jours. Durée minimale : 15 jours.",
+    "A-B-D-E : un retard sur l'une de ces tâches retarde tout le projet. C a une marge de 7 jours."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le diagramme de Gantt",
+   "e": [
+    "Avec les tâches de l'exercice précédent, on commence le jour 1."
+   ],
+   "q": [
+    "Indique le jour de début et de fin de chaque tâche au plus tôt.",
+    "Quel est l'intérêt du diagramme de Gantt ?"
+   ],
+   "c": [
+    "A : jours 1 à 3. B : 4 à 8. C : 4 à 7. D : 9 à 14. E : jour 15.",
+    "Il visualise les tâches dans le temps sous forme de barres, montre ce qui se fait en parallèle et permet de suivre l'avancement et de repérer les retards."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : gérer les risques",
+   "e": [
+    "Le BDE organise un gala pour 400 élèves en juin, avec un budget de 8 000 €. Risques identifiés : le DJ annule ; pluie (gala en extérieur) ; peu de billets vendus ; dépassement du budget traiteur."
+   ],
+   "q": [
+    "Évalue chaque risque (probabilité et gravité).",
+    "Propose une mesure de prévention ou de réduction pour chacun.",
+    "Comment suivre le budget pendant le projet ?"
+   ],
+   "c": [
+    "DJ : probabilité faible, gravité forte. Pluie : probabilité moyenne en juin, gravité forte. Billets : probabilité moyenne, gravité forte (budget). Traiteur : probabilité moyenne, gravité moyenne.",
+    "DJ : contrat avec clause d'annulation et DJ de secours. Pluie : tente ou salle de repli réservée. Billets : prévente avec tarif réduit et communication sur les réseaux. Traiteur : devis ferme et marge de sécurité dans le budget.",
+    "Un tableau de suivi comparant prévu et réalisé pour chaque poste, mis à jour régulièrement, avec une alerte si l'écart dépasse un seuil."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : un retard sur le chemin critique",
+   "e": [
+    "Dans le projet du site web (A 3 j, B 5 j après A, C 4 j après A, D 6 j après B, E 1 j après C et D), la tâche B prend finalement 7 jours et la tâche C 9 jours."
+   ],
+   "q": [
+    "Quelle est la nouvelle durée du projet ?",
+    "Le chemin critique a-t-il changé ?",
+    "Propose deux solutions pour rattraper le retard."
+   ],
+   "c": [
+    "A-B-D-E : 3 + 7 + 6 + 1 = 17 jours. A-C-E : 3 + 9 + 1 = 13 jours. Le projet dure 17 jours (2 jours de retard).",
+    "Non, c'est toujours A-B-D-E, car même avec 9 jours, A-C-E reste plus court.",
+    "Ajouter des ressources sur D (un développeur de plus) pour la raccourcir ; commencer une partie du développement en parallèle du design ; négocier un report de la date de mise en ligne avec le maître d'ouvrage."
+   ]
   }
  ]
 }

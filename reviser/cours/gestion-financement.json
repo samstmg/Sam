@@ -2,7 +2,7 @@
  "id": "gestion-financement",
  "matiere": "Gestion et finance",
  "titre": "Les modalités de financement",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Les besoins de financement",
@@ -169,5 +169,108 @@
    "e": "On parle aussi de crowdfunding."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Besoins et sources de financement",
+   "e": [
+    "Classe en besoin de financement ou source de financement : achat d'une machine, emprunt bancaire, constitution d'un stock, augmentation de capital, autofinancement, subvention de la région, délais de paiement accordés aux clients."
+   ],
+   "q": [
+    "Classe chaque élément.",
+    "Distingue financement interne et externe parmi les sources."
+   ],
+   "c": [
+    "Besoins : achat d'une machine (investissement), constitution d'un stock et délais clients (besoin de financement lié à l'exploitation). Sources : emprunt, augmentation de capital, autofinancement, subvention.",
+    "Interne : autofinancement (l'entreprise se finance avec ses propres ressources). Externe : emprunt, augmentation de capital, subvention."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Calculer l'autofinancement",
+   "e": [
+    "La société Delta a un résultat net de 40 000 €, des dotations aux amortissements de 25 000 €, et verse 15 000 € de dividendes."
+   ],
+   "q": [
+    "Calcule la capacité d'autofinancement (CAF) par la méthode simplifiée.",
+    "Calcule l'autofinancement.",
+    "Pourquoi ajoute-t-on les dotations aux amortissements ?"
+   ],
+   "c": [
+    "CAF ≈ résultat net + dotations aux amortissements = 40 000 + 25 000 = 65 000 €.",
+    "Autofinancement = CAF − dividendes = 65 000 − 15 000 = 50 000 €.",
+    "Les dotations sont des charges calculées qui ne font sortir aucun argent. Elles réduisent le résultat, mais pas la trésorerie : on les rajoute pour retrouver les ressources réellement dégagées."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le tableau d'emprunt",
+   "e": [
+    "L'entreprise Optik emprunte 30 000 € sur 3 ans au taux de 5 %, remboursable par amortissements constants (même part de capital chaque année)."
+   ],
+   "q": [
+    "Construis le tableau d'emprunt (capital restant dû, intérêts, amortissement, annuité).",
+    "Calcule le coût total du crédit."
+   ],
+   "c": [
+    "Amortissement annuel : 30 000 ÷ 3 = 10 000 €. Année 1 : capital dû 30 000 ; intérêts 30 000 × 5 % = 1 500 ; annuité 11 500. Année 2 : capital dû 20 000 ; intérêts 1 000 ; annuité 11 000. Année 3 : capital dû 10 000 ; intérêts 500 ; annuité 10 500.",
+    "Total des intérêts : 1 500 + 1 000 + 500 = 3 000 €."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Emprunt ou augmentation de capital ?",
+   "e": [
+    "La SAS Brio veut financer un investissement de 200 000 €. Elle hésite entre un emprunt bancaire et l'entrée d'un nouvel associé qui apporterait 200 000 € en échange de 40 % du capital."
+   ],
+   "q": [
+    "Donne deux avantages et deux inconvénients de l'emprunt.",
+    "Donne deux avantages et deux inconvénients de l'augmentation de capital."
+   ],
+   "c": [
+    "Avantages : les associés gardent le contrôle de la société ; les intérêts sont des charges déductibles du résultat imposable (et l'effet de levier est possible). Inconvénients : il faut rembourser et payer des intérêts quoi qu'il arrive ; l'endettement augmente le risque et la banque demande des garanties.",
+    "Avantages : pas de remboursement ni d'intérêts ; les capitaux propres augmentent, ce qui rassure les banques pour de futurs emprunts. Inconvénients : les anciens associés perdent une partie du pouvoir (40 % des voix) ; les bénéfices futurs devront être partagés (dividendes)."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : financer un camion",
+   "e": [
+    "Le transporteur Rapid'Express doit acquérir un camion de 120 000 €. Sa CAF annuelle est de 50 000 € et ses dettes financières sont déjà de 140 000 €. Trois options :",
+    "A. autofinancement total ;",
+    "B. emprunt de 120 000 € sur 5 ans ;",
+    "C. crédit-bail sur 5 ans (loyers de 2 300 € par mois, option d'achat finale de 1 200 €)."
+   ],
+   "q": [
+    "L'option A est-elle réaliste ?",
+    "Évalue la capacité de remboursement si elle emprunte (option B).",
+    "Calcule le coût total du crédit-bail et donne ses avantages.",
+    "Que conseilles-tu ?"
+   ],
+   "c": [
+    "Non : il faudrait plus de deux années de CAF. Cela viderait la trésorerie et laisserait l'entreprise sans marge en cas d'imprévu.",
+    "Avec l'emprunt, les dettes financières passeraient à 140 000 + 120 000 = 260 000 €, soit 260 000 ÷ 50 000 = 5,2 années de CAF. C'est élevé : les banques regardent souvent si les dettes peuvent être remboursées en 3 à 4 ans de CAF. Le prêt risque d'être refusé ou coûteux.",
+    "Loyers : 2 300 × 12 × 5 = 138 000 €, plus l'option d'achat 1 200 €, soit 139 200 €, contre 120 000 € de prix d'achat. Avantages : pas de grosse sortie d'argent au départ, pas d'endettement supplémentaire au sens classique, loyers déductibles, et possibilité de changer de camion à la fin.",
+    "Le crédit-bail (C) semble le plus adapté : il préserve la trésorerie et ne surcharge pas l'endettement déjà élevé, même s'il coûte plus cher au total. On peut aussi combiner : un apport par autofinancement et un emprunt plus petit."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : financer le besoin d'exploitation",
+   "e": [
+    "La PME Bois Déco voit ses ventes exploser avant Noël. Elle doit acheter beaucoup de stock en octobre et ses clients professionnels paient à 60 jours. Sa trésorerie devient négative alors que son entreprise est rentable."
+   ],
+   "q": [
+    "Explique pourquoi une entreprise rentable peut manquer de trésorerie.",
+    "Quels financements à court terme peut-elle utiliser ?",
+    "Pourquoi ne faut-il pas financer ce besoin avec un emprunt sur 10 ans ?"
+   ],
+   "c": [
+    "Elle paie ses achats et ses salaires avant d'encaisser l'argent de ses ventes : le décalage entre décaissements et encaissements crée un besoin de financement, même si les ventes sont rentables. C'est le besoin en fonds de roulement, qui augmente avec l'activité.",
+    "Le découvert autorisé, l'escompte des effets de commerce, l'affacturage (vendre ses factures clients à un organisme qui avance l'argent), la négociation de délais plus longs avec les fournisseurs, ou un crédit de trésorerie (crédit de campagne pour une activité saisonnière).",
+    "La règle de l'équilibre financier : on finance un besoin durable par des ressources durables, et un besoin temporaire par des ressources à court terme. Un emprunt sur 10 ans pour un besoin de quelques mois coûterait des intérêts inutiles pendant des années."
+   ]
+  }
+ ]
 }

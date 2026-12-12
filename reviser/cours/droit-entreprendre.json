@@ -2,7 +2,7 @@
  "id": "droit-entreprendre",
  "matiere": "Droit",
  "titre": "Dans quel cadre et comment entreprendre ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Entreprendre seul ou à plusieurs",
@@ -172,5 +172,110 @@
    "e": "La SAS est obligatoirement dirigée par un président ; la SARL par un gérant."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Entreprise individuelle ou société ?",
+   "e": [
+    "Associe chaque situation à la forme la plus logique :",
+    "1. Nora veut lancer seule une activité de cours de maths, sans gros investissement.",
+    "2. Trois amis veulent créer un restaurant et protéger leurs biens personnels.",
+    "3. Bastien veut créer seul une start-up qui accueillera plus tard des investisseurs."
+   ],
+   "q": [
+    "Propose une forme juridique pour chaque cas et justifie."
+   ],
+   "c": [
+    "1 : entreprise individuelle, éventuellement sous le régime de la micro-entreprise. Formalités et coûts réduits, adapté à une petite activité seul. Depuis 2022, son patrimoine personnel est séparé du patrimoine professionnel. 2 : une société à plusieurs, par exemple une SARL ou une SAS. La responsabilité des associés est limitée à leurs apports. 3 : une SASU, qui pourra devenir SAS. Les statuts sont libres, et il est facile de faire entrer de nouveaux associés et de lever des fonds."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Le vocabulaire des sociétés",
+   "e": [
+    "Complète avec le bon mot : apport, statuts, personnalité morale, associé, capital social.",
+    "a) Le document qui organise le fonctionnement de la société s'appelle les …",
+    "b) Ce que chaque associé met dans la société (argent, bien, savoir-faire) est un …",
+    "c) La somme des apports en argent et en nature forme le …",
+    "d) Après son immatriculation au registre du commerce, la société acquiert la …"
+   ],
+   "q": [
+    "Complète les quatre phrases.",
+    "Que permet la personnalité morale ?"
+   ],
+   "c": [
+    "a) statuts ; b) apport ; c) capital social ; d) personnalité morale.",
+    "La société devient une personne juridique distincte de ses associés : elle a un nom, un siège, un patrimoine propre. Elle peut signer des contrats, embaucher, agir en justice et être poursuivie en son nom."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "SARL ou SAS ?",
+   "e": [
+    "Camille et Malik créent une agence de communication avec 10 000 € de capital. Camille apporte 6 000 € et sera gérante. Malik apporte 4 000 €."
+   ],
+   "q": [
+    "Quel est le capital minimum d'une SARL ? Leur capital convient-il ?",
+    "Si l'agence fait faillite avec 50 000 € de dettes, que risquent-ils personnellement ?",
+    "Dans une SARL, quel régime social aurait Camille ? Et si elle était présidente d'une SAS ?"
+   ],
+   "c": [
+    "Il n'y a pas de minimum légal (1 € suffit). 10 000 € conviennent et rassurent les partenaires.",
+    "En principe, leur responsabilité est limitée à leurs apports : ils perdent les 10 000 € investis, mais leurs biens personnels sont protégés. Une exception existe si un dirigeant a commis une faute de gestion, ou s'ils se sont portés caution personnellement auprès de la banque.",
+    "Gérante majoritaire de SARL (60 % des parts), Camille serait travailleuse non salariée (TNS) : cotisations moins chères, mais protection sociale plus faible. Présidente de SAS, elle serait assimilée salariée : meilleure protection, mais cotisations plus élevées."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les droits et obligations des associés",
+   "e": [
+    "Associé minoritaire d'une SARL avec 20 % des parts, Romain constate qu'on ne l'invite jamais aux assemblées et qu'on refuse de lui montrer les comptes. Les bénéfices sont mis en réserve depuis trois ans."
+   ],
+   "q": [
+    "Quels sont les droits d'un associé ?",
+    "Romain peut-il exiger les comptes et participer aux assemblées ?",
+    "Peut-il exiger des dividendes ?"
+   ],
+   "c": [
+    "Droits politiques : droit de vote et de participer aux décisions collectives. Droit d'information sur les comptes et les documents sociaux. Droits financiers : part des bénéfices distribués (dividendes) et du boni de liquidation.",
+    "Oui. Tout associé a le droit de participer aux décisions collectives et d'être informé (comptes annuels, rapport de gestion, avant l'assemblée). Le refus est irrégulier et Romain peut agir en justice.",
+    "Non, pas automatiquement. C'est l'assemblée des associés, à la majorité, qui décide d'affecter le résultat : distribuer des dividendes ou mettre en réserve. En revanche, une mise en réserve systématique, décidée contre l'intérêt de la société dans le seul but de nuire au minoritaire, peut être sanctionnée comme abus de majorité."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Cas pratique : choisir une structure",
+   "e": [
+    "Sofia, 24 ans, veut ouvrir un food truck. Elle a 8 000 € d'économies, doit emprunter 30 000 € pour le camion et compte sur un chiffre d'affaires de 60 000 € par an. Sa cousine Léa veut peut-être la rejoindre dans deux ans. Sofia a peur de perdre l'appartement qu'elle a hérité."
+   ],
+   "q": [
+    "Quels critères doit-elle prendre en compte pour choisir sa forme juridique ?",
+    "Compare entreprise individuelle et SASU pour elle.",
+    "Quelle forme lui conseilles-tu ?"
+   ],
+   "c": [
+    "Le nombre d'associés (aujourd'hui et demain), la protection du patrimoine personnel, les besoins de financement et la crédibilité auprès de la banque, le régime fiscal (impôt sur le revenu ou sur les sociétés), le régime social du dirigeant, le coût et la complexité des formalités.",
+    "Entreprise individuelle : création simple et peu coûteuse, patrimoine personnel en principe séparé depuis 2022, mais l'arrivée de Léa obligera à changer de forme, et la banque demandera souvent une caution. SASU : création plus coûteuse (statuts, formalités), mais séparation nette des patrimoines, statut d'assimilé salarié, et Léa pourra entrer facilement en achetant des actions (la SASU devient SAS).",
+    "La SASU paraît la plus adaptée : elle protège mieux son appartement, rassure la banque pour l'emprunt et facilite l'arrivée de Léa. Attention : si elle se porte caution personnelle de l'emprunt, son patrimoine reste engagé pour cette dette."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Cas pratique : la responsabilité des associés",
+   "e": [
+    "Trois amis ont créé une société en nom collectif (SNC) pour exploiter un bar. La société ne peut plus payer 40 000 € de dettes à son fournisseur de boissons. Celui-ci réclame la totalité à Kevin, l'associé le plus riche, qui ne détient que 10 % des parts."
+   ],
+   "q": [
+    "Quel type de responsabilité ont les associés d'une SNC ?",
+    "Le fournisseur peut-il réclamer 40 000 € à Kevin seul ?",
+    "Quelle forme aurait mieux protégé Kevin ?"
+   ],
+   "c": [
+    "Les associés en nom ont la qualité de commerçant et sont tenus indéfiniment et solidairement des dettes sociales : sans limite à leur apport, et chacun pour le tout.",
+    "Oui. Après avoir vainement mis en demeure la société, le créancier peut réclamer la totalité de la dette à n'importe quel associé, quelle que soit sa part. Kevin devra payer 40 000 €, puis il pourra se retourner contre les deux autres pour récupérer leur part.",
+    "Une SARL ou une SAS : la responsabilité y est limitée aux apports. Kevin n'aurait perdu que son apport, sauf faute de gestion ou caution personnelle."
+   ]
+  }
+ ]
 }

@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Management",
  "titre": "Les choix stratégiques des organisations",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Les stratégies de domaine",
@@ -161,6 +161,102 @@
    ],
    "a": 1,
    "e": "Elles coopèrent tout en restant indépendantes."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Les stratégies de Porter",
+   "e": [
+    "a) Lidl propose des produits à petits prix grâce à des coûts réduits.",
+    "b) Apple vend ses téléphones cher grâce à son design et son image.",
+    "c) Une marque ne vend que des chaussures pour les très grandes pointures."
+   ],
+   "q": [
+    "Nomme la stratégie de chaque entreprise."
+   ],
+   "c": [
+    "a) Domination par les coûts. b) Différenciation. c) Focalisation (concentration) sur un segment étroit."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Stratégies globales",
+   "e": [
+    "a) Un fabricant de yaourts se met à produire des biscuits.",
+    "b) Un viticulteur rachète une société de distribution de vins.",
+    "c) Une marque de vélos ne fait que des vélos."
+   ],
+   "q": [
+    "Nomme chaque stratégie globale."
+   ],
+   "c": [
+    "a) Diversification. b) Intégration verticale (en aval : vers la distribution). c) Spécialisation."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Croissance interne ou externe ?",
+   "e": [
+    "Une chaîne de restaurants veut s'étendre. Option 1 : ouvrir elle-même 10 nouveaux restaurants. Option 2 : racheter une chaîne concurrente de 10 restaurants."
+   ],
+   "q": [
+    "Nomme chaque modalité de croissance.",
+    "Donne un avantage et un inconvénient de chacune."
+   ],
+   "c": [
+    "Option 1 : croissance interne. Option 2 : croissance externe (acquisition).",
+    "Interne : contrôle total et culture préservée, mais lente. Externe : rapide (clients et emplacements déjà là), mais coûteuse et difficile à intégrer (cultures différentes)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Partenariats",
+   "e": [
+    "Deux constructeurs automobiles concurrents créent ensemble une usine de batteries."
+   ],
+   "q": [
+    "Comment appelle-t-on ce type de stratégie ?",
+    "Pourquoi coopérer avec un concurrent ?"
+   ],
+   "c": [
+    "Une alliance (coopération entre concurrents, ici sous forme de coentreprise / joint-venture).",
+    "Partager les coûts et les risques d'un investissement très lourd, mettre en commun des compétences, atteindre plus vite une taille critique, tout en restant concurrents sur la vente des voitures."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : une marque de sneakers",
+   "e": [
+    "StreetRun vend des baskets de milieu de gamme. Ses ventes baissent, prises en étau entre des marques premium et du low cost. Elle a une bonne image chez les 15–25 ans et un savoir-faire en matériaux recyclés."
+   ],
+   "q": [
+    "Explique le problème stratégique de StreetRun avec Porter.",
+    "Propose une stratégie de domaine et justifie-la.",
+    "Quelle modalité de croissance conseilles-tu pour la mettre en œuvre ?"
+   ],
+   "c": [
+    "Elle est « coincée au milieu » : ni la moins chère, ni vraiment différente. Elle n'a pas d'avantage concurrentiel clair.",
+    "La différenciation par l'écologie : baskets en matériaux recyclés pour les 15–25 ans, sensibles à ces enjeux. Elle s'appuie sur ses forces (image, savoir-faire).",
+    "Une croissance interne (développer sa gamme recyclée) ou un partenariat avec une start-up du recyclage pour accélérer, moins coûteux qu'un rachat."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : la stratégie d'une organisation publique",
+   "e": [
+    "Une ville veut réduire la circulation automobile de 20 % en 5 ans. Elle peut développer des pistes cyclables, rendre les bus gratuits ou s'associer avec une entreprise privée de vélos en libre-service."
+   ],
+   "q": [
+    "La stratégie concerne-t-elle seulement les entreprises ? Justifie.",
+    "Analyse un avantage et une limite de chaque option.",
+    "Quel choix ferais-tu ? Argumente."
+   ],
+   "c": [
+    "Non : une organisation publique fixe aussi des objectifs à long terme et fait des choix pour atteindre ses finalités d'intérêt général.",
+    "Pistes cyclables : durable, mais long et coûteux à construire. Bus gratuits : très incitatif, mais coût élevé pour le budget public. Partenariat privé : rapide et partage des coûts, mais dépendance envers l'entreprise.",
+    "Réponse argumentée attendue, par exemple : combiner pistes cyclables (effet durable) et partenariat pour les vélos en libre-service (rapide), en mesurant chaque année la baisse de la circulation."
+   ]
   }
  ]
 }

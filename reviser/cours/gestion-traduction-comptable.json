@@ -2,7 +2,7 @@
  "id": "gestion-traduction-comptable",
  "matiere": "Gestion et finance",
  "titre": "Acheter, vendre, investir : la traduction comptable",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Le principe de la partie double",
@@ -171,5 +171,106 @@
    "e": "Un bien durable est une immobilisation, ensuite amortie."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Calculer une facture",
+   "e": [
+    "La boutique Mode&Co achète 50 chemises à 30 € HT l'unité. Le fournisseur accorde une remise de 10 %. TVA au taux normal de 20 %."
+   ],
+   "q": [
+    "Calcule le montant brut, la remise et le net commercial.",
+    "Calcule la TVA et le montant TTC."
+   ],
+   "c": [
+    "Brut : 50 × 30 = 1 500 €. Remise : 1 500 × 10 % = 150 €. Net commercial (HT) : 1 500 − 150 = 1 350 €.",
+    "TVA : 1 350 × 20 % = 270 €. TTC : 1 350 + 270 = 1 620 €."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "La TVA à payer",
+   "e": [
+    "En mars, l'entreprise Lumio a facturé à ses clients 8 000 € de TVA. Elle a payé 5 500 € de TVA sur ses achats."
+   ],
+   "q": [
+    "Comment s'appellent ces deux TVA ?",
+    "Calcule la TVA à payer à l'État et explique pourquoi l'entreprise ne supporte pas la TVA."
+   ],
+   "c": [
+    "La TVA facturée aux clients est la TVA collectée. La TVA payée sur les achats est la TVA déductible.",
+    "TVA à décaisser = TVA collectée − TVA déductible = 8 000 − 5 500 = 2 500 €. L'entreprise ne fait que collecter la TVA pour l'État : elle la récupère sur ses achats et reverse la différence. C'est le consommateur final qui la supporte."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Enregistrer un achat et son paiement",
+   "e": [
+    "Le 5 mai, l'entreprise Tecno achète à crédit des marchandises pour 2 000 € HT, TVA 20 %. Le 20 mai, elle paie la facture par virement."
+   ],
+   "q": [
+    "Enregistre l'achat du 5 mai (comptes, débit, crédit).",
+    "Enregistre le paiement du 20 mai.",
+    "Vérifie l'équilibre de chaque écriture."
+   ],
+   "c": [
+    "5 mai : débit 607 Achats de marchandises 2 000 € ; débit 44566 TVA déductible sur autres biens et services 400 € ; crédit 401 Fournisseurs 2 400 €.",
+    "20 mai : débit 401 Fournisseurs 2 400 € ; crédit 512 Banque 2 400 €.",
+    "Achat : débits 2 000 + 400 = 2 400 = crédit 2 400. Paiement : 2 400 = 2 400. C'est le principe de la partie double : chaque opération touche au moins deux comptes, et le total des débits égale le total des crédits."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Enregistrer une vente",
+   "e": [
+    "Le 10 juin, Tecno vend à crédit des marchandises au client Durand pour 3 000 € HT, TVA 20 %. Le client paie par chèque le 30 juin."
+   ],
+   "q": [
+    "Enregistre la vente.",
+    "Enregistre l'encaissement."
+   ],
+   "c": [
+    "Débit 411 Clients 3 600 € ; crédit 707 Ventes de marchandises 3 000 € ; crédit 44571 TVA collectée 600 €.",
+    "Débit 512 Banque 3 600 € ; crédit 411 Clients 3 600 €. (Si le chèque n'est pas encore déposé, on peut passer par le compte 5112 Chèques à encaisser.)"
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Acquérir une immobilisation",
+   "e": [
+    "Le 1er janvier, l'agence Graphik achète un ordinateur 1 500 € HT. Les frais d'installation facturés par le vendeur s'élèvent à 100 € HT. TVA 20 %. Paiement à 30 jours. L'ordinateur sera utilisé 3 ans."
+   ],
+   "q": [
+    "Pourquoi cet achat n'est-il pas une charge ?",
+    "Calcule le coût d'acquisition et enregistre l'achat.",
+    "Calcule l'amortissement linéaire annuel et enregistre la dotation de fin d'année."
+   ],
+   "c": [
+    "L'ordinateur reste durablement dans l'entreprise (plus d'un an) : c'est une immobilisation, inscrite à l'actif du bilan, et non une charge consommée dans l'année.",
+    "Coût d'acquisition = prix d'achat + frais accessoires nécessaires à la mise en service = 1 500 + 100 = 1 600 € HT. Écriture : débit 2183 Matériel de bureau et informatique 1 600 € ; débit 44562 TVA sur immobilisations 320 € ; crédit 404 Fournisseurs d'immobilisations 1 920 €.",
+    "Amortissement annuel = 1 600 ÷ 3 ≈ 533,33 €. Au 31 décembre : débit 6811 Dotations aux amortissements 533,33 € ; crédit 28183 Amortissements du matériel de bureau et informatique 533,33 €. La valeur nette comptable après un an est de 1 600 − 533,33 = 1 066,67 €."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Un mois complet et la déclaration de TVA",
+   "e": [
+    "En octobre, la société Vélo+ réalise ces opérations (TVA 20 %) :",
+    "– achat de marchandises 10 000 € HT à crédit ;",
+    "– ventes de marchandises 18 000 € HT à crédit ;",
+    "– achat d'un outil de réparation (immobilisation) 2 000 € HT, payé par virement."
+   ],
+   "q": [
+    "Calcule la TVA collectée et la TVA déductible du mois.",
+    "Calcule la TVA à décaisser.",
+    "Enregistre la déclaration de TVA, puis son paiement en novembre."
+   ],
+   "c": [
+    "TVA collectée : 18 000 × 20 % = 3 600 €. TVA déductible : sur les marchandises 10 000 × 20 % = 2 000 €, sur l'immobilisation 2 000 × 20 % = 400 €, soit 2 400 €.",
+    "TVA à décaisser : 3 600 − 2 400 = 1 200 €.",
+    "Déclaration : débit 44571 TVA collectée 3 600 € ; crédit 44566 TVA déductible sur ABS 2 000 € ; crédit 44562 TVA sur immobilisations 400 € ; crédit 44551 TVA à décaisser 1 200 €. Paiement : débit 44551 TVA à décaisser 1 200 € ; crédit 512 Banque 1 200 €."
+   ]
+  }
+ ]
 }

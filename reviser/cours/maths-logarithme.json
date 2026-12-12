@@ -2,7 +2,7 @@
  "id": "maths-logarithme",
  "matiere": "Mathématiques",
  "titre": "Fonction logarithme décimal",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Définition",
@@ -157,5 +157,97 @@
    "e": "Le logarithme n'existe que pour les nombres strictement positifs."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Valeurs du logarithme décimal",
+   "e": [
+    "Calcule sans calculatrice : log(1 000) ; log(0,01) ; log(1) ; log(10⁷) ; 10^log(5)."
+   ],
+   "q": [
+    "Donne chaque valeur et rappelle la définition utilisée."
+   ],
+   "c": [
+    "log(1 000) = 3 ; log(0,01) = −2 ; log(1) = 0 ; log(10⁷) = 7 ; 10^log(5) = 5. Pour x > 0, log(x) est le nombre y tel que 10ʸ = x."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Propriétés algébriques",
+   "e": [
+    "Simplifie : log(2) + log(5) ; log(200) − log(2) ; log(8) en fonction de log(2) ; 3 log(10)."
+   ],
+   "q": [
+    "Simplifie chaque expression en citant la propriété."
+   ],
+   "c": [
+    "log(2) + log(5) = log(10) = 1 (log(ab) = log a + log b). log(200) − log(2) = log(100) = 2 (log(a/b) = log a − log b). log(8) = log(2³) = 3 log(2) (log(aⁿ) = n log a). 3 log(10) = 3."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Résoudre des équations",
+   "e": [
+    "Résous : 10ˣ = 50 ; 2ˣ = 20 ; 1,05ˣ = 2. Donne les valeurs arrondies au centième."
+   ],
+   "q": [
+    "Résous chaque équation en détaillant."
+   ],
+   "c": [
+    "10ˣ = 50 ⇔ x = log(50) ≈ 1,70. 2ˣ = 20 ⇔ x log(2) = log(20) ⇔ x = log(20) ÷ log(2) ≈ 4,32. 1,05ˣ = 2 ⇔ x = log(2) ÷ log(1,05) ≈ 14,21."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le pH",
+   "e": [
+    "Le pH d'une solution est pH = −log[H⁺], où [H⁺] est la concentration en ions hydrogène (en mol/L)."
+   ],
+   "q": [
+    "Calcule le pH si [H⁺] = 10⁻³ mol/L.",
+    "Quelle est la concentration si le pH vaut 7 ?",
+    "Quand le pH baisse de 1, par combien la concentration est-elle multipliée ?"
+   ],
+   "c": [
+    "pH = −log(10⁻³) = 3 : solution acide.",
+    "[H⁺] = 10⁻⁷ mol/L.",
+    "Par 10 : une baisse de 1 du pH correspond à une concentration 10 fois plus grande."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Doubler son capital",
+   "e": [
+    "On place 5 000 € à 4 % par an, intérêts composés."
+   ],
+   "q": [
+    "Écris l'inéquation qui traduit « le capital a au moins doublé ».",
+    "Résous-la avec le logarithme décimal.",
+    "Combien d'années faut-il, et quel est alors le capital ?"
+   ],
+   "c": [
+    "5 000 × 1,04ⁿ ≥ 10 000, soit 1,04ⁿ ≥ 2.",
+    "La fonction log est croissante : n × log(1,04) ≥ log(2), et log(1,04) > 0, donc n ≥ log(2) ÷ log(1,04) ≈ 17,67.",
+    "Il faut 18 années. Capital : 5 000 × 1,04¹⁸ ≈ 10 129,08 €."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Les décibels",
+   "e": [
+    "Le niveau sonore en décibels est L = 10 × log(I ÷ I₀), où I est l'intensité du son et I₀ une intensité de référence."
+   ],
+   "q": [
+    "Calcule L si I = 10⁶ × I₀.",
+    "Si l'intensité est multipliée par 2, de combien augmente le niveau sonore ?",
+    "Deux scooters identiques font chacun 80 dB. Quel niveau quand ils roulent ensemble ?"
+   ],
+   "c": [
+    "L = 10 × log(10⁶) = 10 × 6 = 60 dB.",
+    "L' = 10 log(2I ÷ I₀) = 10 log 2 + 10 log(I ÷ I₀) = L + 10 log 2 ≈ L + 3,01 dB : environ +3 dB.",
+    "Les intensités s'additionnent (intensité doublée) : environ 80 + 3 = 83 dB, et non 160 dB."
+   ]
+  }
+ ]
 }

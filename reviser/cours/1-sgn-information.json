@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Sciences de gestion et numérique",
  "titre": "L'information et le système d'information",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Donnée, information, connaissance",
@@ -168,6 +168,100 @@
    ],
    "a": 0,
    "e": "En cas de panne ou d'attaque, les données restent récupérables."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Donnée, information, connaissance",
+   "e": [
+    "a) « 38,5 »",
+    "b) « La température de Paul est de 38,5 °C ce matin. »",
+    "c) Le médecin sait qu'au-delà de 38 °C, il s'agit de fièvre et adapte le traitement."
+   ],
+   "q": [
+    "Classe chaque élément en donnée, information ou connaissance."
+   ],
+   "c": [
+    "a) Donnée : élément brut sans contexte. b) Information : donnée mise en contexte, qui a du sens. c) Connaissance : information assimilée et utilisée pour agir."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Qualité de l'information",
+   "e": [
+    "Un commercial prend sa décision à partir d'un tableau de ventes datant de deux ans, rempli à la main avec des erreurs."
+   ],
+   "q": [
+    "Quelles qualités manquent à cette information ?"
+   ],
+   "c": [
+    "Elle n'est pas à jour (actualité), pas fiable (erreurs), donc peu pertinente pour décider aujourd'hui."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le système d'information",
+   "e": [
+    "Une pharmacie utilise un logiciel de gestion des stocks, une base de données des clients, des ordinateurs et des pharmaciens qui enregistrent les ventes selon une procédure."
+   ],
+   "q": [
+    "Identifie les composantes du SI.",
+    "Quelles sont les quatre fonctions d'un SI ? Illustre avec la pharmacie."
+   ],
+   "c": [
+    "Matériels (ordinateurs), logiciels (gestion des stocks), données (base clients), personnes (pharmaciens), procédures (enregistrement des ventes).",
+    "Collecter (scanner les médicaments vendus), mémoriser (base de données), traiter (calcul du stock restant, alerte de réapprovisionnement), diffuser (bon de commande au grossiste)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Base de données",
+   "e": [
+    "Table CLIENT : NumClient, Nom, Ville. Table COMMANDE : NumCommande, Date, Montant, NumClient."
+   ],
+   "q": [
+    "Quelle est la clé primaire de chaque table ? Pourquoi ?",
+    "Quel est le rôle de NumClient dans COMMANDE ?"
+   ],
+   "c": [
+    "CLIENT : NumClient ; COMMANDE : NumCommande. Une clé primaire identifie chaque ligne de façon unique.",
+    "C'est une clé étrangère : elle relie chaque commande au client qui l'a passée."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : un SI à moderniser",
+   "e": [
+    "Une agence de voyages note ses réservations sur papier et dans des tableurs différents selon les agents. Des clients ont été réservés deux fois sur le même vol. La direction hésite à acheter un logiciel commun."
+   ],
+   "q": [
+    "Identifie les dysfonctionnements du SI actuel.",
+    "Quels apports attendre d'un logiciel commun ?",
+    "Quels risques ou limites faut-il anticiper ?"
+   ],
+   "c": [
+    "Informations dispersées et non partagées, doublons, saisies multiples, erreurs, absence de mise à jour en temps réel.",
+    "Une base unique partagée, des données à jour et fiables, moins d'erreurs et de doublons, un gain de temps, de meilleures statistiques pour décider.",
+    "Coût d'achat et de formation, résistance au changement des agents, dépendance au fournisseur, sécurité des données (sauvegarde, RGPD)."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : sécurité et données personnelles",
+   "e": [
+    "Un club sportif stocke dans un tableur partagé, sans mot de passe, les noms, adresses, dates de naissance et certificats médicaux de 300 adhérents."
+   ],
+   "q": [
+    "Quels risques cela présente-t-il ?",
+    "Quelles obligations impose le RGPD ?",
+    "Propose trois mesures concrètes."
+   ],
+   "c": [
+    "Fuite ou vol de données, modification ou suppression accidentelle, accès par des personnes non autorisées. Les certificats médicaux sont des données de santé, particulièrement sensibles.",
+    "Collecter seulement les données nécessaires, informer les adhérents, sécuriser les données, ne les garder que le temps nécessaire, respecter leurs droits (accès, rectification, effacement).",
+    "Accès protégé par mot de passe et réservé aux responsables ; sauvegardes régulières ; supprimer les données des anciens adhérents ; limiter ce qui est stocké (attestation plutôt que certificat complet)."
+   ]
   }
  ]
 }

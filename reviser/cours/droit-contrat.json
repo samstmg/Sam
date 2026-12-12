@@ -2,7 +2,7 @@
  "id": "droit-contrat",
  "matiere": "Droit",
  "titre": "Quel est le rôle du contrat ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Définition",
@@ -188,5 +188,111 @@
    "e": "La force majeure (article 1218) : événement hors de contrôle, imprévisible et dont les effets ne peuvent être évités."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Repérer les conditions de validité",
+   "e": [
+    "Inès, 17 ans, achète seule un scooter d'occasion à 2 500 € à un particulier, sans l'accord de ses parents. Le vendeur a bien décrit le scooter et Inès voulait vraiment l'acheter."
+   ],
+   "q": [
+    "Quelles sont les trois conditions de validité d'un contrat ?",
+    "Quelle condition pose problème ici ? Justifie.",
+    "Quelle est la sanction possible et qui peut la demander ?"
+   ],
+   "c": [
+    "Le Code civil (article 1128) exige le consentement des parties, leur capacité à contracter et un contenu licite et certain.",
+    "C'est la capacité : Inès est mineure, donc en principe incapable de conclure seule un acte important. Un achat de 2 500 € n'est pas un acte de la vie courante. Le consentement et le contenu, eux, ne posent pas de problème.",
+    "Le contrat peut être annulé : c'est une nullité relative, car la règle protège la mineure. Seuls Inès (par ses représentants légaux, ses parents) peuvent la demander, pas le vendeur."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Le moment de formation du contrat",
+   "e": [
+    "Le 3 mars, la boulangerie de M. Lopez reçoit par mail une offre d'un grossiste : 200 kg de farine à 0,90 € le kilo, « offre valable jusqu'au 10 mars ». M. Lopez répond « J'accepte » le 8 mars. Le 9 mars, le grossiste écrit qu'il augmente son prix à 1 € le kilo."
+   ],
+   "q": [
+    "Qu'est-ce qu'une offre et qu'est-ce qu'une acceptation ?",
+    "Le contrat est-il formé ? À quelle date ?",
+    "Le grossiste peut-il imposer le nouveau prix ?"
+   ],
+   "c": [
+    "L'offre est une proposition ferme et précise qui contient les éléments essentiels du contrat (ici la chose et le prix). L'acceptation est l'accord pur et simple du destinataire sur cette offre.",
+    "Oui. M. Lopez a accepté dans le délai fixé, sans rien modifier : le contrat est formé le 8 mars, par la rencontre de l'offre et de l'acceptation. Aucun écrit signé n'est nécessaire (principe du consensualisme).",
+    "Non. Une fois le contrat formé, il a force obligatoire (article 1103 du Code civil) : le prix de 0,90 € s'impose aux deux parties. De plus, une offre assortie d'un délai ne peut pas être retirée avant la fin de ce délai."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Un vice du consentement",
+   "e": [
+    "Hugo achète une voiture d'occasion à un garage. Le vendeur lui affirme qu'elle n'a jamais eu d'accident et a fait disparaître les traces de réparation de la carrosserie. Deux mois plus tard, un contrôle révèle un accident grave passé. Hugo dit qu'il n'aurait jamais acheté s'il avait su."
+   ],
+   "q": [
+    "Qualifie juridiquement les faits.",
+    "Formule le problème juridique.",
+    "Rappelle la règle de droit applicable.",
+    "Quelle solution pour Hugo ?"
+   ],
+   "c": [
+    "Hugo, acheteur, a conclu un contrat de vente avec un garage, vendeur professionnel. Le vendeur a menti et caché volontairement un élément déterminant.",
+    "Un contrat de vente peut-il être annulé lorsqu'une partie a obtenu le consentement de l'autre par un mensonge et des manœuvres ?",
+    "Le consentement doit être libre et éclairé. Le dol est le fait d'obtenir le consentement de l'autre par des manœuvres, des mensonges ou la dissimulation intentionnelle d'une information déterminante (article 1137 du Code civil). Il entraîne la nullité relative du contrat et peut s'accompagner de dommages et intérêts.",
+    "Les trois éléments du dol sont réunis : mensonge et manœuvres, intention de tromper, caractère déterminant (Hugo n'aurait pas acheté). Hugo peut demander l'annulation de la vente : il rend la voiture et récupère le prix. Il peut aussi réclamer des dommages et intérêts pour son préjudice."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les effets du contrat",
+   "e": [
+    "La société Pixel a signé un contrat de maintenance informatique d'un an avec la société Réseau+. Après trois mois, Pixel trouve un prestataire moins cher et veut arrêter le contrat sans raison. De son côté, le fournisseur d'électricité de Pixel, qui n'a pas signé ce contrat, se demande s'il peut exiger de Réseau+ une intervention gratuite."
+   ],
+   "q": [
+    "Pixel peut-elle arrêter le contrat librement ? Justifie avec le principe adapté.",
+    "Le fournisseur d'électricité peut-il exiger quelque chose de Réseau+ ? Justifie."
+   ],
+   "c": [
+    "Non. En vertu de la force obligatoire du contrat (article 1103), le contrat légalement formé tient lieu de loi à ceux qui l'ont fait. Pixel s'est engagée pour un an : elle ne peut pas y mettre fin seule sans motif prévu par le contrat ou par la loi. Sinon, elle engage sa responsabilité contractuelle.",
+    "Non. Par l'effet relatif du contrat (article 1199), le contrat ne crée d'obligations qu'entre les parties. Le fournisseur d'électricité est un tiers : il ne peut ni exiger l'exécution du contrat, ni se voir imposer ses obligations."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Cas pratique : l'inexécution",
+   "e": [
+    "L'agence de voyage Évasion a commandé à l'imprimerie Typo 5 000 catalogues pour le 1er février, date de lancement de sa campagne. Prix : 4 000 €, dont 2 000 € versés à la commande. Le 1er février, rien n'est livré. Typo explique qu'elle a pris trop de commandes. Évasion a dû repousser sa campagne et a perdu des réservations."
+   ],
+   "q": [
+    "Qualifie les faits et formule le problème juridique.",
+    "Quelles sont les sanctions possibles de l'inexécution d'un contrat ?",
+    "Typo peut-elle invoquer la force majeure ?",
+    "Que conseilles-tu à Évasion ?"
+   ],
+   "c": [
+    "Évasion (client) et Typo (prestataire) sont liées par un contrat d'entreprise. Typo n'a pas exécuté son obligation de livrer à la date prévue. Problème : quels recours un contractant a-t-il lorsque son cocontractant n'exécute pas son obligation ?",
+    "L'article 1217 du Code civil permet au créancier de : refuser d'exécuter sa propre obligation (exception d'inexécution), poursuivre l'exécution forcée en nature, obtenir une réduction du prix, provoquer la résolution du contrat, demander des dommages et intérêts. Ces sanctions peuvent se cumuler si elles sont compatibles.",
+    "Non. La force majeure suppose un événement qui échappe au contrôle du débiteur, imprévisible et irrésistible. Avoir pris trop de commandes relève de la mauvaise organisation de Typo : c'est de son fait.",
+    "Évasion peut refuser de payer le solde de 2 000 € (exception d'inexécution). Si les catalogues n'ont plus d'intérêt, elle peut demander la résolution du contrat et le remboursement de l'acompte. Elle peut aussi réclamer des dommages et intérêts pour les réservations perdues, à condition de prouver ce préjudice et son lien avec le retard."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Cas pratique : une clause abusive",
+   "e": [
+    "Lina souscrit un abonnement à une salle de sport. Le contrat, rédigé par la salle, prévoit : « Le club peut modifier à tout moment ses horaires et ses tarifs sans que l'adhérent puisse résilier. » Trois mois plus tard, le prix augmente de 40 % et la salle ferme le week-end."
+   ],
+   "q": [
+    "Qui sont les parties et pourquoi la loi protège-t-elle particulièrement Lina ?",
+    "Qu'est-ce qu'une clause abusive ?",
+    "Quelle est la sanction et quelle solution pour Lina ?"
+   ],
+   "c": [
+    "Le contrat lie un professionnel (la salle) et une consommatrice (Lina). C'est un contrat d'adhésion : Lina n'a pas pu négocier les clauses. Le droit de la consommation corrige ce déséquilibre de pouvoir.",
+    "Dans un contrat entre un professionnel et un consommateur, est abusive la clause qui crée, au détriment du consommateur, un déséquilibre significatif entre les droits et obligations des parties (Code de la consommation). Permettre au professionnel de tout changer seul, sans possibilité de résilier, en est un exemple typique.",
+    "La clause abusive est réputée non écrite : elle est supprimée, mais le reste du contrat continue. Lina peut refuser l'augmentation, exiger les conditions de départ, ou résilier sans frais. Elle peut s'adresser au service client puis, si besoin, à un médiateur de la consommation."
+   ]
+  }
+ ]
 }

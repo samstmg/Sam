@@ -2,7 +2,7 @@
  "id": "eco-croissance-dd",
  "matiere": "Économie",
  "titre": "Concilier croissance économique et développement durable",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Mesurer la croissance",
@@ -170,5 +170,102 @@
    "e": "L'économie circulaire limite la consommation de ressources."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Calculer un taux de croissance",
+   "e": [
+    "Le PIB d'un pays passe de 2 500 à 2 550 milliards d'euros en un an (en volume)."
+   ],
+   "q": [
+    "Calcule le taux de croissance.",
+    "Pourquoi mesure-t-on la croissance en volume plutôt qu'en valeur ?"
+   ],
+   "c": [
+    "(2 550 − 2 500) ÷ 2 500 × 100 = 2 %.",
+    "Le PIB en valeur augmente aussi quand les prix montent (inflation), sans que l'on produise plus. Le PIB en volume enlève l'effet des prix : il mesure la hausse réelle de la production."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les trois piliers du développement durable",
+   "e": [
+    "Classe chaque objectif dans un pilier (économique, social, environnemental) :",
+    "a) réduire les émissions de CO2 ; b) créer des emplois ; c) réduire la pauvreté ; d) préserver la biodiversité ; e) augmenter la production ; f) améliorer l'accès aux soins."
+   ],
+   "q": [
+    "Classe chaque objectif.",
+    "Définis le développement durable."
+   ],
+   "c": [
+    "Économique : b, e. Social : c, f. Environnemental : a, d.",
+    "C'est un développement qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs (rapport Brundtland, 1987). Il concilie efficacité économique, équité sociale et préservation de l'environnement."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "PIB en valeur et en volume",
+   "e": [
+    "Le PIB en valeur d'un pays augmente de 5 % en un an. Sur la même période, les prix augmentent de 3 %."
+   ],
+   "q": [
+    "Estime la croissance en volume.",
+    "Fais le calcul exact avec les coefficients multiplicateurs."
+   ],
+   "c": [
+    "En première approximation : 5 % − 3 % ≈ 2 %.",
+    "Coefficient du volume = 1,05 ÷ 1,03 ≈ 1,0194, soit une croissance en volume d'environ +1,94 %."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les limites du PIB",
+   "e": [
+    "Mme Martin garde gratuitement ses petits-enfants, M. Dupont est bénévole dans une association, et une usine pollue une rivière, ce qui oblige la commune à dépenser pour dépolluer."
+   ],
+   "q": [
+    "Ces activités sont-elles prises en compte dans le PIB ?",
+    "Que montre le dernier exemple ?",
+    "Cite un indicateur qui complète le PIB et ses composantes."
+   ],
+   "c": [
+    "La garde des petits-enfants et le bénévolat ne sont pas comptés : ce sont des activités non marchandes, réalisées gratuitement et hors administrations. Le PIB sous-estime donc une partie de la richesse créée.",
+    "La production polluante augmente le PIB, et les dépenses de dépollution aussi ! Le PIB ne retire pas les dégâts causés à l'environnement : il peut augmenter alors que le bien-être baisse.",
+    "L'indice de développement humain (IDH) du PNUD. Il combine la santé (espérance de vie à la naissance), l'éducation (durée de scolarisation) et le niveau de vie (revenu national brut par habitant)."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Le marché de quotas d'émission",
+   "e": [
+    "Une entreprise émet 1 200 tonnes de CO2 par an. Elle a reçu 1 000 quotas (1 quota = 1 tonne). Le prix du quota sur le marché est de 80 €. Réduire ses émissions lui coûterait 50 € par tonne évitée."
+   ],
+   "q": [
+    "Combien lui coûterait l'achat des quotas manquants ?",
+    "Que lui coûterait la réduction de ses émissions de 200 tonnes ? Que doit-elle faire ?",
+    "Explique pourquoi ce mécanisme incite à polluer moins."
+   ],
+   "c": [
+    "Il lui manque 200 quotas : 200 × 80 = 16 000 €.",
+    "200 × 50 = 10 000 €. Réduire ses émissions est moins cher que d'acheter des quotas : elle a intérêt à réduire ses émissions, et elle économise 6 000 €.",
+    "Polluer a un prix : chaque tonne émise au-delà de ses quotas doit être achetée. Les entreprises qui peuvent réduire à faible coût le font, et peuvent même revendre leurs quotas en trop. Comme le nombre total de quotas est plafonné et baisse au fil des années, les émissions totales diminuent. C'est le principe du système européen d'échange de quotas."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Argumenter : croissance et environnement",
+   "e": [
+    "Sujet : « La croissance économique est-elle compatible avec la préservation de l'environnement ? »"
+   ],
+   "q": [
+    "Construis un plan en deux parties avec deux arguments chacune.",
+    "Explique les notions de soutenabilité faible et forte dans ta conclusion."
+   ],
+   "c": [
+    "I. La croissance menace l'environnement : a) produire plus consomme plus de ressources et d'énergie et émet plus de gaz à effet de serre ; b) certaines ressources naturelles sont épuisables et des dégâts sont irréversibles (biodiversité, climat). II. Mais une croissance plus soutenable est possible : a) le progrès technique (énergies renouvelables, efficacité énergétique) peut réduire la pollution par unité produite ; b) les politiques climatiques (taxe carbone, quotas, normes) orientent la production vers des activités moins polluantes.",
+    "Pour les tenants de la soutenabilité faible, le capital naturel peut être remplacé par du capital produit par l'être humain (technologies) : la croissance peut continuer si la richesse totale est maintenue. Pour les tenants de la soutenabilité forte, certains éléments du capital naturel ne sont pas substituables et doivent être préservés : il faut parfois limiter la croissance de certaines productions. La compatibilité dépend donc de l'ampleur du découplage entre croissance et pollution."
+   ]
+  }
+ ]
 }

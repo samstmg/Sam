@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Mathématiques",
  "titre": "Tableaux croisés et fréquences conditionnelles",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Le tableau croisé d'effectifs",
@@ -159,6 +159,108 @@
    ],
    "a": 1,
    "e": "30 ÷ 120 = 0,25."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Compléter un tableau croisé",
+   "e": [
+    "Une salle de sport a 500 abonnés.",
+    "Moins de 30 ans : 150 abonnements mensuels, 50 annuels.",
+    "30 ans et plus : 120 mensuels, 180 annuels."
+   ],
+   "q": [
+    "Construis le tableau croisé avec les totaux (effectifs marginaux).",
+    "Combien d'abonnés ont un abonnement annuel ?"
+   ],
+   "c": [
+    "Moins de 30 ans : 150 | 50 | total 200. 30 ans et plus : 120 | 180 | total 300. Totaux : mensuel 270, annuel 230, total 500.",
+    "230 abonnés."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Fréquences marginales et d'intersection",
+   "e": [
+    "On reprend le tableau de la salle de sport."
+   ],
+   "q": [
+    "Calcule la fréquence des abonnés annuels.",
+    "Calcule la fréquence des abonnés qui ont moins de 30 ans et un abonnement annuel."
+   ],
+   "c": [
+    "230 ÷ 500 = 0,46, soit 46 %.",
+    "50 ÷ 500 = 0,10, soit 10 %."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Fréquences conditionnelles",
+   "e": [
+    "On reprend le tableau de la salle de sport."
+   ],
+   "q": [
+    "Parmi les moins de 30 ans, quelle est la fréquence des abonnements annuels ?",
+    "Même question pour les 30 ans et plus.",
+    "Parmi les abonnés annuels, quelle est la fréquence des moins de 30 ans ? Compare avec la question 1 et explique la différence."
+   ],
+   "c": [
+    "50 ÷ 200 = 0,25, soit 25 %.",
+    "180 ÷ 300 = 0,60, soit 60 % : les plus de 30 ans choisissent beaucoup plus souvent l'annuel.",
+    "50 ÷ 230 ≈ 0,217, soit environ 21,7 %. La population de référence n'est pas la même : on divise par les 200 moins de 30 ans dans un cas, par les 230 abonnés annuels dans l'autre."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Construire un tableau à partir de pourcentages",
+   "e": [
+    "Une entreprise de 800 salariés compte 60 % de femmes. 25 % des femmes et 40 % des hommes sont cadres."
+   ],
+   "q": [
+    "Construis le tableau croisé (sexe × cadre / non cadre).",
+    "Quelle est la fréquence des cadres dans l'entreprise ?",
+    "Parmi les cadres, quelle est la part des femmes ?"
+   ],
+   "c": [
+    "Femmes : 480, dont 120 cadres et 360 non cadres. Hommes : 320, dont 128 cadres et 192 non cadres. Cadres : 248 ; non cadres : 552.",
+    "248 ÷ 800 = 0,31, soit 31 %.",
+    "120 ÷ 248 ≈ 0,484, soit environ 48,4 %, alors que les femmes représentent 60 % des salariés."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : les retards de trains",
+   "e": [
+    "Une région étudie 2 000 trajets : 1 200 sur la ligne A, dont 180 en retard ; 800 sur la ligne B, dont 200 en retard."
+   ],
+   "q": [
+    "Construis le tableau croisé.",
+    "Calcule la fréquence des retards sur chaque ligne et dans l'ensemble.",
+    "Un journal titre : « La ligne B est responsable de plus de la moitié des retards ». Est-ce exact ? Les deux affirmations « la ligne B a plus de retards » et « la ligne B est la moins ponctuelle » sont-elles la même chose ?"
+   ],
+   "c": [
+    "Ligne A : 180 en retard | 1 020 à l'heure | 1 200. Ligne B : 200 | 600 | 800. Total : 380 | 1 620 | 2 000.",
+    "A : 180 ÷ 1 200 = 15 %. B : 200 ÷ 800 = 25 %. Ensemble : 380 ÷ 2 000 = 19 %.",
+    "Parmi les retards, la part de B est 200 ÷ 380 ≈ 52,6 % : oui, plus de la moitié. Mais ce n'est pas la même chose : une ligne peut avoir plus de retards simplement parce qu'elle a plus de trajets. Ici B est aussi moins ponctuelle (25 % contre 15 %), ce que seule la fréquence conditionnelle montre."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : un lien entre deux caractères ?",
+   "e": [
+    "Sur 400 élèves : 160 ont des parents qui suivent leur travail chaque semaine, dont 128 ont la moyenne. Parmi les 240 autres, 132 ont la moyenne."
+   ],
+   "q": [
+    "Construis le tableau croisé.",
+    "Compare la fréquence des élèves qui ont la moyenne selon le suivi des parents, et dans l'ensemble.",
+    "Peut-on en conclure que le suivi des parents est la cause de la réussite ? Explique."
+   ],
+   "c": [
+    "Suivi : 128 moyenne | 32 sans | 160. Sans suivi : 132 | 108 | 240. Total : 260 | 140 | 400.",
+    "Avec suivi : 128 ÷ 160 = 80 %. Sans suivi : 132 ÷ 240 = 55 %. Ensemble : 260 ÷ 400 = 65 %. La réussite est plus fréquente quand les parents suivent le travail.",
+    "Non. Le tableau montre un lien statistique, pas une causalité. D'autres facteurs peuvent jouer (temps disponible des parents, conditions de travail à la maison, motivation de l'élève)."
+   ]
   }
  ]
 }

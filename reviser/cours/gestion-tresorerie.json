@@ -2,7 +2,7 @@
  "id": "gestion-tresorerie",
  "matiere": "Gestion et finance",
  "titre": "Optimiser la trésorerie",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Qu'est-ce que la trésorerie ?",
@@ -176,5 +176,101 @@
    "e": "Payer les fournisseurs plus tard diminue le BFR et améliore la trésorerie."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Calculer la trésorerie",
+   "e": [
+    "Au 31 décembre, l'entreprise Nova a 12 000 € sur son compte bancaire, 500 € en caisse, et un découvert bancaire de 3 000 € sur un deuxième compte."
+   ],
+   "q": [
+    "Calcule sa trésorerie.",
+    "La situation est-elle saine ?"
+   ],
+   "c": [
+    "Trésorerie = disponibilités − concours bancaires courants = (12 000 + 500) − 3 000 = 9 500 €.",
+    "La trésorerie est positive : Nova peut faire face à ses dépenses immédiates. Le découvert sur l'autre compte coûte des agios inutiles : il vaudrait mieux virer de l'argent d'un compte à l'autre."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Encaissement ou décaissement ?",
+   "e": [
+    "Classe : paiement des salaires, vente au comptant, remboursement d'un emprunt, obtention d'un prêt, paiement de la TVA à l'État, apport en capital d'un associé, règlement d'un client, achat d'une machine."
+   ],
+   "q": [
+    "Classe chaque opération en encaissement ou décaissement."
+   ],
+   "c": [
+    "Encaissements (entrées d'argent) : vente au comptant, obtention d'un prêt, apport en capital, règlement d'un client. Décaissements (sorties d'argent) : salaires, remboursement d'emprunt, paiement de la TVA, achat d'une machine."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Construire un budget de trésorerie",
+   "e": [
+    "Trésorerie au 1er janvier : 4 000 €. Ventes TTC : janvier 12 000 €, février 18 000 €, mars 24 000 € ; les clients paient 50 % au comptant et 50 % le mois suivant. Il reste à encaisser 5 000 € sur les ventes de décembre. Décaissements : achats payés 8 000 €, 10 000 €, 12 000 € ; salaires 5 000 € par mois ; loyer 1 500 € par mois ; achat d'un équipement de 6 000 € en janvier."
+   ],
+   "q": [
+    "Calcule les encaissements de chaque mois.",
+    "Calcule les décaissements de chaque mois.",
+    "Calcule la trésorerie de fin de mois et commente."
+   ],
+   "c": [
+    "Janvier : 6 000 + 5 000 = 11 000 €. Février : 9 000 + 6 000 = 15 000 €. Mars : 12 000 + 9 000 = 21 000 €.",
+    "Janvier : 8 000 + 5 000 + 1 500 + 6 000 = 20 500 €. Février : 10 000 + 5 000 + 1 500 = 16 500 €. Mars : 12 000 + 5 000 + 1 500 = 18 500 €.",
+    "Fin janvier : 4 000 + 11 000 − 20 500 = −5 500 €. Fin février : −5 500 + 15 000 − 16 500 = −7 000 €. Fin mars : −7 000 + 21 000 − 18 500 = −4 500 €. La trésorerie est négative pendant trois mois, surtout à cause de l'équipement payé comptant et du décalage des encaissements. Il faut prévoir un financement (découvert négocié, étaler le paiement de l'équipement ou l'emprunter)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le délai de paiement des clients",
+   "e": [
+    "Le chiffre d'affaires TTC annuel de Nova est de 360 000 €. Au bilan, les créances clients s'élèvent à 30 000 €."
+   ],
+   "q": [
+    "Calcule le délai moyen de paiement des clients.",
+    "Si les clients payaient en 60 jours, quelles seraient les créances, et quel effet sur la trésorerie ?"
+   ],
+   "c": [
+    "Délai = créances clients ÷ CA TTC × 360 = 30 000 ÷ 360 000 × 360 = 30 jours.",
+    "Créances = 360 000 × 60 ÷ 360 = 60 000 €. Il y aurait 30 000 € de plus « bloqués » chez les clients : la trésorerie serait réduite d'autant."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Coût de l'affacturage",
+   "e": [
+    "Pour couvrir un déficit, Nova cède à une société d'affacturage des factures clients de 20 000 €, payables dans 45 jours. Conditions : commission d'affacturage de 1,5 % du montant, intérêts au taux annuel de 6 % sur la durée restante (année de 360 jours)."
+   ],
+   "q": [
+    "Calcule la commission et les intérêts.",
+    "Calcule la somme reçue immédiatement.",
+    "Compare avec un découvert de 20 000 € pendant 45 jours au taux de 10 %."
+   ],
+   "c": [
+    "Commission : 20 000 × 1,5 % = 300 €. Intérêts : 20 000 × 6 % × 45 ÷ 360 = 150 €.",
+    "20 000 − 300 − 150 = 19 550 € (sans tenir compte d'une éventuelle retenue de garantie).",
+    "Découvert : 20 000 × 10 % × 45 ÷ 360 = 250 €, moins cher que l'affacturage (450 €). Mais l'affacturage apporte aussi un service : la société d'affacturage gère le recouvrement des factures et, selon le contrat, prend en charge le risque d'impayé."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Placer un excédent",
+   "e": [
+    "Après une bonne saison, la société Sunny a 50 000 € de trésorerie dont elle n'aura pas besoin pendant 6 mois. La banque propose un compte à terme rémunéré à 2,5 % par an."
+   ],
+   "q": [
+    "Calcule les intérêts obtenus sur 6 mois.",
+    "Quelles autres utilisations de l'excédent sont possibles ?",
+    "Quels critères faut-il regarder avant de placer ?"
+   ],
+   "c": [
+    "50 000 × 2,5 % × 6 ÷ 12 = 625 €.",
+    "Rembourser une dette par anticipation (et économiser des intérêts), financer un investissement, payer les fournisseurs plus tôt contre un escompte, ou distribuer des dividendes.",
+    "La rentabilité (taux), le risque (perte possible du capital), la liquidité (pouvoir récupérer l'argent vite, avec ou sans pénalité) et la durée. Une trésorerie d'exploitation doit rester disponible et sans risque."
+   ]
+  }
+ ]
 }

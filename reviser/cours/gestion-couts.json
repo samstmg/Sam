@@ -2,7 +2,7 @@
  "id": "gestion-couts",
  "matiere": "Gestion et finance",
  "titre": "L'analyse des coûts et la prise de décision",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Charges directes et indirectes",
@@ -171,5 +171,109 @@
    "e": "Elle peut être affectée sans calcul à ce produit."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Classer les charges",
+   "e": [
+    "Dans une boulangerie, classe chaque charge en fixe ou variable : farine, loyer du local, assurance, électricité du four (proportionnelle à la production), salaire mensuel du vendeur, emballages."
+   ],
+   "q": [
+    "Classe chaque charge.",
+    "Définis les charges fixes et les charges variables."
+   ],
+   "c": [
+    "Variables : farine, électricité du four, emballages. Fixes : loyer, assurance, salaire mensuel du vendeur.",
+    "Les charges variables évoluent avec le niveau d'activité (plus on produit, plus elles augmentent). Les charges fixes restent stables à court terme, quelle que soit l'activité, dans une structure donnée."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Coût de revient et résultat",
+   "e": [
+    "Pour fabriquer une lampe : matières premières 20 €, main-d'œuvre directe 15 €, charges indirectes 10 €. Elle est vendue 60 € HT."
+   ],
+   "q": [
+    "Calcule le coût de revient.",
+    "Calcule le résultat unitaire et le résultat pour 1 000 lampes vendues."
+   ],
+   "c": [
+    "20 + 15 + 10 = 45 €.",
+    "60 − 45 = 15 € par lampe. Pour 1 000 lampes : 15 000 €."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le seuil de rentabilité",
+   "e": [
+    "L'entreprise Cosmo a un chiffre d'affaires de 400 000 €, des charges variables de 240 000 € et des charges fixes de 120 000 €. L'activité est régulière sur l'année."
+   ],
+   "q": [
+    "Calcule la marge sur coût variable (MCV) et son taux.",
+    "Calcule le résultat.",
+    "Calcule le seuil de rentabilité et le point mort.",
+    "Calcule la marge de sécurité et l'indice de sécurité."
+   ],
+   "c": [
+    "MCV = 400 000 − 240 000 = 160 000 €. Taux de MCV = 160 000 ÷ 400 000 = 40 %.",
+    "Résultat = MCV − charges fixes = 160 000 − 120 000 = 40 000 €.",
+    "Seuil de rentabilité = charges fixes ÷ taux de MCV = 120 000 ÷ 0,40 = 300 000 €. Point mort = 300 000 ÷ 400 000 × 12 = 9 mois : le seuil est atteint fin septembre.",
+    "Marge de sécurité = 400 000 − 300 000 = 100 000 €. Indice de sécurité = 100 000 ÷ 400 000 = 25 % : le chiffre d'affaires peut baisser de 25 % avant que l'entreprise subisse une perte."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Accepter une commande spéciale ?",
+   "e": [
+    "Un fabricant de sacs produit 8 000 sacs par mois alors qu'il pourrait en produire 10 000. Coût variable : 25 € par sac. Charges fixes : 80 000 € par mois (coût complet : 35 € par sac). Un client propose d'acheter 1 500 sacs à 30 € l'unité, sans toucher aux autres ventes."
+   ],
+   "q": [
+    "Le prix proposé couvre-t-il le coût complet ?",
+    "Calcule l'effet de la commande sur le résultat.",
+    "Faut-il accepter ?"
+   ],
+   "c": [
+    "Non : 30 € est inférieur au coût complet de 35 €.",
+    "Les charges fixes sont déjà payées par la production actuelle, et la capacité inutilisée suffit. La commande rapporte une MCV de (30 − 25) × 1 500 = 7 500 € de résultat en plus.",
+    "Oui, à condition que la commande n'entraîne pas de charges fixes nouvelles, qu'elle ne fasse pas baisser le prix pour les autres clients et qu'elle reste exceptionnelle. Le raisonnement en coûts variables aide à décider."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Abandonner un produit ?",
+   "e": [
+    "Une entreprise fabrique trois produits (en euros) :",
+    "A : CA 200 000, coûts variables 120 000, charges fixes réparties 50 000.",
+    "B : CA 150 000, coûts variables 90 000, charges fixes réparties 40 000.",
+    "C : CA 100 000, coûts variables 80 000, charges fixes réparties 30 000.",
+    "Les charges fixes (120 000 € au total) ne disparaissent pas si on arrête un produit."
+   ],
+   "q": [
+    "Calcule le résultat de chaque produit et le résultat global.",
+    "Calcule la MCV de chaque produit.",
+    "Faut-il abandonner C ? Justifie par un calcul."
+   ],
+   "c": [
+    "A : 200 000 − 120 000 − 50 000 = 30 000 €. B : 150 000 − 90 000 − 40 000 = 20 000 €. C : 100 000 − 80 000 − 30 000 = −10 000 €. Global : 30 000 + 20 000 − 10 000 = 40 000 €.",
+    "A : 80 000 €. B : 60 000 €. C : 20 000 €.",
+    "Non. C a une MCV positive (20 000 €) : il contribue à couvrir les charges fixes. Si on l'abandonne, le résultat devient 80 000 + 60 000 − 120 000 = 20 000 €, contre 40 000 € aujourd'hui. Le résultat négatif de C vient seulement de la répartition des charges fixes."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Investir pour automatiser ?",
+   "e": [
+    "Une imprimerie vend 50 000 cartes à 2 € HT. Aujourd'hui : coût variable 1,20 € par carte, charges fixes 30 000 €. Avec une nouvelle machine : coût variable 0,80 € par carte, charges fixes 48 000 €."
+   ],
+   "q": [
+    "Calcule le résultat et le seuil de rentabilité (en quantités) dans les deux situations.",
+    "Laquelle est la plus risquée ? Pourquoi ?"
+   ],
+   "c": [
+    "Aujourd'hui : MCV unitaire 2 − 1,20 = 0,80 € ; résultat 50 000 × 0,80 − 30 000 = 10 000 € ; seuil 30 000 ÷ 0,80 = 37 500 cartes. Avec la machine : MCV unitaire 2 − 0,80 = 1,20 € ; résultat 50 000 × 1,20 − 48 000 = 12 000 € ; seuil 48 000 ÷ 1,20 = 40 000 cartes.",
+    "La machine améliore le résultat (+2 000 €), mais elle relève le seuil de rentabilité (40 000 cartes au lieu de 37 500) : si les ventes baissent, l'imprimerie entre plus vite en perte. Plus de charges fixes, c'est plus de risque, mais aussi plus de gain quand les ventes augmentent (effet de levier opérationnel). Le choix dépend de la confiance dans les ventes futures."
+   ]
+  }
+ ]
 }

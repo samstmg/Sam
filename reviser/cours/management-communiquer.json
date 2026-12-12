@@ -2,7 +2,7 @@
  "id": "management-communiquer",
  "matiere": "Management",
  "titre": "Communiquer avec les différents acteurs",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Le schéma de la communication",
@@ -169,5 +169,104 @@
    "e": "La rapidité et la transparence limitent les dégâts sur l'image."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Le schéma de la communication",
+   "e": [
+    "Le directeur d'un magasin envoie à ses 20 vendeurs un mail pour annoncer les nouveaux horaires des soldes. Le réseau informatique tombe en panne et 5 vendeurs ne le reçoivent pas."
+   ],
+   "q": [
+    "Identifie l'émetteur, le message, le canal, les récepteurs.",
+    "Qu'est-ce que le bruit ici ? Et le feedback ?"
+   ],
+   "c": [
+    "Émetteur : le directeur. Message : les nouveaux horaires des soldes. Canal : le mail. Récepteurs : les 20 vendeurs.",
+    "Le bruit est tout ce qui perturbe la transmission du message : ici la panne réseau. Le feedback (rétroaction) est la réponse du récepteur, qui permet à l'émetteur de vérifier que le message est bien passé (par exemple un accusé de lecture ou une réponse des vendeurs). Sans feedback, le directeur ne sait pas que 5 vendeurs n'ont rien reçu."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les formes de communication",
+   "e": [
+    "Classe : journal interne, publicité TV, réunion d'équipe, communiqué de presse sur les résultats annuels, boîte à idées, sponsoring d'un club sportif local."
+   ],
+   "q": [
+    "Classe en communication interne ou externe.",
+    "Pour la communication interne, précise si elle est descendante, ascendante ou horizontale."
+   ],
+   "c": [
+    "Interne : journal interne, réunion d'équipe, boîte à idées. Externe : publicité TV (commerciale), communiqué de presse (financière ou institutionnelle), sponsoring (institutionnelle).",
+    "Journal interne : descendante (de la direction vers les salariés). Boîte à idées : ascendante (des salariés vers la direction). Réunion d'équipe : horizontale si elle réunit des collègues de même niveau, ou dans les deux sens si le chef y participe."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Choisir le bon canal",
+   "e": [
+    "L'entreprise Fresh doit communiquer trois messages :",
+    "1. Une réorganisation qui supprime un service.",
+    "2. La date du repas de fin d'année.",
+    "3. Le lancement d'un nouveau produit auprès des clients."
+   ],
+   "q": [
+    "Propose un canal adapté à chaque message et justifie."
+   ],
+   "c": [
+    "1) Une réunion en face à face, suivie d'un écrit : le message est sensible, il faut pouvoir expliquer, écouter et répondre aux questions (feedback immédiat). 2) Un mail ou une note sur l'intranet : message simple, informatif, à diffuser vite à tous. 3) Les réseaux sociaux, une newsletter et la publicité, éventuellement avec des influenceurs : il faut toucher beaucoup de clients et créer de l'envie."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "L'e-réputation",
+   "e": [
+    "Un restaurant reçoit sur Google un avis à 1 étoile : « Plat froid, serveur désagréable, à fuir ! ». Le gérant est furieux et veut répondre « Menteur, vous n'êtes jamais venu ! »."
+   ],
+   "q": [
+    "Qu'est-ce que l'e-réputation et pourquoi est-elle importante ?",
+    "Que penses-tu de la réponse prévue ?",
+    "Rédige une réponse professionnelle."
+   ],
+   "c": [
+    "C'est l'image d'une organisation sur internet (avis, réseaux sociaux, articles). Elle compte car beaucoup de clients consultent les avis avant de choisir un restaurant.",
+    "C'est une mauvaise idée : une réponse agressive est vue par tous les futurs clients et aggrave l'image du restaurant. Elle peut déclencher un bad buzz.",
+    "Exemple : « Bonjour, merci pour votre retour et désolés pour cette expérience, ce n'est pas le service que nous voulons offrir. Nous en avons parlé avec l'équipe. N'hésitez pas à nous contacter directement pour en discuter, nous serions heureux de vous accueillir à nouveau. » Une réponse calme, qui reconnaît le problème et propose une solution."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : gérer un bad buzz",
+   "e": [
+    "Une marque de vêtements publie une publicité jugée sexiste. En quelques heures, des milliers de messages critiques circulent sur les réseaux sociaux, et des internautes appellent au boycott."
+   ],
+   "q": [
+    "Explique pourquoi la crise se propage si vite.",
+    "Propose les étapes d'une gestion de crise.",
+    "Quelles leçons pour éviter une nouvelle crise ?"
+   ],
+   "c": [
+    "Sur les réseaux sociaux, chacun peut partager et commenter instantanément, les messages se diffusent de manière virale, et les médias reprennent l'information. L'entreprise ne contrôle plus le message.",
+    "1) Réagir vite : retirer la publicité. 2) Reconnaître l'erreur et s'excuser publiquement, avec sincérité, sans se justifier maladroitement. 3) Expliquer les mesures prises. 4) Répondre aux messages avec une ligne commune (community manager). 5) Surveiller les réseaux jusqu'au retour au calme.",
+    "Faire valider les campagnes par des personnes variées, former les équipes, faire une veille régulière de l'e-réputation, et préparer à l'avance un plan de communication de crise."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : la communication interne pendant un changement",
+   "e": [
+    "L'entreprise Logix va déménager à 30 km. Les salariés l'apprennent par une rumeur à la machine à café. L'inquiétude monte et plusieurs salariés parlent de démissionner."
+   ],
+   "q": [
+    "Quelles erreurs de communication la direction a-t-elle commises ?",
+    "Quels sont les objectifs de la communication interne ?",
+    "Propose un plan de communication pour la suite."
+   ],
+   "c": [
+    "Elle n'a pas communiqué la première : la rumeur a pris la place de l'information officielle. Il n'y a eu aucune explication, aucune écoute, aucun calendrier.",
+    "Informer les salariés, donner du sens aux décisions, les impliquer, rassurer, renforcer la cohésion et le sentiment d'appartenance.",
+    "1) Réunion générale rapide avec la direction : raisons du déménagement, calendrier. 2) Questions-réponses et rencontres par service pour écouter les inquiétudes (communication ascendante). 3) Mesures concrètes : aide au transport, télétravail possible, visite des nouveaux locaux. 4) Suivi régulier par mail ou intranet jusqu'au déménagement."
+   ]
+  }
+ ]
 }

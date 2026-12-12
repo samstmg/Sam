@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Mathématiques",
  "titre": "Fonctions polynômes du second degré",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Définition et courbe",
@@ -161,6 +161,107 @@
    ],
    "a": 1,
    "e": "a = −1 < 0 ; le sommet est en x = 0 et f(0) = 4."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Le sommet d'une parabole",
+   "e": [
+    "On considère f(x) = x² − 6x + 5."
+   ],
+   "q": [
+    "La parabole est-elle tournée vers le haut ou vers le bas ? f a-t-elle un minimum ou un maximum ?",
+    "Calcule les coordonnées du sommet.",
+    "Dresse le tableau de variations de f."
+   ],
+   "c": [
+    "a = 1 > 0 : parabole tournée vers le haut, f admet un minimum.",
+    "x = −b ÷ (2a) = 6 ÷ 2 = 3. f(3) = 9 − 18 + 5 = −4. Sommet S(3 ; −4).",
+    "f est décroissante sur ]−∞ ; 3], puis croissante sur [3 ; +∞[, avec un minimum de −4 en x = 3."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Un maximum",
+   "e": [
+    "On considère g(x) = −2x² + 8x − 3."
+   ],
+   "q": [
+    "Justifie que g admet un maximum.",
+    "Calcule ce maximum et la valeur de x pour laquelle il est atteint."
+   ],
+   "c": [
+    "a = −2 < 0 : parabole tournée vers le bas, donc g admet un maximum.",
+    "x = −8 ÷ (2 × (−2)) = 2. g(2) = −8 + 16 − 3 = 5. Le maximum est 5, atteint en x = 2."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Résoudre avec le discriminant",
+   "e": [
+    "Résous dans ℝ :",
+    "a) 2x² − 3x − 2 = 0",
+    "b) x² + 2x + 5 = 0",
+    "c) x² − 4x + 4 = 0"
+   ],
+   "q": [
+    "Calcule le discriminant Δ = b² − 4ac et donne les solutions de chaque équation."
+   ],
+   "c": [
+    "a) Δ = 9 + 16 = 25 > 0 : deux solutions x = (3 − 5) ÷ 4 = −0,5 et x = (3 + 5) ÷ 4 = 2. b) Δ = 4 − 20 = −16 < 0 : aucune solution. c) Δ = 16 − 16 = 0 : une solution x = 4 ÷ 2 = 2."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Signe d'un polynôme",
+   "e": [
+    "On considère h(x) = x² − x − 6."
+   ],
+   "q": [
+    "Trouve les racines de h.",
+    "Écris h sous forme factorisée.",
+    "Dresse le tableau de signes et résous h(x) < 0."
+   ],
+   "c": [
+    "Δ = 1 + 24 = 25. x₁ = (1 − 5) ÷ 2 = −2 et x₂ = (1 + 5) ÷ 2 = 3.",
+    "h(x) = (x + 2)(x − 3).",
+    "a = 1 > 0 : h est positif à l'extérieur des racines et négatif entre elles. h(x) < 0 pour x ∈ ]−2 ; 3[."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Problème : le bénéfice d'une entreprise",
+   "e": [
+    "Une entreprise fabrique q centaines d'objets (0 ≤ q ≤ 80). Son bénéfice, en milliers d'euros, est B(q) = −2q² + 160q − 1 400."
+   ],
+   "q": [
+    "Pour quelle quantité le bénéfice est-il maximal ? Quel est ce bénéfice ?",
+    "Pour quelles quantités l'entreprise est-elle rentable (B(q) ≥ 0) ?",
+    "Que se passe-t-il si elle produit 7 500 objets ?"
+   ],
+   "c": [
+    "a = −2 < 0. q = −160 ÷ (−4) = 40. B(40) = −3 200 + 6 400 − 1 400 = 1 800. Bénéfice maximal de 1 800 000 € pour 4 000 objets.",
+    "Δ = 160² − 4 × (−2) × (−1 400) = 25 600 − 11 200 = 14 400 ; √Δ = 120. q₁ = (−160 + 120) ÷ (−4) = 10 et q₂ = (−160 − 120) ÷ (−4) = 70. B(q) ≥ 0 entre les racines : rentable pour q ∈ [10 ; 70], soit entre 1 000 et 7 000 objets.",
+    "q = 75 > 70 : B(75) = −11 250 + 12 000 − 1 400 = −650. Perte de 650 000 €."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Problème : un enclos rectangulaire",
+   "e": [
+    "On dispose de 40 m de grillage pour clôturer un enclos rectangulaire. On note x la longueur d'un côté (en m)."
+   ],
+   "q": [
+    "Montre que l'autre côté mesure 20 − x et que l'aire vaut A(x) = −x² + 20x.",
+    "Quelles dimensions donnent l'aire maximale ? Quelle est cette aire ?",
+    "Pour quelles valeurs de x l'aire est-elle d'au moins 75 m² ?"
+   ],
+   "c": [
+    "Périmètre : 2x + 2y = 40, donc y = 20 − x. A(x) = x(20 − x) = −x² + 20x.",
+    "x = −20 ÷ (−2) = 10. A(10) = 100 m² : l'enclos idéal est un carré de 10 m de côté.",
+    "−x² + 20x ≥ 75 ⇔ −x² + 20x − 75 ≥ 0. Δ = 400 − 300 = 100 ; racines x = 5 et x = 15. a < 0, le polynôme est positif entre les racines : x ∈ [5 ; 15]."
+   ]
   }
  ]
 }

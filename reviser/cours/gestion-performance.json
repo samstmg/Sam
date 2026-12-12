@@ -2,7 +2,7 @@
  "id": "gestion-performance",
  "matiere": "Gestion et finance",
  "titre": "Mesurer la performance",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Les soldes intermédiaires de gestion",
@@ -170,5 +170,115 @@
    "e": "Elle mesure ce que rapportent les capitaux apportés par les associés."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Taux de marge et taux de marque",
+   "e": [
+    "Un commerçant achète un sac 60 € HT et le revend 100 € HT."
+   ],
+   "q": [
+    "Calcule la marge unitaire.",
+    "Calcule le taux de marge et le taux de marque.",
+    "Pourquoi le taux de marque est-il toujours plus petit ?"
+   ],
+   "c": [
+    "Marge = 100 − 60 = 40 €.",
+    "Taux de marge = marge ÷ coût d'achat × 100 = 40 ÷ 60 × 100 ≈ 66,7 %. Taux de marque = marge ÷ prix de vente HT × 100 = 40 ÷ 100 × 100 = 40 %.",
+    "Le taux de marque divise la même marge par le prix de vente, qui est plus grand que le coût d'achat."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Retrouver un prix de vente",
+   "e": [
+    "Un article coûte 80 € HT à l'achat. Le commerçant veut un taux de marque de 20 %."
+   ],
+   "q": [
+    "Calcule le prix de vente HT.",
+    "Vérifie ton résultat.",
+    "Calcule le prix TTC (TVA 20 %)."
+   ],
+   "c": [
+    "Le coût d'achat représente 100 % − 20 % = 80 % du prix de vente. Prix de vente HT = 80 ÷ 0,80 = 100 €.",
+    "Marge = 100 − 80 = 20 € et 20 ÷ 100 = 20 % : c'est bien le taux de marque voulu.",
+    "100 × 1,2 = 120 € TTC."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Calculer les soldes intermédiaires de gestion",
+   "e": [
+    "Extrait du compte de résultat d'un commerce (en euros) : ventes de marchandises 500 000 ; coût d'achat des marchandises vendues 300 000 ; autres achats et charges externes 80 000 ; subventions d'exploitation 5 000 ; impôts et taxes 10 000 ; charges de personnel 70 000 ; dotations aux amortissements 15 000."
+   ],
+   "q": [
+    "Calcule la marge commerciale.",
+    "Calcule la valeur ajoutée.",
+    "Calcule l'excédent brut d'exploitation (EBE).",
+    "Calcule le résultat d'exploitation (sans autres produits ni charges)."
+   ],
+   "c": [
+    "500 000 − 300 000 = 200 000 €.",
+    "Marge commerciale − consommations en provenance des tiers = 200 000 − 80 000 = 120 000 €.",
+    "VA + subventions d'exploitation − impôts et taxes − charges de personnel = 120 000 + 5 000 − 10 000 − 70 000 = 45 000 €.",
+    "EBE − dotations aux amortissements = 45 000 − 15 000 = 30 000 €."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les rentabilités",
+   "e": [
+    "La société Kappa a un résultat d'exploitation de 30 000 €, un résultat net de 24 000 €, des capitaux propres de 200 000 € et des capitaux investis (capitaux propres + dettes financières) de 300 000 €."
+   ],
+   "q": [
+    "Calcule la rentabilité financière.",
+    "Calcule la rentabilité économique.",
+    "Quelle rentabilité intéresse le plus les associés ?"
+   ],
+   "c": [
+    "Résultat net ÷ capitaux propres × 100 = 24 000 ÷ 200 000 × 100 = 12 %.",
+    "Résultat d'exploitation ÷ capitaux investis × 100 = 30 000 ÷ 300 000 × 100 = 10 %.",
+    "La rentabilité financière : elle mesure ce que rapportent les fonds apportés par les associés."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "L'effet de levier",
+   "e": [
+    "Kappa a besoin de 300 000 € de capitaux et réalise un résultat d'exploitation de 30 000 €. On ignore l'impôt.",
+    "Option A : tout financer par capitaux propres.",
+    "Option B : 200 000 € de capitaux propres et 100 000 € d'emprunt à 4 %."
+   ],
+   "q": [
+    "Calcule la rentabilité économique.",
+    "Calcule la rentabilité financière dans chaque option.",
+    "Explique l'effet de levier et sa condition."
+   ],
+   "c": [
+    "30 000 ÷ 300 000 = 10 % (identique dans les deux options).",
+    "Option A : résultat 30 000 € ; 30 000 ÷ 300 000 = 10 %. Option B : intérêts 100 000 × 4 % = 4 000 € ; résultat 30 000 − 4 000 = 26 000 € ; 26 000 ÷ 200 000 = 13 %.",
+    "L'endettement augmente la rentabilité financière quand la rentabilité économique (10 %) est supérieure au taux d'intérêt (4 %) : chaque euro emprunté rapporte plus qu'il ne coûte. C'est l'effet de levier. S'il s'inverse (rentabilité économique inférieure au taux), l'endettement fait baisser la rentabilité financière : c'est l'effet de massue. Et plus de dettes signifie plus de risque."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Une performance globale",
+   "e": [
+    "Deux magasins d'une même enseigne :",
+    "Magasin A : chiffre d'affaires 2 M€, taux de marque 30 %, absentéisme 9 %, 40 % des déchets recyclés, satisfaction client 6/10.",
+    "Magasin B : chiffre d'affaires 1,8 M€, taux de marque 32 %, absentéisme 3 %, 85 % des déchets recyclés, satisfaction client 8,5/10."
+   ],
+   "q": [
+    "Calcule la marge commerciale de chaque magasin.",
+    "Compare leur performance financière et non financière.",
+    "Quel magasin est le plus performant ? Justifie."
+   ],
+   "c": [
+    "A : 2 000 000 × 30 % = 600 000 €. B : 1 800 000 × 32 % = 576 000 €.",
+    "Financière : A dégage un peu plus de marge en valeur (grâce à son chiffre d'affaires), mais B a un meilleur taux de marque. Sociale : B fait bien mieux (absentéisme 3 % contre 9 %). Environnementale : B recycle beaucoup plus. Commerciale : les clients de B sont plus satisfaits.",
+    "B est globalement plus performant. Il est presque aussi rentable aujourd'hui et beaucoup plus solide sur les plans social, environnemental et commercial, ce qui prépare sa performance future (clients fidèles, salariés motivés). La performance d'une organisation ne se résume pas à ses chiffres financiers."
+   ]
+  }
+ ]
 }

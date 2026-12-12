@@ -2,7 +2,7 @@
  "id": "eco-emploi-chomage",
  "matiere": "Économie",
  "titre": "L'État, l'emploi et le chômage",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Mesurer l'emploi et le chômage",
@@ -177,5 +177,108 @@
    "e": "Une personne à temps partiel qui souhaite travailler plus est en situation de sous-emploi."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Calculer le taux de chômage",
+   "e": [
+    "Dans un pays (données fictives) : 27 millions d'actifs occupés, 3 millions de chômeurs au sens du BIT, 40 millions de personnes de 15 à 64 ans."
+   ],
+   "q": [
+    "Calcule la population active.",
+    "Calcule le taux de chômage.",
+    "Calcule le taux d'emploi des 15-64 ans (on suppose que tous les actifs occupés ont entre 15 et 64 ans)."
+   ],
+   "c": [
+    "Population active = actifs occupés + chômeurs = 27 + 3 = 30 millions.",
+    "Taux de chômage = chômeurs ÷ population active × 100 = 3 ÷ 30 × 100 = 10 %.",
+    "Taux d'emploi = actifs occupés ÷ population en âge de travailler × 100 = 27 ÷ 40 × 100 = 67,5 %."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Qui est chômeur au sens du BIT ?",
+   "e": [
+    "1. Ali, 30 ans, sans emploi, cherche activement du travail et peut commencer demain.",
+    "2. Emma, 25 ans, sans emploi, voudrait travailler mais ne cherche plus, découragée.",
+    "3. Lucas a travaillé 2 heures la semaine dernière en dépannage, et cherche un emploi.",
+    "4. Jade, sans emploi, a trouvé un emploi qui commence dans un mois."
+   ],
+   "q": [
+    "Rappelle les critères du chômage au sens du BIT.",
+    "Indique pour chacun s'il est chômeur au sens du BIT."
+   ],
+   "c": [
+    "Être sans emploi (ne pas avoir travaillé, même une heure, pendant la semaine de référence), être disponible pour travailler dans les deux semaines, et avoir cherché activement un emploi dans le mois précédent ou en avoir trouvé un qui commence dans moins de trois mois.",
+    "Ali : oui. Emma : non, elle ne cherche pas activement. Elle fait partie du halo autour du chômage. Lucas : non, il a travaillé au moins une heure, il est considéré comme ayant un emploi (éventuellement en sous-emploi). Jade : oui, elle a trouvé un emploi qui commence dans moins de trois mois."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les types de chômage",
+   "e": [
+    "a) Après une baisse des commandes liée à une récession, une usine licencie 200 salariés.",
+    "b) Une région manque de soudeurs alors que beaucoup de chômeurs n'ont pas cette qualification.",
+    "c) Léa a quitté son emploi et prend un mois pour en trouver un meilleur."
+   ],
+   "q": [
+    "Identifie le type de chômage dans chaque cas.",
+    "Propose une politique adaptée à chacun."
+   ],
+   "c": [
+    "a) chômage conjoncturel : il vient d'une insuffisance de la demande. b) chômage structurel : il vient d'un décalage entre les qualifications demandées et celles des chômeurs. c) chômage frictionnel : c'est le temps de passage d'un emploi à un autre.",
+    "a) une politique de relance de la demande (budgétaire ou monétaire). b) la formation professionnelle et l'aide à la mobilité. c) améliorer l'information et la mise en relation entre offres et demandes d'emploi (France Travail, plateformes)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Politiques actives et passives",
+   "e": [
+    "Classe : indemnisation des chômeurs, formation des demandeurs d'emploi, allègement de cotisations sociales sur les bas salaires, préretraites, aide à la création d'entreprise, contrats aidés."
+   ],
+   "q": [
+    "Classe ces mesures en politiques actives ou passives et définis chaque catégorie.",
+    "Explique comment un allègement de cotisations sur les bas salaires peut favoriser l'emploi."
+   ],
+   "c": [
+    "Passives (elles aident les personnes sans emploi ou réduisent le nombre d'actifs, sans créer d'emplois) : indemnisation, préretraites. Actives (elles agissent pour créer des emplois ou rendre les chômeurs plus employables) : formation, allègement de cotisations, aide à la création d'entreprise, contrats aidés.",
+    "Il baisse le coût du travail pour l'employeur sans baisser le salaire net. Les emplois peu qualifiés deviennent plus rentables, ce qui incite les entreprises à embaucher ces salariés plutôt que de remplacer leur travail par des machines."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyser un tableau",
+   "e": [
+    "Données fictives d'un pays, en millions de personnes :",
+    "Année 1 : actifs occupés 26,0 ; chômeurs 3,0 ; halo autour du chômage 1,5.",
+    "Année 2 : actifs occupés 26,8 ; chômeurs 2,6 ; halo 1,9."
+   ],
+   "q": [
+    "Calcule le taux de chômage des deux années.",
+    "Le marché du travail s'est-il amélioré ? Nuance avec le halo.",
+    "Pourquoi le taux de chômage peut-il baisser sans création d'emplois ?"
+   ],
+   "c": [
+    "Année 1 : 3 ÷ (26 + 3) × 100 ≈ 10,3 %. Année 2 : 2,6 ÷ (26,8 + 2,6) × 100 ≈ 8,8 %.",
+    "Oui en partie : l'emploi progresse (+0,8 million) et le taux de chômage baisse d'environ 1,5 point. Mais le halo augmente (+0,4 million) : davantage de personnes voudraient travailler sans être comptées comme chômeurs (découragées ou indisponibles). Le chômage officiel donne donc une image un peu trop optimiste.",
+    "Si des chômeurs arrêtent de chercher (découragement), partent en formation ou à la retraite, ils sortent de la population active. Le nombre de chômeurs baisse sans qu'il y ait plus d'emplois."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Argumenter : le coût du travail",
+   "e": [
+    "Sujet : « Baisser le coût du travail suffit-il à réduire le chômage ? »"
+   ],
+   "q": [
+    "Propose un plan en deux parties avec deux arguments chacune.",
+    "Conclus."
+   ],
+   "c": [
+    "I. Baisser le coût du travail peut réduire le chômage : a) cela rend l'embauche plus rentable, surtout pour les emplois peu qualifiés ; b) cela améliore la compétitivité-prix des entreprises, donc leurs ventes et leurs besoins de main-d'œuvre. II. Mais ce n'est pas suffisant : a) si le chômage est conjoncturel, les entreprises n'embauchent pas sans commandes, il faut soutenir la demande ; b) si le chômage est structurel, le problème vient des qualifications et de la mobilité, il faut de la formation.",
+    "La baisse du coût du travail est un levier parmi d'autres. Son efficacité dépend du type de chômage. Elle doit être combinée avec des politiques de soutien de la demande et de formation."
+   ]
+  }
+ ]
 }

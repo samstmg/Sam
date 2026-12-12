@@ -2,7 +2,7 @@
  "id": "maths-stats-deux-variables",
  "matiere": "Mathématiques",
  "titre": "Séries statistiques à deux variables",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Nuage de points et point moyen",
@@ -154,5 +154,108 @@
    "e": "Le coefficient directeur a = 2 donne la variation de y pour une unité de x."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Le point moyen",
+   "e": [
+    "x (heures de révision) : 1 ; 2 ; 3 ; 4 ; 5.",
+    "y (note sur 20) : 3 ; 5 ; 6 ; 8 ; 10."
+   ],
+   "q": [
+    "Calcule les coordonnées du point moyen G.",
+    "Décris l'allure du nuage de points."
+   ],
+   "c": [
+    "x̄ = (1 + 2 + 3 + 4 + 5) ÷ 5 = 3. ȳ = (3 + 5 + 6 + 8 + 10) ÷ 5 = 6,4. G(3 ; 6,4).",
+    "Les points sont presque alignés et montent : quand x augmente, y augmente. Un ajustement affine est justifié."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Utiliser une droite d'ajustement",
+   "e": [
+    "Pour les données précédentes, la calculatrice donne la droite d'ajustement (méthode des moindres carrés) : y = 1,7x + 1,3."
+   ],
+   "q": [
+    "Vérifie que G appartient à la droite.",
+    "Estime la note pour 4,5 heures de révision.",
+    "Combien d'heures faut-il pour espérer 12/20 ?"
+   ],
+   "c": [
+    "1,7 × 3 + 1,3 = 5,1 + 1,3 = 6,4 : oui, G est sur la droite (c'est toujours le cas pour la droite des moindres carrés).",
+    "1,7 × 4,5 + 1,3 = 8,95, environ 9/20.",
+    "1,7x + 1,3 = 12 ⇔ x = 10,7 ÷ 1,7 ≈ 6,3 heures."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Calculer l'ajustement",
+   "e": [
+    "Chiffre d'affaires d'une boutique en ligne (en milliers d'euros) :",
+    "Rang de l'année x : 1 ; 2 ; 3 ; 4 ; 5 ; 6.",
+    "CA y : 120 ; 135 ; 148 ; 166 ; 180 ; 197."
+   ],
+   "q": [
+    "Calcule le point moyen.",
+    "Avec la calculatrice, donne l'équation de la droite d'ajustement de y en x (coefficients au dixième).",
+    "Estime le CA pour l'année de rang 8."
+   ],
+   "c": [
+    "x̄ = 3,5 ; ȳ ≈ 157,7. G(3,5 ; 157,7).",
+    "y ≈ 15,4x + 103,9.",
+    "15,4 × 8 + 103,9 ≈ 227,1, soit environ 227 milliers d'euros (avec les coefficients exacts on trouve environ 226,8)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Interpolation et extrapolation",
+   "e": [
+    "Avec l'ajustement y = 15,4x + 103,9 de l'exercice précédent."
+   ],
+   "q": [
+    "Estime le CA pour x = 3,5 (milieu de la 3e et de la 4e année). Est-ce une interpolation ou une extrapolation ?",
+    "Estime le CA pour x = 20. Quel est le risque de cette estimation ?"
+   ],
+   "c": [
+    "15,4 × 3,5 + 103,9 ≈ 157,8 milliers d'euros. C'est une interpolation : on estime une valeur à l'intérieur de la plage des données observées.",
+    "15,4 × 20 + 103,9 = 411,9 milliers d'euros. C'est une extrapolation lointaine : rien ne garantit que la tendance se maintiendra 14 ans de plus (concurrence, crise, saturation du marché). L'estimation est très incertaine."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Atteindre un objectif",
+   "e": [
+    "Le gérant de la boutique (exercice précédent, y ≈ 15,4x + 103,9) veut atteindre un CA de 250 milliers d'euros."
+   ],
+   "q": [
+    "Selon le modèle, en quelle année (rang) l'atteindra-t-il ?",
+    "Calcule le taux d'évolution du CA entre l'année 1 et l'année 6.",
+    "Un ajustement exponentiel serait-il plus adapté ? Discute."
+   ],
+   "c": [
+    "15,4x + 103,9 ≥ 250 ⇔ x ≥ 146,1 ÷ 15,4 ≈ 9,5. Il l'atteindra l'année de rang 10.",
+    "(197 − 120) ÷ 120 ≈ 0,642, soit +64,2 % en 5 ans.",
+    "Les hausses annuelles (15, 13, 18, 14, 17) sont à peu près constantes en valeur, et non en pourcentage : l'ajustement affine convient bien. Un ajustement exponentiel serait plus adapté si le CA augmentait d'un pourcentage à peu près constant chaque année."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Corrélation n'est pas causalité",
+   "e": [
+    "Dans une ville, on observe sur 10 ans que les ventes de glaces et le nombre de coups de soleil augmentent ensemble. L'ajustement affine est très bon."
+   ],
+   "q": [
+    "Peut-on dire que manger des glaces donne des coups de soleil ?",
+    "Quel facteur peut expliquer les deux ?",
+    "Que retenir pour interpréter un ajustement ?"
+   ],
+   "c": [
+    "Non. Les deux séries évoluent ensemble (corrélation), mais rien ne prouve que l'une cause l'autre.",
+    "Un troisième facteur : l'ensoleillement ou la chaleur, qui augmente à la fois les ventes de glaces et les coups de soleil.",
+    "Un bon ajustement montre un lien statistique, pas une relation de cause à effet. Il faut un raisonnement économique ou scientifique pour parler de causalité."
+   ]
+  }
+ ]
 }

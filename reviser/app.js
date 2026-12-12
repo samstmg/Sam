@@ -12,7 +12,7 @@ function myErrs(){return get('erreurs',[]).filter(k=>IDX.some(c=>c.id===k.split(
 function markDay(){const a=get('jours',[]),k=dk(Date.now());if(!a.includes(k)){a.push(k);set('jours',a.slice(-400))}}
 
 const NIV=document.body.dataset.niveau,BASE='../reviser/',OTHER=NIV==='Première'?'../terminale/':'../premiere/',NOM=NIV==='Première'?'la première':'la terminale';
-let ALL=[],IDX=[],cache={},filt='',tab='cours',fi=0,flip=false,order=[],Q=null;
+let ALL=[],IDX=[],cache={},filt='',tab='cours',xf=0,fi=0,flip=false,order=[],Q=null;
 const app=$('app'),top=$('top');
 async function chap(id){if(!cache[id]){const r=await fetch(BASE+'cours/'+encodeURIComponent(id)+'.json');if(!r.ok)throw new Error('introuvable');cache[id]=await r.json()}return cache[id]}
 
@@ -26,10 +26,12 @@ function home(){
   const list=lv.filter(c=>!filt||c.matiere===filt);
   app.innerHTML=(errs.length?`<div class="errbox"><span>Tu as <b>${errs.length} question${errs.length>1?'s':''}</b> ratée${errs.length>1?'s':''} à retravailler.</span><button class="btn pr" id="goerr">Revoir mes erreurs</button></div>`:'')+
   `<h2>Les chapitres</h2><div class="chips">${['',...mats].map(m=>`<button class="chip" data-m="${esc(m)}" aria-pressed="${filt===m}">${esc(m||'Toutes les matières')}</button>`).join('')}</div>
-  <div class="grid">${list.map(c=>{const b=best[c.id];return `<a class="chap" href="#${esc(c.id)}" style="--c:${col(c.matiere)}"><span class="m">${esc(c.matiere)}</span><h3>${esc(c.titre)}</h3><span class="meta"><span>Cours · fiche · flashcards · ${c.questions} questions</span>${b!=null?`<span class="pill ${b>=.8?'ok':''}">Meilleur score ${Math.round(b*100)} %</span>`:''}</span></a>`}).join('')}</div>
+  <div class="grid">${list.map(c=>{const b=best[c.id];return `<a class="chap" href="#${esc(c.id)}" style="--c:${col(c.matiere)}"><span class="m">${esc(c.matiere)}</span><h3>${esc(c.titre)}</h3><span class="meta"><span>Cours · fiche · ${c.questions} questions${c.exos?' · '+c.exos+' exercices':''}</span>${b!=null?`<span class="pill ${b>=.8?'ok':''}">Meilleur score ${Math.round(b*100)} %</span>`:''}</span></a>`}).join('')}</div>
   <p class="soon">De nouveaux chapitres arrivent régulièrement. Les contenus sont rédigés avec l'aide de Claude à partir du programme officiel : compare-les avec le cours de ton prof.</p>`;
 }
 app.addEventListener('click',e=>{
+  const x=e.target.closest('.xchip');if(x){xf=+x.dataset.n;drawExos();return}
+  if(e.target.closest('#xgo')){tab='exos';render();scrollTo({top:0});return}
   const c=e.target.closest('.chip');if(c){filt=c.dataset.m;home();return}
   if(e.target.closest('#goerr')){startErrors();return}
   const t=e.target.closest('.tabs button');if(t){tab=t.dataset.t;fi=0;flip=false;render();return}
@@ -46,23 +48,35 @@ app.addEventListener('click',e=>{
 let cur=null;
 async function open(id){
   try{cur=await chap(id)}catch(e){location.hash='';return}
-  if(tab!=='cours'&&tab!=='fiche'&&tab!=='flash'&&tab!=='qcm')tab='cours';
+  if(tab!=='cours'&&tab!=='fiche'&&tab!=='flash'&&tab!=='qcm'&&!(tab==='exos'&&cur.exos&&cur.exos.length))tab='cours';
   order=cur.fiche.notions.map((_,i)=>i);fi=0;flip=false;
   render();scrollTo({top:0});
 }
 function render(){
   const c=cur;document.title=c.titre+' · '+c.matiere+' '+(c.niveau||'Terminale').toLowerCase()+' STMG';
   top.innerHTML=`<a class="back" href="#">← Tous les chapitres</a><div style="color:${col(c.matiere)};font-weight:700;filter:brightness(1.5)">${esc(c.niveau||'Terminale')} · ${esc(c.matiere)}</div><h1>${esc(c.titre)}</h1>`;
-  const T=[['cours','Cours'],['fiche','Fiche'],['flash','Flashcards'],['qcm','QCM']];
+  const T=[['cours','Cours'],['fiche','Fiche'],['flash','Flashcards'],['qcm','QCM']];if(c.exos&&c.exos.length)T.splice(3,0,['exos','Exercices']);
   let h=`<div class="tabs" role="tablist">${T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${tab===t[0]}">${t[1]}</button>`).join('')}</div><div id="pane"></div>`;
   app.innerHTML=h;const p=$('pane');
-  if(tab==='cours'){p.innerHTML=c.cours.map(s=>`<div class="card"><h3>${esc(s.h)}</h3>${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`).join('')+`<div class="row"><button class="btn pr" id="qgo">Me tester sur ce chapitre</button></div><p class="note" style="text-align:center">Mis à jour le ${new Date(c.maj+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</p>`}
+  if(tab==='cours'){p.innerHTML=c.cours.map(s=>`<div class="card"><h3>${esc(s.h)}</h3>${s.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`).join('')+`<div class="row"><button class="btn pr" id="qgo">Me tester sur ce chapitre</button>${c.exos&&c.exos.length?'<button class="btn" id="xgo">Faire les exercices</button>':''}</div><p class="note" style="text-align:center">Mis à jour le ${new Date(c.maj+'T12:00').toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})}</p>`}
   if(tab==='fiche'){const f=c.fiche;p.innerHTML=`<div class="card"><h3>L'essentiel</h3><ul class="pts">${f.essentiel.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     <div class="card"><h3>Notions clés</h3><div class="defs">${f.notions.map(n=>`<div><b>${esc(n.t)}</b><span>${esc(n.d)}</span></div>`).join('')}</div></div>
     <div class="card"><h3>Pièges à éviter</h3><ul class="pts warn">${f.pieges.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
     <div class="card"><h3>Exemple</h3><p>${esc(f.exemple)}</p></div><div class="row"><button class="btn pr" id="qgo">Me tester sur ce chapitre</button></div>`}
   if(tab==='flash'){p.innerHTML=`<button class="flash" id="fc" aria-live="polite"></button><div class="fnav"><button class="btn" id="fp">Précédente</button><span id="fi"></span><button class="btn" id="fn">Suivante</button></div><div class="row"><button class="btn" id="fm">Mélanger</button></div>`;drawFlash()}
+  if(tab==='exos'){p.innerHTML='<div id="xs"></div>';drawExos()}
   if(tab==='qcm')startQcm(c);
+}
+const NV=['','Facile','Moyen','Difficile'];
+function drawExos(){
+  const b=$('xs');if(!b)return;const L=cur.exos,list=L.filter(x=>!xf||x.n===xf);
+  b.innerHTML=`<p class="note">${L.length} exercices corrigés, du plus simple au type bac. Cherche d'abord sur ta feuille, puis ouvre la correction.</p>
+  <div class="chips" role="group" aria-label="Difficulté">${[0,1,2,3].map(n=>`<button class="chip xchip" data-n="${n}" aria-pressed="${xf===n}">${n?NV[n]+' ('+L.filter(x=>x.n===n).length+')':'Tous'}</button>`).join('')}</div>`+
+  list.map(x=>{const k=L.indexOf(x)+1;return `<article class="card exo"><div class="xh"><span class="xlv l${x.n}">${NV[x.n]}</span><span class="xn">Exercice ${k}</span></div><h3>${esc(x.t)}</h3>
+  <div class="xe">${x.e.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+  <ol class="xq">${x.q.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+  <details class="xc"><summary>Voir la correction</summary><ol>${x.c.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></details></article>`}).join('')+
+  `<div class="row"><button class="btn pr" id="qgo">Faire le QCM du chapitre</button></div>`;
 }
 function drawFlash(){
   const n=cur.fiche.notions[order[fi]],b=$('fc');if(!b)return;

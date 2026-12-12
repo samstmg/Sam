@@ -2,7 +2,7 @@
  "id": "maths-probabilites-conditionnelles",
  "matiere": "Mathématiques",
  "titre": "Probabilités conditionnelles",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Définition",
@@ -160,5 +160,105 @@
    "e": "P(Ā) = 1 − P(A) = 0,65."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Lire un tableau croisé",
+   "e": [
+    "Dans un lycée de 200 élèves : 120 filles et 80 garçons. 90 filles et 50 garçons font du sport. On choisit un élève au hasard. F : « c'est une fille », S : « l'élève fait du sport »."
+   ],
+   "q": [
+    "Calcule P(F), P(S) et P(F ∩ S).",
+    "Calcule P_F(S) et interprète."
+   ],
+   "c": [
+    "P(F) = 120 ÷ 200 = 0,6. P(S) = (90 + 50) ÷ 200 = 0,7. P(F ∩ S) = 90 ÷ 200 = 0,45.",
+    "P_F(S) = 90 ÷ 120 = 0,75 : parmi les filles, 75 % font du sport."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Un arbre pondéré",
+   "e": [
+    "On sait que P(A) = 0,3, P_A(B) = 0,6 et P_Ā(B) = 0,2."
+   ],
+   "q": [
+    "Construis l'arbre pondéré.",
+    "Calcule P(A ∩ B).",
+    "Calcule P(B) avec les probabilités totales."
+   ],
+   "c": [
+    "Première branche : A (0,3) et Ā (0,7). Depuis A : B (0,6) et B̄ (0,4). Depuis Ā : B (0,2) et B̄ (0,8).",
+    "P(A ∩ B) = 0,3 × 0,6 = 0,18.",
+    "P(B) = P(A ∩ B) + P(Ā ∩ B) = 0,18 + 0,7 × 0,2 = 0,18 + 0,14 = 0,32."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Indépendance",
+   "e": [
+    "On donne P(A) = 0,4, P(B) = 0,5 et P(A ∩ B) = 0,2. Dans une autre situation, P(C) = 0,3, P(D) = 0,6 et P(C ∩ D) = 0,1."
+   ],
+   "q": [
+    "A et B sont-ils indépendants ?",
+    "C et D sont-ils indépendants ?"
+   ],
+   "c": [
+    "P(A) × P(B) = 0,4 × 0,5 = 0,2 = P(A ∩ B) : oui, A et B sont indépendants.",
+    "P(C) × P(D) = 0,18 ≠ 0,1 : C et D ne sont pas indépendants."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Deux machines",
+   "e": [
+    "Une usine a deux machines. M1 fait 60 % de la production, avec 2 % de pièces défectueuses. M2 fait 40 %, avec 5 % de défauts. On prend une pièce au hasard. D : « la pièce est défectueuse »."
+   ],
+   "q": [
+    "Construis l'arbre.",
+    "Calcule P(D).",
+    "Une pièce est défectueuse : quelle est la probabilité qu'elle vienne de M1 ?"
+   ],
+   "c": [
+    "M1 (0,6) puis D (0,02) ou D̄ (0,98). M2 (0,4) puis D (0,05) ou D̄ (0,95).",
+    "P(D) = 0,6 × 0,02 + 0,4 × 0,05 = 0,012 + 0,020 = 0,032.",
+    "P_D(M1) = P(M1 ∩ D) ÷ P(D) = 0,012 ÷ 0,032 = 0,375. Une pièce défectueuse vient de M1 dans 37,5 % des cas, alors que M1 produit 60 % des pièces."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Un test de dépistage",
+   "e": [
+    "Une maladie touche 2 % de la population. Un test est positif pour 95 % des malades, et aussi (à tort) pour 3 % des personnes non malades. M : « la personne est malade », T : « le test est positif »."
+   ],
+   "q": [
+    "Construis l'arbre pondéré.",
+    "Calcule P(T).",
+    "Calcule P_T(M) et commente ce résultat surprenant."
+   ],
+   "c": [
+    "M (0,02) puis T (0,95) ou T̄ (0,05). M̄ (0,98) puis T (0,03) ou T̄ (0,97).",
+    "P(T) = 0,02 × 0,95 + 0,98 × 0,03 = 0,019 + 0,0294 = 0,0484.",
+    "P_T(M) = 0,019 ÷ 0,0484 ≈ 0,39. Même avec un test positif, la personne n'a qu'environ 39 % de chances d'être malade. Comme la maladie est rare, les faux positifs (sur les 98 % de non-malades) sont plus nombreux que les vrais positifs. On confirme donc toujours par un second test."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Clients d'un magasin",
+   "e": [
+    "70 % des clients paient par carte. Parmi eux, 40 % achètent pour plus de 50 €. Parmi les autres, 15 % achètent pour plus de 50 €. C : « paie par carte », G : « achat de plus de 50 € »."
+   ],
+   "q": [
+    "Calcule P(G).",
+    "Un client a acheté pour plus de 50 € : quelle est la probabilité qu'il ait payé par carte ?",
+    "Les événements C et G sont-ils indépendants ? Justifie."
+   ],
+   "c": [
+    "P(G) = 0,7 × 0,4 + 0,3 × 0,15 = 0,28 + 0,045 = 0,325.",
+    "P_G(C) = 0,28 ÷ 0,325 ≈ 0,862.",
+    "Non : P_C(G) = 0,4 alors que P(G) = 0,325. Savoir que le client paie par carte change la probabilité d'un gros achat. (Ou : P(C) × P(G) = 0,2275 ≠ 0,28.)"
+   ]
+  }
+ ]
 }

@@ -2,7 +2,7 @@
  "id": "management-federer",
  "matiere": "Management",
  "titre": "Fédérer les acteurs de l'organisation",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Pourquoi fédérer ?",
@@ -180,5 +180,106 @@
    "e": "L'intéressement verse aux salariés une part liée aux résultats ou aux performances."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Motivation : Herzberg",
+   "e": [
+    "Classe en facteurs d'hygiène ou facteurs de motivation, selon Herzberg : salaire, reconnaissance du travail, conditions de travail, responsabilités, intérêt du travail, relations avec les collègues, possibilités de promotion."
+   ],
+   "q": [
+    "Classe chaque élément.",
+    "Explique la différence entre les deux types de facteurs."
+   ],
+   "c": [
+    "Facteurs d'hygiène : salaire, conditions de travail, relations avec les collègues. Facteurs de motivation : reconnaissance, responsabilités, intérêt du travail, promotion.",
+    "Les facteurs d'hygiène évitent l'insatisfaction quand ils sont satisfaisants, mais ne motivent pas vraiment. Les facteurs de motivation, liés au contenu du travail, créent une vraie satisfaction et poussent à s'investir."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les styles de direction",
+   "e": [
+    "a) Le chef décide seul et contrôle tout.",
+    "b) Le chef décide seul, mais se soucie du bien-être de ses salariés comme un « père ».",
+    "c) Le chef demande l'avis de l'équipe, puis décide.",
+    "d) Le chef laisse l'équipe participer à la décision."
+   ],
+   "q": [
+    "Nomme chaque style de direction (selon Likert).",
+    "Quel style te paraît adapté pour une équipe de chercheurs très qualifiés ? Pourquoi ?"
+   ],
+   "c": [
+    "a) autoritaire ; b) paternaliste ; c) consultatif ; d) participatif.",
+    "Le style participatif : des salariés très qualifiés et autonomes sont plus motivés et plus créatifs quand ils participent aux décisions. Leur expertise améliore la qualité des décisions."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La culture d'organisation",
+   "e": [
+    "Dans l'entreprise Solar, tout le monde se tutoie, le fondateur raconte souvent comment il a lancé l'entreprise dans son garage, un petit-déjeuner réunit tout le monde chaque vendredi, et le slogan « Innover pour la planète » est affiché partout."
+   ],
+   "q": [
+    "Définis la culture d'organisation.",
+    "Repère dans le texte les éléments de la culture de Solar.",
+    "À quoi sert une culture forte ?"
+   ],
+   "c": [
+    "C'est l'ensemble des valeurs, des croyances, des comportements et des symboles partagés par les membres d'une organisation. Elle la distingue des autres.",
+    "Les valeurs : l'innovation et l'écologie (le slogan). Un mythe : l'histoire du fondateur dans son garage. Un rite : le petit-déjeuner du vendredi. Un symbole ou une habitude : le tutoiement.",
+    "Elle renforce le sentiment d'appartenance, donne des repères communs, fédère les salariés autour d'un projet et facilite la coordination. Elle peut aussi attirer des talents. Revers : une culture trop forte peut freiner le changement."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les leviers de la rémunération",
+   "e": [
+    "Une entreprise de 120 salariés hésite entre augmenter tous les salaires de 2 % ou mettre en place une prime d'intéressement liée aux résultats."
+   ],
+   "q": [
+    "Distingue l'intéressement et la participation.",
+    "Donne un avantage et une limite de chaque solution."
+   ],
+   "c": [
+    "L'intéressement est facultatif : il associe les salariés aux résultats ou aux performances de l'entreprise selon un accord. La participation redistribue une partie des bénéfices aux salariés. Elle est obligatoire dans les entreprises d'au moins 50 salariés.",
+    "Augmentation de salaire : avantage, elle est durable et sûre pour les salariés (facteur d'hygiène). Limite, c'est un coût fixe permanent pour l'entreprise, même si les résultats baissent. Intéressement : avantage, il motive à atteindre des objectifs communs, et son coût varie avec les résultats. Limite, il est incertain pour les salariés et ne dépend pas toujours de leurs efforts individuels."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : une équipe démotivée",
+   "e": [
+    "Dans l'entrepôt LogiPlus, l'absentéisme est passé de 3 % à 9 % en un an et le turnover est élevé. Les préparateurs de commandes se plaignent de cadences fortes, de plannings changés au dernier moment et d'un chef d'équipe qui « ne dit jamais merci ». Les salaires sont dans la moyenne du secteur."
+   ],
+   "q": [
+    "Identifie les signes de démotivation et leurs causes.",
+    "Analyse la situation avec Herzberg ou Maslow.",
+    "Propose trois leviers d'action."
+   ],
+   "c": [
+    "Signes : absentéisme triplé, turnover élevé. Causes : cadences, plannings imprévisibles (conditions de travail), manque de reconnaissance, style de management autoritaire.",
+    "Avec Herzberg : les facteurs d'hygiène sont dégradés (conditions de travail, relations avec le chef), ce qui crée de l'insatisfaction. Et les facteurs de motivation sont absents (pas de reconnaissance). Le salaire correct ne suffit pas. Avec Maslow : les besoins de sécurité (plannings stables) et d'estime (reconnaissance) ne sont pas satisfaits.",
+    "1) Stabiliser les plannings et les communiquer à l'avance. 2) Former le chef d'équipe à un management plus participatif et à la reconnaissance (remerciements, points d'équipe). 3) Améliorer les conditions de travail : rotation des postes, pauses, équipements, et mettre en place une prime collective liée à la qualité ou à la baisse de l'absentéisme."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : leader ou manager ?",
+   "e": [
+    "Après une fusion, deux équipes aux habitudes différentes doivent travailler ensemble. Nina, la nouvelle responsable, n'a pas l'expérience technique de ses collaborateurs, mais elle écoute beaucoup, donne une vision claire du projet et entraîne l'adhésion. Les deux équipes la suivent."
+   ],
+   "q": [
+    "Distingue le manager et le leader.",
+    "Montre que Nina est une leader.",
+    "Comment Nina peut-elle fédérer les deux équipes autour d'une culture commune ?"
+   ],
+   "c": [
+    "Le manager tient son autorité de sa position hiérarchique : il organise, planifie, contrôle. Le leader a une influence reconnue par le groupe, grâce à sa personnalité, sa vision et sa capacité à entraîner les autres. On peut être l'un sans l'autre, et l'idéal est d'être les deux.",
+    "Son influence ne vient pas de sa compétence technique, mais de son écoute, de sa vision claire et de l'adhésion qu'elle suscite : les équipes la suivent volontairement.",
+    "Créer des moments communs (réunions mélangées, séminaire, rites), définir ensemble des valeurs et des objectifs communs, former des binômes entre les deux équipes, communiquer régulièrement sur les réussites communes, harmoniser les règles de travail."
+   ]
+  }
+ ]
 }

@@ -2,7 +2,7 @@
  "id": "eco-commerce-international",
  "matiere": "Économie",
  "titre": "Comment organiser le commerce international ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Pourquoi les pays échangent",
@@ -176,5 +176,103 @@
    "e": "Les droits de douane renchérissent les produits importés."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Solde commercial et taux de couverture",
+   "e": [
+    "Un pays (données fictives) exporte pour 520 milliards d'euros de biens et en importe pour 600 milliards."
+   ],
+   "q": [
+    "Calcule le solde commercial.",
+    "Calcule le taux de couverture et interprète-le."
+   ],
+   "c": [
+    "Solde = exportations − importations = 520 − 600 = −80 milliards d'euros : la balance commerciale est déficitaire.",
+    "Taux de couverture = exportations ÷ importations × 100 = 520 ÷ 600 × 100 ≈ 86,7 %. Les exportations ne paient qu'environ 87 % des importations : le pays importe plus qu'il n'exporte."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les instruments du protectionnisme",
+   "e": [
+    "Classe en protectionnisme tarifaire ou non tarifaire : droits de douane, quotas d'importation, normes sanitaires très strictes, subventions aux producteurs nationaux, procédures administratives longues."
+   ],
+   "q": [
+    "Classe chaque instrument.",
+    "Donne la définition du libre-échange."
+   ],
+   "c": [
+    "Tarifaire : droits de douane (taxes sur les produits importés). Non tarifaire : quotas, normes, subventions, procédures administratives. Ils freinent les importations sans taxe directe.",
+    "Le libre-échange est la libre circulation des biens et des services entre pays, sans obstacles tarifaires ni non tarifaires."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "L'avantage comparatif",
+   "e": [
+    "Pour produire une unité de chaque bien, il faut (en heures de travail) :",
+    "Pays A : 80 heures pour le vin, 90 heures pour le drap.",
+    "Pays B : 120 heures pour le vin, 100 heures pour le drap."
+   ],
+   "q": [
+    "Quel pays a un avantage absolu dans chaque production ?",
+    "Calcule les coûts relatifs et identifie les avantages comparatifs.",
+    "Quelle spécialisation conseiller, selon Ricardo ?"
+   ],
+   "c": [
+    "Le pays A produit les deux biens avec moins d'heures : il a un avantage absolu pour le vin et pour le drap.",
+    "Vin par rapport au drap : A = 80 ÷ 90 ≈ 0,89 ; B = 120 ÷ 100 = 1,2. A a l'avantage comparatif dans le vin. Drap par rapport au vin : A = 90 ÷ 80 ≈ 1,13 ; B = 100 ÷ 120 ≈ 0,83. B a l'avantage comparatif dans le drap.",
+    "A se spécialise dans le vin, B dans le drap, puis ils échangent. Même le pays le moins efficace partout gagne à l'échange, et la production totale augmente. C'est la thèse de Ricardo."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "L'effet d'un droit de douane",
+   "e": [
+    "Un vélo importé coûte 400 € hors taxe. Le pays impose un droit de douane de 25 %. Un vélo produit dans le pays coûte 470 €."
+   ],
+   "q": [
+    "Calcule le prix du vélo importé après le droit de douane.",
+    "Qui gagne et qui perd à cette mesure ?"
+   ],
+   "c": [
+    "400 × 1,25 = 500 €.",
+    "Gagnants : les producteurs nationaux (leur vélo à 470 € devient moins cher que l'importé) et l'État (recettes douanières). Perdants : les consommateurs, qui paient plus cher ou ont moins de choix, et les exportateurs étrangers. Risque : des représailles du pays partenaire sur d'autres produits."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Les règles du commerce mondial",
+   "e": [
+    "Le pays X accorde une baisse de ses droits de douane au pays Y seulement. Le pays Z, membre de l'OMC comme X et Y, proteste. Par ailleurs, X applique aux voitures importées une taxe intérieure plus élevée que sur les voitures nationales."
+   ],
+   "q": [
+    "Quel principe de l'OMC Z peut-il invoquer ?",
+    "Quel principe la taxe sur les voitures viole-t-elle ?",
+    "Comment Z peut-il faire valoir ses droits ?"
+   ],
+   "c": [
+    "La clause de la nation la plus favorisée : un avantage commercial accordé à un membre doit être étendu à tous les membres. Il existe des exceptions, comme les accords régionaux de libre-échange.",
+    "Le principe du traitement national : une fois entrés sur le territoire, les produits importés doivent être traités comme les produits nationaux, notamment pour les taxes intérieures.",
+    "Z peut saisir l'Organe de règlement des différends (ORD) de l'OMC. Il pourra être autorisé à prendre des mesures de rétorsion si X ne se met pas en conformité."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Argumenter : faut-il revenir au protectionnisme ?",
+   "e": [
+    "Sujet : « Le protectionnisme est-il une bonne solution pour protéger l'emploi ? »"
+   ],
+   "q": [
+    "Construis un plan en deux parties avec deux arguments chacune.",
+    "Conclus en évoquant l'Union européenne."
+   ],
+   "c": [
+    "I. Le protectionnisme peut protéger certains emplois : a) il protège des industries naissantes le temps qu'elles deviennent compétitives (argument de List) ; b) il protège des secteurs stratégiques ou menacés par une concurrence jugée déloyale (dumping). II. Mais il a des coûts : a) il augmente les prix pour les consommateurs et pour les entreprises qui importent des composants, donc il peut détruire des emplois ailleurs ; b) il entraîne des représailles qui pénalisent les exportateurs, et il réduit la concurrence et l'innovation.",
+    "Un protectionnisme ciblé et temporaire peut se justifier, mais un protectionnisme généralisé coûte cher. Dans l'Union européenne, la politique commerciale est commune : les États membres forment une union douanière avec un tarif extérieur commun. Les réponses passent donc par des mesures décidées au niveau européen (anti-dumping, normes)."
+   ]
+  }
+ ]
 }

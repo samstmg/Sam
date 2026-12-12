@@ -2,7 +2,7 @@
  "id": "maths-suites",
  "matiere": "Mathématiques",
  "titre": "Suites numériques",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Qu'est-ce qu'une suite ?",
@@ -166,5 +166,110 @@
    "e": "u₈ = u₅ + (8 − 5) × 4 = 20 + 12 = 32."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Suite arithmétique",
+   "e": [
+    "Une salle de sport compte 5 abonnés à l'ouverture (mois 0), puis gagne 3 abonnés chaque mois. On note uₙ le nombre d'abonnés au mois n."
+   ],
+   "q": [
+    "Calcule u₁, u₂ et u₃.",
+    "Quelle est la nature de la suite ? Donne sa raison.",
+    "Exprime uₙ en fonction de n et calcule u₁₀."
+   ],
+   "c": [
+    "u₁ = 8, u₂ = 11, u₃ = 14.",
+    "On ajoute 3 chaque mois : la suite est arithmétique de raison r = 3 et de premier terme u₀ = 5.",
+    "uₙ = u₀ + n × r = 5 + 3n. u₁₀ = 5 + 30 = 35 abonnés."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Suite géométrique",
+   "e": [
+    "Un placement de 200 € rapporte 5 % d'intérêts composés par an. On note vₙ la valeur au bout de n années (v₀ = 200)."
+   ],
+   "q": [
+    "Calcule v₁ et v₂.",
+    "Quelle est la nature de la suite ? Donne sa raison.",
+    "Exprime vₙ en fonction de n et calcule v₁₀ (arrondi au centime)."
+   ],
+   "c": [
+    "v₁ = 200 × 1,05 = 210 €. v₂ = 210 × 1,05 = 220,50 €.",
+    "On multiplie par 1,05 chaque année : la suite est géométrique de raison q = 1,05.",
+    "vₙ = 200 × 1,05ⁿ. v₁₀ = 200 × 1,05¹⁰ ≈ 325,78 €."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Reconnaître une suite",
+   "e": [
+    "a) 3 ; 7 ; 11 ; 15 ; …",
+    "b) 2 ; 6 ; 18 ; 54 ; …",
+    "c) 1 ; 4 ; 9 ; 16 ; …",
+    "d) 500 ; 450 ; 405 ; 364,5 ; …"
+   ],
+   "q": [
+    "Pour chaque suite, indique si elle est arithmétique, géométrique ou ni l'un ni l'autre, et donne sa raison.",
+    "Donne le terme suivant de chaque suite."
+   ],
+   "c": [
+    "a) arithmétique de raison 4. b) géométrique de raison 3. c) ni l'un ni l'autre : les écarts (3, 5, 7) et les quotients ne sont pas constants (ce sont les carrés). d) géométrique de raison 0,9 (baisse de 10 %).",
+    "a) 19 ; b) 162 ; c) 25 ; d) 328,05."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Comparer deux propositions de salaire",
+   "e": [
+    "Léa commence avec un salaire de 1 800 € par mois. Proposition A : +100 € chaque année. Proposition B : +5 % chaque année. On note aₙ et bₙ le salaire après n années."
+   ],
+   "q": [
+    "Exprime aₙ et bₙ en fonction de n.",
+    "Calcule a₅ et b₅, puis a₆ et b₆ (au centime).",
+    "Quelle proposition est la plus intéressante à long terme ?"
+   ],
+   "c": [
+    "aₙ = 1 800 + 100n (arithmétique). bₙ = 1 800 × 1,05ⁿ (géométrique).",
+    "a₅ = 2 300 € ; b₅ ≈ 2 297,31 €. a₆ = 2 400 € ; b₆ ≈ 2 412,17 €.",
+    "A est légèrement meilleure pendant 5 ans, mais à partir de la 6e année, B dépasse A et l'écart grandit de plus en plus : une croissance géométrique finit toujours par dépasser une croissance arithmétique."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Intérêts simples ou composés",
+   "e": [
+    "On place 1 000 €. Offre 1 : 35 € d'intérêts chaque année (intérêts simples). Offre 2 : 3 % d'intérêts composés par an."
+   ],
+   "q": [
+    "Exprime le capital uₙ (offre 1) et vₙ (offre 2) après n années.",
+    "À l'aide de la calculatrice, détermine à partir de quelle année l'offre 2 devient plus intéressante.",
+    "Explique pourquoi l'offre 2 finit par gagner."
+   ],
+   "c": [
+    "uₙ = 1 000 + 35n. vₙ = 1 000 × 1,03ⁿ.",
+    "n = 10 : u = 1 350 et v ≈ 1 343,92. n = 11 : u = 1 385 et v ≈ 1 384,23. n = 12 : u = 1 420 et v ≈ 1 425,76. L'offre 2 devient plus intéressante à partir de la 12e année.",
+    "Avec les intérêts composés, les intérêts rapportent eux-mêmes des intérêts : le gain annuel augmente chaque année (30 € la première, puis de plus en plus), alors qu'il reste fixe à 35 € avec l'offre 1."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Une population qui diminue",
+   "e": [
+    "Une espèce d'oiseaux compte 12 000 individus en 2025. Elle diminue de 2 % par an. On note pₙ la population en 2025 + n."
+   ],
+   "q": [
+    "Exprime pₙ en fonction de n.",
+    "Estime la population en 2035.",
+    "En quelle année la population aura-t-elle diminué de moitié pour la première fois ? (calculatrice ou logarithme)"
+   ],
+   "c": [
+    "Suite géométrique de raison 0,98 : pₙ = 12 000 × 0,98ⁿ.",
+    "p₁₀ = 12 000 × 0,98¹⁰ ≈ 9 805 oiseaux.",
+    "On cherche n tel que 0,98ⁿ ≤ 0,5. Avec le logarithme : n ≥ log(0,5) ÷ log(0,98) ≈ 34,3, donc n = 35. La population passe sous 6 000 en 2060."
+   ]
+  }
+ ]
 }

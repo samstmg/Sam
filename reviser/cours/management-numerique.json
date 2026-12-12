@@ -2,7 +2,7 @@
  "id": "management-numerique",
  "matiere": "Management",
  "titre": "Les transformations numériques des organisations",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Le numérique transforme l'organisation",
@@ -169,5 +169,109 @@
    "e": "Ou 20 millions d'euros, le montant le plus élevé étant retenu."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Le RGPD en pratique",
+   "e": [
+    "Une boutique en ligne collecte le nom, l'adresse mail et l'historique d'achats de ses clients. Une cliente, Mme Petit, ne veut plus recevoir la newsletter et veut savoir quelles données la boutique possède sur elle."
+   ],
+   "q": [
+    "Que signifie RGPD et que protège-t-il ?",
+    "Quels droits Mme Petit peut-elle exercer ?",
+    "Quelle autorité contrôle le respect du RGPD en France ?"
+   ],
+   "c": [
+    "Règlement général sur la protection des données. Ce règlement européen protège les données personnelles, c'est-à-dire les informations qui permettent d'identifier une personne.",
+    "Le droit d'accès (savoir quelles données sont conservées), le droit d'opposition à la prospection commerciale (arrêter la newsletter), et aussi les droits de rectification, d'effacement et de portabilité.",
+    "La CNIL (Commission nationale de l'informatique et des libertés)."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les risques numériques",
+   "e": [
+    "Associe chaque situation à un risque : rançongiciel, hameçonnage (phishing), panne sans sauvegarde, fuite de données.",
+    "a) Un salarié reçoit un faux mail de la banque et donne son mot de passe.",
+    "b) Tous les fichiers de l'entreprise sont chiffrés et un pirate demande de l'argent.",
+    "c) Le serveur tombe en panne et une année de factures est perdue.",
+    "d) La liste des clients avec leurs adresses circule sur internet."
+   ],
+   "q": [
+    "Associe chaque situation et propose une mesure de prévention pour chacune."
+   ],
+   "c": [
+    "a) hameçonnage : sensibiliser et former les salariés, utiliser la double authentification. b) rançongiciel : mises à jour régulières, antivirus, sauvegardes hors ligne. c) panne sans sauvegarde : sauvegardes régulières sur un autre support ou dans le cloud, testées. d) fuite de données : chiffrer les données, limiter les droits d'accès, mots de passe solides. En cas de fuite de données personnelles, il faut aussi prévenir la CNIL."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les données au service de la décision",
+   "e": [
+    "Une chaîne de magasins de sport installe un logiciel de gestion de la relation client (CRM). Il enregistre chaque achat lié à la carte de fidélité."
+   ],
+   "q": [
+    "Qu'est-ce qu'un CRM ?",
+    "Donne trois utilisations de ces données pour l'entreprise.",
+    "Quelles obligations doit-elle respecter ?"
+   ],
+   "c": [
+    "Un logiciel de gestion de la relation client (Customer Relationship Management). Il centralise les informations sur chaque client pour mieux le connaître et le fidéliser.",
+    "1) Envoyer des offres personnalisées (un client qui fait de la course reçoit des promotions sur les chaussures). 2) Prévoir les ventes et adapter les stocks de chaque magasin. 3) Repérer les clients qui n'achètent plus pour les relancer.",
+    "Le RGPD : informer les clients de l'usage des données, ne collecter que les données utiles (minimisation), recueillir leur consentement pour la prospection par mail, sécuriser les données et ne pas les garder sans limite de durée."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le télétravail",
+   "e": [
+    "Une agence d'assurances passe à deux jours de télétravail par semaine pour ses 30 salariés."
+   ],
+   "q": [
+    "Donne deux avantages pour les salariés et deux pour l'entreprise.",
+    "Donne deux risques et une solution pour chacun."
+   ],
+   "c": [
+    "Salariés : moins de temps de transport, meilleure conciliation entre vie professionnelle et vie personnelle. Entreprise : économies de bureaux, attractivité pour recruter.",
+    "Isolement et perte de lien avec l'équipe : prévoir des jours de présence communs et des réunions régulières. Sécurité informatique (connexion depuis chez soi) : VPN, matériel fourni par l'entreprise, formation. Autre risque possible : difficulté à déconnecter, d'où un droit à la déconnexion à organiser."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : une cyberattaque",
+   "e": [
+    "La PME Cartonix (80 salariés) est victime d'un rançongiciel un lundi matin : plus aucun ordinateur ne fonctionne, la production est arrêtée. Les pirates demandent 50 000 € en cryptomonnaie. La dernière sauvegarde date de trois semaines et elle était branchée sur le réseau, elle aussi chiffrée."
+   ],
+   "q": [
+    "Identifie les erreurs de Cartonix.",
+    "Quelles décisions immédiates conseilles-tu ?",
+    "Faut-il payer la rançon ?",
+    "Propose un plan de prévention pour l'avenir."
+   ],
+   "c": [
+    "Sauvegardes trop rares et non isolées du réseau, donc touchées par l'attaque. Il manquait sans doute aussi des mises à jour, une formation des salariés et un plan de continuité d'activité.",
+    "Déconnecter les machines du réseau pour éviter la propagation, porter plainte, faire appel à des experts en cybersécurité (le dispositif public cybermalveillance.gouv.fr peut orienter), prévenir l'assureur, informer clients et partenaires, et notifier la CNIL si des données personnelles sont touchées.",
+    "Les autorités le déconseillent : rien ne garantit que les fichiers seront rendus, cela finance les criminels et fait de l'entreprise une cible pour d'autres attaques.",
+    "Sauvegardes quotidiennes dont une hors ligne, testées ; mises à jour et antivirus ; double authentification ; formation des salariés au hameçonnage ; plan de continuité pour redémarrer vite ; souscrire une assurance cyber."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : la transformation numérique",
+   "e": [
+    "La librairie indépendante Page 9 voit ses ventes baisser face aux grandes plateformes en ligne. La gérante hésite à investir 15 000 € dans un site de vente en ligne avec retrait en magasin, une présence sur les réseaux sociaux et un logiciel de gestion des stocks."
+   ],
+   "q": [
+    "Analyse les opportunités et les menaces du numérique pour Page 9.",
+    "Montre comment ces outils modifient la relation client et l'organisation.",
+    "Que lui conseilles-tu ?"
+   ],
+   "c": [
+    "Opportunités : toucher des clients hors des heures d'ouverture et hors du quartier, se faire connaître via les réseaux sociaux, mieux gérer les stocks. Menaces : concurrence des plateformes (prix, délais de livraison), coût et compétences nécessaires, risque de ne pas rentabiliser l'investissement.",
+    "Relation client : le client peut réserver en ligne et venir chercher son livre, recevoir des conseils et des nouveautés sur les réseaux sociaux. Organisation : nouvelles tâches (préparer les commandes, animer les réseaux), besoin de former le personnel, stocks suivis en temps réel.",
+    "Investir, mais en misant sur ce que les plateformes n'ont pas : le conseil, la proximité, les événements (rencontres d'auteurs). Le retrait en magasin fait venir les clients en boutique. Suivre des indicateurs (ventes en ligne, abonnés, visites) pour vérifier la rentabilité."
+   ]
+  }
+ ]
 }

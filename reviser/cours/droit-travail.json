@@ -2,7 +2,7 @@
  "id": "droit-travail",
  "matiere": "Droit",
  "titre": "Comment le droit encadre-t-il le travail salarié ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Le contrat de travail",
@@ -178,5 +178,111 @@
    "e": "Le conseil de prud'hommes est compétent pour les litiges individuels du travail."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Reconnaître un contrat de travail",
+   "e": [
+    "Mélissa travaille pour une plateforme de livraison. La plateforme fixe ses horaires, lui impose un itinéraire, peut la sanctionner si elle refuse des courses et lui verse une somme par livraison. Son contrat s'appelle « contrat de prestation indépendante »."
+   ],
+   "q": [
+    "Quels sont les trois éléments du contrat de travail ?",
+    "Mélissa est-elle juridiquement salariée ? Justifie.",
+    "Le nom donné au contrat compte-t-il ?"
+   ],
+   "c": [
+    "Une prestation de travail, une rémunération, et un lien de subordination : l'employeur donne des ordres, contrôle leur exécution et sanctionne les manquements.",
+    "Probablement oui : elle travaille, elle est payée, et surtout la plateforme donne des ordres (horaires, itinéraire), contrôle et sanctionne. Ce lien de subordination caractérise un contrat de travail.",
+    "Non. Le juge regarde les conditions réelles d'exercice du travail, pas le nom choisi par les parties. Il peut requalifier le contrat en contrat de travail, ce qui donne à Mélissa les droits d'une salariée."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Calculer des heures supplémentaires",
+   "e": [
+    "Karim est payé 13 € de l'heure. Cette semaine, il a travaillé 42 heures. Aucun accord d'entreprise ne prévoit de taux particulier."
+   ],
+   "q": [
+    "Quelle est la durée légale du travail ?",
+    "Combien d'heures supplémentaires a-t-il faites ?",
+    "Calcule sa rémunération brute de la semaine."
+   ],
+   "c": [
+    "35 heures par semaine.",
+    "42 − 35 = 7 heures supplémentaires.",
+    "Sans accord, les 8 premières heures supplémentaires sont majorées de 25 %. Heures normales : 35 × 13 = 455 €. Heures supplémentaires : 7 × 13 × 1,25 = 113,75 €. Total brut : 455 + 113,75 = 568,75 €."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "CDD ou CDI ?",
+   "e": [
+    "La pharmacie Santé+ veut embaucher Clara. Le pharmacien hésite : « Je fais un CDD de 18 mois, comme ça je pourrai m'en séparer facilement si ça ne va pas. » Le poste correspond à l'activité normale et permanente de la pharmacie."
+   ],
+   "q": [
+    "Quelle est la forme normale du contrat de travail ?",
+    "Dans quels cas peut-on conclure un CDD ?",
+    "Le projet du pharmacien est-il légal ? Quel risque prend-il ?"
+   ],
+   "c": [
+    "Le contrat à durée indéterminée (CDI).",
+    "Le CDD est réservé à des tâches précises et temporaires : remplacement d'un salarié absent, accroissement temporaire d'activité, emplois saisonniers, et quelques autres cas prévus par la loi. Il doit être écrit et préciser son motif.",
+    "Non. Un CDD ne peut pas servir à pourvoir durablement un emploi lié à l'activité normale et permanente de l'entreprise, ni à « tester » un salarié. Risque : la requalification en CDI par le conseil de prud'hommes, avec une indemnité pour Clara. Pour tester Clara, le pharmacien doit utiliser la période d'essai du CDI."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La période d'essai",
+   "e": [
+    "Jules est embauché en CDI comme employé administratif le 1er septembre. Son contrat écrit prévoit une période d'essai de 2 mois. Le 20 octobre, l'employeur met fin à son contrat en respectant le délai de prévenance, sans donner de motif."
+   ],
+   "q": [
+    "À quoi sert la période d'essai ?",
+    "L'employeur avait-il le droit d'agir ainsi ?",
+    "Quelle durée maximale de période d'essai pour un cadre en CDI ?"
+   ],
+   "c": [
+    "Elle permet à l'employeur d'évaluer les compétences du salarié et au salarié de voir si le poste lui convient. Pendant cette période, chacun peut rompre plus facilement le contrat.",
+    "Oui. Pour un employé, la durée maximale légale est de 2 mois (renouvelable une fois si un accord de branche le prévoit). Le 20 octobre, Jules est encore en période d'essai. L'employeur peut rompre sans motif ni procédure de licenciement, en respectant le délai de prévenance. La rupture ne doit pas être abusive ou discriminatoire.",
+    "4 mois (renouvelable une fois si un accord de branche le prévoit et si le contrat le mentionne, soit 8 mois au total au maximum)."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Cas pratique : un licenciement",
+   "e": [
+    "Mme Diallo, vendeuse depuis 4 ans, arrive en retard trois matins en un an, chaque fois de 10 minutes, à cause des grèves de trains. Son employeur la licencie pour faute grave par un simple SMS, sans entretien."
+   ],
+   "q": [
+    "Qualifie les faits et formule le problème juridique.",
+    "Quelles sont les règles de fond et de procédure du licenciement pour motif personnel ?",
+    "Les retards constituent-ils une faute grave ?",
+    "Que peut faire Mme Diallo et que peut-elle obtenir ?"
+   ],
+   "c": [
+    "Un employeur a licencié une salariée en CDI pour faute grave, sans procédure, pour quelques retards. Problème : un licenciement est-il valable lorsqu'il ne repose pas sur une cause réelle et sérieuse et que la procédure n'a pas été respectée ?",
+    "Fond : le licenciement doit reposer sur une cause réelle (faits exacts et vérifiables) et sérieuse (assez grave pour justifier la rupture). Procédure : convocation à un entretien préalable, entretien où l'employeur expose les motifs, puis lettre de licenciement envoyée en recommandé, au moins 2 jours ouvrables après l'entretien, qui énonce les motifs.",
+    "Non. La faute grave rend impossible le maintien du salarié dans l'entreprise. Trois retards de 10 minutes en un an, dus aux grèves, sont minimes et pas intentionnels. Ils ne justifient pas une faute grave, et sans doute même pas un licenciement.",
+    "Elle peut saisir le conseil de prud'hommes. Le licenciement sera probablement jugé sans cause réelle et sérieuse et irrégulier. Elle peut obtenir son préavis, l'indemnité de licenciement (elle a plus de 8 mois d'ancienneté), ses congés payés non pris, et des dommages et intérêts selon le barème légal."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Cas pratique : démission ou rupture conventionnelle ?",
+   "e": [
+    "Après une dispute avec son chef, Antoine crie « Je démissionne ! » et quitte le magasin. Le lendemain, calmé, il revient travailler. L'employeur refuse : « Tu as démissionné. » Antoine voudrait plutôt partir avec une rupture conventionnelle pour toucher le chômage."
+   ],
+   "q": [
+    "Quelles conditions doit remplir une démission ?",
+    "La démission d'Antoine est-elle valable ?",
+    "Qu'est-ce qu'une rupture conventionnelle et quel intérêt pour Antoine ?"
+   ],
+   "c": [
+    "La démission doit traduire une volonté claire et non équivoque du salarié de rompre son contrat. Aucune forme n'est imposée par la loi, mais le salarié doit respecter le préavis prévu.",
+    "C'est douteux. Une démission donnée sous le coup de la colère, puis aussitôt regrettée (Antoine revient dès le lendemain), n'exprime pas une volonté claire et non équivoque. Les juges peuvent la juger non valable. Si l'employeur la considère comme une rupture, elle pourrait être requalifiée en licenciement sans cause réelle et sérieuse.",
+    "C'est une rupture du CDI d'un commun accord entre l'employeur et le salarié. Ils signent une convention, chacun dispose d'un délai de rétractation de 15 jours, puis l'administration (la DREETS) doit l'homologuer. Antoine touche une indemnité au moins égale à l'indemnité légale de licenciement et peut avoir droit au chômage, ce qui n'est pas le cas en principe après une démission."
+   ]
+  }
+ ]
 }

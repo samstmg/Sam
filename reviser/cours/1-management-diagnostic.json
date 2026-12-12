@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Management",
  "titre": "Le diagnostic stratégique et la fixation des objectifs",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Finalités et objectifs",
@@ -166,6 +166,101 @@
    ],
    "a": 0,
    "e": "Il éclaire les choix stratégiques."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Un objectif SMART",
+   "e": [
+    "a) « Augmenter nos ventes. »",
+    "b) « Augmenter le chiffre d'affaires de 10 % d'ici au 31 décembre. »"
+   ],
+   "q": [
+    "Quel objectif est SMART ? Justifie.",
+    "Reformule l'objectif a) pour qu'il soit SMART."
+   ],
+   "c": [
+    "Le b) : spécifique (le CA), mesurable (10 %), atteignable et réaliste (a priori), défini dans le temps (31 décembre). Le a) n'est ni mesurable ni daté.",
+    "Par exemple : « Vendre 500 abonnements de plus en ligne d'ici au 30 juin. »"
+   ]
+  },
+  {
+   "n": 1,
+   "t": "La grille PESTEL",
+   "e": [
+    "Une marque de trottinettes électriques note : nouvelle loi encadrant la vitesse ; hausse du pouvoir d'achat ; mode des mobilités douces ; batteries plus performantes ; préoccupations pour le climat ; obligation d'assurance."
+   ],
+   "q": [
+    "Classe chaque élément dans la grille PESTEL."
+   ],
+   "c": [
+    "Politique : nouvelle loi encadrant la vitesse (décision publique). Économique : pouvoir d'achat. Socioculturel : mode des mobilités douces. Technologique : batteries. Écologique : climat. Légal : obligation d'assurance. (La loi sur la vitesse peut aussi être classée en légal.)"
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Construire une matrice SWOT",
+   "e": [
+    "Une petite librairie de centre-ville : libraires passionnés et bons conseils ; prix plus élevés qu'en ligne ; essor de la vente en ligne ; retour du goût pour les commerces de proximité ; peu de présence sur les réseaux sociaux ; une ville qui crée une zone piétonne."
+   ],
+   "q": [
+    "Classe en forces, faiblesses, opportunités, menaces.",
+    "Distingue diagnostic interne et externe."
+   ],
+   "c": [
+    "Forces : libraires passionnés, conseils. Faiblesses : prix élevés, faible présence en ligne. Opportunités : goût pour la proximité, zone piétonne. Menaces : essor de la vente en ligne.",
+    "Interne (forces et faiblesses) : ce qui dépend de l'organisation. Externe (opportunités et menaces) : l'environnement qu'elle ne maîtrise pas."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le diagnostic interne",
+   "e": [
+    "Une PME de cosmétiques bio possède un savoir-faire reconnu, une marque appréciée, mais une seule usine vieillissante et peu de trésorerie."
+   ],
+   "q": [
+    "Distingue ressources et compétences.",
+    "Qu'est-ce qu'une compétence distinctive ? Y en a-t-il une ici ?"
+   ],
+   "c": [
+    "Ressources : ce que l'entreprise possède (usine, trésorerie, marque). Compétences : sa capacité à bien les combiner (savoir-faire).",
+    "Une compétence que les concurrents ont du mal à imiter et qui procure un avantage concurrentiel. Ici, le savoir-faire bio reconnu et la marque peuvent en être une."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : un club de sport",
+   "e": [
+    "Le club FitCity (3 salles) voit ses abonnés partir vers des salles low cost ouvertes 24 h/24. Il a des coachs diplômés et des cours collectifs réputés. Le sport santé est encouragé par les médecins."
+   ],
+   "q": [
+    "Réalise le diagnostic SWOT.",
+    "Propose un objectif SMART.",
+    "Quelle orientation conseilles-tu ?"
+   ],
+   "c": [
+    "Forces : coachs diplômés, cours collectifs réputés. Faiblesses : prix plus élevés, horaires limités. Opportunités : sport santé encouragé. Menaces : salles low cost 24 h/24.",
+    "Par exemple : « Recruter 300 nouveaux abonnés au programme sport santé d'ici un an. »",
+    "S'appuyer sur ses forces pour saisir l'opportunité : se différencier par la qualité de l'encadrement et le sport santé (partenariats avec médecins, mutuelles) plutôt que d'affronter le low cost sur le prix."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : finalités d'une association",
+   "e": [
+    "L'association « Les Petits Pas » aide les enfants en difficulté scolaire. Elle veut doubler le nombre d'enfants suivis, mais ses subventions baissent."
+   ],
+   "q": [
+    "Distingue finalité et objectif pour cette association.",
+    "Identifie une menace et une opportunité possibles dans son environnement.",
+    "Propose deux pistes d'action réalistes."
+   ],
+   "c": [
+    "Finalité : aider les enfants en difficulté (sa raison d'être). Objectif : doubler le nombre d'enfants suivis (cible concrète, à dater).",
+    "Menace : baisse des subventions. Opportunités : engagement bénévole des étudiants, mécénat d'entreprises, plateformes de dons.",
+    "Recruter des étudiants bénévoles (service civique) ; chercher des mécènes et lancer un appel aux dons ; proposer du soutien en ligne pour toucher plus d'enfants à moindre coût."
+   ]
   }
  ]
 }

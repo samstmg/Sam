@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Management",
  "titre": "À la rencontre du management des organisations",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Qu'est-ce qu'une organisation ?",
@@ -167,6 +167,98 @@
    ],
    "a": 0,
    "e": "Il pilote l'organisation vers ses buts."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Type d'organisation",
+   "e": [
+    "Classe : Decathlon ; les Restos du Cœur ; l'hôpital public de Lille ; une boulangerie artisanale ; la Ligue contre le cancer ; le ministère de l'Éducation."
+   ],
+   "q": [
+    "Classe chaque organisation en entreprise, organisation publique ou association, et donne sa finalité."
+   ],
+   "c": [
+    "Entreprises (but lucratif : faire des bénéfices) : Decathlon, la boulangerie. Associations (but non lucratif, défendre une cause) : Restos du Cœur, Ligue contre le cancer. Organisations publiques (intérêt général) : hôpital public, ministère."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les ressources",
+   "e": [
+    "Un restaurant emploie 8 salariés, possède une cuisine équipée, a un compte en banque de 20 000 € et un fichier de 2 000 clients fidèles."
+   ],
+   "q": [
+    "Classe ces ressources en humaines, matérielles, financières et informationnelles."
+   ],
+   "c": [
+    "Humaines : les 8 salariés. Matérielles : la cuisine équipée. Financières : les 20 000 €. Informationnelles : le fichier clients."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les parties prenantes",
+   "e": [
+    "Une usine veut s'agrandir. Les salariés veulent des embauches, les riverains craignent le bruit, les actionnaires veulent plus de dividendes, la mairie espère de l'emploi."
+   ],
+   "q": [
+    "Identifie les parties prenantes internes et externes.",
+    "Montre que leurs intérêts peuvent être divergents."
+   ],
+   "c": [
+    "Internes : salariés, actionnaires (propriétaires), dirigeants. Externes : riverains, mairie, clients, fournisseurs.",
+    "Les riverains veulent limiter les nuisances, ce qui peut freiner le projet ; les actionnaires veulent des profits, ce qui peut limiter les hausses de salaires. Le manager doit arbitrer entre ces attentes."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le management",
+   "e": [
+    "La directrice d'une association fixe les objectifs de l'année, répartit les tâches entre les bénévoles, motive l'équipe et vérifie les résultats."
+   ],
+   "q": [
+    "Quelles fonctions du management reconnais-tu ?",
+    "Distingue décision stratégique et décision opérationnelle avec deux exemples."
+   ],
+   "c": [
+    "Prévoir (fixer les objectifs), organiser (répartir les tâches), diriger/animer (motiver), contrôler (vérifier les résultats).",
+    "Stratégique : engage l'organisation sur le long terme (ouvrir une antenne dans une autre ville). Opérationnelle : gestion courante, à court terme (organiser le planning des bénévoles de samedi)."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : trois organisations, un même secteur",
+   "e": [
+    "Dans le secteur de la santé, on trouve une clinique privée cotée en Bourse, un hôpital public et une association qui gère une maison de retraite."
+   ],
+   "q": [
+    "Compare leurs finalités.",
+    "Compare leurs principales ressources financières.",
+    "Comment mesurer leur performance ? Le profit suffit-il ?"
+   ],
+   "c": [
+    "Clinique : réaliser des bénéfices. Hôpital : soigner tout le monde (intérêt général). Association : accueillir des personnes âgées sans but lucratif.",
+    "Clinique : vente de soins, actionnaires. Hôpital : surtout Assurance maladie et État. Association : tarifs, subventions, dons.",
+    "Le profit mesure la performance de la clinique, mais pas celle de l'hôpital ni de l'association. On utilise aussi des indicateurs de qualité (satisfaction, délais d'attente), sociaux (conditions de travail) et environnementaux."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : le style de direction",
+   "e": [
+    "Chez TechNova, le dirigeant décide seul et contrôle tout. Chez GreenLab, les équipes participent aux décisions et ont de l'autonomie."
+   ],
+   "q": [
+    "Nomme le style de direction de chaque entreprise.",
+    "Donne un avantage et une limite de chaque style.",
+    "Lequel conseillerais-tu à une start-up innovante ? Argumente."
+   ],
+   "c": [
+    "TechNova : style autoritaire (directif). GreenLab : style participatif.",
+    "Autoritaire : décisions rapides, mais faible motivation et peu d'initiatives. Participatif : motivation et créativité, mais décisions plus lentes.",
+    "Plutôt participatif : l'innovation repose sur la créativité et l'implication des salariés qualifiés. Il faut toutefois garder un cadre clair et savoir trancher en cas d'urgence."
+   ]
   }
  ]
 }

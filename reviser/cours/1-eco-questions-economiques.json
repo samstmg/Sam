@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Économie",
  "titre": "Les grandes questions économiques",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Besoins, rareté et choix",
@@ -162,6 +162,99 @@
    ],
    "a": 3,
    "e": "Les trois questions portent sur la production et sa répartition."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Le coût d'opportunité",
+   "e": [
+    "a) Emma a 50 € : elle hésite entre une place de concert et un jeu vidéo. Elle choisit le concert.",
+    "b) Un étudiant travaille 10 heures au lieu de réviser."
+   ],
+   "q": [
+    "Quel est le coût d'opportunité dans chaque cas ?"
+   ],
+   "c": [
+    "a) Le jeu vidéo auquel elle renonce. b) Les révisions (et donc peut-être une meilleure note) auxquelles il renonce ; à l'inverse, réviser lui aurait coûté le salaire de ces 10 heures."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les agents économiques",
+   "e": [
+    "Associe chaque acteur à sa catégorie d'agent économique : une famille ; Renault ; la mairie de Nantes ; une banque ; le Secours populaire ; une entreprise allemande qui achète des produits français."
+   ],
+   "q": [
+    "Classe chaque acteur."
+   ],
+   "c": [
+    "Famille : ménage. Renault : société non financière (entreprise). Mairie : administration publique. Banque : société financière. Secours populaire : institution sans but lucratif au service des ménages (ISBLSM). Entreprise allemande : reste du monde."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le circuit économique",
+   "e": [
+    "Un ménage travaille pour une entreprise, achète ses produits, paie des impôts à l'État et reçoit des allocations."
+   ],
+   "q": [
+    "Représente les flux réels et monétaires entre ménage, entreprise et État.",
+    "Qu'est-ce qu'un flux réel ? Un flux monétaire ?"
+   ],
+   "c": [
+    "Ménage → entreprise : travail (réel) ; entreprise → ménage : salaire (monétaire). Entreprise → ménage : biens (réel) ; ménage → entreprise : paiement (monétaire). Ménage → État : impôts (monétaire) ; État → ménage : services publics (réel) et allocations (monétaire).",
+    "Un flux réel est un échange de biens, de services ou de travail. Un flux monétaire est un paiement en monnaie, qui est la contrepartie d'un flux réel ou un transfert (impôts, allocations)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les grandes questions économiques",
+   "e": [
+    "Une petite île de 1 000 habitants doit décider : produire plus de nourriture ou plus de logements, à la main ou avec des machines, et comment partager les récoltes."
+   ],
+   "q": [
+    "Relie cette situation aux trois grandes questions économiques.",
+    "Pourquoi doit-elle faire des choix ?"
+   ],
+   "c": [
+    "Que produire ? (nourriture ou logements). Comment produire ? (travail manuel ou machines). Pour qui produire / comment répartir ? (partage des récoltes).",
+    "Parce que les ressources (terres, travail, outils) sont rares alors que les besoins sont illimités : produire plus d'un bien oblige à en produire moins d'un autre."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : marché ou État ?",
+   "e": [
+    "Document : « En France, l'éducation et la santé sont largement financées par l'État, alors que l'alimentation ou l'habillement sont fournis par des entreprises sur des marchés. »"
+   ],
+   "q": [
+    "Quelle différence fais-tu entre production marchande et non marchande ?",
+    "Pourquoi l'État prend-il en charge l'éducation ?",
+    "Rédige un paragraphe argumenté : les choix économiques doivent-ils être faits par le marché ou par l'État ?"
+   ],
+   "c": [
+    "Marchande : vendue à un prix qui couvre au moins les coûts. Non marchande : fournie gratuitement ou à un prix inférieur à la moitié des coûts, financée par les impôts.",
+    "Pour garantir l'accès de tous, quelles que soient leurs ressources, et parce que l'éducation profite à toute la société (meilleure productivité, citoyenneté).",
+    "Exemple : le marché est efficace pour produire et répartir de nombreux biens car les prix informent sur la rareté et incitent les entreprises à répondre à la demande. Mais il ne garantit pas l'accès de tous aux biens essentiels et ne prend pas en compte certains effets (pollution, bénéfices collectifs de l'éducation). L'État intervient donc pour corriger ces limites. Les deux modes de coordination sont complémentaires."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : les besoins",
+   "e": [
+    "Un ménage dépense pour : un loyer, un abonnement à une plateforme de streaming, de la nourriture, un voyage, une mutuelle santé."
+   ],
+   "q": [
+    "Distingue besoins primaires et secondaires.",
+    "Pourquoi dit-on que les besoins sont illimités et évolutifs ?",
+    "Donne un exemple de bien dont le statut a changé avec le temps."
+   ],
+   "c": [
+    "Primaires (vitaux) : loyer, nourriture, santé. Secondaires : streaming, voyage.",
+    "Une fois un besoin satisfait, d'autres apparaissent ; ils évoluent avec le revenu, les techniques, la publicité et les normes sociales.",
+    "Le téléphone portable ou Internet : autrefois luxe, aujourd'hui presque indispensable pour travailler, étudier ou faire des démarches."
+   ]
   }
  ]
 }

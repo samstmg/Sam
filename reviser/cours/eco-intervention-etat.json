@@ -2,7 +2,7 @@
  "id": "eco-intervention-etat",
  "matiere": "Économie",
  "titre": "Comment l'État peut-il intervenir dans l'économie ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Pourquoi l'État intervient",
@@ -175,5 +175,108 @@
    "e": "La BCE est indépendante et vise une inflation proche de 2 %."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Les trois fonctions de l'État",
+   "e": [
+    "Classe chaque mesure selon la fonction de l'État (allocation, répartition, stabilisation) :",
+    "1. Construire une autoroute et financer l'éclairage public.",
+    "2. Verser une allocation logement aux ménages modestes.",
+    "3. Augmenter les dépenses publiques pendant une récession.",
+    "4. Financer l'école publique gratuite.",
+    "5. Rendre l'impôt sur le revenu progressif."
+   ],
+   "q": [
+    "Associe chaque mesure à une fonction et définis les trois fonctions."
+   ],
+   "c": [
+    "Allocation : 1 et 4. L'État produit ou finance des biens et services que le marché fournit mal (biens collectifs, éducation). Répartition : 2 et 5. L'État corrige les inégalités de revenus par les prélèvements et les prestations (redistribution). Stabilisation : 3. L'État agit sur la conjoncture pour soutenir la croissance et l'emploi, et limiter l'inflation."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les défaillances du marché",
+   "e": [
+    "Associe chaque exemple à une défaillance du marché : externalité négative, bien collectif, asymétrie d'information, situation de monopole.",
+    "a) Une usine rejette des fumées qui gênent les riverains.",
+    "b) Personne ne veut payer seul pour un phare qui guide tous les bateaux.",
+    "c) Un vendeur de voiture d'occasion connaît des défauts que l'acheteur ignore.",
+    "d) Une seule entreprise fournit l'eau d'une ville et fixe des prix très élevés."
+   ],
+   "q": [
+    "Associe chaque exemple et explique pourquoi l'État intervient."
+   ],
+   "c": [
+    "a) externalité négative : l'usine impose un coût aux riverains sans le payer. b) bien collectif : il est non rival et non excluable, et chacun préfère laisser les autres payer (comportement de passager clandestin). c) asymétrie d'information : une partie en sait plus que l'autre. d) monopole : sans concurrence, l'entreprise peut imposer un prix élevé. Dans ces cas, le marché seul n'aboutit pas à une situation efficace : l'État intervient par la réglementation, la fiscalité ou la production publique."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Lire un budget public",
+   "e": [
+    "Budget d'un État (données fictives, en milliards d'euros) : recettes fiscales 380, autres recettes 20 ; dépenses de fonctionnement 300, dépenses d'investissement 60, intérêts de la dette 40, prestations versées 40. Le PIB vaut 2 800 milliards."
+   ],
+   "q": [
+    "Calcule les recettes totales, les dépenses totales et le solde budgétaire.",
+    "Calcule le solde en % du PIB.",
+    "Comment l'État finance-t-il ce solde, et quelle conséquence à long terme ?"
+   ],
+   "c": [
+    "Recettes : 380 + 20 = 400. Dépenses : 300 + 60 + 40 + 40 = 440. Solde : 400 − 440 = −40 milliards : c'est un déficit.",
+    "−40 ÷ 2 800 × 100 ≈ −1,4 % du PIB.",
+    "L'État emprunte, principalement en émettant des titres de dette (obligations) sur les marchés financiers. Les déficits successifs augmentent la dette publique, donc les intérêts à payer les années suivantes, ce qui réduit les marges de manœuvre du budget."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La politique monétaire",
+   "e": [
+    "Face à une inflation élevée dans la zone euro, la Banque centrale européenne (BCE) relève ses taux directeurs."
+   ],
+   "q": [
+    "Quel est l'objectif principal de la BCE ?",
+    "Explique, étape par étape, comment une hausse des taux directeurs peut faire baisser l'inflation.",
+    "Quel effet négatif possible ?"
+   ],
+   "c": [
+    "La stabilité des prix : maintenir une inflation proche de 2 % à moyen terme dans la zone euro.",
+    "Hausse des taux directeurs → les banques se refinancent plus cher → elles augmentent les taux d'intérêt des crédits → les ménages et les entreprises empruntent moins pour consommer et investir → la demande ralentit → les entreprises augmentent moins leurs prix → l'inflation baisse.",
+    "Le ralentissement de la demande peut freiner la croissance et faire augmenter le chômage. Les États endettés paient aussi des intérêts plus élevés sur leurs nouveaux emprunts."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Le multiplicateur keynésien",
+   "e": [
+    "Dans une économie fermée (données simplifiées), l'État décide une dépense publique supplémentaire de 10 milliards d'euros. Les ménages consomment 80 % de tout revenu supplémentaire (propension marginale à consommer = 0,8)."
+   ],
+   "q": [
+    "Explique le mécanisme du multiplicateur.",
+    "Calcule le multiplicateur et l'effet total sur le revenu national.",
+    "Donne trois limites de ce mécanisme dans la réalité."
+   ],
+   "c": [
+    "La dépense publique de 10 milliards devient un revenu pour les entreprises et les ménages. Ceux-ci en dépensent 80 %, soit 8 milliards, qui deviennent à leur tour des revenus, dont 80 % sont dépensés (6,4 milliards), et ainsi de suite. L'effet total sur le revenu est donc plus grand que la dépense de départ.",
+    "Multiplicateur k = 1 ÷ (1 − 0,8) = 5. Effet total : 10 × 5 = 50 milliards d'euros de revenu supplémentaire.",
+    "1) Une partie des revenus est dépensée en importations : c'est une fuite qui profite aux économies étrangères. 2) Les ménages peuvent épargner plus s'ils anticipent de futures hausses d'impôts pour rembourser la dette. 3) La relance creuse le déficit et la dette. Autre limite possible : si les entreprises sont déjà à pleine capacité, la hausse de la demande crée surtout de l'inflation."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Argumenter : faut-il réduire les dépenses publiques ?",
+   "e": [
+    "Un journaliste affirme : « Pour réduire la dette, il suffit de baisser fortement les dépenses publiques. »"
+   ],
+   "q": [
+    "Construis un plan en deux parties avec deux arguments chacune.",
+    "Rédige une conclusion nuancée."
+   ],
+   "c": [
+    "I. Des arguments en faveur de la baisse des dépenses : a) réduire le déficit limite la hausse de la dette et des intérêts à payer, ce qui libère des marges pour l'avenir ; b) cela peut rassurer les prêteurs et garder des taux d'intérêt bas. II. Des limites : a) baisser les dépenses en période de crise réduit la demande, donc la croissance et les recettes fiscales, et le déficit peut ne pas baisser autant que prévu (effet multiplicateur inversé) ; b) certaines dépenses (éducation, recherche, infrastructures) préparent la croissance future, et les couper peut la freiner.",
+    "La baisse des dépenses n'est pas une solution « suffisante » à elle seule. Son effet dépend de la conjoncture et du type de dépenses coupées. La réduction de la dette passe aussi par la croissance et peut combiner maîtrise des dépenses, efficacité de la dépense et recettes."
+   ]
+  }
+ ]
 }

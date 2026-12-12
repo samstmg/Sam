@@ -2,7 +2,7 @@
  "id": "droit-responsabilite",
  "matiere": "Droit",
  "titre": "Qu'est-ce qu'être responsable ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Responsabilité civile et pénale",
@@ -179,5 +179,107 @@
    "e": "La victime doit être replacée dans la situation où elle aurait été sans le dommage."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Responsabilité contractuelle ou extracontractuelle ?",
+   "e": [
+    "Classe chaque situation :",
+    "1. Un taxi arrive en retard et son client rate son train.",
+    "2. Un cycliste renverse un piéton sur un passage protégé.",
+    "3. Le pot de fleurs d'un balcon tombe sur une voiture garée.",
+    "4. Un réparateur abîme le téléphone qu'on lui a confié."
+   ],
+   "q": [
+    "Pour chaque situation, indique s'il s'agit d'une responsabilité contractuelle ou extracontractuelle, et pourquoi."
+   ],
+   "c": [
+    "1 : contractuelle (contrat de transport entre le client et le taxi, mal exécuté). 2 : extracontractuelle (aucun contrat entre le cycliste et le piéton : fait personnel). 3 : extracontractuelle (fait d'une chose dont le propriétaire est gardien). 4 : contractuelle (contrat d'entreprise avec le réparateur, qui n'a pas rendu le téléphone en bon état). Règle : on parle de responsabilité contractuelle quand le dommage vient de la mauvaise exécution d'un contrat entre la victime et l'auteur."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les conditions de la responsabilité",
+   "e": [
+    "En jouant au ballon dans la rue, Théo, 20 ans, casse la vitre d'une boutique. Le commerçant doit fermer une demi-journée le temps de la réparation."
+   ],
+   "q": [
+    "Quelles sont les trois conditions de la responsabilité civile ?",
+    "Sont-elles réunies ici ?",
+    "Quels préjudices le commerçant peut-il faire réparer ?"
+   ],
+   "c": [
+    "Un fait générateur (ici une faute), un dommage, et un lien de causalité entre les deux.",
+    "Oui : la faute de Théo (imprudence en jouant au ballon dans la rue, article 1241 du Code civil), le dommage (vitre cassée, fermeture) et le lien direct entre le tir et la vitre cassée.",
+    "Le préjudice matériel : le prix de la vitre et la perte de chiffre d'affaires de la demi-journée de fermeture, s'il la prouve. Le dommage doit être certain, direct et personnel."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le fait d'autrui",
+   "e": [
+    "Léo, 12 ans, qui vit chez ses parents, lance une pierre qui blesse un passant, M. Bernard. Ailleurs, Sarah, livreuse salariée de la société Rapido, renverse un client avec son scooter de livraison pendant sa tournée."
+   ],
+   "q": [
+    "Qui doit indemniser M. Bernard ? Sur quel fondement ?",
+    "Qui doit indemniser le client renversé ? Sur quel fondement ?",
+    "Les responsables peuvent-ils s'exonérer en prouvant qu'ils n'ont commis aucune faute ?"
+   ],
+   "c": [
+    "Les parents de Léo. Les parents exerçant l'autorité parentale sont responsables de plein droit des dommages causés par leur enfant mineur qui habite avec eux (article 1242, alinéa 4, du Code civil).",
+    "La société Rapido, en tant que commettant. L'employeur répond des dommages causés par son salarié (préposé) dans l'exercice de ses fonctions (article 1242, alinéa 5). Sarah agissait pendant sa tournée.",
+    "Non. C'est une responsabilité de plein droit : prouver qu'on a bien surveillé ou qu'on n'a pas commis de faute ne suffit pas. Seule une cause étrangère (force majeure, faute de la victime) peut les exonérer, au moins en partie. Ils sont souvent assurés pour cela."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Le fait des choses et les exonérations",
+   "e": [
+    "Un jour de tempête exceptionnelle annoncée comme imprévisible, une enseigne mal fixée tombe de la façade du magasin Déco et blesse Mme Roy. L'expertise montre que l'enseigne aurait tenu si elle avait été bien fixée."
+   ],
+   "q": [
+    "Sur quel fondement Mme Roy peut-elle agir contre Déco ?",
+    "Déco peut-elle invoquer la force majeure ? Justifie."
+   ],
+   "c": [
+    "Sur la responsabilité du fait des choses (article 1242, alinéa 1) : on est responsable des dommages causés par les choses que l'on a sous sa garde. Déco a l'usage, la direction et le contrôle de son enseigne : elle en est gardienne. Mme Roy n'a pas à prouver de faute.",
+    "Probablement pas en totalité. La force majeure doit être imprévisible, irrésistible et extérieure. Ici, la mauvaise fixation a joué un rôle : l'enseigne aurait tenu si elle avait été bien posée, donc l'événement n'était pas irrésistible pour un gardien diligent. Déco reste responsable."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Cas pratique : un produit défectueux",
+   "e": [
+    "Yanis achète une trottinette électrique. Pendant la charge, la batterie explose et brûle son salon. L'expert établit un défaut de fabrication de la batterie. Le vendeur dit qu'il n'est qu'un revendeur et que ce n'est pas sa faute."
+   ],
+   "q": [
+    "Qualifie les faits et formule le problème juridique.",
+    "Rappelle la règle sur les produits défectueux.",
+    "Contre qui Yanis doit-il agir et que peut-il obtenir ?"
+   ],
+   "c": [
+    "Yanis, consommateur, subit un dommage matériel causé par un produit qui n'offrait pas la sécurité attendue. Problème : qui est responsable du dommage causé par un défaut de sécurité d'un produit, et faut-il prouver une faute ?",
+    "Le producteur est responsable de plein droit du dommage causé par un défaut de son produit, qu'il soit lié ou non par un contrat avec la victime (articles 1245 et suivants du Code civil). La victime doit prouver le dommage, le défaut et le lien de causalité, pas une faute. Si le producteur ne peut être identifié, le vendeur professionnel peut être tenu comme lui, sauf s'il désigne son fournisseur.",
+    "Yanis doit agir en priorité contre le fabricant de la trottinette (ou de la batterie). Le vendeur a raison de dire qu'il n'est pas le premier visé, mais il pourra être poursuivi s'il ne désigne pas le producteur. Yanis peut obtenir la réparation des dégâts de son salon. L'expertise prouvant le défaut est un élément clé."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Cas pratique : la faute de la victime",
+   "e": [
+    "Paul traverse en dehors du passage piéton, en regardant son téléphone, la nuit, sur une avenue. Il est percuté par une voiture qui roulait à 60 km/h au lieu de 50 km/h. Il est blessé."
+   ],
+   "q": [
+    "Quelles fautes peut-on relever de chaque côté ?",
+    "Quelles conséquences peut avoir la faute de la victime sur son indemnisation ?",
+    "En pratique, quelle loi s'applique aux accidents de la route et pourquoi est-elle favorable aux piétons ?"
+   ],
+   "c": [
+    "Le conducteur a commis une faute (excès de vitesse). Paul a aussi été imprudent : traversée hors passage, la nuit, sans regarder.",
+    "En règle générale, la faute de la victime peut réduire son indemnisation, partiellement, à proportion de son rôle dans le dommage. Elle exonère totalement l'auteur seulement si elle présente les caractères de la force majeure.",
+    "Les accidents de la circulation impliquant un véhicule à moteur relèvent de la loi Badinter de 1985. Elle protège fortement les piétons : leurs dommages corporels sont indemnisés, sauf faute inexcusable cause exclusive de l'accident (ou s'ils ont volontairement recherché le dommage). Une simple imprudence comme celle de Paul ne suffit pas à le priver d'indemnisation de ses blessures. L'assureur du conducteur paie."
+   ]
+  }
+ ]
 }

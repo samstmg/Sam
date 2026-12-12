@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Économie",
  "titre": "Comment financer l'activité économique ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Capacité et besoin de financement",
@@ -168,6 +168,102 @@
    ],
    "a": 1,
    "e": "La BCE agit notamment par ses taux directeurs."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Capacité ou besoin de financement",
+   "e": [
+    "a) Un ménage gagne 30 000 €, consomme 25 000 € et investit 2 000 €.",
+    "b) Une entreprise dégage 100 000 € d'épargne et veut investir 300 000 €."
+   ],
+   "q": [
+    "Calcule la capacité ou le besoin de financement de chacun."
+   ],
+   "c": [
+    "a) Épargne = 30 000 − 25 000 = 5 000 € ; 5 000 − 2 000 = capacité de financement de 3 000 €. b) 100 000 − 300 000 = besoin de financement de 200 000 €."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Direct ou indirect ?",
+   "e": [
+    "a) Une entreprise emprunte 500 000 € à sa banque.",
+    "b) Une entreprise émet des actions en Bourse.",
+    "c) L'État émet des obligations.",
+    "d) Un ménage contracte un crédit immobilier."
+   ],
+   "q": [
+    "Classe en financement direct ou indirect."
+   ],
+   "c": [
+    "Direct (marchés financiers) : b) et c). Indirect (intermédiation bancaire) : a) et d)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Action ou obligation ?",
+   "e": [
+    "Lucas a 2 000 € à placer. On lui propose des actions d'une start-up ou des obligations d'État à 3 % par an."
+   ],
+   "q": [
+    "Compare actions et obligations : nature, revenu, risque.",
+    "Calcule le revenu annuel des obligations."
+   ],
+   "c": [
+    "L'action est un titre de propriété : elle donne droit à un dividende variable (voire nul) et à un droit de vote, avec un risque élevé (le prix peut chuter). L'obligation est un titre de créance : elle rapporte un intérêt fixé à l'avance et est remboursée à l'échéance ; risque plus faible.",
+    "2 000 × 3 % = 60 € par an."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La création monétaire",
+   "e": [
+    "Une banque accorde un crédit de 15 000 € à une entreprise en créditant son compte."
+   ],
+   "q": [
+    "Que se passe-t-il pour la masse monétaire ?",
+    "Qui crée l'essentiel de la monnaie aujourd'hui ? Et quand la monnaie est-elle détruite ?"
+   ],
+   "c": [
+    "La masse monétaire augmente de 15 000 € : la banque crée de la monnaie scripturale par une simple écriture (« les crédits font les dépôts »).",
+    "Les banques commerciales, par le crédit. La monnaie est détruite quand le crédit est remboursé. La banque centrale (BCE) contrôle cette création, notamment par ses taux directeurs."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : la politique monétaire",
+   "e": [
+    "En 2022–2023, l'inflation en zone euro a dépassé 10 % à son pic. La BCE a relevé fortement ses taux directeurs."
+   ],
+   "q": [
+    "Quel est l'objectif principal de la BCE ?",
+    "Explique le mécanisme : comment une hausse des taux peut-elle réduire l'inflation ?",
+    "Quel risque cette politique comporte-t-elle ?"
+   ],
+   "c": [
+    "La stabilité des prix : une inflation proche de 2 % à moyen terme.",
+    "Les banques empruntent plus cher à la BCE, donc prêtent plus cher. Les ménages et entreprises empruntent moins, consomment et investissent moins : la demande ralentit, ce qui freine la hausse des prix.",
+    "Ralentir la croissance, voire provoquer une récession et une hausse du chômage ; rendre plus coûteux l'endettement des États et des ménages."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : les fonctions de la monnaie",
+   "e": [
+    "Pendant une crise d'hyperinflation, les prix d'un pays doublent chaque semaine. Les habitants utilisent le dollar ou le troc."
+   ],
+   "q": [
+    "Rappelle les trois fonctions de la monnaie.",
+    "Lesquelles la monnaie nationale ne remplit-elle plus ? Explique.",
+    "Pourquoi la confiance est-elle essentielle ?"
+   ],
+   "c": [
+    "Unité de compte (mesurer la valeur), intermédiaire des échanges (payer), réserve de valeur (épargner).",
+    "Elle n'est plus une réserve de valeur (elle perd la moitié de son pouvoir d'achat chaque semaine), ni une bonne unité de compte (les prix changent sans cesse). Elle est de moins en moins acceptée pour les échanges, d'où le dollar et le troc.",
+    "La monnaie n'a de valeur que parce que chacun est sûr qu'elle sera acceptée par les autres et gardera sa valeur. Sans confiance, elle cesse de fonctionner."
+   ]
   }
  ]
 }

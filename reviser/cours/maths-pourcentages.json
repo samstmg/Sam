@@ -2,7 +2,7 @@
  "id": "maths-pourcentages",
  "matiere": "Mathématiques",
  "titre": "Proportions, pourcentages et évolutions",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Proportions",
@@ -161,5 +161,106 @@
    "e": "250 × 1,08 = 270."
   }
  ],
- "niveau": "Terminale"
+ "niveau": "Terminale",
+ "exos": [
+  {
+   "n": 1,
+   "t": "Proportions",
+   "e": [
+    "a) Dans une classe de 32 élèves, 8 font de la musique.",
+    "b) Une entreprise de 240 salariés compte 15 % de cadres."
+   ],
+   "q": [
+    "Calcule la proportion d'élèves musiciens en %.",
+    "Calcule le nombre de cadres."
+   ],
+   "c": [
+    "8 ÷ 32 = 0,25, soit 25 %.",
+    "240 × 0,15 = 36 cadres."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Taux d'évolution",
+   "e": [
+    "Le prix d'un abonnement passe de 80 € à 92 €. Celui d'un autre passe de 50 € à 42 €."
+   ],
+   "q": [
+    "Calcule le taux d'évolution de chaque prix.",
+    "Donne le coefficient multiplicateur de chaque évolution."
+   ],
+   "c": [
+    "Premier : (92 − 80) ÷ 80 = 0,15, soit +15 %. Second : (42 − 50) ÷ 50 = −0,16, soit −16 %.",
+    "Premier : 92 ÷ 80 = 1,15 (soit 1 + 0,15). Second : 42 ÷ 50 = 0,84 (soit 1 − 0,16)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Évolutions successives",
+   "e": [
+    "Un article augmente de 20 %, puis baisse de 20 %."
+   ],
+   "q": [
+    "Calcule le coefficient multiplicateur global et le taux global.",
+    "L'article revient-il à son prix de départ ? Pourquoi ?",
+    "Quel taux appliquer après une baisse de 20 % pour revenir au prix initial ?"
+   ],
+   "c": [
+    "CM global = 1,2 × 0,8 = 0,96 : le prix baisse de 4 %.",
+    "Non. La baisse de 20 % s'applique à un prix déjà augmenté, donc elle enlève plus que ce que la hausse avait ajouté. Les taux ne s'additionnent pas.",
+    "Il faut un coefficient égal à 1 ÷ 0,8 = 1,25, soit une hausse de 25 % (évolution réciproque)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les indices",
+   "e": [
+    "Le prix moyen d'un panier de courses était de 250 € en 2020 (base 100) et de 290 € en 2023."
+   ],
+   "q": [
+    "Calcule l'indice de 2023 base 100 en 2020.",
+    "Interprète cet indice.",
+    "En 2024, l'indice est de 120. Quel est le prix du panier ?"
+   ],
+   "c": [
+    "Indice = 290 ÷ 250 × 100 = 116.",
+    "Entre 2020 et 2023, le prix du panier a augmenté de 16 %.",
+    "250 × 120 ÷ 100 = 300 €."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Comparer deux offres",
+   "e": [
+    "Un téléviseur coûte 600 € TTC. Magasin A : remise de 15 %, puis une deuxième remise de 10 % sur le nouveau prix. Magasin B : remise unique de 25 %."
+   ],
+   "q": [
+    "Calcule le prix final dans chaque magasin.",
+    "Quel taux de remise global correspond à l'offre A ?",
+    "Quelle remise unique faudrait-il dans B pour faire exactement comme A ?"
+   ],
+   "c": [
+    "A : 600 × 0,85 × 0,90 = 600 × 0,765 = 459 €. B : 600 × 0,75 = 450 €. L'offre B est plus intéressante.",
+    "Coefficient 0,765, soit une remise globale de 23,5 % (et non 25 %).",
+    "Une remise de 23,5 % : 600 × 0,765 = 459 €."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Retrouver un taux moyen",
+   "e": [
+    "Le chiffre d'affaires d'une entreprise a augmenté de 30 % en 4 ans."
+   ],
+   "q": [
+    "Pourquoi ne peut-on pas dire que la hausse a été de 7,5 % par an ?",
+    "Calcule le taux d'évolution annuel moyen.",
+    "Vérifie ton résultat."
+   ],
+   "c": [
+    "Les évolutions successives se multiplient : 1,075⁴ ≈ 1,335, soit +33,5 % et non +30 %.",
+    "On cherche t tel que (1 + t)⁴ = 1,3, donc 1 + t = 1,3^(1/4) ≈ 1,0678. Taux moyen ≈ +6,78 % par an.",
+    "1,0678⁴ ≈ 1,300 : on retrouve bien +30 %."
+   ]
+  }
+ ]
 }

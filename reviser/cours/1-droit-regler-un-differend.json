@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Droit",
  "titre": "Comment le droit permet-il de régler un différend ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Les modes amiables",
@@ -169,6 +169,105 @@
    ],
    "a": 0,
    "e": "C'est une garantie d'un procès équitable."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Modes amiables",
+   "e": [
+    "a) Deux voisins discutent ensemble pour régler un problème de haie.",
+    "b) Un tiers gratuit, nommé par la justice, aide un locataire et son propriétaire à trouver un accord.",
+    "c) Deux entreprises confient leur litige à un expert privé dont la décision s'imposera à elles."
+   ],
+   "q": [
+    "Nomme le mode de règlement utilisé dans chaque cas."
+   ],
+   "c": [
+    "a) La négociation. b) La conciliation (conciliateur de justice). c) L'arbitrage : l'arbitre rend une sentence arbitrale qui s'impose aux parties."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Quel tribunal ?",
+   "e": [
+    "a) Un salarié conteste son licenciement.",
+    "b) Un particulier conteste un refus de permis de construire de la mairie.",
+    "c) Une personne est poursuivie pour un vol.",
+    "d) Un client réclame 3 000 € à un artisan pour des travaux mal faits."
+   ],
+   "q": [
+    "Indique l'ordre de juridiction et le tribunal compétent dans chaque cas."
+   ],
+   "c": [
+    "a) Ordre judiciaire : conseil de prud'hommes. b) Ordre administratif : tribunal administratif (litige avec une administration). c) Ordre judiciaire, juridiction pénale : tribunal correctionnel (le vol est un délit). d) Ordre judiciaire : tribunal judiciaire."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les voies de recours",
+   "e": [
+    "Mme Diallo a perdu son procès devant le tribunal judiciaire. Elle pense que le juge s'est trompé sur les faits."
+   ],
+   "q": [
+    "Quel recours peut-elle exercer et devant quelle juridiction ?",
+    "Si elle perd encore, peut-elle aller devant la Cour de cassation pour faire rejuger les faits ? Explique."
+   ],
+   "c": [
+    "Elle peut faire appel devant la cour d'appel, qui rejuge l'affaire en fait et en droit.",
+    "Elle peut former un pourvoi en cassation, mais la Cour de cassation ne rejuge pas les faits : elle vérifie seulement que le droit a été correctement appliqué. Si la décision est cassée, l'affaire est renvoyée devant une autre cour d'appel."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La preuve",
+   "e": [
+    "M. Martin affirme avoir prêté 2 000 € à son cousin, qui nie. Il n'a aucun écrit, seulement le témoignage d'un ami."
+   ],
+   "q": [
+    "Qui doit prouver le prêt ?",
+    "Le témoignage suffit-il ? Explique la règle de la preuve des actes juridiques."
+   ],
+   "c": [
+    "C'est à celui qui réclame l'exécution d'une obligation de la prouver : ici M. Martin.",
+    "Pour un acte juridique d'une valeur supérieure à 1 500 €, la preuve doit en principe être apportée par écrit. Un simple témoignage ne suffit donc pas en principe ; il faudrait un écrit (reconnaissance de dette) ou un commencement de preuve par écrit (un message, par exemple) complété par d'autres éléments."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de situation : choisir la bonne voie",
+   "e": [
+    "Sofia a acheté un canapé 900 € sur un site français. Livré abîmé, le vendeur refuse de le remplacer. Elle hésite entre aller directement en justice ou tenter autre chose."
+   ],
+   "q": [
+    "Identifie le problème juridique.",
+    "Quels modes amiables peut-elle utiliser avant d'aller en justice ? Donne leurs avantages.",
+    "Si l'amiable échoue, quel tribunal saisir ?"
+   ],
+   "c": [
+    "Comment un consommateur peut-il obtenir réparation d'un vendeur qui refuse de remplacer un bien livré abîmé ?",
+    "La négociation directe (réclamation écrite), la conciliation (conciliateur de justice, gratuit) ou la médiation de la consommation (le vendeur professionnel doit proposer un médiateur). Ces modes sont plus rapides, moins coûteux et préservent la relation.",
+    "Le tribunal judiciaire. Pour un petit litige de ce montant, une tentative de règlement amiable préalable est en principe exigée avant de saisir le juge."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de situation : le parcours d'une affaire pénale",
+   "e": [
+    "Kevin, 20 ans, est arrêté pour avoir commis un vol avec violence. Il est condamné, conteste la décision, puis estime que la loi a été mal appliquée."
+   ],
+   "q": [
+    "Le vol avec violence est un délit. Quel tribunal le juge en premier ?",
+    "Quelle juridiction le rejuge en appel ?",
+    "Quel est le rôle de la Cour de cassation à la fin ?",
+    "Quel tribunal aurait jugé un crime (par exemple un meurtre) ?"
+   ],
+   "c": [
+    "Le tribunal correctionnel.",
+    "La cour d'appel (chambre des appels correctionnels).",
+    "Elle vérifie la bonne application du droit, sans rejuger les faits.",
+    "La cour d'assises (ou, pour certains crimes, la cour criminelle départementale)."
+   ]
   }
  ]
 }

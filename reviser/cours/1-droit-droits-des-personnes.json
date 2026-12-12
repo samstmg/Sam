@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Droit",
  "titre": "Quels sont les droits reconnus aux personnes ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Le patrimoine",
@@ -169,6 +169,100 @@
    ],
    "a": 2,
    "e": "L'actif contient les biens et créances ; le passif, les dettes."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Patrimonial ou extrapatrimonial ?",
+   "e": [
+    "Classe ces droits : droit de propriété sur un appartement ; droit à l'image ; une créance de 500 € ; droit au respect de la vie privée ; droit de vote ; droit d'auteur sur l'exploitation d'une chanson."
+   ],
+   "q": [
+    "Classe chaque droit."
+   ],
+   "c": [
+    "Patrimoniaux (ils ont une valeur en argent) : propriété de l'appartement, créance de 500 €, droit d'exploiter la chanson (droits patrimoniaux d'auteur). Extrapatrimoniaux : droit à l'image, vie privée, droit de vote."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Actif et passif",
+   "e": [
+    "Mme Garnier possède une maison (200 000 €), une voiture (8 000 €), 3 000 € sur un compte et doit encore 90 000 € à sa banque."
+   ],
+   "q": [
+    "Calcule l'actif et le passif de son patrimoine.",
+    "Quelle est la valeur nette de son patrimoine ?"
+   ],
+   "c": [
+    "Actif = 200 000 + 8 000 + 3 000 = 211 000 €. Passif = 90 000 €.",
+    "211 000 − 90 000 = 121 000 €."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les caractères des droits extrapatrimoniaux",
+   "e": [
+    "Un influenceur veut vendre définitivement son droit à la vie privée à une chaîne de télé, et la chaîne veut pouvoir le transmettre à ses héritiers."
+   ],
+   "q": [
+    "Est-ce possible ? Explique les caractères des droits extrapatrimoniaux.",
+    "Que peut-il faire légalement ?"
+   ],
+   "c": [
+    "Non. Les droits extrapatrimoniaux sont incessibles (on ne peut pas les vendre), intransmissibles (ils ne passent pas aux héritiers) et insaisissables.",
+    "Il peut autoriser, de façon limitée et précise, l'utilisation de son image ou de certains aspects de sa vie (contrat d'autorisation), mais il ne renonce pas définitivement à son droit."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La propriété",
+   "e": [
+    "M. Leroy est propriétaire d'un studio. Il l'habite, le loue l'été et envisage de le vendre."
+   ],
+   "q": [
+    "Quels sont les trois attributs du droit de propriété ?",
+    "Associe chaque action de M. Leroy à un attribut."
+   ],
+   "c": [
+    "L'usus (droit d'utiliser), le fructus (droit de percevoir les fruits, les revenus) et l'abusus (droit de disposer : vendre, donner, détruire).",
+    "Habiter : usus. Louer : fructus (les loyers). Vendre : abusus."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de situation : une photo publiée sans accord",
+   "e": [
+    "Clara découvre qu'une marque de vêtements a publié sur Instagram une photo d'elle prise lors d'un concert, sans lui demander, pour faire sa publicité."
+   ],
+   "q": [
+    "Identifie le problème juridique.",
+    "Quel droit est en cause et quel texte le protège ?",
+    "Que peut obtenir Clara ?"
+   ],
+   "c": [
+    "Une entreprise peut-elle utiliser l'image d'une personne à des fins commerciales sans son autorisation ?",
+    "Le droit à l'image, rattaché au droit au respect de la vie privée (article 9 du Code civil). Toute personne peut s'opposer à l'utilisation de son image sans son consentement, à plus forte raison pour une publicité.",
+    "Le retrait de la photo et des dommages et intérêts pour réparer son préjudice, au besoin en saisissant le juge (y compris en référé pour faire cesser rapidement l'atteinte)."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de situation : les données personnelles",
+   "e": [
+    "Une application de sport collecte la localisation et les données de santé de ses utilisateurs et les revend à des assureurs sans les prévenir."
+   ],
+   "q": [
+    "Quel texte européen protège les données personnelles ?",
+    "Quels droits ont les utilisateurs ?",
+    "Quelle autorité française peut sanctionner l'entreprise ?"
+   ],
+   "c": [
+    "Le RGPD (règlement général sur la protection des données), applicable depuis 2018.",
+    "Être informés de l'usage de leurs données, donner leur consentement (en particulier pour les données sensibles comme la santé), et disposer d'un droit d'accès, de rectification, d'effacement et d'opposition.",
+    "La CNIL, qui peut prononcer des amendes très élevées (jusqu'à 4 % du chiffre d'affaires mondial ou 20 millions d'euros)."
+   ]
   }
  ]
 }

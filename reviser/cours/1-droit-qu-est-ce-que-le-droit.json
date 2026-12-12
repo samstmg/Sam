@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Droit",
  "titre": "Qu'est-ce que le droit ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "La règle de droit",
@@ -168,6 +168,105 @@
    ],
    "a": 1,
    "e": "Il régit les relations entre employeurs et salariés, qui sont des personnes privées."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Règle de droit ou pas ?",
+   "e": [
+    "a) « Il faut dire bonjour à ses voisins. »",
+    "b) « Tout conducteur doit être titulaire d'un permis de conduire. »",
+    "c) « Le règlement intérieur du lycée interdit le téléphone en classe. »",
+    "d) « Il ne faut pas mentir. »"
+   ],
+   "q": [
+    "Indique pour chaque règle s'il s'agit d'une règle de droit. Justifie avec les caractères de la règle de droit."
+   ],
+   "c": [
+    "a) Non : règle de politesse, sa violation n'est pas sanctionnée par l'État. b) Oui : générale (tous les conducteurs), obligatoire et coercitive (amende, poursuites). c) Oui : le règlement intérieur est une règle juridique qui s'impose à tous les élèves et dont le non-respect entraîne des sanctions prévues. d) Non : règle morale, sanctionnée par la conscience, sauf cas particuliers prévus par la loi (faux témoignage, escroquerie)."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Les caractères de la règle de droit",
+   "e": [
+    "On lit dans le Code de la route : « Tout conducteur de véhicule doit porter une ceinture de sécurité homologuée. »"
+   ],
+   "q": [
+    "Montre que cette règle est générale et impersonnelle.",
+    "Montre qu'elle est obligatoire et coercitive."
+   ],
+   "c": [
+    "Elle s'adresse à tous les conducteurs, sans viser une personne précise.",
+    "Chaque conducteur doit la respecter. En cas de non-respect, l'État la fait appliquer par une sanction : une amende et un retrait de points."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La hiérarchie des normes",
+   "e": [
+    "Classe ces sources du droit, de la plus haute à la plus basse : un décret ; la Constitution de 1958 ; une loi votée par le Parlement ; un traité international ratifié ; un arrêté municipal."
+   ],
+   "q": [
+    "Classe ces normes.",
+    "Que se passe-t-il si un décret est contraire à une loi ?"
+   ],
+   "c": [
+    "Constitution > traité international ratifié > loi > décret > arrêté municipal.",
+    "Une norme inférieure doit respecter les normes supérieures. Un décret contraire à la loi est illégal : il peut être annulé par le juge administratif (Conseil d'État)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les autres sources du droit",
+   "e": [
+    "Un juriste explique : « Le Code civil ne dit pas tout. Pour comprendre comment il s'applique, il faut lire les décisions des juges et les avis des professeurs de droit. »"
+   ],
+   "q": [
+    "Comment appelle-t-on l'ensemble des décisions des juges ?",
+    "Comment appelle-t-on les analyses des spécialistes du droit ?",
+    "Quelle autre source non écrite existe-t-il ?"
+   ],
+   "c": [
+    "La jurisprudence : la solution donnée par les tribunaux, notamment la Cour de cassation et le Conseil d'État, dans des affaires similaires.",
+    "La doctrine : les écrits des universitaires et praticiens, qui commentent et interprètent le droit.",
+    "La coutume : une pratique répétée et considérée comme obligatoire par ceux qui la suivent (par exemple certains usages commerciaux)."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de situation : le droit et la morale",
+   "e": [
+    "Hugo trouve un portefeuille dans la rue avec 200 € et une carte d'identité. Son ami lui dit : « Garde l'argent, personne ne le saura. C'est juste une question de morale. »"
+   ],
+   "q": [
+    "Identifie le problème juridique.",
+    "Rappelle la différence entre règle morale et règle de droit.",
+    "Hugo a-t-il le droit de garder l'argent ? Conclus."
+   ],
+   "c": [
+    "Une personne qui trouve un objet perdu peut-elle se l'approprier ?",
+    "La règle morale relève de la conscience et n'est pas sanctionnée par l'État. La règle de droit est générale, obligatoire et sanctionnée par l'autorité publique.",
+    "Non. Ce n'est pas seulement une question de morale : garder sciemment un bien perdu dont on connaît le propriétaire peut être sanctionné pénalement (appropriation frauduleuse d'une chose perdue). Hugo doit rendre le portefeuille ou le déposer au service des objets trouvés. Ici, règle morale et règle de droit vont dans le même sens."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de situation : un règlement contraire à la loi",
+   "e": [
+    "Le maire d'une commune prend un arrêté interdisant à toute personne de moins de 25 ans de sortir après 20 h. Une association conteste."
+   ],
+   "q": [
+    "Identifie la norme en cause et sa place dans la hiérarchie des normes.",
+    "Quel principe peut invoquer l'association ?",
+    "Devant quel juge peut-elle agir et quel résultat peut-elle obtenir ?"
+   ],
+   "c": [
+    "Un arrêté municipal : norme réglementaire située tout en bas de la hiérarchie.",
+    "La hiérarchie des normes : un arrêté doit respecter la loi et la Constitution, notamment la liberté d'aller et venir. Une restriction aussi générale et disproportionnée y porte atteinte.",
+    "Devant le juge administratif (le tribunal administratif). Il peut annuler l'arrêté s'il le juge illégal."
+   ]
   }
  ]
 }

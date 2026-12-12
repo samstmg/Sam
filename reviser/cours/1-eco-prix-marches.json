@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Économie",
  "titre": "Comment se fixent les prix sur les marchés ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Offre et demande",
@@ -167,6 +167,108 @@
    ],
    "a": 1,
    "e": "Elle sanctionne ententes et abus de position dominante."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Lire l'offre et la demande",
+   "e": [
+    "Prix d'un kg de fraises : 2 € ; 4 € ; 6 € ; 8 €.",
+    "Quantité demandée (tonnes) : 50 ; 40 ; 30 ; 20.",
+    "Quantité offerte (tonnes) : 10 ; 25 ; 30 ; 45."
+   ],
+   "q": [
+    "Comment évoluent la demande et l'offre quand le prix augmente ?",
+    "Quel est le prix d'équilibre ? La quantité échangée ?"
+   ],
+   "c": [
+    "La demande diminue, l'offre augmente.",
+    "6 € : la quantité offerte égale la quantité demandée (30 tonnes)."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Excédent ou pénurie",
+   "e": [
+    "Avec le tableau précédent, l'État impose un prix maximum de 4 € le kg."
+   ],
+   "q": [
+    "Calcule l'écart entre offre et demande à 4 €.",
+    "Comment appelle-t-on cette situation ?"
+   ],
+   "c": [
+    "Demande 40 t, offre 25 t : il manque 15 tonnes.",
+    "Une pénurie (excès de demande) : des acheteurs prêts à payer ne trouvent pas de fraises."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "L'élasticité-prix",
+   "e": [
+    "Le prix d'un abonnement de transport passe de 50 € à 55 €. Le nombre d'abonnés passe de 10 000 à 9 800."
+   ],
+   "q": [
+    "Calcule la variation du prix et celle de la quantité demandée (en %).",
+    "Calcule l'élasticité-prix de la demande.",
+    "La demande est-elle élastique ou inélastique ? Interprète."
+   ],
+   "c": [
+    "Prix : +10 %. Quantité : (9 800 − 10 000) ÷ 10 000 = −2 %.",
+    "Élasticité = −2 % ÷ +10 % = −0,2.",
+    "|−0,2| < 1 : demande inélastique (peu sensible au prix), car le transport est difficile à remplacer pour aller travailler. La hausse du prix augmente donc la recette : 55 × 9 800 = 539 000 € contre 500 000 €."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Les structures de marché",
+   "e": [
+    "a) Une seule entreprise distribue l'eau dans une ville.",
+    "b) Trois opérateurs se partagent la téléphonie mobile.",
+    "c) Des milliers de producteurs vendent du blé au même prix mondial."
+   ],
+   "q": [
+    "Nomme chaque structure de marché.",
+    "Dans lequel les entreprises ont-elles le plus de pouvoir sur le prix ?"
+   ],
+   "c": [
+    "a) Monopole. b) Oligopole. c) Concurrence proche de la concurrence pure et parfaite (atomicité, produit homogène).",
+    "En monopole : sans concurrent, l'entreprise peut fixer un prix plus élevé, d'où une régulation publique fréquente."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : un choc sur le marché",
+   "e": [
+    "Une sécheresse détruit une partie des récoltes de café au Brésil, premier producteur mondial. En même temps, la consommation de café progresse en Asie."
+   ],
+   "q": [
+    "Quel est l'effet de chaque événement sur l'offre ou la demande ?",
+    "Que devient le prix d'équilibre ? Justifie.",
+    "Que peuvent faire les consommateurs face à cette hausse ?"
+   ],
+   "c": [
+    "La sécheresse réduit l'offre (la courbe d'offre se déplace vers la gauche). La hausse de la consommation asiatique augmente la demande (la courbe de demande se déplace vers la droite).",
+    "Les deux effets poussent le prix à la hausse : moins de café disponible pour plus d'acheteurs. Le prix d'équilibre monte nettement.",
+    "Réduire leur consommation, se reporter sur des produits de substitution (thé, café moins cher). Cela dépend de l'élasticité-prix de leur demande."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : prix et stratégie",
+   "e": [
+    "Une compagnie aérienne propose le même vol Paris–Nice à 39 € trois mois avant et à 190 € la veille."
+   ],
+   "q": [
+    "Pourquoi le prix n'est-il pas le même ?",
+    "Relie ce choix à l'élasticité-prix des différents clients.",
+    "Le prix est-il ici fixé seulement par le marché ?"
+   ],
+   "c": [
+    "La compagnie pratique la tarification dynamique (yield management) : elle adapte le prix à la demande et au taux de remplissage.",
+    "Les touristes réservant tôt ont une demande élastique : un prix bas les attire. Les clients de dernière minute (souvent professionnels) ont une demande peu élastique : ils paieront quand même.",
+    "Non : la compagnie dispose d'un pouvoir de marché et fixe ses prix en fonction de ses coûts, de la concurrence et de ce que chaque type de client accepte de payer."
+   ]
   }
  ]
 }

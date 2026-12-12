@@ -5,7 +5,8 @@
   "matiere": "Droit",
   "titre": "Qu'est-ce que le droit ?",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-droit-regler-un-differend",
@@ -13,7 +14,8 @@
   "matiere": "Droit",
   "titre": "Comment le droit permet-il de régler un différend ?",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-droit-personnes",
@@ -21,7 +23,8 @@
   "matiere": "Droit",
   "titre": "Qui peut faire valoir des droits ?",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-droit-droits-des-personnes",
@@ -29,7 +32,8 @@
   "matiere": "Droit",
   "titre": "Quels sont les droits reconnus aux personnes ?",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-eco-questions-economiques",
@@ -37,7 +41,8 @@
   "matiere": "Économie",
   "titre": "Les grandes questions économiques",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-eco-richesse",
@@ -45,7 +50,8 @@
   "matiere": "Économie",
   "titre": "Comment la richesse se crée-t-elle et se répartit-elle ?",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-eco-prix-marches",
@@ -53,7 +59,8 @@
   "matiere": "Économie",
   "titre": "Comment se fixent les prix sur les marchés ?",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-eco-financement-monnaie",
@@ -61,7 +68,8 @@
   "matiere": "Économie",
   "titre": "Comment financer l'activité économique ?",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-management-organisations",
@@ -69,7 +77,8 @@
   "matiere": "Management",
   "titre": "À la rencontre du management des organisations",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-management-diagnostic",
@@ -77,7 +86,8 @@
   "matiere": "Management",
   "titre": "Le diagnostic stratégique et la fixation des objectifs",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-management-choix-strategiques",
@@ -85,7 +95,8 @@
   "matiere": "Management",
   "titre": "Les choix stratégiques des organisations",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-sgn-information",
@@ -93,7 +104,8 @@
   "matiere": "Sciences de gestion et numérique",
   "titre": "L'information et le système d'information",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-sgn-projet-temps-risque",
@@ -101,7 +113,8 @@
   "matiere": "Sciences de gestion et numérique",
   "titre": "Gérer un projet : temps et risque",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-maths-second-degre",
@@ -109,7 +122,8 @@
   "matiere": "Mathématiques",
   "titre": "Fonctions polynômes du second degré",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-maths-derivation",
@@ -117,7 +131,8 @@
   "matiere": "Mathématiques",
   "titre": "Dérivation et sens de variation",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "1-maths-tableaux-croises",
@@ -125,206 +140,232 @@
   "matiere": "Mathématiques",
   "titre": "Tableaux croisés et fréquences conditionnelles",
   "questions": 8,
-  "maj": "2026-12-11"
+  "maj": "2026-12-12",
+  "exos": 6
  },
  {
   "id": "droit-contrat",
   "matiere": "Droit",
   "titre": "Quel est le rôle du contrat ?",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "droit-responsabilite",
   "matiere": "Droit",
   "titre": "Qu'est-ce qu'être responsable ?",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "droit-travail",
   "matiere": "Droit",
   "titre": "Comment le droit encadre-t-il le travail salarié ?",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "droit-entreprendre",
   "matiere": "Droit",
   "titre": "Dans quel cadre et comment entreprendre ?",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "eco-intervention-etat",
   "matiere": "Économie",
   "titre": "Comment l'État peut-il intervenir dans l'économie ?",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "eco-emploi-chomage",
   "matiere": "Économie",
   "titre": "L'État, l'emploi et le chômage",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "eco-commerce-international",
   "matiere": "Économie",
   "titre": "Comment organiser le commerce international ?",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "eco-croissance-dd",
   "matiere": "Économie",
   "titre": "Concilier croissance économique et développement durable",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "management-production",
   "matiere": "Management",
   "titre": "Produire des biens et des services",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "management-numerique",
   "matiere": "Management",
   "titre": "Les transformations numériques des organisations",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "management-federer",
   "matiere": "Management",
   "titre": "Fédérer les acteurs de l'organisation",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "management-communiquer",
   "matiere": "Management",
   "titre": "Communiquer avec les différents acteurs",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "management-societe",
   "matiere": "Management",
   "titre": "Responsabilité sociétale et écosystème",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "gestion-traduction-comptable",
   "matiere": "Gestion et finance",
   "titre": "Acheter, vendre, investir : la traduction comptable",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "gestion-performance",
   "matiere": "Gestion et finance",
   "titre": "Mesurer la performance",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "gestion-financement",
   "matiere": "Gestion et finance",
   "titre": "Les modalités de financement",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "gestion-tresorerie",
   "matiere": "Gestion et finance",
   "titre": "Optimiser la trésorerie",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "gestion-couts",
   "matiere": "Gestion et finance",
   "titre": "L'analyse des coûts et la prise de décision",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "maths-pourcentages",
   "matiere": "Mathématiques",
   "titre": "Proportions, pourcentages et évolutions",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "maths-suites",
   "matiere": "Mathématiques",
   "titre": "Suites numériques",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "maths-exponentielles",
   "matiere": "Mathématiques",
   "titre": "Fonctions exponentielles",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "maths-logarithme",
   "matiere": "Mathématiques",
   "titre": "Fonction logarithme décimal",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "maths-stats-deux-variables",
   "matiere": "Mathématiques",
   "titre": "Séries statistiques à deux variables",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "maths-probabilites-conditionnelles",
   "matiere": "Mathématiques",
   "titre": "Probabilités conditionnelles",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  },
  {
   "id": "maths-variables-aleatoires",
   "matiere": "Mathématiques",
   "titre": "Variables aléatoires et loi binomiale",
   "questions": 8,
-  "maj": "2026-12-11",
-  "niveau": "Terminale"
+  "maj": "2026-12-12",
+  "niveau": "Terminale",
+  "exos": 6
  }
 ]

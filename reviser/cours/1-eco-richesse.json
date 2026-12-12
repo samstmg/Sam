@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Économie",
  "titre": "Comment la richesse se crée-t-elle et se répartit-elle ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "Produire",
@@ -169,6 +169,104 @@
    ],
    "a": 1,
    "e": "C'est ce qui reste pour consommer et épargner."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Calculer une valeur ajoutée",
+   "e": [
+    "Une boulangerie vend pour 300 000 € de pain sur l'année. Elle achète pour 120 000 € de farine, d'électricité et d'emballages."
+   ],
+   "q": [
+    "Calcule la valeur ajoutée.",
+    "À quoi sert la valeur ajoutée ?"
+   ],
+   "c": [
+    "VA = production − consommations intermédiaires = 300 000 − 120 000 = 180 000 €.",
+    "Elle mesure la richesse réellement créée par l'entreprise. Elle est ensuite répartie entre les salariés (salaires), l'État (impôts), les prêteurs (intérêts), les propriétaires (dividendes) et l'entreprise elle-même (autofinancement)."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Marchand ou non marchand ?",
+   "e": [
+    "Classe : une consultation chez un médecin libéral ; un cours au lycée public ; une baguette ; la collecte des déchets par la mairie ; une place de cinéma."
+   ],
+   "q": [
+    "Classe en production marchande ou non marchande."
+   ],
+   "c": [
+    "Marchande : médecin libéral, baguette, cinéma. Non marchande : lycée public, collecte des déchets (services publics financés surtout par l'impôt)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Du PIB aux comparaisons",
+   "e": [
+    "Pays A : PIB de 2 000 milliards €, 50 millions d'habitants. Pays B : PIB de 600 milliards €, 10 millions d'habitants."
+   ],
+   "q": [
+    "Quel pays produit le plus de richesses ?",
+    "Calcule le PIB par habitant de chaque pays et conclus.",
+    "Cite deux limites du PIB comme mesure du bien-être."
+   ],
+   "c": [
+    "Le pays A (2 000 > 600 milliards).",
+    "A : 2 000 000 000 000 ÷ 50 000 000 = 40 000 € par habitant. B : 600 000 000 000 ÷ 10 000 000 = 60 000 €. Le niveau de vie moyen est plus élevé en B.",
+    "Il ne compte pas la production domestique et bénévole ; il ne mesure pas les inégalités ; il ne tient pas compte des dégâts environnementaux (une pollution qui oblige à dépolluer peut même l'augmenter)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La répartition primaire",
+   "e": [
+    "Une entreprise a une VA de 1 million d'euros. Elle verse 600 000 € de salaires et cotisations, 100 000 € d'impôts sur la production, 50 000 € d'intérêts et 80 000 € de dividendes."
+   ],
+   "q": [
+    "Calcule ce qui reste pour l'autofinancement.",
+    "Calcule la part de la VA revenant aux salariés.",
+    "Qu'est-ce que la redistribution, par opposition à la répartition primaire ?"
+   ],
+   "c": [
+    "1 000 000 − 600 000 − 100 000 − 50 000 − 80 000 = 170 000 €.",
+    "600 000 ÷ 1 000 000 = 60 %.",
+    "La répartition primaire partage la VA entre ceux qui ont participé à la production. La redistribution, organisée par l'État, prélève des impôts et cotisations pour verser des revenus de transfert (allocations, pensions) afin de réduire les inégalités et protéger contre les risques."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : les facteurs de production",
+   "e": [
+    "Une usine de vélos produit 100 vélos par jour avec 20 salariés. Elle achète des robots : elle produit désormais 150 vélos avec 15 salariés."
+   ],
+   "q": [
+    "Calcule la productivité du travail avant et après.",
+    "Quels facteurs de production ont été combinés différemment ?",
+    "Quels peuvent être les effets de ce changement pour les salariés et les consommateurs ?"
+   ],
+   "c": [
+    "Avant : 100 ÷ 20 = 5 vélos par salarié et par jour. Après : 150 ÷ 15 = 10 vélos, soit une productivité doublée (+100 %).",
+    "On a substitué du capital (robots) au travail : la combinaison productive est plus capitalistique, grâce au progrès technique.",
+    "Salariés : 5 emplois supprimés, mais des gains de productivité peuvent permettre des hausses de salaires ou de nouvelles qualifications. Consommateurs : baisse possible des prix. À plus long terme, la baisse des prix peut augmenter la demande et créer des emplois ailleurs."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Analyse : la richesse et l'environnement",
+   "e": [
+    "Une marée noire pollue une côte. Des entreprises sont payées pour nettoyer les plages pendant un an."
+   ],
+   "q": [
+    "Quel est l'effet de cet événement sur le PIB ?",
+    "Pourquoi est-ce paradoxal ?",
+    "Quels autres indicateurs peut-on utiliser ?"
+   ],
+   "c": [
+    "Le nettoyage est une production marchande : le PIB augmente.",
+    "Un événement qui détruit du patrimoine naturel et réduit le bien-être fait augmenter l'indicateur de richesse : le PIB mesure la production, pas le bien-être ni l'état de l'environnement.",
+    "L'indice de développement humain (IDH : santé, éducation, revenu), l'empreinte écologique, les émissions de CO₂, ou un PIB vert qui déduit les dégâts environnementaux."
+   ]
   }
  ]
 }

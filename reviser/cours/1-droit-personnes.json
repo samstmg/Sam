@@ -3,7 +3,7 @@
  "niveau": "Première",
  "matiere": "Droit",
  "titre": "Qui peut faire valoir des droits ?",
- "maj": "2026-12-11",
+ "maj": "2026-12-12",
  "cours": [
   {
    "h": "La personnalité juridique",
@@ -169,6 +169,98 @@
    ],
    "a": 1,
    "e": "La déclaration et la publication lui donnent la personnalité juridique."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Personne physique ou morale ?",
+   "e": [
+    "Classe en personne physique ou morale : Mme Lopez ; la SARL Boulangerie Lopez ; l'association sportive du lycée ; la commune de Lyon ; un bébé de 2 mois."
+   ],
+   "q": [
+    "Classe chaque élément."
+   ],
+   "c": [
+    "Personnes physiques : Mme Lopez, le bébé (il a la personnalité juridique dès la naissance, s'il est né vivant et viable). Personnes morales : la SARL (de droit privé), l'association déclarée (de droit privé), la commune (de droit public)."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Identifier une personne",
+   "e": [
+    "On demande de remplir un dossier d'inscription pour une personne physique puis pour une société."
+   ],
+   "q": [
+    "Cite les éléments d'identification d'une personne physique.",
+    "Cite ceux d'une personne morale."
+   ],
+   "c": [
+    "Le nom (et le prénom), le domicile et la nationalité.",
+    "La dénomination sociale, le siège social, la nationalité, et son immatriculation (numéro SIREN pour une société)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "La capacité juridique",
+   "e": [
+    "a) Léo, 15 ans, veut signer seul un contrat d'abonnement téléphonique à 40 €/mois.",
+    "b) Mme Bernard, 85 ans, ne peut plus gérer seule ses comptes à cause d'une maladie.",
+    "c) Inès, 16 ans, a été émancipée par le juge."
+   ],
+   "q": [
+    "Explique la situation juridique de chaque personne."
+   ],
+   "c": [
+    "a) Léo est mineur, donc incapable juridiquement : ses parents (représentants légaux) agissent pour lui, sauf pour les actes de la vie courante. Un abonnement de ce type nécessite leur accord. b) C'est une majeure vulnérable : elle peut être protégée par une mesure de sauvegarde de justice, de curatelle (assistance) ou de tutelle (représentation), selon son état. c) Inès est émancipée : elle est capable comme un majeur pour la plupart des actes de la vie civile."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Début et fin de la personnalité",
+   "e": [
+    "M. Petit décède accidentellement. Sa compagne est enceinte de 4 mois."
+   ],
+   "q": [
+    "Quand commence et se termine la personnalité juridique d'une personne physique ?",
+    "L'enfant à naître pourra-t-il hériter de son père ? Explique."
+   ],
+   "c": [
+    "Elle commence à la naissance (enfant né vivant et viable) et se termine au décès.",
+    "Oui. L'enfant simplement conçu est considéré comme né chaque fois que c'est dans son intérêt, à condition qu'il naisse vivant et viable. Il pourra donc hériter de son père."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de situation : un groupe d'amis veut s'organiser",
+   "e": [
+    "Cinq amis organisent chaque été un festival de musique. Ils veulent ouvrir un compte bancaire et louer une salle au nom du groupe. Leur banque refuse : « Votre groupe n'existe pas juridiquement. »"
+   ],
+   "q": [
+    "Identifie le problème juridique.",
+    "Pourquoi la banque refuse-t-elle ?",
+    "Quelle solution leur proposer et quelle formalité accomplir ?"
+   ],
+   "c": [
+    "Un groupe de personnes peut-il agir en son nom propre (ouvrir un compte, signer un contrat) ?",
+    "Le groupe n'a pas la personnalité juridique : il n'est pas une personne morale et ne peut donc pas être titulaire de droits.",
+    "Créer une association loi 1901 (but non lucratif) et la déclarer en préfecture. Une fois déclarée et publiée au Journal officiel, elle acquiert la personnalité morale et peut ouvrir un compte et signer des contrats."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de situation : un majeur protégé",
+   "e": [
+    "M. Roux est sous curatelle. Il signe seul l'achat d'une voiture à 25 000 € à crédit."
+   ],
+   "q": [
+    "Quelle est la différence entre curatelle et tutelle ?",
+    "Ce contrat est-il valable ? Que peut faire son curateur ?"
+   ],
+   "c": [
+    "En curatelle, la personne agit elle-même mais doit être assistée (conseillée et contrôlée) par son curateur pour les actes importants. En tutelle, elle est représentée : le tuteur agit à sa place.",
+    "Un achat important à crédit est un acte grave qui nécessite l'assistance du curateur. Signé seul, il peut être annulé (nullité) ou réduit à la demande du curateur ou de la personne protégée."
+   ]
   }
  ]
 }
