@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Déclic : trouve quoi demander à une IA</title>
+<meta name="description" content="Tu ne sais pas quoi demander à une IA ? Réponds à quelques questions et reçois des idées de questions à poser et d'activités à faire, adaptées à toi. Gratuit, sans inscription.">
+<meta name="claude:search" content="Site Déclic : questionnaire (profil, centres d'intérêt, objectifs, temps, niveau, style, objectif précis) qui génère des questions à poser à une IA (prompts à copier), des activités à faire avec une IA et des astuces de prompt. Tout est calculé dans le navigateur, rien n'est envoyé.">
+<meta name="theme-color" content="#6d4aff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f7f5ff;--card:#fff;--ink:#1d1838;--mut:#6b6788;--line:#e6e1f7;--acc:#6d4aff;--acc2:#5235e0;--coral:#ff6b4a;--mint:#16b98a;--hl:#fff1c2}
+@media(prefers-color-scheme:dark){:root{--bg:#120f24;--card:#1d1936;--ink:#f1eeff;--mut:#a7a2c6;--line:#2f2a52;--hl:#4a3d12}}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60rem 40rem at 110% -10%,rgba(109,74,255,.18),transparent 60%),radial-gradient(50rem 35rem at -20% 110%,rgba(255,107,74,.14),transparent 60%)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:760px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 18px 60px}
+header.top{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;cursor:pointer}
+.logo i{font-style:normal;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--coral));display:grid;place-items:center;font-size:20px;box-shadow:0 6px 18px rgba(109,74,255,.35)}
+.top .sp{flex:1}
+.link{color:var(--acc);font-weight:700;font-size:15px;padding:8px 10px;border-radius:10px}
+.link:hover{background:rgba(109,74,255,.08)}
+[hidden]{display:none!important}
+/* accueil */
+.hero{text-align:center;padding:30px 0 10px}
+.hero .em{font-size:64px;line-height:1;margin-bottom:12px;display:inline-block;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px) rotate(-4deg)}}
+.hero h1{font-size:clamp(30px,7vw,48px);line-height:1.08;letter-spacing:-1.2px;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:18px;max-width:520px;margin:14px auto 26px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--acc);color:#fff;font-weight:800;font-size:18px;padding:16px 28px;border-radius:18px;box-shadow:0 5px 0 var(--acc2),0 12px 30px rgba(109,74,255,.35);transition:transform .1s}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 var(--acc2)}
+.cta.sec{background:var(--card);color:var(--ink);box-shadow:0 0 0 2px var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:40px 0 10px}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;font-size:14px;color:var(--mut)}
+.steps b{display:block;font-size:26px;margin-bottom:4px}
+.steps strong{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.priv{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+/* questionnaire */
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--coral));border-radius:99px;transition:width .35s}
+.pct{font-size:13px;color:var(--mut);font-weight:700;margin-bottom:22px}
+.qcard{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.qcard h2{font-size:clamp(24px,5.5vw,32px);line-height:1.15;letter-spacing:-.6px;margin-bottom:6px}
+.qcard .sub{color:var(--mut);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:12px 16px;border-radius:16px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:16px;transition:.12s;text-align:left}
+.chip:hover{border-color:rgba(109,74,255,.5)}
+.chip[aria-pressed=true]{border-color:var(--acc);background:rgba(109,74,255,.12);color:var(--acc)}
+.chip:disabled{opacity:.4}
+.inp{width:100%;font:inherit;font-size:18px;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.inp:focus{border-color:var(--acc)}
+textarea.inp{min-height:120px;resize:vertical}
+.nav{display:flex;gap:10px;margin-top:28px;align-items:center}
+.nav .sp{flex:1}
+.back{padding:14px 16px;border-radius:14px;font-weight:700;color:var(--mut)}
+.next{background:var(--acc);color:#fff;font-weight:800;font-size:17px;padding:14px 26px;border-radius:16px;box-shadow:0 4px 0 var(--acc2)}
+.next:disabled{opacity:.45;box-shadow:none}
+.skip{color:var(--mut);font-weight:700;padding:14px 10px}
+/* résultats */
+.rh h2{font-size:clamp(26px,6vw,36px);letter-spacing:-.8px;line-height:1.1}
+.rh p{color:var(--mut);margin:6px 0 14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.master{background:linear-gradient(135deg,var(--acc),#8f5cff 55%,var(--coral));color:#fff;border-radius:24px;padding:20px;margin-bottom:22px;box-shadow:0 14px 34px rgba(109,74,255,.35)}
+.master h3{font-size:14px;text-transform:uppercase;letter-spacing:.08em;opacity:.9;margin-bottom:8px}
+.master .txt{font-size:17px;line-height:1.55;background:rgba(0,0,0,.14);padding:14px;border-radius:14px}
+.master .txt mark{background:rgba(255,255,255,.28);color:#fff}
+.master .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.master button{background:#fff;color:var(--acc2);font-weight:800;padding:10px 16px;border-radius:12px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);padding:5px;border-radius:16px;margin-bottom:16px;position:sticky;top:8px;z-index:5;overflow-x:auto}
+.tabs button{flex:1;white-space:nowrap;padding:10px 12px;border-radius:12px;font-weight:800;font-size:15px;color:var(--mut)}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+.tabs small{opacity:.8;font-weight:700}
+.list{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;animation:in .3s ease both}
+.card .cat{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:6px}
+.card .txt{font-size:16.5px}
+mark{background:var(--hl);color:inherit;border-radius:5px;padding:0 3px;font-weight:600}
+.card .act{display:flex;gap:6px;margin-top:12px}
+.card .act button{font-weight:800;font-size:14px;padding:8px 12px;border-radius:11px;background:rgba(109,74,255,.1);color:var(--acc)}
+.card .act .fav[aria-pressed=true]{background:#ffe9a8;color:#8a5a00}
+.card.tip .txt b{display:block;margin-bottom:2px}
+.more{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.legend{font-size:13.5px;color:var(--mut);margin:-6px 0 14px}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{margin-top:40px;text-align:center;color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><div class="logo" id="logo"><i>💡</i>Déclic</div><div class="sp"></div><button class="link" id="toRes" hidden>Mes idées</button></header>
+
+  <section id="home">
+    <div class="hero">
+      <div class="em">💬</div>
+      <h1>Tu ne sais pas <span>quoi demander</span> à une IA ?</h1>
+      <p>Réponds à quelques questions sur toi. Déclic te donne des idées de questions à poser et d'activités à faire, faites pour toi.</p>
+      <button class="cta" id="start">C'est parti <span>→</span></button>
+      <div style="margin-top:12px"><button class="link" id="resume" hidden>Revoir mes idées</button></div>
+    </div>
+    <div class="steps">
+      <div><b>📝</b><strong>9 questions</strong>Environ 2 minutes, des boutons à toucher.</div>
+      <div><b>🎯</b><strong>Des idées pour toi</strong>Des questions prêtes à copier et des activités.</div>
+      <div><b>🚀</b><strong>Colle et lance</strong>Dans Claude, ChatGPT, Gemini ou une autre IA.</div>
+    </div>
+    <p class="priv">🔒 Tes réponses restent sur ton appareil. Rien n'est envoyé.</p>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="pct" id="pct"></div>
+    <div id="qbox"></div>
+    <div class="nav"><button class="back" id="back">← Retour</button><div class="sp"></div><button class="skip" id="skip">Passer</button><button class="next" id="next">Suivant</button></div>
+  </section>
+
+  <section id="res" hidden>
+    <div class="rh"><h2 id="rTitle"></h2><p>Copie une idée, colle-la dans ton IA, et complète les passages <mark>[surlignés]</mark>.</p></div>
+    <div class="tags" id="rTags"></div>
+    <div class="master"><h3>✨ Ta question sur mesure</h3><div class="txt" id="mTxt"></div><div class="row"><button id="mCopy">📋 Copier</button></div></div>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="q" aria-selected="true">💬 Questions <small id="nQ"></small></button>
+      <button role="tab" data-t="a">🎮 Activités <small id="nA"></small></button>
+      <button role="tab" data-t="t">🧠 Astuces</button>
+      <button role="tab" data-t="f">⭐ Favoris <small id="nF"></small></button>
+    </div>
+    <p class="legend" id="legend"></p>
+    <div class="list" id="list"></div>
+    <div class="more"><button class="cta" id="shuffle">🔀 Nouvelles idées</button><button class="cta sec" id="edit">✏️ Modifier mes réponses</button></div>
+  </section>
+
+  <footer>Déclic · gratuit, sans inscription · l'IA peut se tromper : vérifie les infos importantes.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>esc(s).replace(/\[([^\]]+)\]/g,'<mark>[$1]</mark>');
+function ld(k,d){try{const v=localStorage.getItem('declic-'+k);return v?JSON.parse(v):d}catch(e){return d}}
+function sv(k,v){try{localStorage.setItem('declic-'+k,JSON.stringify(v))}catch(e){}}
+
+/* ---------- Questions posées à l'utilisateur ---------- */
+const INT=[['jeux','🎮 Jeux vidéo','les jeux vidéo'],['sport','⚽ Sport','le sport'],['musique','🎵 Musique','la musique'],['cuisine','🍳 Cuisine','la cuisine'],['voyages','✈️ Voyages','les voyages'],['mode','👟 Mode','la mode'],['business','💰 Business','l\'entrepreneuriat'],['sciences','🔬 Sciences','les sciences'],['histoire','🏛️ Histoire','l\'histoire'],['art','🎨 Dessin et art','le dessin et l\'art'],['cinema','🎬 Films et séries','le cinéma et les séries'],['tech','💻 Tech et code','la technologie et le code'],['nature','🌱 Nature et animaux','la nature et les animaux'],['sante','🧘 Santé et bien-être','la santé et le bien-être'],['auto','🚗 Voitures','les voitures'],['lecture','📖 Lecture et écriture','la lecture et l\'écriture']];
+const GOALS=[['apprendre','📚 Apprendre ou réviser'],['creer','🛠️ Créer un projet'],['argent','💶 Gérer ou gagner de l\'argent'],['organiser','🗓️ Mieux m\'organiser'],['emploi','💼 Trouver un job, un stage, une voie'],['fun','🎉 M\'amuser'],['ecrire','✍️ Écrire (mail, CV, texte)'],['bienetre','💚 Prendre soin de moi'],['decider','🤔 Faire un choix'],['actu','📰 Comprendre l\'actualité']];
+const QS=[
+ {id:'prenom',type:'text',q:'Comment tu t\'appelles ?',sub:'Facultatif, juste pour personnaliser la page.',ph:'Ton prénom',opt:1},
+ {id:'profil',type:'one',q:'En ce moment, tu es…',sub:'Choisis ce qui te correspond le mieux.',opts:[['college','🎒 Au collège'],['lycee','📚 Au lycée'],['etudes','🎓 En études supérieures'],['travail','💼 Salarié(e)'],['independant','🚀 À mon compte'],['recherche','🔎 En recherche d\'emploi'],['parent','👨‍👩‍👧 Parent au foyer'],['retraite','🌿 À la retraite']]},
+ {id:'domaine',type:'text',q:'Tu étudies quoi, ou c\'est quoi ton métier ?',sub:'Ex. : bac STMG, 3e, BTS, infirmier, développeuse… Facultatif.',ph:'Ex. : Terminale STMG',opt:1},
+ {id:'interets',type:'multi',max:5,q:'Qu\'est-ce qui te passionne ?',sub:'Choisis jusqu\'à 5 sujets.',opts:INT.map(x=>[x[0],x[1]])},
+ {id:'buts',type:'multi',max:4,q:'Qu\'est-ce que tu aimerais faire en ce moment ?',sub:'Jusqu\'à 4 choix.',opts:GOALS},
+ {id:'temps',type:'one',q:'Tu as combien de temps devant toi ?',sub:'Pour te proposer des activités à ta mesure.',opts:[['5','⚡ 5 minutes'],['30','☕ Une demi-heure'],['60','🕐 Une heure ou plus'],['long','📅 Un projet sur plusieurs semaines']]},
+ {id:'niveau',type:'one',q:'Tu utilises déjà une IA ?',sub:'Pour adapter les astuces.',opts:[['jamais','🐣 Jamais ou presque'],['parfois','🙂 De temps en temps'],['souvent','🔥 Souvent']]},
+ {id:'style',type:'one',q:'Tu préfères des réponses…',sub:'L\'IA s\'adaptera si tu le lui demandes.',opts:[['simple','🧩 Simples et claires'],['fun','😄 Fun et détendues'],['detail','🔬 Détaillées et précises'],['action','✅ Concrètes, avec des actions']]},
+ {id:'objectif',type:'area',q:'Tu as un objectif précis ?',sub:'Ex. : « avoir 14 en maths au bac », « lancer ma chaîne YouTube », « courir 5 km ». Facultatif, mais ça rend les idées bien plus utiles.',ph:'Mon objectif, en une phrase',opt:1}
+];
+const PROF={college:'Je suis au collège',lycee:'Je suis au lycée',etudes:'Je fais des études supérieures',travail:'Je suis salarié(e)',independant:'Je travaille à mon compte',recherche:'Je cherche du travail',parent:'Je suis parent au foyer',retraite:'Je suis à la retraite'};
+const TIME={'5':'quelques minutes','30':'environ 30 minutes','60':'une heure ou plus','long':'plusieurs semaines'};
+const STYLE={simple:'Réponds simplement, avec des phrases courtes.',fun:'Réponds de façon fun et détendue, avec des exemples.',detail:'Réponds de façon détaillée et précise.',action:'Va droit au but, avec des actions concrètes à faire.'};
+
+/* ---------- Bibliothèque d'idées ---------- */
+// {i} = un de tes centres d'intérêt, {p} = ta situation, [..] = à compléter
+const QG={
+apprendre:['Explique-moi une notion importante dans {i} comme si j\'avais 12 ans, puis pose-moi 3 questions pour vérifier que j\'ai compris.','Fais-moi un quiz de 10 questions sur {i}. Une question à la fois : attends ma réponse avant de passer à la suivante, et explique quand je me trompe.','{p} J\'ai un contrôle sur [sujet] dans [nombre] jours. Fais-moi un planning de révision réaliste, jour par jour.','Voici mon cours : [colle ton cours]. Fais-en une fiche avec l\'essentiel, les définitions et 3 pièges à éviter.','Aide-moi à résoudre cet exercice sans me donner la réponse : guide-moi avec des indices, un à la fois. Exercice : [colle l\'énoncé]','Quelles sont les 5 erreurs les plus fréquentes quand on débute dans {i} ?','Donne-moi un programme de 30 jours pour progresser dans {i}, à raison de 15 minutes par jour.','Je n\'arrive pas à retenir [notion]. Invente une histoire, une image ou un moyen mnémotechnique pour m\'en souvenir.','Je ne comprends pas [notion]. Pose-moi des questions pour trouver ce qui bloque exactement, puis réexplique-moi à partir de là.','Transforme [chapitre ou sujet] en 15 flashcards question / réponse que je peux réviser.'],
+creer:['Propose-moi 10 idées de projets originaux autour de {i}, du plus simple au plus ambitieux.','J\'ai une idée : [décris-la]. Joue l\'avocat du diable : quels sont les 5 plus gros problèmes, et comment les éviter ?','Aide-moi à créer un petit jeu jouable dans le navigateur sur le thème de {i}. Commence par me poser des questions sur ce que je veux.','Trouve un nom, un slogan et 3 idées de logo pour un projet autour de {i}.','Écris le plan d\'une vidéo de 60 secondes sur {i}, avec une accroche forte pour les 3 premières secondes.','Aide-moi à créer un site web simple pour [projet]. Explique chaque étape comme à un débutant.','Invente un univers (personnages, lieux, règles) pour une BD ou une histoire sur le thème de {i}.','Je veux lancer [projet] mais je ne sais pas par où commencer. Donne-moi les 5 premières étapes, la première faisable aujourd\'hui.'],
+argent:['{p} Donne-moi 10 façons réalistes de gagner un peu d\'argent grâce à {i}, en précisant ce qui est autorisé dans ma situation.','Aide-moi à faire un budget mensuel simple. Mes rentrées d\'argent : [montants]. Mes dépenses : [liste].','Explique-moi comment fonctionnent l\'épargne et les intérêts composés, avec un exemple chiffré simple.','J\'ai une idée de petit business : [idée]. Aide-moi à calculer si ça peut être rentable : coûts, prix de vente, nombre de ventes nécessaires.','Quelles arnaques en ligne visent les gens comme moi ({p}), et comment les reconnaître ?','Je veux économiser [montant] pour [objectif] d\'ici [date]. Fais-moi un plan réaliste.'],
+organiser:['Voici tout ce que j\'ai à faire cette semaine : [liste]. Aide-moi à choisir les priorités et fais-moi un planning réaliste.','J\'ai du mal à m\'y mettre quand je dois [tâche]. Pose-moi des questions pour comprendre pourquoi, puis propose 3 techniques adaptées.','{p} Crée-moi une routine du matin et une du soir, de 20 minutes chacune, adaptées à ma vie.','Explique-moi la méthode Pomodoro et la matrice d\'Eisenhower avec des exemples tirés de ma vie : {p}','Fais-moi une checklist complète pour préparer [événement, voyage ou rentrée].','Je perds trop de temps sur mon téléphone. Aide-moi à trouver des solutions concrètes, sans tout supprimer.'],
+emploi:['Aide-moi à écrire mon CV. Pose-moi d\'abord des questions, une par une, sur mon parcours, mes expériences et ce que j\'aime faire.','Je postule pour [poste ou stage]. Joue le recruteur : pose-moi les questions d\'entretien une par une, puis donne-moi un retour sur mes réponses.','Quels métiers pourraient me plaire si j\'aime {i} ? Pour chacun : les études possibles, une journée type, et comment vérifier ces infos.','Écris une lettre de motivation pour [poste] à partir de ces infos sur moi : [tes points forts, expériences]. Ton naturel, pas trop formel.','{p} Comment trouver un stage ou un job quand on n\'a pas de réseau ? Donne-moi un plan concret sur 2 semaines.','Aide-moi à trouver mes points forts : pose-moi 8 questions sur ce que je fais bien et ce que les autres me demandent souvent.'],
+fun:['Joue le maître du jeu : lance-moi dans une aventure dont je suis le héros sur le thème de {i}. Propose-moi 3 choix à chaque étape.','Pose-moi des devinettes de plus en plus difficiles sur {i}.','Imagine un débat drôle entre deux personnages célèbres sur [sujet].','Invente un défi à faire avec mes amis ce week-end, sans dépenser d\'argent.','Écris une chanson ou un rap sur {i}, avec un refrain qui reste en tête.','Raconte-moi 5 faits étonnants sur {i}, et dis-moi comment vérifier que chacun est vrai.','Jouons au jeu des 20 questions : je pense à quelque chose lié à {i}, et tu dois deviner en posant des questions oui / non.'],
+ecrire:['Relis ce texte, corrige les fautes, puis explique-moi les 3 erreurs que je fais le plus souvent : [ton texte]','Aide-moi à écrire un mail à [personne] pour [objectif]. Propose une version polie et une version plus directe.','Rends ce texte plus clair et plus percutant, sans changer mon style : [ton texte]','Donne-moi un plan détaillé pour un exposé ou une dissertation sur : [sujet].','J\'ai la page blanche pour écrire sur {i}. Pose-moi 5 questions pour trouver mon angle.','Résume ce texte en 5 lignes, puis en une seule phrase : [texte]'],
+bienetre:['Propose-moi un programme de sport de 20 minutes, à faire chez moi sans matériel, pour débutant.','Donne-moi 7 idées de repas simples, pas chers et équilibrés, avec la liste de courses.','Je stresse avant [événement]. Donne-moi des techniques concrètes pour me calmer, à faire en 2 minutes.','Aide-moi à mieux dormir : pose-moi des questions sur mes habitudes, puis propose 3 petits changements. (Ce ne sont pas des conseils médicaux.)','Propose-moi un petit rituel de 5 minutes par jour pour avoir l\'esprit plus léger.'],
+decider:['J\'hésite entre [option A] et [option B]. Pose-moi des questions pour clarifier ce qui compte pour moi, puis fais un tableau avantages / inconvénients.','Aide-moi à réfléchir à mon orientation. {p} J\'aime {i}. Pose-moi des questions une par une avant de proposer des pistes.','Quels critères prendre en compte avant d\'acheter [objet] ? Et quelles questions poser au vendeur ?','J\'ai une décision à prendre : [décris-la]. Aide-moi à imaginer comment je me sentirais dans un an avec chaque choix.'],
+actu:['Explique-moi [sujet d\'actualité] simplement : le contexte, les arguments des différents camps, et ce qui reste incertain.','Comment savoir si une info vue sur les réseaux sociaux est vraie ? Donne-moi une méthode en 5 étapes.','Donne-moi les arguments pour et contre [débat], de façon équilibrée.','Explique-moi un mot ou un sigle que j\'entends souvent aux infos : [mot].']
+};
+const QI={
+jeux:['Analyse pourquoi [jeu] est si prenant : quelles techniques de game design utilise-t-il ?','Aide-moi à imaginer un jeu vidéo original : son genre, sa mécanique principale, et ce qui le rendrait fun.','Donne-moi 5 astuces pour progresser à [jeu], en expliquant pourquoi elles marchent.'],
+sport:['Crée-moi un programme pour progresser en [sport] en 6 semaines, avec 3 séances par semaine.','Explique-moi les règles et les tactiques de base de [sport] comme à un débutant.','Que manger avant et après une séance de sport ? Donne des exemples simples.'],
+musique:['Recommande-moi 10 artistes à découvrir si j\'aime [artiste], en expliquant pourquoi.','Explique-moi comment est construite une chanson (couplet, refrain, accords) avec un exemple connu.','Je veux apprendre [instrument]. Donne-moi un plan pour les 4 premières semaines.'],
+cuisine:['J\'ai dans mon frigo : [ingrédients]. Que puis-je cuisiner en moins de 30 minutes ?','Apprends-moi 5 techniques de base en cuisine, une par jour, avec une recette pour chacune.','Propose-moi un menu de fête facile pour [nombre] personnes avec un budget de [montant].'],
+voyages:['Prépare-moi un itinéraire de [nombre] jours à [destination] avec un petit budget.','Apprends-moi les 20 phrases les plus utiles en [langue] pour voyager, avec la prononciation.','Fais-moi une checklist de valise pour [destination] en [saison].'],
+mode:['Aide-moi à créer une garde-robe de 15 pièces qui vont toutes ensemble, pour mon style : [décris-le].','Comment être bien habillé(e) avec un petit budget ? Donne des astuces concrètes.','Explique-moi les bases des couleurs qui vont bien ensemble pour s\'habiller.'],
+business:['Explique-moi comment une entreprise comme [marque] gagne de l\'argent.','Aide-moi à faire le business plan simplifié de [idée], sur une seule page.','Quelles questions poser à des clients potentiels pour savoir si mon idée [idée] les intéresse vraiment ?'],
+sciences:['Explique-moi [phénomène] avec une expérience simple que je peux faire chez moi.','Quelles sont les grandes questions que la science n\'a pas encore résolues ? Explique-les simplement.','Explique-moi comment on sait que [fait scientifique] est vrai : quelles preuves ?'],
+histoire:['Raconte-moi [événement historique] comme un reportage en direct, en restant fidèle aux faits.','Et si [événement] s\'était passé autrement ? Imagine la suite, en séparant bien les faits de la fiction.','Fais-moi une frise chronologique simple de [période] avec les 10 dates clés.'],
+art:['Donne-moi un défi de dessin par jour pendant 2 semaines, de plus en plus difficile.','Explique-moi la composition et les couleurs de [œuvre] comme un guide de musée.','Comment progresser en dessin quand on débute ? Donne-moi des exercices précis.'],
+cinema:['Recommande-moi 5 films ou séries si j\'ai aimé [titre], sans spoiler.','Explique-moi comment un film crée du suspense, avec des exemples connus.','Aide-moi à écrire le scénario d\'un court-métrage de 3 minutes sur {i}.'],
+tech:['Apprends-moi à coder en partant de zéro : propose un premier mini-projet que je peux finir en une heure.','Explique-moi comment fonctionne [Internet / l\'IA / un ordinateur] avec une analogie simple.','Comment protéger mes comptes en ligne ? Donne-moi une checklist simple.'],
+nature:['Aide-moi à identifier [plante ou animal] : pose-moi des questions sur ce que j\'ai vu.','Donne-moi 10 gestes écolos simples et explique leur impact réel.','Explique-moi comment vit [animal] : ce qu\'il mange, où il vit, et 3 faits surprenants.'],
+sante:['Explique-moi simplement comment fonctionnent le sommeil et la fatigue.','Comment boire plus d\'eau et manger plus équilibré sans me prendre la tête ?','Aide-moi à créer une habitude saine et à la tenir 21 jours. Pose-moi d\'abord des questions.'],
+auto:['Explique-moi comment fonctionne un moteur [thermique / électrique] avec une analogie simple.','Quels points vérifier avant d\'acheter une voiture d\'occasion ? Fais-moi une checklist.','Comment bien me préparer au code de la route ? Fais-moi un plan de révision.'],
+lecture:['Recommande-moi des livres si j\'ai aimé [livre], en expliquant pourquoi.','Aide-moi à écrire une nouvelle : demande-moi d\'abord le genre, le héros et le lieu.','Comment lire plus souvent quand on n\'a pas le temps ? Donne-moi des astuces concrètes.']
+};
+// [texte, objectifs, durées]
+const ACT=[
+['🗓️ Mission 30 jours : choisis une compétence liée à {i}, demande à l\'IA un programme de 15 minutes par jour, et reviens chaque jour lui raconter tes progrès.','apprendre creer','long'],
+['🎤 Entretien simulé : demande à l\'IA de jouer un recruteur pendant 15 minutes, puis de te dire tes 3 points forts et 3 points à améliorer.','emploi','30 60'],
+['👩‍🏫 Le prof inversé : explique une notion à l\'IA comme si c\'était ton élève, et demande-lui de jouer un élève qui pose des questions pièges.','apprendre','30'],
+['🕹️ Crée ton jeu : avec l\'IA, fabrique un petit jeu jouable dans le navigateur en une soirée, étape par étape.','creer fun','60 long'],
+['🐉 Aventure dont tu es le héros : 20 minutes d\'histoire interactive sur {i}, où tu choisis la suite à chaque étape.','fun','30'],
+['💶 Défi budget : note toutes tes dépenses pendant une semaine, puis demande à l\'IA de les analyser et de te donner 3 conseils.','argent organiser','long'],
+['🥊 Débat : choisis un sujet, demande à l\'IA de défendre l\'avis opposé au tien, et essaie de la faire changer d\'avis.','actu decider fun','30'],
+['🧭 Plan de projet : décris ton projet en 3 phrases et demande un plan en étapes, avec une date pour chacune.','creer organiser','30 long'],
+['❓ Soirée quiz : demande à l\'IA 20 questions sur {i} pour défier tes amis ou ta famille.','fun','30'],
+['📅 Revue du dimanche : chaque semaine, raconte à l\'IA ce que tu as fait et demande-lui 3 priorités pour la semaine suivante.','organiser bienetre','5 long'],
+['🔍 Chasse aux erreurs : demande à l\'IA un texte sur {i} avec 5 erreurs cachées, et trouve-les.','apprendre fun','5 30'],
+['🍝 Cuisine surprise : donne à l\'IA ce qu\'il y a dans ton frigo et cuisine la recette qu\'elle propose.','bienetre fun','60'],
+['📜 Histoire à quatre mains : tu écris un paragraphe, l\'IA écrit le suivant, et ainsi de suite.','ecrire fun','30'],
+['🕵️ Teste l\'IA : pose-lui 5 questions sur {i} dont tu connais la réponse, et note ses erreurs. Tu apprendras à repérer quand elle se trompe.','apprendre actu','5 30'],
+['🌐 Portfolio : avec l\'IA, crée une page web qui présente tes projets ou tes passions.','creer emploi','60 long'],
+['🗣️ Conversation en langue étrangère : discute 10 minutes en [langue] avec l\'IA, et demande-lui de corriger tes erreurs à la fin.','apprendre','5 30'],
+['🧠 Carte mentale : demande à l\'IA une carte mentale d\'un chapitre, puis essaie de la refaire de mémoire.','apprendre','30'],
+['💌 Lettre au futur toi : avec l\'IA, écris tes objectifs pour dans un an et ce que tu veux avoir changé.','bienetre decider ecrire','30'],
+['🎬 Fais ta vidéo : demande à l\'IA le script d\'une vidéo de 60 secondes sur {i}, puis tourne-la avec ton téléphone.','creer fun','60'],
+['📰 Décrypte l\'actu : choisis un titre d\'actualité et demande à l\'IA de t\'expliquer le contexte, puis vérifie avec deux sources.','actu','5 30'],
+['🏃 Défi forme : demande un programme de 4 semaines adapté à ton niveau, et fais le point avec l\'IA chaque semaine.','bienetre','long'],
+['🧾 CV express : réponds aux questions de l\'IA pendant 15 minutes et repars avec un CV propre.','emploi ecrire','30'],
+['🤔 Décision en 10 minutes : décris ton dilemme et demande à l\'IA de t\'interroger jusqu\'à ce que ce soit clair pour toi.','decider','5 30'],
+['🎨 Défi créatif : demande à l\'IA un thème surprise lié à {i} et crée quelque chose en 30 minutes (dessin, texte, musique…).','creer fun','30']
+];
+const TIPS={
+jamais:[['Donne du contexte','Dis qui tu es, ce que tu veux, et pour quand. Plus l\'IA en sait, meilleure est la réponse.'],['Demande-lui de te poser des questions','Ajoute « pose-moi des questions avant de répondre » : elle comprendra mieux ce que tu veux.'],['Ce n\'est pas bien ? Dis-le','Réponds « trop long », « plus simple » ou « autre idée » : elle recommence.'],['Vérifie les infos importantes','L\'IA peut se tromper, surtout sur les chiffres, les dates et les sources.']],
+parfois:[['Précise le format','Tableau, liste, 5 lignes maximum, ton drôle… dis exactement ce que tu veux.'],['Montre un exemple','« Écris dans ce style : [exemple] » marche mieux qu\'une longue explication.'],['Demande plusieurs versions','« Donne-moi 3 versions différentes » puis choisis et améliore la meilleure.'],['Une étape à la fois','Pour un sujet long, demande « une étape à la fois, attends ma réponse ».']],
+souvent:[['Donne-lui un rôle','« Tu es un coach sportif / un prof exigeant / un recruteur… » change beaucoup le ton et le niveau.'],['Fais-la se relire','« Critique ta réponse, trouve 3 faiblesses, puis améliore-la. »'],['Découpe les gros projets','Une conversation par partie du projet, avec un résumé à coller au début de chacune.'],['Demande les sources','Puis vérifie-les toi-même : l\'IA peut inventer des références.']]
+};
+const TIP_ALL=[['La formule magique','Rôle + Contexte + Tâche + Format. Ex. : « Tu es un prof de maths. Je suis en Terminale. Explique-moi les suites. En 10 lignes avec un exemple. »'],['Protège ta vie privée','Ne donne jamais de mot de passe, d\'adresse, de numéro de carte ou d\'infos très personnelles.'],['L\'IA t\'aide, elle ne pense pas à ta place','Pour les devoirs, demande-lui de t\'expliquer et de te guider plutôt que de tout faire : tu apprendras vraiment.']];
+
+/* ---------- État ---------- */
+let A=ld('answers',{}),step=0,ideas=ld('ideas',null),favs=ld('favs',[]),tab='q';
+const show=id=>{['home','quiz','res'].forEach(s=>$(s).hidden=s!==id);$('toRes').hidden=id==='res'||!ideas;window.scrollTo(0,0)};
+function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),1800)}
+function copy(s){const done=()=>toast('Copié ! Colle-le dans ton IA 🚀');if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(s).then(done,()=>fb());else fb();function fb(){const ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){toast('Sélectionne le texte pour le copier')}ta.remove()}}
+
+/* ---------- Questionnaire ---------- */
+function drawQ(){
+  const Q=QS[step],v=A[Q.id];
+  $('bar').style.width=(step/QS.length*100)+'%';$('pct').textContent='Question '+(step+1)+' sur '+QS.length;
+  let h='<div class="qcard"><h2>'+esc(Q.q)+'</h2><p class="sub">'+esc(Q.sub||'')+'</p>';
+  if(Q.type==='text')h+='<input class="inp" id="fld" maxlength="60" placeholder="'+esc(Q.ph)+'" value="'+esc(v||'')+'">';
+  else if(Q.type==='area')h+='<textarea class="inp" id="fld" maxlength="280" placeholder="'+esc(Q.ph)+'">'+esc(v||'')+'</textarea>';
+  else{const sel=Q.type==='multi'?(v||[]):[v];h+='<div class="chips">'+Q.opts.map(([k,l])=>'<button class="chip" data-k="'+k+'" aria-pressed="'+sel.includes(k)+'">'+esc(l)+'</button>').join('')+'</div>'}
+  $('qbox').innerHTML=h+'</div>';
+  $('back').style.visibility=step?'visible':'hidden';
+  $('skip').hidden=!Q.opt;$('next').textContent=step===QS.length-1?'Voir mes idées ✨':'Suivant';
+  const f=$('fld');if(f){f.addEventListener('input',()=>{A[Q.id]=f.value.trim();upd()});f.addEventListener('keydown',e=>{if(e.key==='Enter'&&Q.type==='text'){e.preventDefault();go(1)}});if(matchMedia('(pointer:fine)').matches)f.focus()}
+  upd();
+}
+function upd(){
+  const Q=QS[step],v=A[Q.id];
+  let ok=Q.opt||(Q.type==='multi'?(v&&v.length):!!v);$('next').disabled=!ok;
+  if(Q.type==='multi'){const n=(v||[]).length;document.querySelectorAll('.chip').forEach(c=>c.disabled=n>=Q.max&&c.getAttribute('aria-pressed')!=='true')}
+}
+$('qbox').addEventListener('click',e=>{
+  const c=e.target.closest('.chip');if(!c)return;const Q=QS[step],k=c.dataset.k;
+  if(Q.type==='one'){A[Q.id]=k;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));upd();setTimeout(()=>go(1),220)}
+  else{let v=A[Q.id]||[];v=v.includes(k)?v.filter(x=>x!==k):v.concat(k);A[Q.id]=v;c.setAttribute('aria-pressed',v.includes(k));upd()}
+});
+function go(d){
+  if(d>0&&$('next').disabled&&!QS[step].opt)return;
+  sv('answers',A);step+=d;
+  if(step<0){step=0;show('home');return}
+  if(step>=QS.length){generate();return}
+  drawQ();
+}
+$('next').addEventListener('click',()=>go(1));$('back').addEventListener('click',()=>go(-1));$('skip').addEventListener('click',()=>{A[QS[step].id]=QS[step].type==='multi'?[]:'';go(1)});
+
+/* ---------- Génération ---------- */
+function ctx(){
+  const ints=(A.interets||[]).map(k=>INT.find(x=>x[0]===k)[2]);
+  let p=PROF[A.profil]||'';if(p&&A.domaine)p+=' ('+A.domaine+')';if(p)p+='.';
+  return {ints,p,g:(A.objectif||'').replace(/[«»"]/g,'').trim()};
+}
+function fill(t,c){let s=t.replace(/\{i\}/g,()=>c.ints.length?pick(c.ints):'un sujet qui me plaît').replace(/\{p\}/g,c.p||'').replace(/\{g\}/g,c.g);return s.replace(/\s+/g,' ').replace(/\(\s*\)/g,'').trim()}
+function generate(){
+  const c=ctx(),goals=(A.buts&&A.buts.length?A.buts:GOALS.map(g=>g[0]));
+  const out=[];const seen=new Set();
+  const add=(cat,txt)=>{const s=fill(txt,c);if(!seen.has(s)){seen.add(s);out.push({c:cat,t:s})}};
+  if(c.g){
+    ['Mon objectif : « {g} ». Quelles sont les 10 meilleures questions que je devrais te poser pour l\'atteindre ? Classe-les de la plus utile à la moins utile.','Mon objectif : « {g} ». Quels sont les 5 obstacles les plus probables, et comment les anticiper ?','Mon objectif : « {g} ». Découpe-le en mini-objectifs pour les 4 prochaines semaines, avec une façon simple de mesurer mes progrès.'].forEach(x=>add('🎯 Ton objectif',x));
+  }
+  const per=Math.max(2,Math.ceil(12/goals.length));
+  goals.forEach(g=>{const lab=GOALS.find(x=>x[0]===g)[1];shuffle(QG[g]).slice(0,per).forEach(x=>add(lab,x))});
+  (A.interets||[]).forEach(k=>{const lab=INT.find(x=>x[0]===k)[1];shuffle(QI[k]).slice(0,2).forEach(x=>add(lab,x))});
+  const head=out.filter(o=>o.c==='🎯 Ton objectif'),rest=shuffle(out.filter(o=>o.c!=='🎯 Ton objectif'));
+  // activités
+  const tm=A.temps||'30',okT={'5':['5'],'30':['5','30'],'60':['5','30','60'],'long':['5','30','60','long']}[tm];
+  const acts=shuffle(ACT).map(a=>({a,s:a[1].split(' ').filter(g=>goals.includes(g)).length*2+(a[2].split(' ').some(x=>okT.includes(x))?3:0)+Math.random()})).sort((x,y)=>y.s-x.s).slice(0,7).map(o=>({c:'Activité',t:fill(o.a[0],c)}));
+  // question sur mesure
+  const g0=c.g?'Mon objectif : « '+c.g+' ».':'J\'aimerais '+({apprendre:'apprendre ou réviser quelque chose',creer:'créer un projet',argent:'mieux gérer ou gagner de l\'argent',organiser:'mieux m\'organiser',emploi:'trouver un job, un stage ou ma voie',fun:'m\'amuser et découvrir des choses',ecrire:'mieux écrire',bienetre:'prendre soin de moi',decider:'faire un choix important',actu:'mieux comprendre l\'actualité'}[goals[0]]||'avancer sur un projet')+(c.ints.length?' en lien avec '+c.ints.slice(0,2).join(' et '):'')+'.';
+  const master=[c.p,c.ints.length?'J\'aime '+c.ints.join(', ')+'.':'',g0,'J\'ai '+TIME[tm]+' devant moi.','Avant de répondre, pose-moi 3 à 5 questions, une par une, pour bien comprendre ma situation. Ensuite, propose-moi un plan d\'action concret, étape par étape, avec ce que je peux faire dès aujourd\'hui.',STYLE[A.style]||''].filter(Boolean).join(' ');
+  ideas={q:head.concat(rest).slice(0,24),a:acts,m:master};sv('ideas',ideas);
+  tab='q';drawRes();show('res');
+}
+
+/* ---------- Résultats ---------- */
+function drawRes(){
+  $('rTitle').textContent=(A.prenom?A.prenom+', voici':'Voici')+' tes idées 💡';
+  const tg=[];if(A.profil)tg.push(QS[1].opts.find(o=>o[0]===A.profil)[1]);(A.interets||[]).forEach(k=>tg.push(INT.find(x=>x[0]===k)[1]));(A.buts||[]).forEach(k=>tg.push(GOALS.find(x=>x[0]===k)[1]));
+  $('rTags').innerHTML=tg.map(x=>'<span>'+esc(x)+'</span>').join('');
+  $('mTxt').innerHTML=fmt(ideas.m);
+  $('nQ').textContent=ideas.q.length;$('nA').textContent=ideas.a.length;$('nF').textContent=favs.length||'';
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+  const L=$('list');let items=[],tips=false;
+  if(tab==='q'){items=ideas.q;$('legend').textContent='Des questions prêtes à copier. Complète les passages surlignés avant d\'envoyer.'}
+  else if(tab==='a'){items=ideas.a;$('legend').textContent='Des activités à faire avec une IA, choisies selon ton temps disponible.'}
+  else if(tab==='f'){items=favs.map(t=>({c:'Favori',t}));$('legend').textContent='Les idées que tu as gardées avec ⭐.'}
+  else{tips=true;$('legend').textContent='Pour obtenir de meilleures réponses.'}
+  if(tips){L.innerHTML=(TIPS[A.niveau]||TIPS.jamais).concat(TIP_ALL).map((x,i)=>'<div class="card tip" style="animation-delay:'+i*40+'ms"><div class="txt"><b>💡 '+esc(x[0])+'</b>'+fmt(x[1])+'</div></div>').join('');return}
+  if(!items.length){L.innerHTML='<div class="empty">'+(tab==='f'?'Pas encore de favoris. Appuie sur ⭐ sur une idée pour la garder ici.':'Aucune idée.')+'</div>';return}
+  L.innerHTML=items.map((o,i)=>'<div class="card" style="animation-delay:'+Math.min(i,12)*35+'ms"><div class="cat">'+esc(o.c)+'</div><div class="txt">'+fmt(o.t)+'</div><div class="act"><button data-copy="'+i+'">📋 Copier</button><button class="fav" data-fav="'+i+'" aria-pressed="'+favs.includes(o.t)+'">⭐</button></div></div>').join('');
+  L.dataset.items=JSON.stringify(items.map(o=>o.t));
+}
+$('list').addEventListener('click',e=>{
+  const items=JSON.parse($('list').dataset.items||'[]');const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.copy!=null)copy(items[+b.dataset.copy]);
+  if(b.dataset.fav!=null){const t=items[+b.dataset.fav];if(favs.includes(t)){favs=favs.filter(x=>x!==t);toast('Retiré des favoris')}else{favs.push(t);toast('Ajouté aux favoris ⭐')}sv('favs',favs);if(tab==='f')drawRes();else{b.setAttribute('aria-pressed',favs.includes(t));$('nF').textContent=favs.length||''}}
+});
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;drawRes()});
+$('mCopy').addEventListener('click',()=>copy(ideas.m));
+$('shuffle').addEventListener('click',()=>{generate();toast('Nouvelles idées 🔀')});
+$('edit').addEventListener('click',()=>{step=0;drawQ();show('quiz')});
+$('start').addEventListener('click',()=>{step=0;drawQ();show('quiz')});
+$('resume').addEventListener('click',()=>{drawRes();show('res')});
+$('toRes').addEventListener('click',()=>{drawRes();show('res')});
+$('logo').addEventListener('click',()=>show('home'));
+if(ideas){$('resume').hidden=false;$('start').innerHTML='Recommencer <span>→</span>'}
+show('home');
+window.__declic={get A(){return A},generate,QS};
+})();
+</script>
+</body>
+</html>
