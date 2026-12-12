@@ -267,5 +267,113 @@
     "Pour les tenants de la soutenabilité faible, le capital naturel peut être remplacé par du capital produit par l'être humain (technologies) : la croissance peut continuer si la richesse totale est maintenue. Pour les tenants de la soutenabilité forte, certains éléments du capital naturel ne sont pas substituables et doivent être préservés : il faut parfois limiter la croissance de certaines productions. La compatibilité dépend donc de l'ampleur du découplage entre croissance et pollution."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que la croissance économique ?",
+   "L'augmentation durable de la production d'un pays, mesurée par le PIB en volume."
+  ],
+  [
+   "Pourquoi mesurer le PIB en volume ?",
+   "Pour enlever l'effet de la hausse des prix (inflation)."
+  ],
+  [
+   "Comment calcule-t-on le taux de croissance ?",
+   "(PIB de l'année − PIB de l'année précédente) ÷ PIB de l'année précédente × 100."
+  ],
+  [
+   "Définition du développement durable (Brundtland, 1987) ?",
+   "Un développement qui répond aux besoins du présent sans compromettre la capacité des générations futures à répondre aux leurs."
+  ],
+  [
+   "Quels sont les trois piliers du développement durable ?",
+   "Économique, social, environnemental."
+  ],
+  [
+   "Qu'est-ce que le capital naturel ?",
+   "Les ressources naturelles et les services rendus par la nature."
+  ],
+  [
+   "Qu'est-ce que la soutenabilité faible ?",
+   "L'idée que le capital naturel peut être remplacé par du capital produit par l'homme."
+  ],
+  [
+   "Qu'est-ce que la soutenabilité forte ?",
+   "L'idée que le capital naturel doit être préservé car il n'est pas remplaçable."
+  ],
+  [
+   "Qu'est-ce que le principe pollueur-payeur ?",
+   "Celui qui pollue paie le coût de la pollution qu'il cause."
+  ],
+  [
+   "Qu'est-ce qu'une taxe environnementale ?",
+   "Une taxe sur une activité polluante, pour inciter à polluer moins."
+  ],
+  [
+   "Qu'est-ce qu'un marché de quotas d'émission ?",
+   "Des droits à polluer, en quantité limitée, échangeables entre entreprises."
+  ],
+  [
+   "Quel est le marché de quotas européen ?",
+   "Le système d'échange de quotas d'émission de l'UE (SEQE-UE)."
+  ],
+  [
+   "Qu'est-ce que la réglementation environnementale ?",
+   "Des normes et interdictions imposées par la loi (normes d'émission)."
+  ],
+  [
+   "Quel accord international vise à limiter le réchauffement ?",
+   "L'accord de Paris (2015) : nettement en dessous de 2 °C, si possible 1,5 °C."
+  ],
+  [
+   "Qu'est-ce que la croissance verte ?",
+   "Une croissance qui réduit son impact sur l'environnement grâce à l'innovation et aux énergies propres."
+  ]
+ ],
+ "carte": {
+  "c": "Croissance et développement durable",
+  "b": [
+   [
+    "La croissance",
+    [
+     "PIB en volume",
+     "Taux de croissance",
+     "Facteurs : travail, capital, progrès technique"
+    ]
+   ],
+   [
+    "Le développement durable",
+    [
+     "Rapport Brundtland (1987)",
+     "Économique",
+     "Social",
+     "Environnemental"
+    ]
+   ],
+   [
+    "La soutenabilité",
+    [
+     "Capital naturel",
+     "Faible : substituable",
+     "Forte : à préserver"
+    ]
+   ],
+   [
+    "Les instruments",
+    [
+     "Réglementation",
+     "Taxe : pollueur-payeur",
+     "Quotas d'émission (SEQE-UE)",
+     "Subventions"
+    ]
+   ],
+   [
+    "Les accords",
+    [
+     "Accord de Paris (2015)",
+     "Coopération internationale"
+    ]
+   ]
+  ]
+ }
 }

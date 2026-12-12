@@ -267,5 +267,121 @@
     "Ajouter des ressources sur D (un développeur de plus) pour la raccourcir ; commencer une partie du développement en parallèle du design ; négocier un report de la date de mise en ligne avec le maître d'ouvrage."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'un projet ?",
+   "Un ensemble d'actions temporaires et uniques pour atteindre un objectif, dans un délai et un budget donnés."
+  ],
+  [
+   "Quel est le triangle du projet ?",
+   "Qualité, coût, délai."
+  ],
+  [
+   "Qui est le maître d'ouvrage ?",
+   "Le commanditaire : il exprime le besoin et finance."
+  ],
+  [
+   "Qui est le maître d'œuvre ?",
+   "Celui qui réalise le projet."
+  ],
+  [
+   "Quel est le rôle du chef de projet ?",
+   "Coordonner les tâches, l'équipe et le suivi du projet."
+  ],
+  [
+   "Qu'est-ce qu'une antériorité ?",
+   "Une tâche qui doit être terminée avant qu'une autre commence."
+  ],
+  [
+   "Qu'est-ce qu'un diagramme de Gantt ?",
+   "Un planning où chaque tâche est une barre sur une échelle de temps."
+  ],
+  [
+   "Qu'est-ce que le chemin critique ?",
+   "La suite de tâches sans marge qui détermine la durée minimale du projet."
+  ],
+  [
+   "Qu'est-ce qu'une marge ?",
+   "Le retard possible d'une tâche sans retarder le projet."
+  ],
+  [
+   "Qu'est-ce qu'un jalon ?",
+   "Une étape clé du projet, un point de contrôle."
+  ],
+  [
+   "Qu'est-ce qu'un risque ?",
+   "Un événement incertain qui peut avoir un effet négatif sur le projet."
+  ],
+  [
+   "Comment évalue-t-on un risque ?",
+   "Selon sa probabilité et sa gravité."
+  ],
+  [
+   "Cite deux façons de traiter un risque.",
+   "Le prévenir, le réduire, le transférer (assurance), l'accepter."
+  ],
+  [
+   "Qu'est-ce que l'incertitude ?",
+   "Une situation où l'on ne peut pas connaître ni probabiliser toutes les issues."
+  ],
+  [
+   "Comment décider dans l'incertitude ?",
+   "En comparant les scénarios, en se fixant des critères et en gardant des solutions de repli."
+  ]
+ ],
+ "carte": {
+  "c": "Gérer un projet",
+  "b": [
+   [
+    "Le projet",
+    [
+     "Temporaire et unique",
+     "Objectif, délai, budget",
+     "Triangle qualité-coût-délai"
+    ]
+   ],
+   [
+    "Les acteurs",
+    [
+     "Maître d'ouvrage",
+     "Maître d'œuvre",
+     "Chef de projet"
+    ]
+   ],
+   [
+    "Planifier",
+    [
+     "Découper en tâches",
+     "Antériorités",
+     "Diagramme de Gantt",
+     "Jalons"
+    ]
+   ],
+   [
+    "Le chemin critique",
+    [
+     "Tâches sans marge",
+     "Durée minimale",
+     "Retard = projet retardé"
+    ]
+   ],
+   [
+    "Le risque",
+    [
+     "Probabilité × gravité",
+     "Prévenir, réduire",
+     "Transférer, accepter"
+    ]
+   ],
+   [
+    "Décider",
+    [
+     "Incertitude",
+     "Scénarios et critères",
+     "Suivi prévu / réalisé"
+    ]
+   ]
+  ]
+ }
 }

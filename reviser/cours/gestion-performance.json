@@ -280,5 +280,112 @@
     "B est globalement plus performant. Il est presque aussi rentable aujourd'hui et beaucoup plus solide sur les plans social, environnemental et commercial, ce qui prépare sa performance future (clients fidèles, salariés motivés). La performance d'une organisation ne se résume pas à ses chiffres financiers."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "À quoi servent les soldes intermédiaires de gestion ?",
+   "À décomposer la formation du résultat, étape par étape."
+  ],
+  [
+   "Comment calcule-t-on la marge commerciale ?",
+   "Ventes de marchandises − coût d'achat des marchandises vendues."
+  ],
+  [
+   "Comment calcule-t-on la valeur ajoutée ?",
+   "Marge commerciale + production de l'exercice − consommations en provenance des tiers."
+  ],
+  [
+   "Qu'est-ce que l'EBE ?",
+   "L'excédent brut d'exploitation : ce que dégage l'exploitation avant amortissements, intérêts et impôts."
+  ],
+  [
+   "Formule de l'EBE ?",
+   "VA + subventions d'exploitation − impôts et taxes − charges de personnel."
+  ],
+  [
+   "Formule du taux de marge ?",
+   "(Prix de vente HT − coût d'achat HT) ÷ coût d'achat HT × 100."
+  ],
+  [
+   "Formule du taux de marque ?",
+   "(Prix de vente HT − coût d'achat HT) ÷ prix de vente HT × 100."
+  ],
+  [
+   "Le taux de marque est-il plus grand ou plus petit que le taux de marge ?",
+   "Plus petit, car on divise par le prix de vente, plus élevé que le coût d'achat."
+  ],
+  [
+   "Formule de la rentabilité économique ?",
+   "Résultat d'exploitation ÷ capitaux investis."
+  ],
+  [
+   "Formule de la rentabilité financière ?",
+   "Résultat net ÷ capitaux propres."
+  ],
+  [
+   "Qu'est-ce que l'effet de levier ?",
+   "L'endettement augmente la rentabilité financière quand la rentabilité économique dépasse le coût de la dette."
+  ],
+  [
+   "Qu'est-ce qu'un tableau de bord ?",
+   "Un ensemble d'indicateurs choisis pour piloter la performance."
+  ],
+  [
+   "Cite un indicateur de performance sociale.",
+   "Le taux d'absentéisme, le turnover, le nombre d'accidents du travail."
+  ],
+  [
+   "Cite un indicateur de performance environnementale.",
+   "Les émissions de CO₂, la consommation d'énergie, le taux de recyclage des déchets."
+  ],
+  [
+   "Qu'est-ce que la performance globale ?",
+   "La performance à la fois économique, sociale et environnementale."
+  ]
+ ],
+ "carte": {
+  "c": "Analyser la performance",
+  "b": [
+   [
+    "Les SIG",
+    [
+     "Marge commerciale",
+     "Valeur ajoutée",
+     "EBE",
+     "Résultat"
+    ]
+   ],
+   [
+    "Les taux",
+    [
+     "Taux de marge : ÷ coût d'achat",
+     "Taux de marque : ÷ prix de vente"
+    ]
+   ],
+   [
+    "La rentabilité",
+    [
+     "Économique : RE ÷ capitaux investis",
+     "Financière : RN ÷ capitaux propres",
+     "Effet de levier"
+    ]
+   ],
+   [
+    "Les autres dimensions",
+    [
+     "Sociale : absentéisme, turnover",
+     "Environnementale : CO₂, énergie",
+     "Performance globale"
+    ]
+   ],
+   [
+    "Le pilotage",
+    [
+     "Tableau de bord",
+     "Indicateurs",
+     "Comparer prévu / réalisé"
+    ]
+   ]
+  ]
+ }
 }

@@ -262,5 +262,114 @@
     "Recruter des étudiants bénévoles (service civique) ; chercher des mécènes et lancer un appel aux dons ; proposer du soutien en ligne pour toucher plus d'enfants à moindre coût."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une finalité ?",
+   "La raison d'être de l'organisation."
+  ],
+  [
+   "Qu'est-ce qu'un objectif ?",
+   "Un résultat précis à atteindre, qui traduit la finalité."
+  ],
+  [
+   "Que signifie SMART ?",
+   "Spécifique, Mesurable, Atteignable, Réaliste, Temporellement défini."
+  ],
+  [
+   "Que cherche le diagnostic externe ?",
+   "Les opportunités et les menaces de l'environnement."
+  ],
+  [
+   "Que signifie PESTEL ?",
+   "Politique, Économique, Socioculturel, Technologique, Écologique, Légal."
+  ],
+  [
+   "Que cherche le diagnostic interne ?",
+   "Les forces et les faiblesses de l'organisation."
+  ],
+  [
+   "Qu'est-ce qu'une ressource ?",
+   "Ce que l'organisation possède (matériel, finances, personnel, marque)."
+  ],
+  [
+   "Qu'est-ce qu'une compétence ?",
+   "La capacité à combiner ses ressources pour agir efficacement."
+  ],
+  [
+   "Qu'est-ce qu'une compétence distinctive ?",
+   "Une compétence difficile à imiter qui donne un avantage concurrentiel."
+  ],
+  [
+   "Que résume la matrice SWOT ?",
+   "Forces, faiblesses (interne), opportunités, menaces (externe)."
+  ],
+  [
+   "Que signifie SWOT ?",
+   "Strengths, Weaknesses, Opportunities, Threats."
+  ],
+  [
+   "Les forces sont-elles internes ou externes ?",
+   "Internes : elles dépendent de l'organisation."
+  ],
+  [
+   "Les menaces sont-elles internes ou externes ?",
+   "Externes : elles viennent de l'environnement."
+  ],
+  [
+   "À quoi sert le diagnostic stratégique ?",
+   "À choisir une stratégie adaptée à l'environnement et aux moyens de l'organisation."
+  ],
+  [
+   "Qu'est-ce que l'avantage concurrentiel ?",
+   "Ce qui permet à une organisation de faire mieux que ses concurrents."
+  ]
+ ],
+ "carte": {
+  "c": "Diagnostic et objectifs",
+  "b": [
+   [
+    "Finalités et objectifs",
+    [
+     "Finalité : raison d'être",
+     "Objectifs : cibles concrètes",
+     "SMART"
+    ]
+   ],
+   [
+    "Diagnostic externe",
+    [
+     "Opportunités",
+     "Menaces",
+     "PESTEL",
+     "Concurrence"
+    ]
+   ],
+   [
+    "PESTEL",
+    [
+     "Politique, Économique",
+     "Socioculturel, Technologique",
+     "Écologique, Légal"
+    ]
+   ],
+   [
+    "Diagnostic interne",
+    [
+     "Forces",
+     "Faiblesses",
+     "Ressources et compétences",
+     "Compétences distinctives"
+    ]
+   ],
+   [
+    "La matrice SWOT",
+    [
+     "Interne : forces / faiblesses",
+     "Externe : opportunités / menaces",
+     "Base des choix stratégiques"
+    ]
+   ]
+  ]
+ }
 }

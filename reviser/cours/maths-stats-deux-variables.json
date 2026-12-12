@@ -257,5 +257,105 @@
     "Un bon ajustement montre un lien statistique, pas une relation de cause à effet. Il faut un raisonnement économique ou scientifique pour parler de causalité."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une série statistique à deux variables ?",
+   "Des couples (x ; y) relevés sur une même population."
+  ],
+  [
+   "Qu'est-ce qu'un nuage de points ?",
+   "La représentation des couples (xᵢ ; yᵢ) dans un repère."
+  ],
+  [
+   "Coordonnées du point moyen G ?",
+   "(x̄ ; ȳ) : moyenne des x et moyenne des y."
+  ],
+  [
+   "Quand un ajustement affine est-il justifié ?",
+   "Quand les points du nuage sont à peu près alignés."
+  ],
+  [
+   "Quelle méthode donne la droite d'ajustement à la calculatrice ?",
+   "La méthode des moindres carrés."
+  ],
+  [
+   "La droite des moindres carrés passe-t-elle par G ?",
+   "Oui, toujours."
+  ],
+  [
+   "Forme de l'équation de la droite d'ajustement ?",
+   "y = ax + b."
+  ],
+  [
+   "Que représente a ?",
+   "La variation moyenne de y quand x augmente de 1."
+  ],
+  [
+   "Qu'est-ce qu'une interpolation ?",
+   "Une estimation à l'intérieur de la plage des données."
+  ],
+  [
+   "Qu'est-ce qu'une extrapolation ?",
+   "Une estimation en dehors de la plage des données."
+  ],
+  [
+   "Pourquoi l'extrapolation est-elle risquée ?",
+   "La tendance peut changer : rien ne garantit qu'elle continue."
+  ],
+  [
+   "Comment estimer y pour un x donné ?",
+   "Remplacer x dans y = ax + b."
+  ],
+  [
+   "Comment trouver x pour un y donné ?",
+   "Résoudre ax + b = y, soit x = (y − b) ÷ a."
+  ],
+  [
+   "Corrélation et causalité, même chose ?",
+   "Non : un lien statistique ne prouve pas une relation de cause à effet."
+  ],
+  [
+   "Quand préférer un ajustement exponentiel ?",
+   "Quand y augmente d'un pourcentage à peu près constant."
+  ]
+ ],
+ "carte": {
+  "c": "Statistiques à deux variables",
+  "b": [
+   [
+    "Les données",
+    [
+     "Couples (x ; y)",
+     "Nuage de points",
+     "Point moyen G (x̄ ; ȳ)"
+    ]
+   ],
+   [
+    "L'ajustement affine",
+    [
+     "Points alignés",
+     "Moindres carrés",
+     "y = ax + b",
+     "Passe par G"
+    ]
+   ],
+   [
+    "Estimer",
+    [
+     "Interpolation",
+     "Extrapolation",
+     "Résoudre ax + b = y"
+    ]
+   ],
+   [
+    "Interpréter",
+    [
+     "a : variation moyenne",
+     "Corrélation ≠ causalité",
+     "Limites du modèle"
+    ]
+   ]
+  ]
+ }
 }

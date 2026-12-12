@@ -273,5 +273,114 @@
     "Investir, mais en misant sur ce que les plateformes n'ont pas : le conseil, la proximité, les événements (rencontres d'auteurs). Le retrait en magasin fait venir les clients en boutique. Suivre des indicateurs (ventes en ligne, abonnés, visites) pour vérifier la rentabilité."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Comment le numérique transforme-t-il les organisations ?",
+   "Il change les façons de produire, de vendre, de travailler et de communiquer."
+  ],
+  [
+   "Qu'est-ce que la dématérialisation ?",
+   "Remplacer les supports papier et les échanges physiques par des échanges numériques."
+  ],
+  [
+   "Qu'est-ce qu'une plateforme numérique ?",
+   "Un intermédiaire en ligne qui met en relation des utilisateurs (vendeurs et acheteurs, chauffeurs et clients)."
+  ],
+  [
+   "Qu'est-ce que le big data ?",
+   "Le traitement de très grandes quantités de données variées, produites rapidement."
+  ],
+  [
+   "À quoi servent les données pour une entreprise ?",
+   "Mieux connaître les clients, personnaliser l'offre, prévoir la demande, décider."
+  ],
+  [
+   "Qu'est-ce qu'une donnée personnelle ?",
+   "Une information qui permet d'identifier directement ou indirectement une personne."
+  ],
+  [
+   "Que prévoit le RGPD ?",
+   "Le consentement, l'information des personnes, la minimisation des données et des droits d'accès, de rectification et d'effacement."
+  ],
+  [
+   "Qui contrôle le respect du RGPD en France ?",
+   "La CNIL."
+  ],
+  [
+   "Sanction maximale du RGPD ?",
+   "Jusqu'à 20 millions d'euros ou 4 % du chiffre d'affaires mondial."
+  ],
+  [
+   "Qu'est-ce que la cybersécurité ?",
+   "La protection des systèmes et des données contre les attaques et les pannes."
+  ],
+  [
+   "Qu'est-ce que l'hameçonnage (phishing) ?",
+   "Un faux message qui pousse la victime à donner ses identifiants ou à cliquer sur un lien piégé."
+  ],
+  [
+   "Qu'est-ce qu'un rançongiciel ?",
+   "Un logiciel malveillant qui chiffre les données et exige une rançon."
+  ],
+  [
+   "Un avantage du télétravail ?",
+   "Moins de trajets et plus d'autonomie pour le salarié."
+  ],
+  [
+   "Un risque du télétravail ?",
+   "L'isolement et la difficulté à séparer vie professionnelle et vie privée."
+  ],
+  [
+   "Qu'est-ce que le droit à la déconnexion ?",
+   "Le droit du salarié de ne pas répondre aux messages professionnels en dehors de son temps de travail."
+  ]
+ ],
+ "carte": {
+  "c": "Le numérique dans l'organisation",
+  "b": [
+   [
+    "Les transformations",
+    [
+     "Dématérialisation",
+     "Plateformes",
+     "Nouveaux modèles économiques"
+    ]
+   ],
+   [
+    "Les données",
+    [
+     "Big data",
+     "Connaître les clients",
+     "Aide à la décision"
+    ]
+   ],
+   [
+    "Données personnelles",
+    [
+     "RGPD",
+     "Consentement",
+     "Droits des personnes",
+     "CNIL"
+    ]
+   ],
+   [
+    "Les risques",
+    [
+     "Cyberattaques",
+     "Hameçonnage",
+     "Rançongiciels",
+     "Dépendance technologique"
+    ]
+   ],
+   [
+    "Le travail",
+    [
+     "Télétravail",
+     "Outils collaboratifs",
+     "Droit à la déconnexion"
+    ]
+   ]
+  ]
+ }
 }

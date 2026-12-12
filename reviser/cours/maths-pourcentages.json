@@ -262,5 +262,117 @@
     "1,0678⁴ ≈ 1,300 : on retrouve bien +30 %."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Comment calcule-t-on une proportion ?",
+   "Effectif de la partie ÷ effectif total."
+  ],
+  [
+   "Comment calculer p % d'une quantité ?",
+   "Quantité × p ÷ 100."
+  ],
+  [
+   "Formule du taux d'évolution ?",
+   "(Valeur finale − valeur initiale) ÷ valeur initiale."
+  ],
+  [
+   "Coefficient multiplicateur d'une hausse de t % ?",
+   "1 + t ÷ 100."
+  ],
+  [
+   "Coefficient multiplicateur d'une baisse de t % ?",
+   "1 − t ÷ 100."
+  ],
+  [
+   "CM d'une hausse de 15 % ?",
+   "1,15."
+  ],
+  [
+   "CM d'une baisse de 8 % ?",
+   "0,92."
+  ],
+  [
+   "Comment enchaîner deux évolutions ?",
+   "On multiplie les coefficients multiplicateurs."
+  ],
+  [
+   "Une hausse de 20 % puis une baisse de 20 % donne… ?",
+   "1,2 × 0,8 = 0,96 : une baisse de 4 %."
+  ],
+  [
+   "Comment trouver l'évolution réciproque ?",
+   "Son CM est 1 ÷ CM de l'évolution initiale."
+  ],
+  [
+   "Réciproque d'une baisse de 20 % ?",
+   "1 ÷ 0,8 = 1,25 : une hausse de 25 %."
+  ],
+  [
+   "Formule d'un indice base 100 ?",
+   "Valeur de l'année ÷ valeur de l'année de base × 100."
+  ],
+  [
+   "Indice 116 signifie… ?",
+   "Une hausse de 16 % par rapport à l'année de base."
+  ],
+  [
+   "Formule du taux d'évolution moyen sur n périodes ?",
+   "CM global^(1/n) − 1."
+  ],
+  [
+   "Les taux d'évolution s'additionnent-ils ?",
+   "Non, ce sont les coefficients multiplicateurs qui se multiplient."
+  ]
+ ],
+ "carte": {
+  "c": "Pourcentages et évolutions",
+  "b": [
+   [
+    "Proportions",
+    [
+     "Partie ÷ total",
+     "p % d'une quantité"
+    ]
+   ],
+   [
+    "Taux d'évolution",
+    [
+     "(VF − VI) ÷ VI",
+     "Hausse ou baisse"
+    ]
+   ],
+   [
+    "Coefficient multiplicateur",
+    [
+     "Hausse : 1 + t",
+     "Baisse : 1 − t",
+     "VF = VI × CM"
+    ]
+   ],
+   [
+    "Évolutions successives",
+    [
+     "On multiplie les CM",
+     "Les taux ne s'additionnent pas",
+     "Réciproque : 1 ÷ CM"
+    ]
+   ],
+   [
+    "Indices",
+    [
+     "Base 100",
+     "Valeur ÷ valeur de base × 100",
+     "Lire une évolution"
+    ]
+   ],
+   [
+    "Taux moyen",
+    [
+     "CM global^(1/n) − 1",
+     "+30 % en 4 ans ≈ +6,78 % par an"
+    ]
+   ]
+  ]
+ }
 }

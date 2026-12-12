@@ -271,5 +271,112 @@
     "On cherche n tel que 0,98ⁿ ≤ 0,5. Avec le logarithme : n ≥ log(0,5) ÷ log(0,98) ≈ 34,3, donc n = 35. La population passe sous 6 000 en 2060."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une suite ?",
+   "Une liste de nombres numérotés u₀, u₁, u₂…"
+  ],
+  [
+   "Définition d'une suite arithmétique ?",
+   "On passe d'un terme au suivant en ajoutant toujours le même nombre r : uₙ₊₁ = uₙ + r."
+  ],
+  [
+   "Terme général d'une suite arithmétique ?",
+   "uₙ = u₀ + n × r."
+  ],
+  [
+   "Sens de variation d'une suite arithmétique ?",
+   "Croissante si r > 0, décroissante si r < 0."
+  ],
+  [
+   "Définition d'une suite géométrique ?",
+   "On passe d'un terme au suivant en multipliant toujours par le même nombre q : uₙ₊₁ = uₙ × q."
+  ],
+  [
+   "Terme général d'une suite géométrique ?",
+   "uₙ = u₀ × qⁿ."
+  ],
+  [
+   "Sens de variation d'une suite géométrique (u₀ > 0) ?",
+   "Croissante si q > 1, décroissante si 0 < q < 1."
+  ],
+  [
+   "Raison d'une hausse de 3 % par an ?",
+   "q = 1,03."
+  ],
+  [
+   "Comment reconnaître une suite arithmétique ?",
+   "Les différences entre termes consécutifs sont constantes."
+  ],
+  [
+   "Comment reconnaître une suite géométrique ?",
+   "Les quotients entre termes consécutifs sont constants."
+  ],
+  [
+   "Croissance linéaire ?",
+   "Une évolution d'une même quantité chaque période : suite arithmétique."
+  ],
+  [
+   "Croissance exponentielle ?",
+   "Une évolution d'un même pourcentage chaque période : suite géométrique."
+  ],
+  [
+   "Intérêts simples : quel modèle ?",
+   "Suite arithmétique (même montant d'intérêts chaque année)."
+  ],
+  [
+   "Intérêts composés : quel modèle ?",
+   "Suite géométrique (les intérêts produisent des intérêts)."
+  ],
+  [
+   "Représentation graphique d'une suite arithmétique ?",
+   "Des points alignés."
+  ]
+ ],
+ "carte": {
+  "c": "Les suites",
+  "b": [
+   [
+    "Généralités",
+    [
+     "u₀, u₁, u₂…",
+     "Terme de rang n",
+     "Nuage de points"
+    ]
+   ],
+   [
+    "Suite arithmétique",
+    [
+     "uₙ₊₁ = uₙ + r",
+     "uₙ = u₀ + nr",
+     "Points alignés",
+     "Croissance linéaire"
+    ]
+   ],
+   [
+    "Suite géométrique",
+    [
+     "uₙ₊₁ = uₙ × q",
+     "uₙ = u₀ × qⁿ",
+     "Croissance exponentielle"
+    ]
+   ],
+   [
+    "Variations",
+    [
+     "Arithmétique : signe de r",
+     "Géométrique : q > 1 ou 0 < q < 1"
+    ]
+   ],
+   [
+    "Applications",
+    [
+     "Intérêts simples : arithmétique",
+     "Intérêts composés : géométrique",
+     "Population, prix"
+    ]
+   ]
+  ]
+ }
 }

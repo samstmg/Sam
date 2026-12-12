@@ -272,5 +272,116 @@
     "Déclaration : débit 44571 TVA collectée 3 600 € ; crédit 44566 TVA déductible sur ABS 2 000 € ; crédit 44562 TVA sur immobilisations 400 € ; crédit 44551 TVA à décaisser 1 200 €. Paiement : débit 44551 TVA à décaisser 1 200 € ; crédit 512 Banque 1 200 €."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que le principe de la partie double ?",
+   "Chaque opération est enregistrée au moins deux fois : au débit d'un compte et au crédit d'un autre, pour le même montant total."
+  ],
+  [
+   "Que doit-on vérifier dans chaque écriture ?",
+   "Total des débits = total des crédits."
+  ],
+  [
+   "Taux normal de TVA en France ?",
+   "20 %."
+  ],
+  [
+   "Comment calcule-t-on la TVA à décaisser ?",
+   "TVA collectée − TVA déductible."
+  ],
+  [
+   "Que se passe-t-il si la TVA déductible dépasse la TVA collectée ?",
+   "L'entreprise a un crédit de TVA."
+  ],
+  [
+   "Comment passer du HT au TTC à 20 % ?",
+   "Multiplier le HT par 1,2."
+  ],
+  [
+   "Comment passer du TTC au HT à 20 % ?",
+   "Diviser le TTC par 1,2."
+  ],
+  [
+   "Différence entre remise, rabais et ristourne ?",
+   "Remise : pour une grosse commande ; rabais : pour un défaut ou un retard ; ristourne : sur le chiffre d'affaires d'une période."
+  ],
+  [
+   "Qu'est-ce que l'escompte ?",
+   "Une réduction financière accordée pour un paiement rapide."
+  ],
+  [
+   "Compte d'achat de marchandises ?",
+   "607 Achats de marchandises."
+  ],
+  [
+   "Compte de vente de marchandises ?",
+   "707 Ventes de marchandises."
+  ],
+  [
+   "Comptes des tiers fournisseurs et clients ?",
+   "401 Fournisseurs et 411 Clients."
+  ],
+  [
+   "Comptes de TVA ?",
+   "44566 TVA déductible sur ABS, 44562 TVA déductible sur immobilisations, 44571 TVA collectée."
+  ],
+  [
+   "Quelle est la formule de l'amortissement linéaire annuel ?",
+   "Valeur d'origine HT ÷ durée d'utilisation."
+  ],
+  [
+   "Compte du fournisseur d'immobilisations ?",
+   "404 Fournisseurs d'immobilisations."
+  ]
+ ],
+ "carte": {
+  "c": "La traduction comptable",
+  "b": [
+   [
+    "La partie double",
+    [
+     "Débit = crédit",
+     "Au moins deux comptes",
+     "Journal"
+    ]
+   ],
+   [
+    "La facture",
+    [
+     "Prix HT, remises",
+     "Escompte",
+     "TVA, net à payer TTC"
+    ]
+   ],
+   [
+    "La TVA",
+    [
+     "Collectée sur les ventes (44571)",
+     "Déductible sur les achats (44566)",
+     "À décaisser = collectée − déductible",
+     "Taux normal 20 %"
+    ]
+   ],
+   [
+    "Achats et ventes",
+    [
+     "607 Achats",
+     "707 Ventes",
+     "401 Fournisseurs",
+     "411 Clients",
+     "512 Banque"
+    ]
+   ],
+   [
+    "Les immobilisations",
+    [
+     "Biens durables (classe 2)",
+     "404 Fournisseurs d'immobilisations",
+     "Amortissement",
+     "Valeur nette comptable"
+    ]
+   ]
+  ]
+ }
 }

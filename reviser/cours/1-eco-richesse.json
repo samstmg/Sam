@@ -268,5 +268,115 @@
     "L'indice de développement humain (IDH : santé, éducation, revenu), l'empreinte écologique, les émissions de CO₂, ou un PIB vert qui déduit les dégâts environnementaux."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que la production ?",
+   "L'activité qui crée des biens et des services pour satisfaire des besoins."
+  ],
+  [
+   "Production marchande ou non marchande : différence ?",
+   "Marchande : vendue à un prix couvrant les coûts. Non marchande : gratuite ou presque, financée par l'impôt."
+  ],
+  [
+   "Quels sont les facteurs de production ?",
+   "Le travail et le capital (plus les ressources naturelles)."
+  ],
+  [
+   "Comment calcule-t-on la valeur ajoutée ?",
+   "Production − consommations intermédiaires."
+  ],
+  [
+   "Que sont les consommations intermédiaires ?",
+   "Les biens et services détruits ou transformés pendant la production (matières, énergie)."
+  ],
+  [
+   "Qu'est-ce que le PIB ?",
+   "La somme des valeurs ajoutées des producteurs résidents sur une année (plus impôts sur les produits moins subventions)."
+  ],
+  [
+   "Que mesure la productivité du travail ?",
+   "La quantité produite par travailleur ou par heure de travail."
+  ],
+  [
+   "Qu'est-ce que la répartition primaire ?",
+   "Le partage de la valeur ajoutée entre ceux qui ont participé à la production."
+  ],
+  [
+   "Qui reçoit la VA ?",
+   "Salariés (salaires), État (impôts), prêteurs (intérêts), propriétaires (dividendes), entreprise (autofinancement)."
+  ],
+  [
+   "Qu'est-ce que la redistribution ?",
+   "Les prélèvements et revenus de transfert organisés par l'État pour réduire les inégalités et couvrir les risques."
+  ],
+  [
+   "Qu'est-ce qu'un revenu de transfert ?",
+   "Un revenu versé sans contrepartie de travail : allocations, pensions, RSA."
+  ],
+  [
+   "Qu'est-ce que la redistribution horizontale ?",
+   "Celle qui couvre des risques (maladie, vieillesse) pour tous."
+  ],
+  [
+   "Qu'est-ce que la redistribution verticale ?",
+   "Celle qui va des plus aisés vers les plus modestes."
+  ],
+  [
+   "Cite deux limites du PIB.",
+   "Il ignore le bénévolat et la production domestique, et ne mesure ni les inégalités ni les dégâts environnementaux."
+  ],
+  [
+   "Qu'est-ce que l'IDH ?",
+   "L'indice de développement humain : santé, éducation et revenu."
+  ]
+ ],
+ "carte": {
+  "c": "Créer et répartir la richesse",
+  "b": [
+   [
+    "Produire",
+    [
+     "Marchand / non marchand",
+     "Travail et capital",
+     "Progrès technique"
+    ]
+   ],
+   [
+    "Mesurer",
+    [
+     "Valeur ajoutée = production − CI",
+     "PIB : somme des VA",
+     "Productivité"
+    ]
+   ],
+   [
+    "Limites du PIB",
+    [
+     "Bénévolat ignoré",
+     "Inégalités invisibles",
+     "Environnement ignoré",
+     "Autres indicateurs : IDH"
+    ]
+   ],
+   [
+    "Répartition primaire",
+    [
+     "Salaires",
+     "Impôts",
+     "Intérêts et dividendes",
+     "Autofinancement"
+    ]
+   ],
+   [
+    "Redistribution",
+    [
+     "Prélèvements obligatoires",
+     "Revenus de transfert",
+     "Horizontale : risques",
+     "Verticale : réduire les inégalités"
+    ]
+   ]
+  ]
+ }
 }

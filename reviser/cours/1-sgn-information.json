@@ -263,5 +263,124 @@
     "Accès protégé par mot de passe et réservé aux responsables ; sauvegardes régulières ; supprimer les données des anciens adhérents ; limiter ce qui est stocké (attestation plutôt que certificat complet)."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une donnée ?",
+   "Un élément brut : chiffre, nom, date."
+  ],
+  [
+   "Qu'est-ce qu'une information ?",
+   "Une donnée mise en forme et interprétée, qui a du sens pour celui qui la reçoit."
+  ],
+  [
+   "Qu'est-ce qu'une connaissance ?",
+   "Une information assimilée et réutilisable."
+  ],
+  [
+   "Quelles sont les qualités d'une information ?",
+   "Pertinente, fiable, disponible au bon moment, à jour."
+  ],
+  [
+   "Qu'est-ce que le système d'information ?",
+   "L'ensemble organisé de ressources qui collecte, mémorise, traite et diffuse l'information."
+  ],
+  [
+   "Quelles sont les composantes d'un SI ?",
+   "Matériels, logiciels, données, personnes, procédures."
+  ],
+  [
+   "Quelles sont les quatre fonctions d'un SI ?",
+   "Collecter, mémoriser, traiter, diffuser."
+  ],
+  [
+   "Qu'est-ce qu'une base de données ?",
+   "Un ensemble organisé de données stockées dans des tables liées."
+  ],
+  [
+   "Qu'est-ce qu'une clé primaire ?",
+   "Un champ qui identifie de façon unique chaque ligne d'une table."
+  ],
+  [
+   "Qu'est-ce qu'une clé étrangère ?",
+   "Un champ qui fait référence à la clé primaire d'une autre table."
+  ],
+  [
+   "Qu'est-ce qu'un PGI (ERP) ?",
+   "Un progiciel de gestion intégré qui partage une base de données unique entre tous les services."
+  ],
+  [
+   "Qu'est-ce que l'intelligence collective ?",
+   "La capacité d'un groupe à produire ensemble plus que la somme des individus, grâce au partage."
+  ],
+  [
+   "Cite deux outils collaboratifs.",
+   "Messagerie d'équipe, documents partagés, visioconférence, wiki."
+  ],
+  [
+   "Quelles sont les trois exigences de sécurité ?",
+   "Disponibilité, intégrité, confidentialité."
+  ],
+  [
+   "Cite deux menaces pour le SI.",
+   "Virus et rançongiciels, hameçonnage, panne, erreur humaine, vol de données."
+  ]
+ ],
+ "carte": {
+  "c": "L'information et le SI",
+  "b": [
+   [
+    "Donnée, information, connaissance",
+    [
+     "Donnée : élément brut",
+     "Information : sens",
+     "Connaissance : assimilée"
+    ]
+   ],
+   [
+    "Qualités de l'information",
+    [
+     "Pertinente",
+     "Fiable",
+     "Disponible",
+     "À jour"
+    ]
+   ],
+   [
+    "Le système d'information",
+    [
+     "Matériels, logiciels",
+     "Données, personnes",
+     "Procédures"
+    ]
+   ],
+   [
+    "Fonctions du SI",
+    [
+     "Collecter",
+     "Mémoriser",
+     "Traiter",
+     "Diffuser"
+    ]
+   ],
+   [
+    "Numérique et collaboration",
+    [
+     "Bases de données",
+     "PGI",
+     "Outils collaboratifs",
+     "Intelligence collective"
+    ]
+   ],
+   [
+    "Sécurité",
+    [
+     "Disponibilité",
+     "Intégrité",
+     "Confidentialité",
+     "RGPD"
+    ]
+   ]
+  ]
+ }
 }

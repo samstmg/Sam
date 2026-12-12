@@ -265,5 +265,119 @@
     "La monnaie n'a de valeur que parce que chacun est sûr qu'elle sera acceptée par les autres et gardera sa valeur. Sans confiance, elle cesse de fonctionner."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une capacité de financement ?",
+   "Un agent épargne plus qu'il n'investit : il peut prêter."
+  ],
+  [
+   "Qu'est-ce qu'un besoin de financement ?",
+   "Un agent investit plus qu'il n'épargne : il doit emprunter."
+  ],
+  [
+   "Quel agent a souvent une capacité de financement ?",
+   "Les ménages."
+  ],
+  [
+   "Qu'est-ce que le financement direct ?",
+   "Le financement sur les marchés financiers (émission d'actions ou d'obligations)."
+  ],
+  [
+   "Qu'est-ce que le financement indirect ?",
+   "Le financement par un intermédiaire, la banque, qui accorde des crédits."
+  ],
+  [
+   "Qu'est-ce qu'une action ?",
+   "Un titre de propriété d'une part de l'entreprise : dividende variable et droit de vote."
+  ],
+  [
+   "Qu'est-ce qu'une obligation ?",
+   "Un titre de créance : intérêt fixé et remboursement à l'échéance."
+  ],
+  [
+   "Quelles sont les trois fonctions de la monnaie ?",
+   "Unité de compte, intermédiaire des échanges, réserve de valeur."
+  ],
+  [
+   "Qu'est-ce que la monnaie scripturale ?",
+   "La monnaie inscrite sur les comptes bancaires (la plus grande part de la monnaie)."
+  ],
+  [
+   "Qu'est-ce que la monnaie fiduciaire ?",
+   "Les billets et les pièces."
+  ],
+  [
+   "Qui crée la majorité de la monnaie ?",
+   "Les banques commerciales, en accordant des crédits."
+  ],
+  [
+   "Quand la monnaie est-elle détruite ?",
+   "Quand le crédit est remboursé."
+  ],
+  [
+   "Quelle banque centrale gère l'euro ?",
+   "La Banque centrale européenne (BCE)."
+  ],
+  [
+   "Quel est l'objectif principal de la BCE ?",
+   "La stabilité des prix : une inflation proche de 2 % à moyen terme."
+  ],
+  [
+   "Effet d'une hausse des taux directeurs ?",
+   "Le crédit devient plus cher, la demande ralentit, ce qui freine l'inflation."
+  ]
+ ],
+ "carte": {
+  "c": "Financer l'activité économique",
+  "b": [
+   [
+    "Besoin et capacité",
+    [
+     "Capacité : épargne > investissement",
+     "Besoin : investissement > épargne",
+     "Ménages prêteurs, entreprises emprunteuses"
+    ]
+   ],
+   [
+    "Financement direct",
+    [
+     "Marchés financiers",
+     "Actions : propriété, dividende",
+     "Obligations : créance, intérêt"
+    ]
+   ],
+   [
+    "Financement indirect",
+    [
+     "Banques intermédiaires",
+     "Crédits",
+     "Taux d'intérêt"
+    ]
+   ],
+   [
+    "La monnaie",
+    [
+     "Unité de compte",
+     "Intermédiaire des échanges",
+     "Réserve de valeur",
+     "Fiduciaire et scripturale"
+    ]
+   ],
+   [
+    "Création monétaire",
+    [
+     "Les crédits font les dépôts",
+     "Destruction au remboursement"
+    ]
+   ],
+   [
+    "La BCE",
+    [
+     "Stabilité des prix (2 %)",
+     "Taux directeurs"
+    ]
+   ]
+  ]
+ }
 }

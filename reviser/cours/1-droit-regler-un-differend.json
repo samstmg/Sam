@@ -269,5 +269,120 @@
     "La cour d'assises (ou, pour certains crimes, la cour criminelle départementale)."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que la négociation ?",
+   "Les parties cherchent directement un accord entre elles, sans tiers."
+  ],
+  [
+   "Quelle différence entre conciliation et médiation ?",
+   "Le conciliateur aide les parties à trouver un accord ; le médiateur facilite le dialogue et peut proposer des solutions. Dans les deux cas, ce sont les parties qui décident."
+  ],
+  [
+   "Qu'est-ce que l'arbitrage ?",
+   "Le litige est confié à un ou plusieurs arbitres privés choisis par les parties ; leur sentence s'impose à elles."
+  ],
+  [
+   "Quels sont les deux ordres de juridiction ?",
+   "L'ordre judiciaire et l'ordre administratif."
+  ],
+  [
+   "Que juge l'ordre judiciaire ?",
+   "Les litiges entre personnes privées et les infractions pénales."
+  ],
+  [
+   "Que juge l'ordre administratif ?",
+   "Les litiges entre un particulier et une administration, ou entre administrations."
+  ],
+  [
+   "Quel tribunal pour un litige entre salarié et employeur ?",
+   "Le conseil de prud'hommes."
+  ],
+  [
+   "Quel tribunal juge les délits ?",
+   "Le tribunal correctionnel."
+  ],
+  [
+   "Quel tribunal juge les crimes ?",
+   "La cour d'assises (et la cour criminelle départementale pour certains crimes)."
+  ],
+  [
+   "Quel tribunal juge les contraventions ?",
+   "Le tribunal de police."
+  ],
+  [
+   "Que fait la cour d'appel ?",
+   "Elle rejuge l'affaire en fait et en droit."
+  ],
+  [
+   "Que fait la Cour de cassation ?",
+   "Elle vérifie que le droit a été bien appliqué, sans rejuger les faits."
+  ],
+  [
+   "Quelle est la plus haute juridiction administrative ?",
+   "Le Conseil d'État."
+  ],
+  [
+   "Qui doit prouver ce qu'il réclame ?",
+   "Celui qui réclame l'exécution d'une obligation (la charge de la preuve pèse sur le demandeur)."
+  ],
+  [
+   "Comment prouver un acte juridique de plus de 1 500 € ?",
+   "En principe par un écrit."
+  ]
+ ],
+ "carte": {
+  "c": "Régler un différend",
+  "b": [
+   [
+    "Les modes amiables",
+    [
+     "Négociation directe",
+     "Conciliation (conciliateur)",
+     "Médiation (médiateur)",
+     "Arbitrage : sentence obligatoire"
+    ]
+   ],
+   [
+    "L'ordre judiciaire civil",
+    [
+     "Tribunal judiciaire",
+     "Conseil de prud'hommes",
+     "Tribunal de commerce"
+    ]
+   ],
+   [
+    "L'ordre judiciaire pénal",
+    [
+     "Tribunal de police : contraventions",
+     "Tribunal correctionnel : délits",
+     "Cour d'assises : crimes"
+    ]
+   ],
+   [
+    "L'ordre administratif",
+    [
+     "Tribunal administratif",
+     "Cour administrative d'appel",
+     "Conseil d'État"
+    ]
+   ],
+   [
+    "Les recours",
+    [
+     "Appel : on rejuge faits et droit",
+     "Cassation : contrôle du droit seulement"
+    ]
+   ],
+   [
+    "La preuve",
+    [
+     "Charge : celui qui réclame",
+     "Écrit au-delà de 1 500 € (actes)",
+     "Faits : preuve par tout moyen"
+    ]
+   ]
+  ]
+ }
 }

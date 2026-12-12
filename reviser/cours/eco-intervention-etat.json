@@ -278,5 +278,114 @@
     "La baisse des dépenses n'est pas une solution « suffisante » à elle seule. Son effet dépend de la conjoncture et du type de dépenses coupées. La réduction de la dette passe aussi par la croissance et peut combiner maîtrise des dépenses, efficacité de la dépense et recettes."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une défaillance de marché ?",
+   "Une situation où le marché seul ne conduit pas à un résultat efficace ou souhaitable."
+  ],
+  [
+   "Qu'est-ce qu'une externalité négative ?",
+   "Un effet négatif d'une activité sur des tiers, sans compensation (pollution)."
+  ],
+  [
+   "Qu'est-ce qu'une externalité positive ?",
+   "Un effet bénéfique pour des tiers, sans contrepartie (recherche, éducation)."
+  ],
+  [
+   "Qu'est-ce qu'un bien collectif ?",
+   "Un bien non rival et non excluable, comme l'éclairage public ou la défense."
+  ],
+  [
+   "Qu'est-ce qu'une asymétrie d'information ?",
+   "Une situation où une partie en sait plus que l'autre (vendeur de voiture d'occasion)."
+  ],
+  [
+   "Quelles sont les trois fonctions de l'État selon Musgrave ?",
+   "Allocation des ressources, redistribution des revenus, stabilisation de l'économie."
+  ],
+  [
+   "Qu'est-ce que la fonction d'allocation ?",
+   "Produire ou financer des biens et services que le marché fournit mal."
+  ],
+  [
+   "Qu'est-ce que la fonction de stabilisation ?",
+   "Agir sur la conjoncture : croissance, emploi, inflation."
+  ],
+  [
+   "Quels sont les outils de l'État ?",
+   "Réglementation, prélèvements obligatoires, dépenses publiques, production de services non marchands."
+  ],
+  [
+   "Qu'est-ce que la politique budgétaire ?",
+   "L'utilisation des dépenses et des recettes publiques pour agir sur l'activité économique."
+  ],
+  [
+   "Qu'est-ce qu'une politique de relance ?",
+   "Augmenter les dépenses ou baisser les impôts pour soutenir la demande."
+  ],
+  [
+   "Qu'est-ce que le déficit public ?",
+   "L'écart quand les dépenses publiques dépassent les recettes sur une année."
+  ],
+  [
+   "Quelles sont les règles européennes de référence ?",
+   "Déficit public inférieur à 3 % du PIB et dette publique inférieure à 60 % du PIB."
+  ],
+  [
+   "Qui mène la politique monétaire de la zone euro ?",
+   "La Banque centrale européenne."
+  ],
+  [
+   "Quel est l'outil principal de la politique monétaire ?",
+   "Les taux directeurs."
+  ]
+ ],
+ "carte": {
+  "c": "L'intervention de l'État",
+  "b": [
+   [
+    "Les défaillances du marché",
+    [
+     "Externalités",
+     "Biens collectifs",
+     "Asymétries d'information",
+     "Pouvoir de marché"
+    ]
+   ],
+   [
+    "Les fonctions (Musgrave)",
+    [
+     "Allocation",
+     "Redistribution",
+     "Stabilisation"
+    ]
+   ],
+   [
+    "Les outils",
+    [
+     "Réglementation",
+     "Prélèvements obligatoires",
+     "Dépenses publiques"
+    ]
+   ],
+   [
+    "La politique budgétaire",
+    [
+     "Relance : demande ↑",
+     "Rigueur : déficit ↓",
+     "Déficit et dette",
+     "3 % et 60 % du PIB"
+    ]
+   ],
+   [
+    "La politique monétaire",
+    [
+     "BCE",
+     "Taux directeurs",
+     "Stabilité des prix"
+    ]
+   ]
+  ]
+ }
 }

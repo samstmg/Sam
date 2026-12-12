@@ -262,5 +262,111 @@
     "Non. Le tableau montre un lien statistique, pas une causalité. D'autres facteurs peuvent jouer (temps disponible des parents, conditions de travail à la maison, motivation de l'élève)."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'un tableau croisé ?",
+   "Un tableau qui répartit une population selon deux caractères."
+  ],
+  [
+   "Que sont les effectifs marginaux ?",
+   "Les totaux de la dernière ligne et de la dernière colonne."
+  ],
+  [
+   "Formule d'une fréquence ?",
+   "Effectif de la modalité ÷ effectif total."
+  ],
+  [
+   "Qu'est-ce qu'une fréquence marginale ?",
+   "La fréquence d'une modalité d'un seul caractère dans toute la population."
+  ],
+  [
+   "Qu'est-ce que la fréquence de l'intersection A et B ?",
+   "L'effectif de « A et B » divisé par l'effectif total."
+  ],
+  [
+   "Qu'est-ce qu'une fréquence conditionnelle ?",
+   "La fréquence d'un caractère calculée à l'intérieur d'une sous-population."
+  ],
+  [
+   "Comment calculer la fréquence de B parmi A ?",
+   "Effectif de « A et B » ÷ effectif de A."
+  ],
+  [
+   "Comment note-t-on la fréquence de B parmi A ?",
+   "f_A(B)."
+  ],
+  [
+   "f_A(B) et f_B(A) sont-elles égales ?",
+   "Non en général : on ne divise pas par le même effectif."
+  ],
+  [
+   "Entre quelles valeurs est une fréquence ?",
+   "Entre 0 et 1 (ou 0 % et 100 %)."
+  ],
+  [
+   "Que vaut la somme des fréquences des modalités d'un caractère ?",
+   "1."
+  ],
+  [
+   "Comment repérer un lien entre deux caractères ?",
+   "Comparer les fréquences conditionnelles entre sous-populations."
+  ],
+  [
+   "Un lien statistique prouve-t-il une causalité ?",
+   "Non : un autre facteur peut expliquer les deux."
+  ],
+  [
+   "Qu'est-ce qu'une population de référence ?",
+   "L'ensemble par lequel on divise pour calculer la fréquence."
+  ],
+  [
+   "Comment construire un tableau à partir de pourcentages ?",
+   "Calculer chaque effectif : pourcentage × effectif de la population concernée, puis les totaux."
+  ]
+ ],
+ "carte": {
+  "c": "Tableaux croisés et fréquences",
+  "b": [
+   [
+    "Le tableau croisé",
+    [
+     "Deux caractères",
+     "Effectifs",
+     "Totaux : effectifs marginaux"
+    ]
+   ],
+   [
+    "Fréquences",
+    [
+     "Effectif ÷ total",
+     "Entre 0 et 1",
+     "Fréquence marginale"
+    ]
+   ],
+   [
+    "Intersection",
+    [
+     "A et B",
+     "Effectif(A et B) ÷ total"
+    ]
+   ],
+   [
+    "Fréquence conditionnelle",
+    [
+     "f_A(B)",
+     "Effectif(A et B) ÷ effectif(A)",
+     "f_A(B) ≠ f_B(A)"
+    ]
+   ],
+   [
+    "Interpréter",
+    [
+     "Comparer les sous-populations",
+     "Lien statistique",
+     "Pas forcément une causalité"
+    ]
+   ]
+  ]
+ }
 }

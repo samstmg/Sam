@@ -272,5 +272,113 @@
     "La règle de l'équilibre financier : on finance un besoin durable par des ressources durables, et un besoin temporaire par des ressources à court terme. Un emprunt sur 10 ans pour un besoin de quelques mois coûterait des intérêts inutiles pendant des années."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Quels sont les deux grands besoins de financement ?",
+   "Les investissements et le besoin en fonds de roulement (BFR)."
+  ],
+  [
+   "Qu'est-ce que la CAF ?",
+   "La capacité d'autofinancement : les ressources internes dégagées par l'activité."
+  ],
+  [
+   "Formule de l'autofinancement ?",
+   "CAF − dividendes versés."
+  ],
+  [
+   "Avantage de l'autofinancement ?",
+   "L'entreprise reste indépendante et ne paie pas d'intérêts."
+  ],
+  [
+   "Limite de l'autofinancement ?",
+   "Il est souvent insuffisant pour les gros investissements."
+  ],
+  [
+   "Qu'est-ce qu'une augmentation de capital ?",
+   "Les associés (ou de nouveaux) apportent des fonds propres supplémentaires."
+  ],
+  [
+   "Inconvénient d'une augmentation de capital ?",
+   "Risque de dilution du pouvoir des anciens associés."
+  ],
+  [
+   "Qu'est-ce qu'un emprunt indivis ?",
+   "Un emprunt auprès d'un seul prêteur, souvent une banque."
+  ],
+  [
+   "Qu'est-ce qu'une annuité constante ?",
+   "Une somme identique versée chaque année, qui comprend des intérêts et un remboursement du capital."
+  ],
+  [
+   "Qu'est-ce que le crédit-bail ?",
+   "Une location d'un bien avec une option d'achat à la fin du contrat."
+  ],
+  [
+   "Formule du taux d'endettement ?",
+   "Dettes financières ÷ capitaux propres."
+  ],
+  [
+   "Qu'est-ce que le financement participatif ?",
+   "Une collecte de fonds auprès de nombreux particuliers via une plateforme."
+  ],
+  [
+   "Qu'est-ce qu'un emprunt obligataire ?",
+   "Un emprunt auprès de nombreux investisseurs par l'émission d'obligations."
+  ],
+  [
+   "Que regarder pour choisir un financement ?",
+   "Le coût, le risque, l'indépendance, la capacité de remboursement."
+  ],
+  [
+   "Qu'est-ce que la capacité de remboursement ?",
+   "Dettes financières ÷ CAF : le nombre d'années de CAF pour rembourser."
+  ]
+ ],
+ "carte": {
+  "c": "Financer l'activité",
+  "b": [
+   [
+    "Les besoins",
+    [
+     "Investissements",
+     "BFR"
+    ]
+   ],
+   [
+    "Financement interne",
+    [
+     "CAF",
+     "Autofinancement = CAF − dividendes",
+     "Indépendance"
+    ]
+   ],
+   [
+    "Financement par fonds propres",
+    [
+     "Augmentation de capital",
+     "Dilution du pouvoir",
+     "Financement participatif"
+    ]
+   ],
+   [
+    "Financement par dettes",
+    [
+     "Emprunt bancaire",
+     "Annuités",
+     "Emprunt obligataire",
+     "Crédit-bail"
+    ]
+   ],
+   [
+    "Choisir",
+    [
+     "Coût",
+     "Taux d'endettement",
+     "Capacité de remboursement",
+     "Effet de levier"
+    ]
+   ]
+  ]
+ }
 }

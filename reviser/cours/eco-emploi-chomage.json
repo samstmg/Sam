@@ -280,5 +280,114 @@
     "La baisse du coût du travail est un levier parmi d'autres. Son efficacité dépend du type de chômage. Elle doit être combinée avec des politiques de soutien de la demande et de formation."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Comment calcule-t-on le taux de chômage ?",
+   "Nombre de chômeurs ÷ population active × 100."
+  ],
+  [
+   "Qu'est-ce que la population active ?",
+   "Les personnes en emploi et les chômeurs."
+  ],
+  [
+   "Qu'est-ce qu'un chômeur au sens du BIT ?",
+   "Une personne de 15 ans ou plus, sans emploi, disponible sous 15 jours et qui a cherché activement un emploi le mois précédent (ou a trouvé un emploi qui commence dans moins de 3 mois)."
+  ],
+  [
+   "Qu'est-ce que le taux d'emploi ?",
+   "La part des personnes en emploi dans la population en âge de travailler (15-64 ans)."
+  ],
+  [
+   "Qu'est-ce que le halo du chômage ?",
+   "Des personnes sans emploi qui souhaitent travailler mais ne remplissent pas tous les critères du BIT."
+  ],
+  [
+   "Qu'est-ce que le sous-emploi ?",
+   "Principalement des personnes à temps partiel qui voudraient travailler plus."
+  ],
+  [
+   "Qu'est-ce que le chômage frictionnel ?",
+   "Le chômage temporaire entre deux emplois, le temps de trouver."
+  ],
+  [
+   "Qu'est-ce que le chômage conjoncturel (keynésien) ?",
+   "Le chômage dû à une demande insuffisante de biens et services."
+  ],
+  [
+   "Qu'est-ce que le chômage structurel ?",
+   "Un chômage durable lié au fonctionnement du marché du travail ou à l'inadéquation des qualifications."
+  ],
+  [
+   "Qu'est-ce que le chômage classique ?",
+   "Un chômage dû à un coût du travail jugé trop élevé."
+  ],
+  [
+   "Qu'est-ce qu'une politique passive de l'emploi ?",
+   "Indemniser les chômeurs et accompagner les sorties d'activité."
+  ],
+  [
+   "Qu'est-ce qu'une politique active de l'emploi ?",
+   "Favoriser la création d'emplois et le retour à l'emploi : formation, aides à l'embauche."
+  ],
+  [
+   "Cite une politique contre le chômage classique.",
+   "Baisser le coût du travail (allègements de cotisations sociales)."
+  ],
+  [
+   "Cite une politique contre le chômage keynésien.",
+   "Relancer la demande (politique budgétaire ou monétaire expansive)."
+  ],
+  [
+   "Qu'est-ce que l'inadéquation des qualifications ?",
+   "Les compétences des chômeurs ne correspondent pas aux emplois disponibles."
+  ]
+ ],
+ "carte": {
+  "c": "Emploi et chômage",
+  "b": [
+   [
+    "Mesurer",
+    [
+     "Population active",
+     "Taux de chômage",
+     "Taux d'emploi"
+    ]
+   ],
+   [
+    "Le chômage BIT",
+    [
+     "Sans emploi",
+     "Disponible sous 15 jours",
+     "Recherche active",
+     "Halo et sous-emploi"
+    ]
+   ],
+   [
+    "Les types de chômage",
+    [
+     "Frictionnel",
+     "Conjoncturel (keynésien)",
+     "Structurel",
+     "Classique : coût du travail"
+    ]
+   ],
+   [
+    "Politiques passives",
+    [
+     "Indemnisation",
+     "Revenu de remplacement"
+    ]
+   ],
+   [
+    "Politiques actives",
+    [
+     "Formation",
+     "Baisse du coût du travail",
+     "Aides à l'embauche",
+     "Relance de la demande"
+    ]
+   ]
+  ]
+ }
 }

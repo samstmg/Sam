@@ -263,5 +263,112 @@
     "Si la partie coûte m € : E = (10 − m) × 1/6 − m × 5/6 = 10/6 − m. E = 0 pour m = 10/6 ≈ 1,67 €."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une variable aléatoire ?",
+   "Une fonction qui associe un nombre à chaque issue d'une expérience aléatoire."
+  ],
+  [
+   "Qu'est-ce que la loi de probabilité de X ?",
+   "La liste des valeurs de X avec leurs probabilités."
+  ],
+  [
+   "Que vaut la somme des probabilités d'une loi ?",
+   "1."
+  ],
+  [
+   "Formule de l'espérance E(X) ?",
+   "Somme des xᵢ × P(X = xᵢ)."
+  ],
+  [
+   "Comment interpréter l'espérance ?",
+   "La valeur moyenne de X sur un grand nombre de répétitions."
+  ],
+  [
+   "Quand un jeu est-il équitable ?",
+   "Quand l'espérance du gain est nulle."
+  ],
+  [
+   "Qu'est-ce qu'une épreuve de Bernoulli ?",
+   "Une expérience à deux issues : succès (p) et échec (1 − p)."
+  ],
+  [
+   "Qu'est-ce qu'un schéma de Bernoulli ?",
+   "La répétition de n épreuves de Bernoulli identiques et indépendantes."
+  ],
+  [
+   "Que compte X dans une loi binomiale ?",
+   "Le nombre de succès sur les n épreuves."
+  ],
+  [
+   "Notation de la loi binomiale ?",
+   "B(n ; p)."
+  ],
+  [
+   "Espérance d'une loi binomiale ?",
+   "E(X) = n × p."
+  ],
+  [
+   "P(X = 0) pour B(n ; p) ?",
+   "(1 − p)ⁿ."
+  ],
+  [
+   "P(X = n) pour B(n ; p) ?",
+   "pⁿ."
+  ],
+  [
+   "Comment calculer P(X ≥ 1) ?",
+   "1 − P(X = 0)."
+  ],
+  [
+   "Comment calculer P(X = k) à la calculatrice ?",
+   "Avec la fonction de loi binomiale (binomFdp ou BinomialPD) en donnant n, p et k."
+  ]
+ ],
+ "carte": {
+  "c": "Variables aléatoires",
+  "b": [
+   [
+    "La variable aléatoire",
+    [
+     "Nombre associé à chaque issue",
+     "Loi de probabilité",
+     "Somme des probabilités = 1"
+    ]
+   ],
+   [
+    "L'espérance",
+    [
+     "E(X) = Σ xᵢ P(X = xᵢ)",
+     "Moyenne à long terme",
+     "Jeu équitable : E = 0"
+    ]
+   ],
+   [
+    "Bernoulli",
+    [
+     "Deux issues",
+     "Succès p, échec 1 − p",
+     "Schéma : n répétitions indépendantes"
+    ]
+   ],
+   [
+    "La loi binomiale",
+    [
+     "B(n ; p)",
+     "X = nombre de succès",
+     "E(X) = np"
+    ]
+   ],
+   [
+    "Calculs utiles",
+    [
+     "P(X = 0) = (1 − p)ⁿ",
+     "P(X ≥ 1) = 1 − P(X = 0)",
+     "Calculatrice"
+    ]
+   ]
+  ]
+ }
 }

@@ -275,5 +275,111 @@
     "La machine améliore le résultat (+2 000 €), mais elle relève le seuil de rentabilité (40 000 cartes au lieu de 37 500) : si les ventes baissent, l'imprimerie entre plus vite en perte. Plus de charges fixes, c'est plus de risque, mais aussi plus de gain quand les ventes augmentent (effet de levier opérationnel). Le choix dépend de la confiance dans les ventes futures."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une charge directe ?",
+   "Une charge qu'on peut affecter sans calcul à un produit précis."
+  ],
+  [
+   "Qu'est-ce qu'une charge indirecte ?",
+   "Une charge commune à plusieurs produits, qu'il faut répartir."
+  ],
+  [
+   "Qu'est-ce qu'une charge variable ?",
+   "Une charge qui varie avec le niveau d'activité (matières premières)."
+  ],
+  [
+   "Qu'est-ce qu'une charge fixe ?",
+   "Une charge qui ne dépend pas du niveau d'activité à court terme (loyer)."
+  ],
+  [
+   "Formule de la marge sur coût variable ?",
+   "Chiffre d'affaires − charges variables."
+  ],
+  [
+   "Formule du taux de marge sur coût variable ?",
+   "MCV ÷ chiffre d'affaires."
+  ],
+  [
+   "Formule du résultat ?",
+   "MCV − charges fixes."
+  ],
+  [
+   "Qu'est-ce que le seuil de rentabilité ?",
+   "Le chiffre d'affaires pour lequel le résultat est nul."
+  ],
+  [
+   "Formule du seuil de rentabilité ?",
+   "Charges fixes ÷ taux de MCV."
+  ],
+  [
+   "Qu'est-ce que le point mort ?",
+   "La date à laquelle le seuil de rentabilité est atteint."
+  ],
+  [
+   "Formule du point mort (en jours) ?",
+   "Seuil de rentabilité ÷ chiffre d'affaires × 360."
+  ],
+  [
+   "Formule de la marge de sécurité ?",
+   "Chiffre d'affaires − seuil de rentabilité."
+  ],
+  [
+   "Formule de l'indice de sécurité ?",
+   "Marge de sécurité ÷ chiffre d'affaires."
+  ],
+  [
+   "Qu'est-ce que le coût complet ?",
+   "L'ensemble des charges directes et indirectes d'un produit."
+  ],
+  [
+   "À quoi sert le calcul des coûts ?",
+   "Fixer les prix, choisir les produits à développer ou abandonner, accepter ou non une commande."
+  ]
+ ],
+ "carte": {
+  "c": "Les coûts et la rentabilité",
+  "b": [
+   [
+    "Les charges",
+    [
+     "Directes / indirectes",
+     "Variables / fixes",
+     "Coût complet"
+    ]
+   ],
+   [
+    "La marge sur coût variable",
+    [
+     "MCV = CA − CV",
+     "Taux de MCV = MCV ÷ CA",
+     "Résultat = MCV − CF"
+    ]
+   ],
+   [
+    "Le seuil de rentabilité",
+    [
+     "Résultat nul",
+     "SR = CF ÷ taux de MCV",
+     "Point mort : SR ÷ CA × 360"
+    ]
+   ],
+   [
+    "La sécurité",
+    [
+     "Marge de sécurité = CA − SR",
+     "Indice de sécurité"
+    ]
+   ],
+   [
+    "Décider",
+    [
+     "Fixer les prix",
+     "Garder ou abandonner un produit",
+     "Accepter une commande"
+    ]
+   ]
+  ]
+ }
 }

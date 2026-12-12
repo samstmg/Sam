@@ -252,5 +252,112 @@
     "On cherche 1,2ˣ ≥ 20 : x ≥ log(20) ÷ log(1,2) ≈ 16,4, donc la semaine 17 (N(16) ≈ 9 245 et N(17) ≈ 11 094). Le modèle ne dure pas : la population est limitée, les personnes guérissent ou sont immunisées, et des mesures sont prises. La croissance finit par ralentir."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Quelle fonction prolonge la suite qⁿ aux réels ?",
+   "La fonction x ↦ qˣ (avec q > 0)."
+  ],
+  [
+   "aˣ × aʸ = ?",
+   "a^(x+y)."
+  ],
+  [
+   "aˣ ÷ aʸ = ?",
+   "a^(x−y)."
+  ],
+  [
+   "(aˣ)ʸ = ?",
+   "a^(xy)."
+  ],
+  [
+   "a⁰ = ?",
+   "1."
+  ],
+  [
+   "a⁻ˣ = ?",
+   "1 ÷ aˣ."
+  ],
+  [
+   "a^(1/2) = ?",
+   "√a."
+  ],
+  [
+   "a^(1/n) est… ?",
+   "Le nombre positif dont la puissance n vaut a."
+  ],
+  [
+   "Sens de variation de qˣ si q > 1 ?",
+   "Croissante."
+  ],
+  [
+   "Sens de variation de qˣ si 0 < q < 1 ?",
+   "Décroissante."
+  ],
+  [
+   "Signe de qˣ ?",
+   "Toujours strictement positif."
+  ],
+  [
+   "Taux moyen pour une hausse de T sur n années ?",
+   "(1 + T)^(1/n) − 1."
+  ],
+  [
+   "Taux mensuel équivalent à un taux annuel t ?",
+   "(1 + t)^(1/12) − 1."
+  ],
+  [
+   "Taux annuel équivalent à un taux mensuel t ?",
+   "(1 + t)¹² − 1."
+  ],
+  [
+   "Valeur après x années d'un bien qui perd 15 % par an ?",
+   "V₀ × 0,85ˣ."
+  ]
+ ],
+ "carte": {
+  "c": "Les fonctions exponentielles",
+  "b": [
+   [
+    "Définition",
+    [
+     "x ↦ qˣ, q > 0",
+     "Prolonge la suite qⁿ",
+     "q⁰ = 1"
+    ]
+   ],
+   [
+    "Propriétés",
+    [
+     "aˣ × aʸ = a^(x+y)",
+     "aˣ ÷ aʸ = a^(x−y)",
+     "(aˣ)ʸ = a^(xy)",
+     "a^(1/n) : racine n-ième"
+    ]
+   ],
+   [
+    "Variations",
+    [
+     "q > 1 : croissante",
+     "0 < q < 1 : décroissante",
+     "Toujours positive"
+    ]
+   ],
+   [
+    "Taux moyens",
+    [
+     "(1 + T)^(1/n) − 1",
+     "Mensuel ↔ annuel"
+    ]
+   ],
+   [
+    "Modéliser",
+    [
+     "Dépréciation",
+     "Placement",
+     "Population"
+    ]
+   ]
+  ]
+ }
 }

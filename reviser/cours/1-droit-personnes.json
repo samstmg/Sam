@@ -262,5 +262,115 @@
     "Un achat important à crédit est un acte grave qui nécessite l'assistance du curateur. Signé seul, il peut être annulé (nullité) ou réduit à la demande du curateur ou de la personne protégée."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que la personnalité juridique ?",
+   "L'aptitude à être titulaire de droits et d'obligations."
+  ],
+  [
+   "Quelles sont les deux catégories de personnes juridiques ?",
+   "Les personnes physiques et les personnes morales."
+  ],
+  [
+   "Quand commence la personnalité juridique d'une personne physique ?",
+   "À la naissance, si l'enfant naît vivant et viable."
+  ],
+  [
+   "Quand prend-elle fin ?",
+   "Au décès."
+  ],
+  [
+   "Que dit la règle de l'enfant conçu ?",
+   "L'enfant conçu est considéré comme né chaque fois que c'est dans son intérêt, s'il naît vivant et viable."
+  ],
+  [
+   "Quels sont les éléments d'identification d'une personne physique ?",
+   "Le nom, le domicile, la nationalité (et l'état civil)."
+  ],
+  [
+   "Qu'est-ce qu'une personne morale ?",
+   "Un groupement de personnes ou de biens auquel la loi reconnaît la personnalité juridique."
+  ],
+  [
+   "Donne deux personnes morales de droit privé.",
+   "Une société (SARL, SA…) et une association déclarée."
+  ],
+  [
+   "Donne deux personnes morales de droit public.",
+   "L'État et une commune (ou une région, un hôpital public)."
+  ],
+  [
+   "Comment une société acquiert-elle la personnalité morale ?",
+   "Par son immatriculation au registre du commerce et des sociétés (RCS)."
+  ],
+  [
+   "Comment une association obtient-elle la personnalité morale ?",
+   "Par sa déclaration en préfecture et sa publication au Journal officiel."
+  ],
+  [
+   "Qu'est-ce que la capacité juridique ?",
+   "L'aptitude à exercer soi-même ses droits."
+  ],
+  [
+   "Le mineur peut-il signer seul tous les contrats ?",
+   "Non, sauf les actes de la vie courante ; ses représentants légaux agissent pour lui."
+  ],
+  [
+   "Qu'est-ce qu'un mineur émancipé ?",
+   "Un mineur d'au moins 16 ans à qui le juge reconnaît la capacité d'un majeur pour la plupart des actes."
+  ],
+  [
+   "Quelle différence entre curatelle et tutelle ?",
+   "En curatelle, la personne est assistée pour les actes importants ; en tutelle, elle est représentée."
+  ]
+ ],
+ "carte": {
+  "c": "Qui peut faire valoir des droits ?",
+  "b": [
+   [
+    "La personnalité juridique",
+    [
+     "Être titulaire de droits et d'obligations",
+     "Personnes physiques",
+     "Personnes morales"
+    ]
+   ],
+   [
+    "La personne physique",
+    [
+     "Naissance : vivant et viable",
+     "Fin : décès",
+     "Enfant conçu (si intérêt)",
+     "Nom, domicile, nationalité"
+    ]
+   ],
+   [
+    "La personne morale",
+    [
+     "Droit privé : sociétés, associations",
+     "Droit public : État, communes",
+     "Dénomination, siège social",
+     "Immatriculation ou déclaration"
+    ]
+   ],
+   [
+    "La capacité juridique",
+    [
+     "Exercer seul ses droits",
+     "Majeur : pleinement capable",
+     "Mineur : représenté",
+     "Mineur émancipé dès 16 ans"
+    ]
+   ],
+   [
+    "Les majeurs protégés",
+    [
+     "Sauvegarde de justice",
+     "Curatelle : assistance",
+     "Tutelle : représentation"
+    ]
+   ]
+  ]
+ }
 }

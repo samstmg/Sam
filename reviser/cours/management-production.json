@@ -265,5 +265,113 @@
     "Sans stock de sécurité, l'usine dépend totalement de ses fournisseurs et des transports : le moindre aléa arrête la production. Pour limiter ce risque : garder un petit stock de sécurité pour les ingrédients essentiels, diversifier les fournisseurs, choisir des fournisseurs proches."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Quelles sont les caractéristiques d'un service ?",
+   "Intangible, produit et consommé en même temps, variable selon les prestataires, non stockable."
+  ],
+  [
+   "Qu'est-ce que la production en flux poussés ?",
+   "Produire à l'avance selon des prévisions, puis stocker."
+  ],
+  [
+   "Qu'est-ce que la production en flux tirés ?",
+   "Produire seulement à partir des commandes des clients."
+  ],
+  [
+   "Qu'est-ce que le juste-à-temps ?",
+   "Produire la bonne quantité au bon moment, avec un minimum de stocks."
+  ],
+  [
+   "Un risque des flux tendus ?",
+   "Une rupture d'approvisionnement peut bloquer toute la production."
+  ],
+  [
+   "Que signifie « faire ou faire faire » ?",
+   "Choisir entre produire soi-même et confier l'activité à un partenaire."
+  ],
+  [
+   "Qu'est-ce que la sous-traitance ?",
+   "Une entreprise confie à une autre la fabrication d'une partie de sa production selon ses instructions."
+  ],
+  [
+   "Qu'est-ce que l'externalisation ?",
+   "Confier durablement une activité (souvent non stratégique) à un prestataire extérieur."
+  ],
+  [
+   "Un avantage de l'externalisation ?",
+   "Réduire les coûts et se concentrer sur son cœur de métier."
+  ],
+  [
+   "Un risque de l'externalisation ?",
+   "Dépendance envers le prestataire et perte de savoir-faire."
+  ],
+  [
+   "Qu'est-ce que la qualité ?",
+   "L'aptitude d'un produit ou service à satisfaire les besoins des clients."
+  ],
+  [
+   "Qu'est-ce que la norme ISO 9001 ?",
+   "Une norme internationale de management de la qualité."
+  ],
+  [
+   "Qu'est-ce que la démarche d'amélioration continue ?",
+   "Améliorer sans cesse les processus, par petites étapes (roue de Deming : planifier, faire, vérifier, agir)."
+  ],
+  [
+   "Qu'est-ce que la productivité ?",
+   "Le rapport entre la production obtenue et les facteurs utilisés."
+  ],
+  [
+   "Qu'est-ce que la flexibilité de la production ?",
+   "La capacité à adapter rapidement les quantités ou les produits à la demande."
+  ]
+ ],
+ "carte": {
+  "c": "Organiser la production",
+  "b": [
+   [
+    "Biens et services",
+    [
+     "Bien : tangible, stockable",
+     "Service : intangible",
+     "Simultanéité production-consommation"
+    ]
+   ],
+   [
+    "Les flux",
+    [
+     "Flux poussés : stocks",
+     "Flux tirés : commandes",
+     "Juste-à-temps"
+    ]
+   ],
+   [
+    "Faire ou faire faire",
+    [
+     "Internaliser",
+     "Sous-traitance",
+     "Externalisation",
+     "Cœur de métier"
+    ]
+   ],
+   [
+    "La qualité",
+    [
+     "Satisfaire le client",
+     "ISO 9001",
+     "Amélioration continue"
+    ]
+   ],
+   [
+    "La performance",
+    [
+     "Productivité",
+     "Flexibilité",
+     "Coûts et délais"
+    ]
+   ]
+  ]
+ }
 }

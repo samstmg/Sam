@@ -256,5 +256,121 @@
     "Le téléphone portable ou Internet : autrefois luxe, aujourd'hui presque indispensable pour travailler, étudier ou faire des démarches."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que la rareté ?",
+   "Le fait que les ressources sont limitées par rapport à des besoins illimités."
+  ],
+  [
+   "Qu'est-ce que le coût d'opportunité ?",
+   "La valeur de la meilleure option à laquelle on renonce en faisant un choix."
+  ],
+  [
+   "Quelles sont les trois grandes questions économiques ?",
+   "Que produire ? Comment produire ? Pour qui produire (comment répartir) ?"
+  ],
+  [
+   "Quelle est la fonction principale des ménages ?",
+   "Consommer (ils fournissent aussi leur travail)."
+  ],
+  [
+   "Quelle est la fonction principale des entreprises (SNF) ?",
+   "Produire des biens et services marchands."
+  ],
+  [
+   "Quelle est la fonction des sociétés financières ?",
+   "Financer l'économie : collecter l'épargne, accorder des crédits, assurer."
+  ],
+  [
+   "Quelle est la fonction des administrations publiques ?",
+   "Produire des services non marchands et redistribuer les revenus."
+  ],
+  [
+   "Que sont les ISBLSM ?",
+   "Les institutions sans but lucratif au service des ménages, comme les associations."
+  ],
+  [
+   "Qu'est-ce que le reste du monde ?",
+   "Les agents non résidents qui échangent avec l'économie nationale."
+  ],
+  [
+   "Qu'est-ce qu'un flux réel ?",
+   "Un échange de biens, de services ou de travail."
+  ],
+  [
+   "Qu'est-ce qu'un flux monétaire ?",
+   "Un paiement en monnaie, contrepartie d'un flux réel ou transfert."
+  ],
+  [
+   "Qu'est-ce que le circuit économique ?",
+   "La représentation simplifiée des flux entre agents économiques."
+  ],
+  [
+   "Qu'est-ce qu'un besoin primaire ?",
+   "Un besoin vital : se nourrir, se loger, se soigner."
+  ],
+  [
+   "Pourquoi les besoins évoluent-ils ?",
+   "Avec le revenu, le progrès technique, la publicité et les normes sociales."
+  ],
+  [
+   "Quels sont les deux grands modes de coordination ?",
+   "Le marché (prix) et l'État (décisions publiques)."
+  ]
+ ],
+ "carte": {
+  "c": "Les grandes questions économiques",
+  "b": [
+   [
+    "Rareté et choix",
+    [
+     "Besoins illimités",
+     "Ressources rares",
+     "Coût d'opportunité"
+    ]
+   ],
+   [
+    "Les trois questions",
+    [
+     "Que produire ?",
+     "Comment produire ?",
+     "Pour qui produire ?"
+    ]
+   ],
+   [
+    "Les agents économiques",
+    [
+     "Ménages : consommer",
+     "Entreprises : produire",
+     "Sociétés financières : financer",
+     "Administrations : services non marchands",
+     "Reste du monde"
+    ]
+   ],
+   [
+    "Le circuit économique",
+    [
+     "Flux réels : biens, travail",
+     "Flux monétaires : paiements",
+     "Revenus et dépenses"
+    ]
+   ],
+   [
+    "Les besoins",
+    [
+     "Primaires : vitaux",
+     "Secondaires : confort",
+     "Évolutifs avec la société"
+    ]
+   ],
+   [
+    "Coordonner les choix",
+    [
+     "Par le marché et les prix",
+     "Par l'État"
+    ]
+   ]
+  ]
+ }
 }

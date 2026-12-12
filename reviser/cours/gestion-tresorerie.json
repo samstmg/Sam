@@ -272,5 +272,112 @@
     "La rentabilité (taux), le risque (perte possible du capital), la liquidité (pouvoir récupérer l'argent vite, avec ou sans pénalité) et la durée. Une trésorerie d'exploitation doit rester disponible et sans risque."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que la trésorerie ?",
+   "L'argent disponible immédiatement : banque et caisse, moins les découverts."
+  ],
+  [
+   "Formule de la trésorerie nette ?",
+   "FRNG − BFR."
+  ],
+  [
+   "Qu'est-ce que le FRNG ?",
+   "Ressources stables − emplois stables."
+  ],
+  [
+   "Qu'est-ce que le BFR ?",
+   "Stocks + créances clients − dettes fournisseurs (besoin né du cycle d'exploitation)."
+  ],
+  [
+   "Comment calcule-t-on la trésorerie de fin de mois ?",
+   "Trésorerie de début + encaissements − décaissements."
+  ],
+  [
+   "À quoi sert le budget de trésorerie ?",
+   "À prévoir les encaissements et décaissements mois par mois pour anticiper les déficits."
+  ],
+  [
+   "Pourquoi une entreprise rentable peut-elle manquer de trésorerie ?",
+   "Ses clients paient tard alors qu'elle doit payer ses fournisseurs et ses salariés plus tôt."
+  ],
+  [
+   "Comment réduire le BFR ?",
+   "Réduire les stocks, faire payer les clients plus vite, obtenir des délais des fournisseurs."
+  ],
+  [
+   "Qu'est-ce qu'un découvert bancaire ?",
+   "Un compte bancaire négatif autorisé pour une courte durée, coûteux."
+  ],
+  [
+   "Qu'est-ce que l'affacturage ?",
+   "Céder ses créances clients à un factor qui les encaisse contre rémunération."
+  ],
+  [
+   "Qu'est-ce que l'escompte d'effet ?",
+   "La banque avance le montant d'un effet de commerce avant son échéance, contre des frais."
+  ],
+  [
+   "Qu'est-ce que la cession Dailly ?",
+   "La cession de créances professionnelles à une banque au moyen d'un bordereau."
+  ],
+  [
+   "Que faire d'un excédent de trésorerie ?",
+   "Le placer (compte à terme, placements) ou rembourser des dettes."
+  ],
+  [
+   "Qu'est-ce que la cessation des paiements ?",
+   "L'impossibilité de payer les dettes exigibles avec l'actif disponible."
+  ],
+  [
+   "Pourquoi la TVA apparaît-elle dans le budget de trésorerie ?",
+   "Parce que les montants encaissés et décaissés sont TTC et que la TVA à décaisser se paie à l'État."
+  ]
+ ],
+ "carte": {
+  "c": "Gérer la trésorerie",
+  "b": [
+   [
+    "La trésorerie",
+    [
+     "Banque + caisse − découverts",
+     "FRNG − BFR"
+    ]
+   ],
+   [
+    "Pourquoi elle varie",
+    [
+     "Décalages encaissements / décaissements",
+     "Délais clients et fournisseurs",
+     "Stocks"
+    ]
+   ],
+   [
+    "Prévoir",
+    [
+     "Budget de trésorerie",
+     "Montants TTC",
+     "Trésorerie finale"
+    ]
+   ],
+   [
+    "Faire face à un déficit",
+    [
+     "Découvert",
+     "Escompte",
+     "Affacturage",
+     "Cession Dailly",
+     "Réduire le BFR"
+    ]
+   ],
+   [
+    "Utiliser un excédent",
+    [
+     "Placements",
+     "Rembourser des dettes"
+    ]
+   ]
+  ]
+ }
 }

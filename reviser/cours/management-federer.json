@@ -281,5 +281,115 @@
     "Créer des moments communs (réunions mélangées, séminaire, rites), définir ensemble des valeurs et des objectifs communs, former des binômes entre les deux équipes, communiquer régulièrement sur les réussites communes, harmoniser les règles de travail."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Pourquoi fédérer les salariés ?",
+   "Pour que chacun s'implique vers les objectifs communs de l'organisation."
+  ],
+  [
+   "Qu'est-ce que la motivation ?",
+   "Ce qui pousse une personne à agir et à s'engager dans son travail."
+  ],
+  [
+   "Motivation intrinsèque ?",
+   "Elle vient du plaisir ou de l'intérêt du travail lui-même."
+  ],
+  [
+   "Motivation extrinsèque ?",
+   "Elle vient de récompenses extérieures : salaire, primes, promotion."
+  ],
+  [
+   "Que dit la pyramide de Maslow ?",
+   "Les besoins sont hiérarchisés : physiologiques, sécurité, appartenance, estime, accomplissement."
+  ],
+  [
+   "Que distingue Herzberg ?",
+   "Les facteurs d'hygiène (évitent l'insatisfaction : salaire, conditions) et les facteurs moteurs (motivent : reconnaissance, responsabilité)."
+  ],
+  [
+   "Qu'est-ce que le leadership ?",
+   "La capacité d'une personne à influencer et entraîner un groupe."
+  ],
+  [
+   "Différence entre manager et leader ?",
+   "Le manager tient son autorité de sa fonction ; le leader de son influence personnelle."
+  ],
+  [
+   "Quels sont les styles de direction (Likert) ?",
+   "Autoritaire, paternaliste, consultatif, participatif."
+  ],
+  [
+   "Qu'est-ce que la culture d'organisation ?",
+   "L'ensemble des valeurs, croyances, rites, symboles et histoires partagés par ses membres."
+  ],
+  [
+   "Cite deux éléments de la culture d'organisation.",
+   "Les valeurs, les rites (séminaires), les symboles (logo), les mythes (histoire du fondateur)."
+  ],
+  [
+   "À quoi sert la culture d'organisation ?",
+   "À créer un sentiment d'appartenance et à guider les comportements."
+  ],
+  [
+   "Cite deux leviers pour fédérer.",
+   "Rémunération, formation, reconnaissance, autonomie, communication interne, qualité de vie au travail."
+  ],
+  [
+   "Qu'est-ce que l'implication ?",
+   "L'attachement d'un salarié à son travail et à son organisation."
+  ],
+  [
+   "Qu'est-ce que l'intéressement ?",
+   "Un dispositif qui associe les salariés aux résultats ou à la performance de l'entreprise."
+  ]
+ ],
+ "carte": {
+  "c": "Fédérer les acteurs",
+  "b": [
+   [
+    "La motivation",
+    [
+     "Intrinsèque",
+     "Extrinsèque",
+     "Maslow : hiérarchie des besoins",
+     "Herzberg : hygiène / moteurs"
+    ]
+   ],
+   [
+    "Le leadership",
+    [
+     "Influence personnelle",
+     "Manager ≠ leader"
+    ]
+   ],
+   [
+    "Les styles de direction",
+    [
+     "Autoritaire",
+     "Paternaliste",
+     "Consultatif",
+     "Participatif"
+    ]
+   ],
+   [
+    "La culture d'organisation",
+    [
+     "Valeurs",
+     "Rites et symboles",
+     "Mythes et histoires",
+     "Sentiment d'appartenance"
+    ]
+   ],
+   [
+    "Les leviers",
+    [
+     "Rémunération et intéressement",
+     "Formation",
+     "Reconnaissance",
+     "Qualité de vie au travail"
+    ]
+   ]
+  ]
+ }
 }

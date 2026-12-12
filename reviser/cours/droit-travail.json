@@ -284,5 +284,121 @@
     "C'est une rupture du CDI d'un commun accord entre l'employeur et le salarié. Ils signent une convention, chacun dispose d'un délai de rétractation de 15 jours, puis l'administration (la DREETS) doit l'homologuer. Antoine touche une indemnité au moins égale à l'indemnité légale de licenciement et peut avoir droit au chômage, ce qui n'est pas le cas en principe après une démission."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Quels sont les trois éléments du contrat de travail ?",
+   "Une prestation de travail, une rémunération, un lien de subordination."
+  ],
+  [
+   "Qu'est-ce que le lien de subordination ?",
+   "L'employeur peut donner des ordres, contrôler et sanctionner le salarié."
+  ],
+  [
+   "Quelle est la forme normale du contrat de travail ?",
+   "Le CDI à temps plein."
+  ],
+  [
+   "Quand peut-on recourir au CDD ?",
+   "Pour un motif précis et temporaire : remplacement, accroissement temporaire d'activité, emploi saisonnier."
+  ],
+  [
+   "Qu'est-ce que la période d'essai ?",
+   "Une période au début du contrat pendant laquelle chacun peut rompre facilement."
+  ],
+  [
+   "Quelle est la durée légale du travail ?",
+   "35 heures par semaine."
+  ],
+  [
+   "Comment sont payées les heures supplémentaires ?",
+   "Majorées : 25 % pour les 8 premières, 50 % ensuite, sauf accord (au moins 10 %)."
+  ],
+  [
+   "Qu'est-ce que le SMIC ?",
+   "Le salaire minimum interprofessionnel de croissance, en dessous duquel on ne peut pas payer un salarié."
+  ],
+  [
+   "Cite les sources du droit du travail.",
+   "Code du travail, conventions et accords collectifs, contrat de travail, règlement intérieur, usages."
+  ],
+  [
+   "Quels sont les pouvoirs de l'employeur ?",
+   "Pouvoir de direction, pouvoir réglementaire, pouvoir disciplinaire."
+  ],
+  [
+   "Quand le règlement intérieur est-il obligatoire ?",
+   "Dans les entreprises d'au moins 50 salariés."
+  ],
+  [
+   "Qu'est-ce que la démission ?",
+   "La rupture du CDI à l'initiative du salarié, avec un préavis."
+  ],
+  [
+   "Qu'exige un licenciement pour motif personnel ?",
+   "Une cause réelle et sérieuse, et le respect de la procédure (entretien préalable, lettre)."
+  ],
+  [
+   "Qu'est-ce qu'un licenciement économique ?",
+   "Un licenciement lié à des difficultés économiques, des mutations technologiques ou une réorganisation, pas à la personne du salarié."
+  ],
+  [
+   "Qu'est-ce que la rupture conventionnelle ?",
+   "Une rupture du CDI d'un commun accord, homologuée par l'administration."
+  ]
+ ],
+ "carte": {
+  "c": "Le droit du travail",
+  "b": [
+   [
+    "Le contrat de travail",
+    [
+     "Prestation de travail",
+     "Rémunération",
+     "Lien de subordination",
+     "CDI : norme / CDD : exception"
+    ]
+   ],
+   [
+    "Les sources",
+    [
+     "Code du travail",
+     "Conventions collectives",
+     "Règlement intérieur"
+    ]
+   ],
+   [
+    "Temps et salaire",
+    [
+     "35 heures",
+     "Heures supplémentaires majorées",
+     "SMIC"
+    ]
+   ],
+   [
+    "Pouvoirs de l'employeur",
+    [
+     "Direction",
+     "Réglementaire",
+     "Disciplinaire"
+    ]
+   ],
+   [
+    "Droits des salariés",
+    [
+     "Santé et sécurité",
+     "Libertés individuelles",
+     "Représentants du personnel (CSE)"
+    ]
+   ],
+   [
+    "La rupture",
+    [
+     "Démission",
+     "Licenciement personnel ou économique",
+     "Rupture conventionnelle"
+    ]
+   ]
+  ]
+ }
 }

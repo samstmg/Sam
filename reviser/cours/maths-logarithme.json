@@ -249,5 +249,111 @@
     "Les intensités s'additionnent (intensité doublée) : environ 80 + 3 = 83 dB, et non 160 dB."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que log(x) pour x > 0 ?",
+   "Le nombre y tel que 10ʸ = x."
+  ],
+  [
+   "log(1) = ?",
+   "0."
+  ],
+  [
+   "log(10) = ?",
+   "1."
+  ],
+  [
+   "log(10ⁿ) = ?",
+   "n."
+  ],
+  [
+   "log(a × b) = ?",
+   "log(a) + log(b)."
+  ],
+  [
+   "log(a ÷ b) = ?",
+   "log(a) − log(b)."
+  ],
+  [
+   "log(aⁿ) = ?",
+   "n × log(a)."
+  ],
+  [
+   "10^log(x) = ?",
+   "x."
+  ],
+  [
+   "Sens de variation de log ?",
+   "Croissante sur ]0 ; +∞[."
+  ],
+  [
+   "Signe de log(x) ?",
+   "Négatif si 0 < x < 1, positif si x > 1."
+  ],
+  [
+   "Comment résoudre qˣ = A ?",
+   "x = log(A) ÷ log(q)."
+  ],
+  [
+   "Comment résoudre qⁿ ≥ A avec q > 1 ?",
+   "n ≥ log(A) ÷ log(q)."
+  ],
+  [
+   "Attention si 0 < q < 1 ?",
+   "log(q) < 0 : on change le sens de l'inégalité en divisant."
+  ],
+  [
+   "Doubler un capital à 4 % : combien d'années ?",
+   "log(2) ÷ log(1,04) ≈ 17,7, donc 18 ans."
+  ],
+  [
+   "Pourquoi utilise-t-on le logarithme ?",
+   "Pour trouver un exposant inconnu (durée, nombre de périodes)."
+  ]
+ ],
+ "carte": {
+  "c": "Le logarithme décimal",
+  "b": [
+   [
+    "Définition",
+    [
+     "log(x) = y ⇔ 10ʸ = x",
+     "x > 0",
+     "log(1) = 0, log(10) = 1"
+    ]
+   ],
+   [
+    "Propriétés",
+    [
+     "log(ab) = log a + log b",
+     "log(a/b) = log a − log b",
+     "log(aⁿ) = n log a"
+    ]
+   ],
+   [
+    "Variations et signe",
+    [
+     "Croissante",
+     "Négatif sur ]0 ; 1[",
+     "Positif sur ]1 ; +∞["
+    ]
+   ],
+   [
+    "Résoudre",
+    [
+     "qˣ = A",
+     "qⁿ ≥ A",
+     "Changer le sens si log q < 0"
+    ]
+   ],
+   [
+    "Applications",
+    [
+     "Durée de doublement",
+     "pH, décibels"
+    ]
+   ]
+  ]
+ }
 }

@@ -281,5 +281,118 @@
     "Les accidents de la circulation impliquant un véhicule à moteur relèvent de la loi Badinter de 1985. Elle protège fortement les piétons : leurs dommages corporels sont indemnisés, sauf faute inexcusable cause exclusive de l'accident (ou s'ils ont volontairement recherché le dommage). Une simple imprudence comme celle de Paul ne suffit pas à le priver d'indemnisation de ses blessures. L'assureur du conducteur paie."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Responsabilité civile ou pénale : différence ?",
+   "Civile : réparer le dommage causé à la victime. Pénale : punir l'auteur d'une infraction au nom de la société."
+  ],
+  [
+   "Responsabilité contractuelle ?",
+   "Elle naît de l'inexécution d'un contrat."
+  ],
+  [
+   "Responsabilité extracontractuelle ?",
+   "Elle naît d'un dommage causé en dehors de tout contrat."
+  ],
+  [
+   "Quelles sont les trois conditions de la responsabilité civile ?",
+   "Un dommage, un fait générateur, un lien de causalité entre les deux."
+  ],
+  [
+   "Quels types de dommages existent ?",
+   "Matériel, corporel, moral."
+  ],
+  [
+   "Quel article fonde la responsabilité pour faute ?",
+   "L'article 1240 du Code civil : tout fait de l'homme qui cause un dommage oblige son auteur à le réparer."
+  ],
+  [
+   "Quel article vise la négligence ou l'imprudence ?",
+   "L'article 1241 du Code civil."
+  ],
+  [
+   "Qu'est-ce que la responsabilité du fait des choses ?",
+   "On répond du dommage causé par une chose qu'on a sous sa garde (art. 1242 al. 1), sans avoir à prouver de faute."
+  ],
+  [
+   "Qui répond des dommages causés par un enfant mineur ?",
+   "Ses parents (responsabilité du fait d'autrui)."
+  ],
+  [
+   "Qui répond du dommage causé par un salarié dans ses fonctions ?",
+   "L'employeur (commettant)."
+  ],
+  [
+   "Qu'est-ce que la responsabilité du fait des produits défectueux ?",
+   "Le producteur répond du dommage causé par un défaut de son produit, même sans faute."
+  ],
+  [
+   "Quel est le but de la réparation ?",
+   "Replacer la victime dans la situation où elle serait sans le dommage, souvent par des dommages et intérêts."
+  ],
+  [
+   "Quelles sont les causes d'exonération ?",
+   "La force majeure, la faute de la victime, le fait d'un tiers."
+  ],
+  [
+   "Qu'est-ce que la responsabilité sans faute ?",
+   "Une responsabilité engagée même si l'auteur n'a commis aucune faute (fait des choses, produits)."
+  ],
+  [
+   "Pourquoi s'assurer en responsabilité civile ?",
+   "Pour que l'assureur indemnise la victime à la place du responsable."
+  ]
+ ],
+ "carte": {
+  "c": "La responsabilité",
+  "b": [
+   [
+    "Civile ou pénale",
+    [
+     "Civile : réparer",
+     "Pénale : punir"
+    ]
+   ],
+   [
+    "Contractuelle ou non",
+    [
+     "Inexécution d'un contrat",
+     "Hors contrat : extracontractuelle"
+    ]
+   ],
+   [
+    "Les trois conditions",
+    [
+     "Dommage",
+     "Fait générateur",
+     "Lien de causalité"
+    ]
+   ],
+   [
+    "Les faits générateurs",
+    [
+     "Fait personnel (art. 1240-1241)",
+     "Fait des choses (art. 1242)",
+     "Fait d'autrui : parents, employeur",
+     "Produits défectueux"
+    ]
+   ],
+   [
+    "La réparation",
+    [
+     "Dommages et intérêts",
+     "Rôle de l'assurance"
+    ]
+   ],
+   [
+    "L'exonération",
+    [
+     "Force majeure",
+     "Faute de la victime",
+     "Fait d'un tiers"
+    ]
+   ]
+  ]
+ }
 }

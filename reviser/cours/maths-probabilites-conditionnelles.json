@@ -260,5 +260,109 @@
     "Non : P_C(G) = 0,4 alors que P(G) = 0,325. Savoir que le client paie par carte change la probabilité d'un gros achat. (Ou : P(C) × P(G) = 0,2275 ≠ 0,28.)"
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Formule de P_A(B) ?",
+   "P(A ∩ B) ÷ P(A), avec P(A) ≠ 0."
+  ],
+  [
+   "Comment lire P_A(B) ?",
+   "La probabilité de B sachant que A est réalisé."
+  ],
+  [
+   "Formule de P(A ∩ B) avec un arbre ?",
+   "P(A) × P_A(B)."
+  ],
+  [
+   "Que vaut la somme des probabilités des branches issues d'un même nœud ?",
+   "1."
+  ],
+  [
+   "Comment calcule-t-on la probabilité d'un chemin ?",
+   "En multipliant les probabilités le long des branches."
+  ],
+  [
+   "Formule des probabilités totales (avec A et Ā) ?",
+   "P(B) = P(A ∩ B) + P(Ā ∩ B)."
+  ],
+  [
+   "Que vaut P(Ā) ?",
+   "1 − P(A)."
+  ],
+  [
+   "Quand A et B sont-ils indépendants ?",
+   "Quand P(A ∩ B) = P(A) × P(B)."
+  ],
+  [
+   "Autre façon de dire que A et B sont indépendants ?",
+   "P_A(B) = P(B) : savoir A ne change pas la probabilité de B."
+  ],
+  [
+   "P_A(B) = P_B(A) ?",
+   "Non, en général c'est faux."
+  ],
+  [
+   "Comment calculer P_B(A) à partir d'un arbre en A ?",
+   "P(A ∩ B) ÷ P(B), avec P(B) par les probabilités totales."
+  ],
+  [
+   "Dans un tableau croisé, comment calculer P_A(B) ?",
+   "Effectif de A ∩ B ÷ effectif de A."
+  ],
+  [
+   "Qu'est-ce qu'une partition de l'univers ?",
+   "Des événements deux à deux incompatibles dont la réunion est l'univers (A et Ā)."
+  ],
+  [
+   "Qu'est-ce qu'un faux positif ?",
+   "Un test positif chez une personne qui n'a pas la maladie."
+  ],
+  [
+   "Entre quelles valeurs est une probabilité ?",
+   "Entre 0 et 1."
+  ]
+ ],
+ "carte": {
+  "c": "Probabilités conditionnelles",
+  "b": [
+   [
+    "Définition",
+    [
+     "P_A(B) = P(A ∩ B) ÷ P(A)",
+     "B sachant A",
+     "P_A(B) ≠ P_B(A)"
+    ]
+   ],
+   [
+    "Tableau croisé",
+    [
+     "Effectifs",
+     "Fréquences conditionnelles"
+    ]
+   ],
+   [
+    "Arbre pondéré",
+    [
+     "Somme des branches = 1",
+     "Multiplier le long d'un chemin",
+     "P(A ∩ B) = P(A) × P_A(B)"
+    ]
+   ],
+   [
+    "Probabilités totales",
+    [
+     "P(B) = P(A ∩ B) + P(Ā ∩ B)",
+     "Partition A, Ā"
+    ]
+   ],
+   [
+    "Indépendance",
+    [
+     "P(A ∩ B) = P(A) × P(B)",
+     "P_A(B) = P(B)"
+    ]
+   ]
+  ]
+ }
 }

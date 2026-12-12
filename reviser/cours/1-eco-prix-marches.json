@@ -270,5 +270,113 @@
     "Non : la compagnie dispose d'un pouvoir de marché et fixe ses prix en fonction de ses coûts, de la concurrence et de ce que chaque type de client accepte de payer."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'un marché ?",
+   "Le lieu, réel ou virtuel, où se rencontrent l'offre et la demande."
+  ],
+  [
+   "Comment varie la demande quand le prix augmente ?",
+   "En général, elle diminue."
+  ],
+  [
+   "Comment varie l'offre quand le prix augmente ?",
+   "En général, elle augmente."
+  ],
+  [
+   "Qu'est-ce que le prix d'équilibre ?",
+   "Le prix pour lequel la quantité offerte est égale à la quantité demandée."
+  ],
+  [
+   "Que se passe-t-il si la demande dépasse l'offre ?",
+   "Pénurie : le prix tend à monter."
+  ],
+  [
+   "Que se passe-t-il si l'offre dépasse la demande ?",
+   "Excédent : le prix tend à baisser."
+  ],
+  [
+   "Que mesure l'élasticité-prix de la demande ?",
+   "La sensibilité de la quantité demandée à une variation du prix."
+  ],
+  [
+   "Formule de l'élasticité-prix ?",
+   "Variation en % de la quantité ÷ variation en % du prix."
+  ],
+  [
+   "Quand la demande est-elle élastique ?",
+   "Quand la valeur absolue de l'élasticité est supérieure à 1."
+  ],
+  [
+   "Exemple de demande peu élastique ?",
+   "Les carburants, les médicaments, le pain : produits difficiles à remplacer."
+  ],
+  [
+   "Qu'est-ce qu'un monopole ?",
+   "Un marché avec un seul vendeur face à de nombreux acheteurs."
+  ],
+  [
+   "Qu'est-ce qu'un oligopole ?",
+   "Un marché dominé par quelques vendeurs."
+  ],
+  [
+   "Quelles sont les conditions de la concurrence pure et parfaite ?",
+   "Atomicité, homogénéité des produits, libre entrée, transparence de l'information, mobilité des facteurs."
+  ],
+  [
+   "Qu'est-ce qu'une entente ?",
+   "Un accord illicite entre concurrents pour fixer les prix ou se partager le marché."
+  ],
+  [
+   "Qui sanctionne les pratiques anticoncurrentielles en France ?",
+   "L'Autorité de la concurrence (et la Commission européenne au niveau européen)."
+  ]
+ ],
+ "carte": {
+  "c": "Les prix et les marchés",
+  "b": [
+   [
+    "Offre et demande",
+    [
+     "Demande ↓ quand le prix ↑",
+     "Offre ↑ quand le prix ↑",
+     "Prix d'équilibre"
+    ]
+   ],
+   [
+    "Déséquilibres",
+    [
+     "Pénurie : prix ↑",
+     "Excédent : prix ↓",
+     "Chocs d'offre ou de demande"
+    ]
+   ],
+   [
+    "Élasticité-prix",
+    [
+     "Δ% quantité ÷ Δ% prix",
+     "Élastique : |e| > 1",
+     "Inélastique : |e| < 1"
+    ]
+   ],
+   [
+    "Structures de marché",
+    [
+     "Concurrence pure et parfaite",
+     "Monopole",
+     "Oligopole"
+    ]
+   ],
+   [
+    "Réguler la concurrence",
+    [
+     "Ententes interdites",
+     "Abus de position dominante",
+     "Autorité de la concurrence",
+     "Contrôle des concentrations"
+    ]
+   ]
+  ]
+ }
 }

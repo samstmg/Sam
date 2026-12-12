@@ -263,5 +263,113 @@
     "−x² + 20x ≥ 75 ⇔ −x² + 20x − 75 ≥ 0. Δ = 400 − 300 = 100 ; racines x = 5 et x = 15. a < 0, le polynôme est positif entre les racines : x ∈ [5 ; 15]."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Forme développée d'un polynôme du second degré ?",
+   "f(x) = ax² + bx + c, avec a ≠ 0."
+  ],
+  [
+   "Comment s'appelle la courbe ?",
+   "Une parabole."
+  ],
+  [
+   "Si a > 0, la parabole est… ?",
+   "Tournée vers le haut : f admet un minimum."
+  ],
+  [
+   "Si a < 0, la parabole est… ?",
+   "Tournée vers le bas : f admet un maximum."
+  ],
+  [
+   "Abscisse du sommet ?",
+   "x = −b ÷ (2a)."
+  ],
+  [
+   "Comment obtenir l'ordonnée du sommet ?",
+   "En calculant f(−b ÷ 2a)."
+  ],
+  [
+   "Quel est l'axe de symétrie de la parabole ?",
+   "La droite verticale qui passe par le sommet."
+  ],
+  [
+   "Formule du discriminant ?",
+   "Δ = b² − 4ac."
+  ],
+  [
+   "Si Δ > 0 ?",
+   "Deux racines : x = (−b − √Δ) ÷ 2a et x = (−b + √Δ) ÷ 2a."
+  ],
+  [
+   "Si Δ = 0 ?",
+   "Une racine double : x = −b ÷ 2a."
+  ],
+  [
+   "Si Δ < 0 ?",
+   "Aucune racine réelle : f ne s'annule pas."
+  ],
+  [
+   "Forme factorisée avec deux racines x₁ et x₂ ?",
+   "f(x) = a(x − x₁)(x − x₂)."
+  ],
+  [
+   "Signe de f entre les racines ?",
+   "Le signe contraire de a."
+  ],
+  [
+   "Signe de f à l'extérieur des racines ?",
+   "Le signe de a."
+  ],
+  [
+   "Racines de f(x) = (x − 2)(x + 5) ?",
+   "x = 2 et x = −5."
+  ]
+ ],
+ "carte": {
+  "c": "Le second degré",
+  "b": [
+   [
+    "La fonction",
+    [
+     "f(x) = ax² + bx + c",
+     "a ≠ 0",
+     "Courbe : parabole"
+    ]
+   ],
+   [
+    "Le sommet",
+    [
+     "x = −b ÷ 2a",
+     "a > 0 : minimum",
+     "a < 0 : maximum",
+     "Axe de symétrie"
+    ]
+   ],
+   [
+    "Le discriminant",
+    [
+     "Δ = b² − 4ac",
+     "Δ > 0 : deux racines",
+     "Δ = 0 : une racine",
+     "Δ < 0 : aucune"
+    ]
+   ],
+   [
+    "Forme factorisée",
+    [
+     "a(x − x₁)(x − x₂)",
+     "Lire les racines"
+    ]
+   ],
+   [
+    "Le signe",
+    [
+     "Signe de a à l'extérieur",
+     "Signe contraire entre les racines",
+     "Tableau de signes"
+    ]
+   ]
+  ]
+ }
 }

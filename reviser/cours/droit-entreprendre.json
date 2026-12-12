@@ -277,5 +277,116 @@
     "Une SARL ou une SAS : la responsabilité y est limitée aux apports. Kevin n'aurait perdu que son apport, sauf faute de gestion ou caution personnelle."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que l'entreprise individuelle ?",
+   "Une entreprise exploitée par une seule personne, sans créer de personne morale."
+  ],
+  [
+   "Comment est protégé le patrimoine de l'entrepreneur individuel depuis 2022 ?",
+   "Son patrimoine personnel est séparé par la loi de son patrimoine professionnel."
+  ],
+  [
+   "Qu'est-ce que le micro-entrepreneur ?",
+   "Un entrepreneur individuel avec un régime fiscal et social simplifié, sous plafond de chiffre d'affaires."
+  ],
+  [
+   "Qu'est-ce qu'une société ?",
+   "Un contrat par lequel des associés mettent en commun des apports pour partager les bénéfices ou profiter de l'économie qui en résulte."
+  ],
+  [
+   "Quels sont les trois types d'apports ?",
+   "En numéraire (argent), en nature (biens), en industrie (travail, savoir-faire)."
+  ],
+  [
+   "Qu'est-ce que l'affectio societatis ?",
+   "La volonté des associés de collaborer sur un pied d'égalité."
+  ],
+  [
+   "Quand une société a-t-elle la personnalité morale ?",
+   "Dès son immatriculation au RCS."
+  ],
+  [
+   "Qu'est-ce que les statuts ?",
+   "Le document écrit qui fixe les règles de fonctionnement de la société."
+  ],
+  [
+   "SARL : nombre d'associés ?",
+   "De 2 à 100 (EURL s'il y en a un seul)."
+  ],
+  [
+   "Responsabilité des associés d'une SARL ?",
+   "Limitée à leurs apports."
+  ],
+  [
+   "Qu'est-ce qu'une SAS ?",
+   "Une société par actions simplifiée, très libre dans son organisation (SASU avec un seul associé)."
+  ],
+  [
+   "Qui dirige une SARL ?",
+   "Un ou plusieurs gérants."
+  ],
+  [
+   "Durée de protection d'un brevet ?",
+   "20 ans, en déposant à l'INPI."
+  ],
+  [
+   "Durée de protection d'une marque ?",
+   "10 ans, renouvelable indéfiniment."
+  ],
+  [
+   "Durée du droit d'auteur ?",
+   "Toute la vie de l'auteur et 70 ans après sa mort ; il naît de la création, sans dépôt."
+  ]
+ ],
+ "carte": {
+  "c": "Entreprendre",
+  "b": [
+   [
+    "Seul",
+    [
+     "Entreprise individuelle",
+     "Patrimoines séparés",
+     "Micro-entrepreneur",
+     "EURL, SASU"
+    ]
+   ],
+   [
+    "À plusieurs : la société",
+    [
+     "Contrat de société",
+     "Apports",
+     "Affectio societatis",
+     "Partage des bénéfices et pertes"
+    ]
+   ],
+   [
+    "Les apports",
+    [
+     "Numéraire",
+     "Nature",
+     "Industrie"
+    ]
+   ],
+   [
+    "Les formes de sociétés",
+    [
+     "SARL : 2 à 100 associés",
+     "SAS : grande liberté",
+     "SA",
+     "Responsabilité limitée aux apports"
+    ]
+   ],
+   [
+    "Protéger ses créations",
+    [
+     "Brevet : 20 ans",
+     "Marque : 10 ans renouvelables",
+     "Droit d'auteur : vie + 70 ans",
+     "INPI"
+    ]
+   ]
+  ]
+ }
 }

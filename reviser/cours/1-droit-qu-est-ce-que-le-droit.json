@@ -268,5 +268,114 @@
     "Devant le juge administratif (le tribunal administratif). Il peut annuler l'arrêté s'il le juge illégal."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Quels sont les caractères de la règle de droit ?",
+   "Générale et impersonnelle, obligatoire, coercitive (sanctionnée par l'État)."
+  ],
+  [
+   "Que veut dire « coercitive » ?",
+   "Son non-respect est sanctionné par l'autorité publique (tribunaux, force publique)."
+  ],
+  [
+   "Quelle différence entre règle de droit et règle morale ?",
+   "La règle morale est sanctionnée par la conscience ou le groupe, la règle de droit par l'État."
+  ],
+  [
+   "Quelle est la norme la plus élevée en France ?",
+   "La Constitution de 1958 (avec le bloc de constitutionnalité)."
+  ],
+  [
+   "Où se placent les traités internationaux ?",
+   "Au-dessus des lois, mais au-dessous de la Constitution."
+  ],
+  [
+   "Qui vote la loi ?",
+   "Le Parlement : l'Assemblée nationale et le Sénat."
+  ],
+  [
+   "Qu'est-ce qu'un décret ?",
+   "Une règle prise par le Premier ministre ou le président de la République (pouvoir réglementaire)."
+  ],
+  [
+   "Qu'est-ce que la jurisprudence ?",
+   "L'ensemble des décisions de justice, surtout celles des cours suprêmes, qui précisent l'application du droit."
+  ],
+  [
+   "Qu'est-ce que la doctrine ?",
+   "Les analyses et commentaires des spécialistes du droit (professeurs, praticiens)."
+  ],
+  [
+   "Qu'est-ce que la coutume ?",
+   "Une pratique répétée, considérée comme obligatoire par ceux qui la suivent."
+  ],
+  [
+   "Qui contrôle qu'une loi respecte la Constitution ?",
+   "Le Conseil constitutionnel (contrôle a priori ou par une QPC)."
+  ],
+  [
+   "Qu'est-ce qu'une QPC ?",
+   "Une question prioritaire de constitutionnalité : un justiciable conteste, lors d'un procès, une loi qui porterait atteinte à ses droits garantis par la Constitution."
+  ],
+  [
+   "Qui annule un décret illégal ?",
+   "Le juge administratif (le Conseil d'État pour les décrets)."
+  ],
+  [
+   "Droit public ou droit privé : lequel règle les relations entre particuliers ?",
+   "Le droit privé (droit civil, commercial, du travail)."
+  ],
+  [
+   "Que règle le droit public ?",
+   "Les relations où intervient une personne publique (État, collectivités) et l'organisation de l'État."
+  ]
+ ],
+ "carte": {
+  "c": "Qu'est-ce que le droit ?",
+  "b": [
+   [
+    "La règle de droit",
+    [
+     "Générale et impersonnelle",
+     "Obligatoire",
+     "Coercitive : sanction par l'État",
+     "≠ règle morale ou religieuse"
+    ]
+   ],
+   [
+    "Les sources écrites",
+    [
+     "Constitution de 1958",
+     "Traités internationaux et droit de l'UE",
+     "Lois (Parlement)",
+     "Règlements : décrets, arrêtés"
+    ]
+   ],
+   [
+    "Les autres sources",
+    [
+     "Jurisprudence (décisions des juges)",
+     "Doctrine (spécialistes)",
+     "Coutume (usages)"
+    ]
+   ],
+   [
+    "Le contrôle de la hiérarchie",
+    [
+     "Conseil constitutionnel : lois / Constitution",
+     "QPC lors d'un procès",
+     "Juge administratif : actes réglementaires"
+    ]
+   ],
+   [
+    "Les branches du droit",
+    [
+     "Droit privé : civil, commercial, travail",
+     "Droit public : constitutionnel, administratif",
+     "Droit pénal : infractions et peines"
+    ]
+   ]
+  ]
+ }
 }

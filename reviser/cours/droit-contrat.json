@@ -294,5 +294,122 @@
     "La clause abusive est réputée non écrite : elle est supprimée, mais le reste du contrat continue. Lina peut refuser l'augmentation, exiger les conditions de départ, ou résilier sans frais. Elle peut s'adresser au service client puis, si besoin, à un médiateur de la consommation."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'un contrat ?",
+   "Un accord de volontés entre deux ou plusieurs personnes destiné à créer, modifier, transmettre ou éteindre des obligations."
+  ],
+  [
+   "Comment se forme un contrat ?",
+   "Par la rencontre d'une offre et d'une acceptation."
+  ],
+  [
+   "Quelles sont les conditions de validité d'un contrat (art. 1128 C. civ.) ?",
+   "Le consentement des parties, leur capacité de contracter, un contenu licite et certain."
+  ],
+  [
+   "Quels sont les vices du consentement ?",
+   "L'erreur, le dol et la violence."
+  ],
+  [
+   "Qu'est-ce que le dol ?",
+   "Des manœuvres ou mensonges pour tromper l'autre partie et obtenir son consentement."
+  ],
+  [
+   "Qu'est-ce que la nullité ?",
+   "La sanction d'un contrat mal formé : il est anéanti, comme s'il n'avait jamais existé."
+  ],
+  [
+   "Nullité relative ou absolue ?",
+   "Relative : protège un intérêt privé (vice du consentement). Absolue : protège l'intérêt général (contenu illicite)."
+  ],
+  [
+   "Que dit le principe de la force obligatoire (art. 1103) ?",
+   "Les contrats légalement formés tiennent lieu de loi à ceux qui les ont faits."
+  ],
+  [
+   "Qu'est-ce que l'effet relatif du contrat ?",
+   "Le contrat ne crée d'obligations qu'entre les parties, pas pour les tiers."
+  ],
+  [
+   "Qu'est-ce que l'exception d'inexécution ?",
+   "Refuser d'exécuter sa propre obligation tant que l'autre partie n'exécute pas la sienne."
+  ],
+  [
+   "Quelles sanctions en cas d'inexécution (art. 1217) ?",
+   "Exception d'inexécution, exécution forcée, réduction du prix, résolution, dommages et intérêts."
+  ],
+  [
+   "Qu'est-ce que la résolution ?",
+   "La fin du contrat à cause d'une inexécution suffisamment grave."
+  ],
+  [
+   "Qu'est-ce que la force majeure ?",
+   "Un événement imprévisible, irrésistible et extérieur au débiteur, qui l'empêche d'exécuter."
+  ],
+  [
+   "Qu'est-ce qu'un contrat d'adhésion ?",
+   "Un contrat dont les conditions générales sont fixées à l'avance par une partie, sans négociation."
+  ],
+  [
+   "Qu'est-ce qu'une clause abusive ?",
+   "Une clause qui crée un déséquilibre significatif entre les droits des parties ; elle est réputée non écrite."
+  ]
+ ],
+ "carte": {
+  "c": "Le contrat",
+  "b": [
+   [
+    "La formation",
+    [
+     "Offre + acceptation",
+     "Négociations libres et de bonne foi",
+     "Contrat d'adhésion"
+    ]
+   ],
+   [
+    "Les conditions de validité",
+    [
+     "Consentement",
+     "Capacité",
+     "Contenu licite et certain"
+    ]
+   ],
+   [
+    "Les vices du consentement",
+    [
+     "Erreur",
+     "Dol",
+     "Violence"
+    ]
+   ],
+   [
+    "La nullité",
+    [
+     "Relative : intérêt privé",
+     "Absolue : intérêt général",
+     "Contrat anéanti"
+    ]
+   ],
+   [
+    "Les effets",
+    [
+     "Force obligatoire (art. 1103)",
+     "Effet relatif",
+     "Clauses abusives non écrites"
+    ]
+   ],
+   [
+    "L'inexécution",
+    [
+     "Exception d'inexécution",
+     "Exécution forcée",
+     "Réduction du prix",
+     "Résolution",
+     "Dommages et intérêts"
+    ]
+   ]
+  ]
+ }
 }

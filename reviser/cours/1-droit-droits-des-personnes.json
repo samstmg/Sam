@@ -264,5 +264,120 @@
     "La CNIL, qui peut prononcer des amendes très élevées (jusqu'à 4 % du chiffre d'affaires mondial ou 20 millions d'euros)."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que le patrimoine ?",
+   "L'ensemble des droits et obligations d'une personne qui ont une valeur en argent."
+  ],
+  [
+   "De quoi se compose le patrimoine ?",
+   "D'un actif (biens, créances) et d'un passif (dettes)."
+  ],
+  [
+   "Qu'est-ce qu'un droit extrapatrimonial ?",
+   "Un droit sans valeur en argent, attaché à la personne (vie privée, image, droits familiaux)."
+  ],
+  [
+   "Quels sont les caractères des droits extrapatrimoniaux ?",
+   "Incessibles, intransmissibles, insaisissables."
+  ],
+  [
+   "Quel article protège la vie privée ?",
+   "L'article 9 du Code civil."
+  ],
+  [
+   "Qu'est-ce qu'un droit patrimonial ?",
+   "Un droit qui a une valeur en argent : il peut être vendu, transmis et saisi."
+  ],
+  [
+   "Qu'est-ce qu'un droit réel ?",
+   "Un droit qui porte directement sur une chose (le droit de propriété)."
+  ],
+  [
+   "Qu'est-ce qu'un droit personnel ?",
+   "Un droit de créance : le droit d'exiger quelque chose d'une autre personne."
+  ],
+  [
+   "Quels sont les trois attributs de la propriété ?",
+   "L'usus (utiliser), le fructus (percevoir les fruits), l'abusus (disposer)."
+  ],
+  [
+   "Qu'est-ce qu'un droit intellectuel ?",
+   "Un droit sur une création de l'esprit (droit d'auteur, brevet, marque)."
+  ],
+  [
+   "Différence entre bien meuble et immeuble ?",
+   "Le meuble peut être déplacé (voiture) ; l'immeuble est fixe (terrain, maison)."
+  ],
+  [
+   "Qu'est-ce qu'un bien corporel ?",
+   "Un bien matériel, qu'on peut toucher (ordinateur)."
+  ],
+  [
+   "Qu'est-ce qu'un bien incorporel ?",
+   "Un bien immatériel (marque, fonds de commerce, logiciel)."
+  ],
+  [
+   "Quel texte protège les données personnelles en Europe ?",
+   "Le RGPD (2018)."
+  ],
+  [
+   "Quelle autorité française veille à la protection des données ?",
+   "La CNIL."
+  ]
+ ],
+ "carte": {
+  "c": "Les droits des personnes",
+  "b": [
+   [
+    "Le patrimoine",
+    [
+     "Actif : biens et créances",
+     "Passif : dettes",
+     "Valeur en argent"
+    ]
+   ],
+   [
+    "Les droits extrapatrimoniaux",
+    [
+     "Vie privée (art. 9 C. civ.)",
+     "Droit à l'image",
+     "Droits familiaux",
+     "Incessibles, intransmissibles"
+    ]
+   ],
+   [
+    "Les droits patrimoniaux",
+    [
+     "Droits réels : propriété",
+     "Droits personnels : créances",
+     "Droits intellectuels"
+    ]
+   ],
+   [
+    "La propriété",
+    [
+     "Usus : utiliser",
+     "Fructus : percevoir les fruits",
+     "Abusus : disposer"
+    ]
+   ],
+   [
+    "Les biens",
+    [
+     "Meubles / immeubles",
+     "Corporels / incorporels"
+    ]
+   ],
+   [
+    "Les données personnelles",
+    [
+     "RGPD",
+     "Consentement et information",
+     "Contrôle par la CNIL"
+    ]
+   ]
+  ]
+ }
 }

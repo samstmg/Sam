@@ -260,5 +260,121 @@
     "Plutôt participatif : l'innovation repose sur la créativité et l'implication des salariés qualifiés. Il faut toutefois garder un cadre clair et savoir trancher en cas d'urgence."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une organisation ?",
+   "Un groupe structuré de personnes qui mobilisent des ressources pour atteindre des buts communs."
+  ],
+  [
+   "Quels sont les trois grands types d'organisations ?",
+   "Les entreprises, les organisations publiques, les associations."
+  ],
+  [
+   "Quelle est la finalité d'une entreprise ?",
+   "Lucrative : réaliser des bénéfices."
+  ],
+  [
+   "Quelle est la finalité d'une organisation publique ?",
+   "Servir l'intérêt général."
+  ],
+  [
+   "Quelle est la finalité d'une association ?",
+   "Non lucrative : défendre une cause, rendre service à ses membres ou à la société."
+  ],
+  [
+   "Quelles sont les quatre catégories de ressources ?",
+   "Humaines, matérielles, financières, informationnelles."
+  ],
+  [
+   "Qu'est-ce que le management ?",
+   "L'ensemble des actions pour diriger une organisation : fixer des objectifs, coordonner, animer, contrôler."
+  ],
+  [
+   "Quelles sont les fonctions du manager selon Fayol ?",
+   "Prévoir, organiser, commander, coordonner, contrôler."
+  ],
+  [
+   "Qu'est-ce qu'une décision stratégique ?",
+   "Une décision à long terme qui engage l'avenir de l'organisation."
+  ],
+  [
+   "Qu'est-ce qu'une décision opérationnelle ?",
+   "Une décision courante, à court terme, sur le fonctionnement quotidien."
+  ],
+  [
+   "Qu'est-ce qu'une décision tactique ?",
+   "Une décision à moyen terme qui met en œuvre la stratégie (gestion des ressources)."
+  ],
+  [
+   "Qu'est-ce que la gouvernance ?",
+   "La façon dont le pouvoir est réparti et contrôlé dans l'organisation."
+  ],
+  [
+   "Qu'est-ce qu'une partie prenante ?",
+   "Un acteur concerné par l'activité de l'organisation : salariés, clients, fournisseurs, État, riverains."
+  ],
+  [
+   "Style de direction autoritaire ?",
+   "Le dirigeant décide seul et contrôle étroitement."
+  ],
+  [
+   "Style de direction participatif ?",
+   "Les salariés sont associés aux décisions."
+  ]
+ ],
+ "carte": {
+  "c": "Le management des organisations",
+  "b": [
+   [
+    "Les organisations",
+    [
+     "Groupe structuré",
+     "Buts communs",
+     "Ressources mobilisées"
+    ]
+   ],
+   [
+    "Trois types",
+    [
+     "Entreprises : lucratif",
+     "Organisations publiques : intérêt général",
+     "Associations : non lucratif"
+    ]
+   ],
+   [
+    "Les ressources",
+    [
+     "Humaines",
+     "Matérielles",
+     "Financières",
+     "Informationnelles"
+    ]
+   ],
+   [
+    "Le management",
+    [
+     "Prévoir, organiser",
+     "Diriger, coordonner",
+     "Contrôler"
+    ]
+   ],
+   [
+    "Les décisions",
+    [
+     "Stratégiques : long terme",
+     "Tactiques : moyen terme",
+     "Opérationnelles : court terme"
+    ]
+   ],
+   [
+    "La gouvernance",
+    [
+     "Répartition du pouvoir",
+     "Parties prenantes",
+     "Styles de direction"
+    ]
+   ]
+  ]
+ }
 }

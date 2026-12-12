@@ -258,5 +258,113 @@
     "Réponse argumentée attendue, par exemple : combiner pistes cyclables (effet durable) et partenariat pour les vélos en libre-service (rapide), en mesurant chaque année la baisse de la circulation."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Quelles sont les trois stratégies de domaine selon Porter ?",
+   "Domination par les coûts, différenciation, focalisation."
+  ],
+  [
+   "Qu'est-ce que la domination par les coûts ?",
+   "Produire moins cher que les concurrents pour proposer des prix bas."
+  ],
+  [
+   "Qu'est-ce que la différenciation ?",
+   "Proposer une offre perçue comme unique, que les clients acceptent de payer plus cher."
+  ],
+  [
+   "Qu'est-ce que la focalisation ?",
+   "Se concentrer sur un segment étroit de clientèle."
+  ],
+  [
+   "Qu'est-ce que la spécialisation ?",
+   "Concentrer ses ressources sur un seul métier."
+  ],
+  [
+   "Qu'est-ce que la diversification ?",
+   "Se lancer dans de nouveaux métiers ou marchés."
+  ],
+  [
+   "Qu'est-ce que l'intégration verticale ?",
+   "Prendre le contrôle d'activités en amont (fournisseurs) ou en aval (distribution)."
+  ],
+  [
+   "Qu'est-ce que l'internationalisation ?",
+   "Développer son activité à l'étranger."
+  ],
+  [
+   "Qu'est-ce que l'externalisation ?",
+   "Confier une activité à une autre entreprise."
+  ],
+  [
+   "Qu'est-ce que la croissance interne ?",
+   "Se développer par ses propres moyens (nouvelles usines, nouveaux magasins)."
+  ],
+  [
+   "Qu'est-ce que la croissance externe ?",
+   "Se développer en rachetant ou en fusionnant avec d'autres entreprises."
+  ],
+  [
+   "Avantage de la croissance externe ?",
+   "Rapidité : clients, savoir-faire et parts de marché acquis tout de suite."
+  ],
+  [
+   "Inconvénient de la croissance externe ?",
+   "Coût élevé et intégration difficile (cultures différentes)."
+  ],
+  [
+   "Qu'est-ce qu'une alliance ?",
+   "Une coopération entre entreprises concurrentes sur un projet précis."
+  ],
+  [
+   "Qu'est-ce qu'une coentreprise (joint-venture) ?",
+   "Une société créée et détenue en commun par plusieurs entreprises."
+  ]
+ ],
+ "carte": {
+  "c": "Les choix stratégiques",
+  "b": [
+   [
+    "Stratégies de domaine (Porter)",
+    [
+     "Domination par les coûts",
+     "Différenciation",
+     "Focalisation"
+    ]
+   ],
+   [
+    "Stratégies globales",
+    [
+     "Spécialisation",
+     "Diversification",
+     "Intégration verticale",
+     "Internationalisation"
+    ]
+   ],
+   [
+    "Croissance interne",
+    [
+     "Moyens propres",
+     "Contrôle total",
+     "Lente"
+    ]
+   ],
+   [
+    "Croissance externe",
+    [
+     "Rachat, fusion",
+     "Rapide",
+     "Coûteuse, intégration difficile"
+    ]
+   ],
+   [
+    "Partenariats",
+    [
+     "Alliance entre concurrents",
+     "Coentreprise",
+     "Sous-traitance, externalisation"
+    ]
+   ]
+  ]
+ }
 }

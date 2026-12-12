@@ -268,5 +268,115 @@
     "1) Réunion générale rapide avec la direction : raisons du déménagement, calendrier. 2) Questions-réponses et rencontres par service pour écouter les inquiétudes (communication ascendante). 3) Mesures concrètes : aide au transport, télétravail possible, visite des nouveaux locaux. 4) Suivi régulier par mail ou intranet jusqu'au déménagement."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Quels sont les éléments du schéma de la communication ?",
+   "Émetteur, message, canal, récepteur, code, bruit, rétroaction."
+  ],
+  [
+   "Qu'est-ce que le bruit ?",
+   "Tout ce qui perturbe la transmission ou la compréhension du message."
+  ],
+  [
+   "Qu'est-ce que la rétroaction (feedback) ?",
+   "La réponse du récepteur, qui permet de vérifier la compréhension."
+  ],
+  [
+   "Qu'est-ce que la communication interne ?",
+   "La communication destinée aux membres de l'organisation."
+  ],
+  [
+   "Communication descendante ?",
+   "De la direction vers les salariés (note de service, réunion d'information)."
+  ],
+  [
+   "Communication ascendante ?",
+   "Des salariés vers la direction (boîte à idées, enquête de satisfaction)."
+  ],
+  [
+   "Communication horizontale ?",
+   "Entre personnes de même niveau ou entre services."
+  ],
+  [
+   "Qu'est-ce que la communication externe ?",
+   "La communication vers l'extérieur : clients, partenaires, public."
+  ],
+  [
+   "Qu'est-ce que la communication commerciale ?",
+   "Elle vise à faire connaître et vendre les produits (publicité, promotion)."
+  ],
+  [
+   "Qu'est-ce que la communication institutionnelle ?",
+   "Elle vise à valoriser l'image de l'organisation elle-même."
+  ],
+  [
+   "Qu'est-ce que la communication financière ?",
+   "Elle s'adresse aux actionnaires et investisseurs (résultats, rapport annuel)."
+  ],
+  [
+   "Qu'est-ce que l'e-réputation ?",
+   "L'image d'une organisation telle qu'elle apparaît sur Internet (avis, réseaux sociaux)."
+  ],
+  [
+   "Comment gérer une crise sur les réseaux sociaux ?",
+   "Réagir vite, reconnaître le problème, répondre de façon transparente et proposer des solutions."
+  ],
+  [
+   "Qu'est-ce qu'un community manager ?",
+   "La personne qui anime et gère la présence de l'organisation sur les réseaux sociaux."
+  ],
+  [
+   "Qu'est-ce que la communication de crise ?",
+   "La communication mise en place face à un événement grave qui menace l'image."
+  ]
+ ],
+ "carte": {
+  "c": "Communiquer",
+  "b": [
+   [
+    "Le schéma",
+    [
+     "Émetteur, récepteur",
+     "Message, canal, code",
+     "Bruit",
+     "Rétroaction"
+    ]
+   ],
+   [
+    "Interne",
+    [
+     "Descendante",
+     "Ascendante",
+     "Horizontale",
+     "Fédérer les salariés"
+    ]
+   ],
+   [
+    "Externe",
+    [
+     "Commerciale",
+     "Institutionnelle",
+     "Financière"
+    ]
+   ],
+   [
+    "Le numérique",
+    [
+     "Réseaux sociaux",
+     "E-réputation",
+     "Community manager",
+     "Avis clients"
+    ]
+   ],
+   [
+    "La crise",
+    [
+     "Réagir vite",
+     "Transparence",
+     "Solutions"
+    ]
+   ]
+  ]
+ }
 }

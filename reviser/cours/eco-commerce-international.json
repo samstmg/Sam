@@ -274,5 +274,121 @@
     "Un protectionnisme ciblé et temporaire peut se justifier, mais un protectionnisme généralisé coûte cher. Dans l'Union européenne, la politique commerciale est commune : les États membres forment une union douanière avec un tarif extérieur commun. Les réponses passent donc par des mesures décidées au niveau européen (anti-dumping, normes)."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce que l'avantage absolu (Smith) ?",
+   "Un pays se spécialise dans ce qu'il produit mieux que tous les autres."
+  ],
+  [
+   "Qu'est-ce que l'avantage comparatif (Ricardo) ?",
+   "Un pays se spécialise là où il est relativement le plus efficace, même s'il n'a aucun avantage absolu."
+  ],
+  [
+   "Qu'explique la dotation factorielle ?",
+   "Un pays se spécialise dans les productions qui utilisent les facteurs qu'il a en abondance."
+  ],
+  [
+   "Qu'est-ce que la balance commerciale ?",
+   "La différence entre exportations et importations de biens."
+  ],
+  [
+   "Comment calcule-t-on le taux de couverture ?",
+   "Exportations ÷ importations × 100."
+  ],
+  [
+   "Taux de couverture inférieur à 100 ?",
+   "Les exportations ne couvrent pas les importations : déficit commercial."
+  ],
+  [
+   "Qu'est-ce que le libre-échange ?",
+   "La suppression des obstacles aux échanges entre pays."
+  ],
+  [
+   "Qu'est-ce que le protectionnisme ?",
+   "Des mesures pour protéger la production nationale de la concurrence étrangère."
+  ],
+  [
+   "Cite trois outils protectionnistes.",
+   "Droits de douane, quotas d'importation, normes techniques ou sanitaires."
+  ],
+  [
+   "Un argument pour le protectionnisme ?",
+   "Protéger les industries naissantes ou stratégiques et l'emploi."
+  ],
+  [
+   "Un argument pour le libre-échange ?",
+   "Prix plus bas, plus de choix, gains de la spécialisation."
+  ],
+  [
+   "Quelle organisation régule le commerce mondial ?",
+   "L'OMC (Organisation mondiale du commerce), créée en 1995."
+  ],
+  [
+   "Qu'a remplacé l'OMC ?",
+   "Le GATT, accord signé en 1947."
+  ],
+  [
+   "Qu'est-ce que le marché unique européen ?",
+   "La libre circulation des biens, services, capitaux et personnes dans l'UE."
+  ],
+  [
+   "Qu'est-ce que l'intégration régionale ?",
+   "Le rapprochement économique de pays voisins (zone de libre-échange, union douanière, marché commun, union monétaire)."
+  ]
+ ],
+ "carte": {
+  "c": "Le commerce international",
+  "b": [
+   [
+    "Pourquoi échanger",
+    [
+     "Avantage absolu (Smith)",
+     "Avantage comparatif (Ricardo)",
+     "Dotations factorielles"
+    ]
+   ],
+   [
+    "Mesurer",
+    [
+     "Balance commerciale",
+     "Taux de couverture",
+     "Exportations / importations"
+    ]
+   ],
+   [
+    "Libre-échange",
+    [
+     "Prix plus bas",
+     "Spécialisation",
+     "Plus de choix"
+    ]
+   ],
+   [
+    "Protectionnisme",
+    [
+     "Droits de douane",
+     "Quotas",
+     "Normes",
+     "Industries naissantes"
+    ]
+   ],
+   [
+    "Les règles",
+    [
+     "GATT (1947)",
+     "OMC (1995)"
+    ]
+   ],
+   [
+    "L'intégration régionale",
+    [
+     "Zone de libre-échange",
+     "Union douanière",
+     "Marché unique",
+     "Union monétaire"
+    ]
+   ]
+  ]
+ }
 }

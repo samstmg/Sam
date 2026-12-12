@@ -6,7 +6,8 @@
   "titre": "Qu'est-ce que le droit ?",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-droit-regler-un-differend",
@@ -15,7 +16,8 @@
   "titre": "Comment le droit permet-il de régler un différend ?",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-droit-personnes",
@@ -24,7 +26,8 @@
   "titre": "Qui peut faire valoir des droits ?",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-droit-droits-des-personnes",
@@ -33,7 +36,8 @@
   "titre": "Quels sont les droits reconnus aux personnes ?",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-eco-questions-economiques",
@@ -42,7 +46,8 @@
   "titre": "Les grandes questions économiques",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 21
  },
  {
   "id": "1-eco-richesse",
@@ -51,7 +56,8 @@
   "titre": "Comment la richesse se crée-t-elle et se répartit-elle ?",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-eco-prix-marches",
@@ -60,7 +66,8 @@
   "titre": "Comment se fixent les prix sur les marchés ?",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-eco-financement-monnaie",
@@ -69,7 +76,8 @@
   "titre": "Comment financer l'activité économique ?",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-management-organisations",
@@ -78,7 +86,8 @@
   "titre": "À la rencontre du management des organisations",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-management-diagnostic",
@@ -87,7 +96,8 @@
   "titre": "Le diagnostic stratégique et la fixation des objectifs",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-management-choix-strategiques",
@@ -96,7 +106,8 @@
   "titre": "Les choix stratégiques des organisations",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-sgn-information",
@@ -105,7 +116,8 @@
   "titre": "L'information et le système d'information",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-sgn-projet-temps-risque",
@@ -114,7 +126,8 @@
   "titre": "Gérer un projet : temps et risque",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "1-maths-second-degre",
@@ -123,7 +136,8 @@
   "titre": "Fonctions polynômes du second degré",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 20
  },
  {
   "id": "1-maths-derivation",
@@ -132,7 +146,8 @@
   "titre": "Dérivation et sens de variation",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 20
  },
  {
   "id": "1-maths-tableaux-croises",
@@ -141,7 +156,8 @@
   "titre": "Tableaux croisés et fréquences conditionnelles",
   "questions": 8,
   "maj": "2026-12-12",
-  "exos": 6
+  "exos": 6,
+  "cartes": 20
  },
  {
   "id": "droit-contrat",
@@ -150,7 +166,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 23
  },
  {
   "id": "droit-responsabilite",
@@ -159,7 +176,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "droit-travail",
@@ -168,7 +186,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "droit-entreprendre",
@@ -177,7 +196,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "eco-intervention-etat",
@@ -186,7 +206,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "eco-emploi-chomage",
@@ -195,7 +216,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 23
  },
  {
   "id": "eco-commerce-international",
@@ -204,7 +226,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "eco-croissance-dd",
@@ -213,7 +236,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "management-production",
@@ -222,7 +246,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "management-numerique",
@@ -231,7 +256,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "management-federer",
@@ -240,7 +266,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 23
  },
  {
   "id": "management-communiquer",
@@ -249,7 +276,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "management-societe",
@@ -258,7 +286,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "gestion-traduction-comptable",
@@ -267,7 +296,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "gestion-performance",
@@ -276,7 +306,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "gestion-financement",
@@ -285,7 +316,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "gestion-tresorerie",
@@ -294,7 +326,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 22
  },
  {
   "id": "gestion-couts",
@@ -303,7 +336,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 21
  },
  {
   "id": "maths-pourcentages",
@@ -312,7 +346,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 20
  },
  {
   "id": "maths-suites",
@@ -321,7 +356,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 21
  },
  {
   "id": "maths-exponentielles",
@@ -330,7 +366,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 19
  },
  {
   "id": "maths-logarithme",
@@ -339,7 +376,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 19
  },
  {
   "id": "maths-stats-deux-variables",
@@ -348,7 +386,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 20
  },
  {
   "id": "maths-probabilites-conditionnelles",
@@ -357,7 +396,8 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 20
  },
  {
   "id": "maths-variables-aleatoires",
@@ -366,6 +406,7 @@
   "questions": 8,
   "maj": "2026-12-12",
   "niveau": "Terminale",
-  "exos": 6
+  "exos": 6,
+  "cartes": 20
  }
 ]

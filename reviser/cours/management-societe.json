@@ -268,5 +268,112 @@
     "Risques : désaccords sur le partage des bénéfices, fuite de savoir-faire, dépendance entre partenaires, lenteur des décisions. Pour les limiter : un contrat clair (répartition des rôles, propriété des brevets, confidentialité), une gouvernance commune et des objectifs partagés."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Qu'est-ce qu'une partie prenante ?",
+   "Un acteur qui influence l'organisation ou est concerné par ses décisions."
+  ],
+  [
+   "Parties prenantes internes ?",
+   "Salariés, dirigeants, actionnaires."
+  ],
+  [
+   "Parties prenantes externes ?",
+   "Clients, fournisseurs, banques, État, collectivités, associations, riverains."
+  ],
+  [
+   "Qu'est-ce que la RSE ?",
+   "La responsabilité sociétale des entreprises : intégrer volontairement les enjeux sociaux et environnementaux dans leurs activités."
+  ],
+  [
+   "Quels sont les trois piliers de la RSE ?",
+   "Économique, social, environnemental."
+  ],
+  [
+   "Qu'a créé la loi PACTE (2019) ?",
+   "La raison d'être et la société à mission."
+  ],
+  [
+   "Qu'est-ce qu'une société à mission ?",
+   "Une société qui inscrit dans ses statuts une raison d'être et des objectifs sociaux ou environnementaux."
+  ],
+  [
+   "Qu'est-ce que l'économie sociale et solidaire (ESS) ?",
+   "L'ensemble des organisations qui concilient activité économique et utilité sociale, avec une gouvernance démocratique."
+  ],
+  [
+   "Quelle loi encadre l'ESS ?",
+   "La loi du 31 juillet 2014."
+  ],
+  [
+   "Cite les familles de l'ESS.",
+   "Associations, coopératives, mutuelles, fondations (et certaines entreprises sociales)."
+  ],
+  [
+   "Principe de gouvernance dans une coopérative ?",
+   "Une personne = une voix, quel que soit le capital détenu."
+  ],
+  [
+   "Qu'est-ce que le greenwashing ?",
+   "Une communication qui exagère ou invente des engagements écologiques."
+  ],
+  [
+   "Qu'est-ce qu'un écosystème d'affaires ?",
+   "Le réseau d'acteurs (entreprises, fournisseurs, partenaires, institutions) qui interagissent autour d'une activité."
+  ],
+  [
+   "Qu'est-ce que le label B Corp ?",
+   "Un label privé qui certifie des entreprises selon des critères sociaux et environnementaux."
+  ],
+  [
+   "Pourquoi une entreprise adopte-t-elle une démarche RSE ?",
+   "Image, attractivité pour les salariés et clients, anticipation des réglementations, réduction des risques."
+  ]
+ ],
+ "carte": {
+  "c": "L'organisation et la société",
+  "b": [
+   [
+    "Les parties prenantes",
+    [
+     "Internes : salariés, actionnaires",
+     "Externes : clients, État, riverains",
+     "Attentes divergentes"
+    ]
+   ],
+   [
+    "La RSE",
+    [
+     "Économique",
+     "Social",
+     "Environnemental",
+     "Démarche volontaire"
+    ]
+   ],
+   [
+    "La loi PACTE",
+    [
+     "Raison d'être",
+     "Société à mission"
+    ]
+   ],
+   [
+    "L'ESS",
+    [
+     "Loi de 2014",
+     "Associations, coopératives",
+     "Mutuelles, fondations",
+     "Une personne = une voix"
+    ]
+   ],
+   [
+    "Les limites",
+    [
+     "Greenwashing",
+     "Coût des engagements"
+    ]
+   ]
+  ]
+ }
 }

@@ -260,5 +260,113 @@
     "Produire 800 articles : le bénéfice est alors maximal, 78 000 €. L'entreprise est rentable seulement autour de cette production : en dessous ou au-dessus, elle perd de l'argent."
    ]
   }
- ]
+ ],
+ "flash": [
+  [
+   "Que représente le nombre dérivé f'(a) ?",
+   "Le coefficient directeur de la tangente à la courbe au point d'abscisse a."
+  ],
+  [
+   "Équation de la tangente en a ?",
+   "y = f'(a)(x − a) + f(a)."
+  ],
+  [
+   "Dérivée d'une constante ?",
+   "0."
+  ],
+  [
+   "Dérivée de x ?",
+   "1."
+  ],
+  [
+   "Dérivée de x² ?",
+   "2x."
+  ],
+  [
+   "Dérivée de x³ ?",
+   "3x²."
+  ],
+  [
+   "Dérivée de k × u ?",
+   "k × u'."
+  ],
+  [
+   "Dérivée de u + v ?",
+   "u' + v'."
+  ],
+  [
+   "Dérivée de 3x² − 5x + 2 ?",
+   "6x − 5."
+  ],
+  [
+   "Si f'(x) > 0 sur un intervalle ?",
+   "f est croissante sur cet intervalle."
+  ],
+  [
+   "Si f'(x) < 0 sur un intervalle ?",
+   "f est décroissante sur cet intervalle."
+  ],
+  [
+   "Que se passe-t-il quand f' s'annule en changeant de signe ?",
+   "f admet un extremum local (maximum ou minimum)."
+  ],
+  [
+   "Si f' passe de + à − en a ?",
+   "f admet un maximum en a."
+  ],
+  [
+   "Si f' passe de − à + en a ?",
+   "f admet un minimum en a."
+  ],
+  [
+   "Étapes d'une étude de variations ?",
+   "Calculer f', étudier son signe, dresser le tableau de variations, calculer les extremums."
+  ]
+ ],
+ "carte": {
+  "c": "La dérivation",
+  "b": [
+   [
+    "Le nombre dérivé",
+    [
+     "Coefficient directeur de la tangente",
+     "Vitesse de variation",
+     "Tangente : y = f'(a)(x − a) + f(a)"
+    ]
+   ],
+   [
+    "Dérivées usuelles",
+    [
+     "Constante → 0",
+     "x → 1",
+     "x² → 2x",
+     "x³ → 3x²"
+    ]
+   ],
+   [
+    "Règles de calcul",
+    [
+     "(ku)' = ku'",
+     "(u + v)' = u' + v'"
+    ]
+   ],
+   [
+    "Sens de variation",
+    [
+     "f' > 0 : croissante",
+     "f' < 0 : décroissante",
+     "f' s'annule et change de signe : extremum"
+    ]
+   ],
+   [
+    "Méthode",
+    [
+     "Calculer f'",
+     "Signe de f'",
+     "Tableau de variations",
+     "Extremums"
+    ]
+   ]
+  ]
+ }
 }
