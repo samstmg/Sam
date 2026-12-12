@@ -1,0 +1,367 @@
+(function () {
+  "use strict";
+  const D = window.DECLIC;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const pad = n => String(n).padStart(2, "0");
+  const ld = (k, d) => { try { const v = localStorage.getItem("declic2-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const sv = (k, v) => { try { localStorage.setItem("declic2-" + k, JSON.stringify(v)); } catch (e) {} };
+
+  const ICON = {
+    copy: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg>',
+    save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg>',
+    out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5h6v6M19.5 4.5l-9 9M17.5 13.5v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1h5"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  };
+
+  let A = ld("answers", {});
+  let saved = ld("saved", []);
+  let step = 0;
+  let resFilter = "all", libFilter = "all", libSearch = "";
+
+  /* ---------- Utilitaires ---------- */
+  function toast(msg) {
+    const t = $("#toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1900);
+  }
+  function copyText(s, msg) {
+    const ok = () => toast(msg || "Copié dans le presse-papiers");
+    const fb = () => {
+      const ta = document.createElement("textarea"); ta.value = s; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;top:0;left:0;opacity:0"; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); ok(); } catch (e) { toast("Impossible de copier : sélectionne le texte à la main"); }
+      ta.remove();
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(s).then(ok, fb); else fb();
+  }
+  // Texte avec [champs] -> HTML avec champs éditables
+  function slots(t) {
+    return esc(t).replace(/\[([^\]]+)\]/g, (m, ph) => `<span class="slot" contenteditable="true" spellcheck="false" role="textbox" aria-label="${ph}" data-ph="${ph}"></span>`);
+  }
+  function readText(el) {
+    let s = "";
+    el.childNodes.forEach(n => {
+      if (n.nodeType === 3) s += n.textContent;
+      else if (n.classList && n.classList.contains("slot")) { const v = n.textContent.trim(); s += v || "[" + n.dataset.ph + "]"; }
+      else s += readText(n);
+    });
+    return s;
+  }
+  document.addEventListener("keydown", e => {
+    if (e.target.classList && e.target.classList.contains("slot") && e.key === "Enter") { e.preventDefault(); e.target.blur(); }
+  });
+  document.addEventListener("paste", e => {
+    if (!e.target.classList || !e.target.classList.contains("slot")) return;
+    e.preventDefault();
+    const txt = (e.clipboardData || window.clipboardData).getData("text").replace(/\s+/g, " ");
+    document.execCommand("insertText", false, txt);
+  });
+  document.addEventListener("input", e => {
+    if (e.target.classList && e.target.classList.contains("slot")) {
+      e.target.classList.toggle("filled", e.target.textContent.trim() !== "");
+      if (!e.target.textContent && e.target.innerHTML) e.target.innerHTML = "";
+    }
+  });
+
+  function itemHTML(t, i, opts) {
+    opts = opts || {};
+    const isSaved = saved.includes(t);
+    return `<li class="item" data-t="${esc(t)}">
+      <span class="item-n">${pad(i + 1)}</span>
+      <div class="item-body">${opts.cat ? `<span class="item-cat">${esc(opts.cat)}</span>` : ""}<p class="ptxt">${slots(t)}</p></div>
+      <div class="item-act">
+        <button class="icon-btn" data-act="copy" aria-label="Copier">${ICON.copy}</button>
+        <button class="icon-btn save" data-act="save" aria-pressed="${isSaved}" aria-label="${isSaved ? "Retirer des enregistrées" : "Enregistrer"}">${ICON.save}</button>
+      </div></li>`;
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-act]"); if (!b) return;
+    const item = b.closest("[data-t]");
+    if (b.dataset.act === "copy" && item) copyText(readText($(".ptxt", item)));
+    if (b.dataset.act === "save" && item) {
+      const t = item.dataset.t;
+      if (saved.includes(t)) { saved = saved.filter(x => x !== t); toast("Retirée des enregistrées"); }
+      else { saved.unshift(t); toast("Enregistrée dans la bibliothèque"); }
+      sv("saved", saved);
+      $$(`[data-t="${CSS.escape(t)}"] [data-act=save]`).forEach(x => x.setAttribute("aria-pressed", saved.includes(t)));
+      updSaved();
+      if (current === "bibliotheque" && libFilter === "saved") renderLib();
+    }
+  });
+  function updSaved() { $$(".saved-n").forEach(x => { x.textContent = saved.length ? saved.length : ""; }); }
+
+  /* ---------- Questionnaire ---------- */
+  const DETAIL_PH = { college: "Ex. : 4e, 3e", lycee: "Ex. : Terminale STMG, Seconde, 1re pro", sup: "Ex. : BTS comptabilité, L2 droit", salarie: "Ex. : comptable, vendeuse, technicien", indep: "Ex. : graphiste, artisan, e-commerce", recherche: "Ex. : après un bac pro commerce", autre: "Décris ta situation en quelques mots" };
+  function questions() {
+    const g = A.goal;
+    const qs = [
+      { id: "sit", sec: "Toi", type: "one", q: "Où en es-tu en ce moment ?", opts: D.SITUATIONS.map(s => [s[0], s[1], s[2]]) },
+      { id: "det", sec: "Toi", type: "text", opt: A.sit !== "autre", q: A.sit === "college" || A.sit === "lycee" ? "En quelle classe, quelle filière ?" : A.sit === "sup" ? "Quelles études ?" : A.sit === "autre" ? "Quelle est ta situation ?" : "Dans quel métier, quel domaine ?", hint: "Ça permet d'adapter le niveau des réponses.", ph: DETAIL_PH[A.sit] || "" },
+      { id: "goal", sec: "Ton objectif", type: "one", q: "Qu'est-ce que tu veux faire avec l'IA ?", hint: "Choisis le plus important pour toi aujourd'hui. Tu pourras refaire le questionnaire pour un autre objectif.", opts: D.GOALS }
+    ];
+    if (g && D.FOLLOW[g]) D.FOLLOW[g].forEach(f => qs.push(Object.assign({ sec: "Ton objectif" }, f)));
+    qs.push(
+      { id: "ints", sec: "Tes goûts", type: "multi", max: 4, opt: 1, q: "Qu'est-ce qui t'intéresse en dehors de ça ?", hint: "Jusqu'à 4. L'IA s'en servira pour ses exemples et ses comparaisons, ce qui rend les explications plus parlantes.", opts: D.INTERESTS.map(x => [x[0], x[1]]) },
+      { id: "time", sec: "Tes préférences", type: "one", q: "Combien de temps veux-tu y consacrer ?", opts: D.TIMES.map(x => [x[0], x[1], x[2]]) },
+      { id: "lvl", sec: "Tes préférences", type: "one", q: "Tu utilises déjà une IA ?", opts: D.LEVELS },
+      { id: "style", sec: "Tes préférences", type: "one", q: "Quel ton de réponse préfères-tu ?", opts: D.STYLES.map(x => [x[0], x[1], x[2]]) },
+      { id: "obj", sec: "Pour finir", type: "area", opt: 1, q: "En une phrase, quel résultat veux-tu obtenir ?", hint: "Facultatif, mais c'est ce qui rend le prompt vraiment personnel.", ph: "Ex. : avoir au moins 14 en maths au bac" }
+    );
+    return qs;
+  }
+
+  function drawQ() {
+    const qs = questions(); const Q = qs[step]; const v = A[Q.id];
+    $("#qProg").style.width = (step / (qs.length + (A.goal ? 0 : 3)) * 100) + "%";
+    $("#qSec").textContent = Q.sec;
+    const total = qs.length + (A.goal ? 0 : 3);
+    $("#qCount").innerHTML = `<b>${pad(step + 1)}</b> / ${pad(total)}`;
+    let h = `<h2 class="q-title">${esc(Q.q)}</h2>`;
+    if (Q.hint) h += `<p class="q-hint">${esc(Q.hint)}</p>`;
+    if (Q.type === "text") {
+      h += `<input class="q-input" id="fld" maxlength="80" autocomplete="off" placeholder="${esc(Q.ph || "")}" value="${esc(v || "")}">`;
+      if (Q.sugg) h += `<div class="sugg">${Q.sugg.map(s => `<button type="button" class="sugg-b">${esc(s)}</button>`).join("")}</div>`;
+    } else if (Q.type === "area") {
+      h += `<textarea class="q-input q-area" id="fld" maxlength="240" rows="2" placeholder="${esc(Q.ph || "")}">${esc(v || "")}</textarea>`;
+    } else {
+      const sel = Q.type === "multi" ? (v || []) : [v];
+      h += `<div class="opts ${Q.opts.length > 8 ? "opts-grid" : ""}" role="${Q.type === "multi" ? "group" : "radiogroup"}">` + Q.opts.map((o, i) =>
+        `<button type="button" class="opt" data-k="${o[0]}" aria-pressed="${sel.includes(o[0])}">
+          <span class="opt-key">${Q.type === "multi" && sel.includes(o[0]) ? ICON.check : String.fromCharCode(65 + i)}</span>
+          <span class="opt-txt"><span class="opt-l">${esc(o[1])}</span>${o[2] ? `<span class="opt-d">${esc(o[2])}</span>` : ""}</span>
+        </button>`).join("") + "</div>";
+      if (Q.type === "multi") h += `<p class="q-note" id="qNote"></p>`;
+    }
+    const box = $("#qBox"); box.innerHTML = h; box.classList.remove("in"); void box.offsetWidth; box.classList.add("in");
+    $("#qBack").style.visibility = step ? "visible" : "hidden";
+    $("#qNext").innerHTML = (step === qs.length - 1 ? "Voir mon dossier" : "Continuer") + ICON.arrow;
+    const f = $("#fld");
+    if (f) {
+      f.addEventListener("input", () => { A[Q.id] = f.value.trim(); upd(); });
+      if (Q.type === "area") f.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); next(); } });
+      if (matchMedia("(pointer:fine)").matches) setTimeout(() => f.focus(), 30);
+    }
+    upd();
+  }
+  function upd() {
+    const qs = questions(); const Q = qs[step]; const v = A[Q.id];
+    const ok = Q.opt || (Q.type === "multi" ? v && v.length : !!v);
+    $("#qNext").disabled = !ok;
+    if (Q.type === "multi") {
+      const n = (v || []).length;
+      $$(".opt").forEach(o => { o.disabled = n >= Q.max && o.getAttribute("aria-pressed") !== "true"; });
+      $("#qNote").textContent = n ? `${n} sur ${Q.max} choisi${n > 1 ? "s" : ""}` : "Facultatif";
+    }
+    $("#qHelp").textContent = Q.type === "one" || Q.type === "multi" ? "Raccourcis : les lettres pour choisir, Entrée pour continuer" : "Entrée pour continuer";
+  }
+  function choose(k) {
+    const Q = questions()[step];
+    if (Q.type === "one") {
+      const changedGoal = Q.id === "goal" && A.goal !== k;
+      A[Q.id] = k;
+      if (changedGoal) Object.keys(D.FOLLOW).forEach(g => D.FOLLOW[g].forEach(f => { if (g !== k) delete A[f.id]; }));
+      $$(".opt").forEach(o => o.setAttribute("aria-pressed", o.dataset.k === k));
+      upd(); setTimeout(next, 200);
+    } else if (Q.type === "multi") {
+      let v = A[Q.id] || [];
+      if (v.includes(k)) v = v.filter(x => x !== k); else if (v.length < Q.max) v = v.concat(k);
+      A[Q.id] = v;
+      $$(".opt").forEach((o, i) => {
+        const on = v.includes(o.dataset.k); o.setAttribute("aria-pressed", on);
+        $(".opt-key", o).innerHTML = on ? ICON.check : String.fromCharCode(65 + i);
+      });
+      upd();
+    }
+  }
+  function next() {
+    const qs = questions();
+    if ($("#qNext").disabled) return;
+    sv("answers", A);
+    if (step >= qs.length - 1) { sv("done", 1); location.hash = "#resultats"; return; }
+    step++; drawQ(); window.scrollTo(0, 0);
+  }
+  function back() { if (step > 0) { step--; drawQ(); } }
+  $("#qBox").addEventListener("click", e => {
+    const o = e.target.closest(".opt"); if (o && !o.disabled) { choose(o.dataset.k); return; }
+    const s = e.target.closest(".sugg-b");
+    if (s) { const f = $("#fld"); const Q = questions()[step]; f.value = s.textContent; A[Q.id] = f.value; upd(); f.focus(); }
+  });
+  $("#qNext").addEventListener("click", next);
+  $("#qBack").addEventListener("click", back);
+  document.addEventListener("keydown", e => {
+    if (current !== "questionnaire" || e.metaKey || e.ctrlKey || e.altKey) return;
+    const inField = e.target.matches("input,textarea");
+    if (e.key === "Enter" && !(e.target.tagName === "TEXTAREA")) { if (!e.target.closest("button")) { e.preventDefault(); next(); } return; }
+    if (inField) return;
+    const Q = questions()[step];
+    if ((Q.type === "one" || Q.type === "multi") && /^[a-z]$/i.test(e.key)) {
+      const i = e.key.toUpperCase().charCodeAt(0) - 65;
+      if (Q.opts[i]) { e.preventDefault(); const o = $$(".opt")[i]; if (!o.disabled) choose(Q.opts[i][0]); }
+    }
+  });
+
+  /* ---------- Contexte et génération ---------- */
+  const optOf = (id, k) => { for (const g in D.FOLLOW) for (const f of D.FOLLOW[g]) if (f.id === id) { const o = f.opts.find(x => x[0] === k); return o; } return null; };
+  function ctx() {
+    const a = A, c = { a };
+    const s = D.SITUATIONS.find(x => x[0] === a.sit);
+    c.who = s && s[3] ? s[3] + (a.det ? " (" + a.det.replace(/\.$/, "") + ")" : "") + "." : (a.det ? "Ma situation : " + a.det.replace(/\.$/, "") + "." : "");
+    c.mat = a.r_mat || "";
+    const o3 = (id) => { const o = optOf(id, a[id]); return o && o[3] ? o[3] : ""; };
+    c.ech = o3("r_ech"); c.cible = o3("e_cible"); c.wtype = o3("w_type"); c.hor = o3("o_hor"); c.kniv = o3("k_niv");
+    c.cibleCourt = { stage: "stages", job: "jobs", alt: "alternances", emploi: "postes", changer: "métiers" }[a.e_cible] || "";
+    const t = D.TIMES.find(x => x[0] === a.time) || D.TIMES[1];
+    c.timeTxt = t[3]; c.dur = t[4];
+    c.ints = (a.ints || []).map(k => D.INTERESTS.find(x => x[0] === k)[2]);
+    return c;
+  }
+  const list = arr => arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " et " + arr[arr.length - 1];
+  const aDe = s => s.startsWith("les ") ? "aux " + s.slice(4) : s.startsWith("le ") ? "au " + s.slice(3) : "à " + s;
+  const sentence = s => { s = (s || "").trim(); if (!s) return ""; s = s[0].toUpperCase() + s.slice(1); return /[.!?]$/.test(s) ? s : s + "."; };
+  function buildPrompt() {
+    const c = ctx(), g = A.goal;
+    const st = D.STYLES.find(x => x[0] === A.style);
+    let steps = D.STEPS[g](c).trim();
+    if (!/question/i.test(steps)) steps += " Si tu as besoin de précisions, pose-moi tes questions une par une.";
+    return [
+      ["Rôle", D.ROLE[g](c)],
+      ["Contexte", [c.who, D.CONTEXT[g](c), c.ints.length ? `Pour tes exemples et tes comparaisons, sache que je m'intéresse ${list(c.ints.map(aDe))}.` : "", A.lvl === "jamais" ? "J'utilise rarement les assistants IA." : ""].filter(Boolean).join(" ").replace(/\s+/g, " ")],
+      ["Objectif", A.obj ? sentence(A.obj) : D.GOAL_TXT[g](c)],
+      ["Déroulé", steps],
+      ["Format", [c.timeTxt, st ? st[3] : "", A.lvl === "jamais" ? "Si ma demande n'est pas claire, demande-moi des précisions plutôt que de deviner." : ""].filter(Boolean).join(" ")]
+    ];
+  }
+  function promptText() {
+    return $$("#pBlock .p-row").map(r => $(".p-lab", r).textContent + " : " + $(".p-val", r).innerText.trim()).join("\n\n");
+  }
+
+  /* ---------- Résultats ---------- */
+  function renderRes() {
+    if (!A.goal || !A.time) { location.hash = "#questionnaire"; return; }
+    const c = ctx(), g = A.goal;
+    const goal = D.GOALS.find(x => x[0] === g);
+    // Résumé
+    const bits = [];
+    const s = D.SITUATIONS.find(x => x[0] === A.sit); if (s) bits.push(s[1] + (A.det ? ", " + A.det : ""));
+    bits.push(goal[1]);
+    D.FOLLOW[g].forEach(f => { const v = A[f.id]; if (!v) return; if (f.type === "one") { const o = f.opts.find(x => x[0] === v); if (o) bits.push(o[1]); } else bits.push(v); });
+    const t = D.TIMES.find(x => x[0] === A.time); if (t) bits.push(t[1]);
+    $("#rSum").innerHTML = bits.map(b => `<span>${esc(b)}</span>`).join("");
+    $("#rTitle").innerHTML = { reviser: "Ton plan pour <em>réviser</em>.", projet: "Ton plan pour faire <em>avancer</em> ton projet.", emploi: "Ton plan pour <em>décrocher</em> la place.", decider: "Ton plan pour <em>décider</em> sereinement.", ecrire: "Ton plan pour <em>écrire</em> mieux.", organiser: "Ton plan pour <em>t'organiser</em>.", argent: "Ton plan pour tes <em>finances</em>.", competence: "Ton plan pour <em>progresser</em>.", explorer: "De quoi <em>explorer</em> sans t'ennuyer." }[g];
+
+    // 01 Prompt
+    $("#pBlock").innerHTML = buildPrompt().map(([l, v]) => `<div class="p-row"><span class="p-lab">${l}</span><div class="p-val" contenteditable="true" spellcheck="false">${esc(v)}</div></div>`).join("");
+
+    // 02 Plan
+    $("#plan").innerHTML = D.PLAN[g](c).map(([ti, p], i) => `<li class="step" data-t="${esc(p)}">
+      <span class="step-n">${i + 1}</span>
+      <div class="step-body"><h4>${esc(ti)}</h4><p class="ptxt">${slots(p)}</p></div>
+      <div class="item-act"><button class="icon-btn" data-act="copy" aria-label="Copier">${ICON.copy}</button><button class="icon-btn save" data-act="save" aria-pressed="${saved.includes(p)}" aria-label="Enregistrer">${ICON.save}</button></div></li>`).join("");
+
+    // 03 Questions
+    const cats = [g];
+    (A.ints || []).forEach(k => { const cc = D.INT_CAT[k]; if (cc && !cats.includes(cc)) cats.push(cc); });
+    if (cats.length < 3) ["explorer", "numerique", "quotidien"].forEach(x => { if (cats.length < 3 && !cats.includes(x)) cats.push(x); });
+    resCats = cats;
+    $("#rFilters").innerHTML = `<button class="chip" data-f="all" aria-pressed="${resFilter === "all"}">Pour toi</button>` + cats.map(k => `<button class="chip" data-f="${k}" aria-pressed="${resFilter === k}">${esc(D.CATS.find(x => x[0] === k)[1])}</button>`).join("");
+    renderResQ();
+
+    // 04 Activités
+    const ts = A.time;
+    const acts = D.ACTS.map((x, i) => ({ x, s: (x[3].split(" ").includes(g) ? 4 : 0) + (x[2].split(" ").includes(ts) ? 2 : 0) + (x[3].split(" ").some(z => cats.includes(z)) ? 1 : 0) - i * 0.01 }))
+      .sort((p, q) => q.s - p.s).slice(0, 4).map(o => o.x);
+    const durL = { "10": "10 min", "60": "1 h", "long": "Plusieurs semaines" };
+    $("#acts").innerHTML = acts.map(a => `<article class="act" data-t="${esc(a[4])}">
+      <span class="act-dur">${a[2].split(" ").map(d => durL[d]).join(" · ")}</span>
+      <h4>${esc(a[0])}</h4><p>${esc(a[1])}</p>
+      <div class="act-p"><span class="mini-lab">Pour commencer</span><p class="ptxt">${slots(a[4])}</p>
+      <div class="item-act"><button class="btn-sm" data-act="copy">${ICON.copy}Copier</button><button class="icon-btn save" data-act="save" aria-pressed="${saved.includes(a[4])}" aria-label="Enregistrer">${ICON.save}</button></div></div></article>`).join("");
+
+    // 05 Conseils
+    $("#tips").innerHTML = (D.TIPS[A.lvl] || D.TIPS.parfois).map((x, i) => `<div class="tip"><span class="tip-n">${pad(i + 1)}</span><h4>${esc(x[0])}</h4><p>${esc(x[1])}</p></div>`).join("");
+    updSaved();
+  }
+  let resCats = [];
+  function renderResQ() {
+    let items = [];
+    if (resFilter === "all") {
+      items = D.LIB[resCats[0]].map(t => [t, resCats[0]]);
+      resCats.slice(1).forEach(k => D.LIB[k].slice(0, 3).forEach(t => items.push([t, k])));
+    } else items = D.LIB[resFilter].map(t => [t, resFilter]);
+    $("#rQ").innerHTML = items.map(([t, k], i) => itemHTML(t, i, { cat: resFilter === "all" ? D.CATS.find(x => x[0] === k)[1] : "" })).join("");
+    $$("#rFilters .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === resFilter));
+  }
+  $("#rFilters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; resFilter = b.dataset.f; renderResQ(); });
+  $("#pCopy").addEventListener("click", () => copyText(promptText(), "Prompt copié. Colle-le dans ton IA."));
+  function openIn(base, name) {
+    const txt = promptText();
+    copyText(txt, `Prompt copié. Ouverture de ${name}…`);
+    setTimeout(() => window.open(base + encodeURIComponent(txt), "_blank", "noopener"), 250);
+  }
+  $("#pClaude").addEventListener("click", () => openIn("https://claude.ai/new?q=", "Claude"));
+  $("#pGpt").addEventListener("click", () => openIn("https://chatgpt.com/?q=", "ChatGPT"));
+  $("#pReset").addEventListener("click", () => { renderRes(); toast("Texte d'origine rétabli"); });
+  $("#rEdit").addEventListener("click", () => { step = 0; location.hash = "#questionnaire"; });
+
+  /* ---------- Bibliothèque ---------- */
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  function renderLib() {
+    $("#lFilters").innerHTML = `<button class="chip" data-f="all">Tout</button>` + D.CATS.map(c => `<button class="chip" data-f="${c[0]}">${esc(c[1])}</button>`).join("") + `<button class="chip chip-saved" data-f="saved">${ICON.save}Enregistrées <span class="saved-n"></span></button>`;
+    $$("#lFilters .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === libFilter));
+    const q = norm(libSearch.trim());
+    const match = t => !q || norm(t).includes(q);
+    let h = "", n = 0;
+    if (libFilter === "saved") {
+      const it = saved.filter(match);
+      n = it.length;
+      h = it.length ? `<ol class="items">${it.map((t, i) => itemHTML(t, i)).join("")}</ol>` : `<p class="empty">${saved.length ? "Aucun résultat." : "Rien d'enregistré pour l'instant. Utilise l'icône signet à côté d'une question pour la retrouver ici."}</p>`;
+    } else {
+      D.CATS.forEach(([k, l]) => {
+        if (libFilter !== "all" && libFilter !== k) return;
+        const it = D.LIB[k].filter(match); if (!it.length) return; n += it.length;
+        h += `<section class="lib-sec"><h3><span>${esc(l)}</span><small>${it.length}</small></h3><ol class="items">${it.map((t, i) => itemHTML(t, i)).join("")}</ol></section>`;
+      });
+      if (!n) h = `<p class="empty">Aucune question ne correspond à « ${esc(libSearch)} ».</p>`;
+    }
+    $("#lList").innerHTML = h;
+    $("#lCount").textContent = n + (n > 1 ? " questions" : " question");
+    updSaved();
+  }
+  $("#lFilters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; libFilter = b.dataset.f; renderLib(); });
+  $("#lSearch").addEventListener("input", e => { libSearch = e.target.value; renderLib(); });
+
+  /* ---------- Méthode ---------- */
+  function renderMethod() {
+    $("#mFormula").innerHTML = D.FORMULA.map((f, i) => `<li><span class="f-n">${pad(i + 1)}</span><div><h4>${f[0]}</h4><p>${esc(f[1])}</p></div><p class="f-ex">« ${esc(f[2])} »</p></li>`).join("");
+    const lv = [["jamais", "Pour débuter"], ["parfois", "Pour aller plus loin"], ["souvent", "Pour les habitués"]];
+    $("#mTips").innerHTML = lv.map(([k, l]) => `<div class="tips-col"><span class="mini-lab">${l}</span>${D.TIPS[k].map(t => `<div class="tip"><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></div>`).join("")}</div>`).join("");
+    $("#mRules").innerHTML = D.RULES.map((r, i) => `<li><span class="f-n">${pad(i + 1)}</span><div><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p></div></li>`).join("");
+  }
+
+  /* ---------- Navigation ---------- */
+  let current = "";
+  const VIEWS = ["accueil", "questionnaire", "resultats", "bibliotheque", "methode"];
+  function route() {
+    let h = location.hash.replace("#", "") || "accueil";
+    if (!VIEWS.includes(h)) h = "accueil";
+    const prev = current; current = h;
+    VIEWS.forEach(v => { $("#v-" + v).hidden = v !== h; });
+    $$(".nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + h));
+    document.body.dataset.view = h;
+    if (h === "questionnaire") { if (prev !== "questionnaire") { if (prev !== "resultats") step = Math.min(step, questions().length - 1); } drawQ(); }
+    if (h === "resultats") renderRes();
+    if (h === "bibliotheque") renderLib();
+    if (h === "methode") renderMethod();
+    if (h === "accueil") $("#resume").hidden = !ld("done", 0);
+    document.title = { accueil: "Déclic : trouve quoi demander à une IA", questionnaire: "Questionnaire · Déclic", resultats: "Ton dossier · Déclic", bibliotheque: "Bibliothèque de prompts · Déclic", methode: "Méthode · Déclic" }[h];
+    if (prev !== h) window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  $$("[data-start]").forEach(b => b.addEventListener("click", e => { e.preventDefault(); step = 0; if (location.hash === "#questionnaire") route(); else location.hash = "#questionnaire"; }));
+  $("#qQuit").addEventListener("click", () => { location.hash = ld("done", 0) ? "#resultats" : ""; });
+  route();
+  updSaved();
+  window.__declic = { get A() { return A; }, questions, buildPrompt, D };
+})();
