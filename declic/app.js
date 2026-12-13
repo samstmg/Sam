@@ -15,6 +15,7 @@
     save: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h11v15l-5.5-4-5.5 4z"/></svg>',
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 4.5h6v6M19.5 4.5l-9 9M17.5 13.5v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1h5"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4.5M8 8.5l4-4 4 4M5.5 12.5v6a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-6"/></svg>',
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
   };
   const TIME_L = { vite: "5 min", moyen: "1 h", long: "Plusieurs semaines" };
@@ -24,7 +25,7 @@
   let saved = ld("saved", []);
   let done = ld("done", []);
   let step = 0;
-  let resFilter = "all", libFilter = "all", libSearch = "";
+  let resFilter = "all", libFilter = "all", libSearch = "", libFocus = null;
   let picks = [];
 
   /* ---------- Utilitaires ---------- */
@@ -108,16 +109,63 @@
         <button class="btn-sm primary" data-act="copy">${ICON.copy}Copier</button>
         <button class="btn-sm" data-act="gpt">ChatGPT ${ICON.out}</button>
         <button class="btn-sm" data-act="claude">Claude ${ICON.out}</button>
+        <button class="btn-sm ghost" data-act="share" aria-label="Partager cette idée" title="Partager cette idée">${ICON.share}</button>
+      </div>
+      <div class="idea-next" hidden>
+        <span class="mini-lab">Et ensuite ? Envoie-lui :</span>
+        <div class="next-list">${nextFor(idea).map(x => `<button class="next" data-act="next" data-t="${esc(x)}">${ICON.copy}<span>${esc(x)}</span></button>`).join("")}</div>
       </div></article>`;
+  }
+  const NEXT_AREA = {
+    sante: "Adapte ça si je n'ai que 10 minutes par jour.",
+    argent: "Mets tout ça dans un tableau avec les montants.",
+    travail: "Sois plus exigeant, comme un vrai recruteur.",
+    orga: "Transforme ça en checklist à cocher.",
+    relations: "Propose une version plus courte et plus naturelle.",
+    moral: "Donne-moi une seule petite chose à faire aujourd'hui.",
+    culture: "Pose-moi 3 questions pour vérifier que j'ai retenu.",
+    apprendre: "Interroge-moi maintenant, une question à la fois.",
+    crea: "Propose 3 versions complètement différentes.",
+    projets: "Joue l'avocat du diable : qu'est-ce qui pourrait rater ?",
+    quotidien: "Donne-moi la version la moins chère possible.",
+    fun: "Rends ça plus drôle, et un peu plus difficile."
+  };
+  function nextFor(idea) {
+    return [NEXT_AREA[idea[0]], "Plus simple, s'il te plaît : je n'ai pas tout compris.", "Donne-moi un exemple concret avec ma situation."].filter(Boolean);
+  }
+  const slug = t => norm(t).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  function showNext(card) {
+    const n = $(".idea-next", card); if (!n || !n.hidden) return;
+    n.hidden = false; n.classList.add("in");
   }
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-act]"); if (!b) return;
     const card = b.closest("[data-id]"); if (!card) return;
     const txt = () => readText($(".ptxt", card));
     const act = b.dataset.act;
-    if (act === "copy") { copyText(txt()); flash(b); }
-    if (act === "gpt") openIn("gpt", txt());
-    if (act === "claude") openIn("claude", txt());
+    if (act === "copy" || act === "gpt" || act === "claude") {
+      // Un passage à compléter est resté vide : on le signale une fois, le clic suivant copie quand même.
+      card._warned = card._warned || new Set();
+      const empties = $$(".ptxt .slot", card).filter(x => !x.textContent.trim());
+      const empty = empties.find(x => !card._warned.has(x));
+      if (empty) {
+        card._warned.add(empty);
+        empty.classList.add("nudge"); setTimeout(() => empty.classList.remove("nudge"), 700);
+        empty.focus();
+        const last = empties.every(x => card._warned.has(x));
+        toast(`Complète « ${empty.dataset.ph} »` + (last ? ", ou reclique pour copier quand même." : " d'abord."));
+        return;
+      }
+      card._warned = null;
+      if (act === "copy") { copyText(txt()); flash(b); } else openIn(act, txt());
+      showNext(card);
+    }
+    if (act === "next") { copyText(b.dataset.t, "Copié. Envoie-le à la suite dans la même discussion."); flash(b); }
+    if (act === "share") {
+      const url = location.origin + location.pathname + "#i=" + slug(card.dataset.id);
+      if (navigator.share && matchMedia("(pointer:coarse)").matches) navigator.share({ title: card.dataset.id + " · Déclic", text: "Une idée de chose à demander à l'IA :", url }).catch(() => {});
+      else copyText(url, "Lien de l'idée copié");
+    }
     if (act === "save") {
       const id = card.dataset.id;
       if (saved.includes(id)) { saved = saved.filter(x => x !== id); toast("Retirée de tes idées enregistrées"); }
@@ -297,6 +345,9 @@
     const q = norm(libSearch.trim());
     const match = i => !q || norm(i[1] + " " + i[2] + " " + i[3]).includes(q);
     let items = D.IDEAS.filter(match);
+    $("#lFocus").hidden = !libFocus;
+    $("#lList").classList.toggle("solo", !!libFocus);
+    if (libFocus) { items = D.IDEAS.filter(i => i[1] === libFocus); $("#lFocusT").textContent = `Une idée partagée avec toi. Il y en a ${D.IDEAS.length - 1} autres.`; setTimeout(() => $("#lFocus").scrollIntoView({ block: "start", behavior: "smooth" }), 60); }
     if (libFilter === "saved") items = saved.map(t => D.IDEAS.find(i => i[1] === t)).filter(Boolean).filter(match);
     else if (libFilter === "done") items = done.map(t => D.IDEAS.find(i => i[1] === t)).filter(Boolean).filter(match);
     else if (libFilter !== "all") items = items.filter(i => i[0] === libFilter);
@@ -305,8 +356,9 @@
     $("#lCount").textContent = items.length + (items.length > 1 ? " idées" : " idée");
     updSaved(); updDone();
   }
-  $("#lFilters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; libFilter = b.dataset.f; renderLib(); });
-  $("#lSearch").addEventListener("input", e => { libSearch = e.target.value; renderLib(); });
+  $("#lFilters").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; libFilter = b.dataset.f; libFocus = null; renderLib(); });
+  $("#lFocusAll").addEventListener("click", () => { libFocus = null; renderLib(); });
+  $("#lSearch").addEventListener("input", e => { libSearch = e.target.value; libFocus = null; renderLib(); });
 
   /* ---------- Accueil : exemples ---------- */
   function renderSamples() {
@@ -403,6 +455,13 @@
     if (prev !== h) window.scrollTo(0, 0);
   }
   function readShared() {
+    const mi = location.hash.match(/^#i=([\w-]+)/);
+    if (mi) {
+      const idea = D.IDEAS.find(i => slug(i[1]) === mi[1]);
+      libFocus = idea ? idea[1] : null; libFilter = "all"; libSearch = ""; $("#lSearch").value = "";
+      history.replaceState(null, "", location.pathname + "#bibliotheque");
+      return;
+    }
     const m = location.hash.match(/^#d=([\w-]+)/);
     if (!m) return;
     try {

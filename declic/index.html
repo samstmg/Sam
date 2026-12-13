@@ -423,13 +423,37 @@ footer a{color:inherit}
 .day-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
 .day-head .meta{font:400 12px/1 var(--mono);color:var(--mut);text-transform:capitalize}
 .day-note{margin-top:14px;font-size:14px;color:var(--mut)}
-@media (max-width:560px){.idea{padding:20px}.idea-act{gap:6px}.idea-act .btn-sm{padding:8px 12px;font-size:13.5px}.idea h3{font-size:27px}.idea-top h3{font-size:34px}}
+@media (max-width:560px){.idea{padding:20px}.idea-act{gap:6px}.idea-act{gap:5px}.idea-act .btn-sm{padding:8px 10px;font-size:13.5px;gap:6px}.idea-act .btn-sm.ghost{padding:8px 4px}.idea-act .btn-sm svg{width:14px;height:14px}.idea h3{font-size:27px}.idea-top h3{font-size:34px}}
 .idea h3{font:400 30px/1.08 var(--serif);letter-spacing:-.01em;margin:14px 0 8px}
 .idea-desc{color:var(--ink-2);font-size:15.5px}
 .idea-p{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--paper);border:1px solid var(--rule);flex:1}
 .idea-p .mini-lab{display:block;margin-bottom:8px}
 .idea-p .ptxt{color:var(--ink);font-size:15.5px}
 .idea-act{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.btn-sm.ghost{box-shadow:none;color:var(--mut);padding:9px 10px;margin-left:auto}
+.btn-sm.ghost:hover{color:var(--ink);background:var(--acc-soft)}
+.btn-sm svg,.next svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.idea-next{margin-top:14px;padding-top:14px;border-top:1px dashed var(--rule-2)}
+.idea-next.in{animation:nextIn .35s ease-out}
+@keyframes nextIn{from{opacity:0;transform:translateY(-4px)}}
+.idea-next .mini-lab{display:block;margin-bottom:8px;color:var(--acc)}
+.next-list{display:grid;gap:6px}
+.next{display:flex;align-items:center;gap:10px;text-align:left;font-size:14.5px;padding:9px 12px;border-radius:12px;background:var(--paper);border:1px solid var(--rule);color:var(--ink-2);transition:.15s}
+.next:hover{border-color:var(--ink);color:var(--ink)}
+.next svg{color:var(--mut)}
+.idea-top .idea-next{border-color:color-mix(in srgb,var(--paper) 22%,transparent)}
+.idea-top .idea-next .mini-lab{color:#ff9a75}
+.idea-top .next{background:color-mix(in srgb,var(--paper) 8%,transparent);border-color:color-mix(in srgb,var(--paper) 18%,transparent);color:color-mix(in srgb,var(--paper) 85%,transparent)}
+.idea-top .next:hover{border-color:var(--paper);color:var(--paper)}
+.idea-top .btn-sm.ghost{color:color-mix(in srgb,var(--paper) 65%,transparent);box-shadow:none;background:none}
+.idea-top .btn-sm.ghost:hover{color:var(--paper);background:color-mix(in srgb,var(--paper) 12%,transparent)}
+.slot.nudge{animation:nudge .7s}
+@keyframes nudge{0%,100%{background:transparent}25%,65%{background:color-mix(in srgb,var(--acc) 30%,transparent)}}
+.focus-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:18px 0 0;padding:14px 18px;border-radius:14px;background:var(--acc-soft);font-weight:500}
+.focus-bar[hidden]{display:none}
+.focus-act{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.focus-bar{scroll-margin-top:90px;flex-wrap:wrap}
+.ideas.solo{grid-template-columns:minmax(0,720px)}
 .idea-act .icon-btn{margin-left:auto}
 .btn-sm.primary{background:var(--ink);color:var(--paper);box-shadow:none}
 .btn-sm.primary:hover{background:var(--acc);color:#fff}
@@ -632,6 +656,7 @@ body[data-view=questionnaire] .toast{bottom:calc(96px + env(safe-area-inset-bott
       <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="lSearch" type="search" placeholder="Rechercher : sport, budget, cadeau…" autocomplete="off"><span id="lCount"></span></label>
       <div class="chips" id="lFilters"></div>
     </div>
+    <div class="focus-bar" id="lFocus" hidden><span id="lFocusT"></span><span class="focus-act"><button class="link" id="lFocusAll">Voir toutes les idées</button><a class="btn" href="#questionnaire" data-start>Trouver mes idées</a></span></div>
     <div class="ideas" id="lList"></div>
   </div>
 </main>
