@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classement mondial · Jeux de Sam</title>
+<meta name="description" content="Le classement mondial des jeux de Sam : Pigeon de Paris, Garage Tycoon 2 et Sudoku. Qui sera premier ?">
+<meta name="theme-color" content="#0f0e13">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#2b2340,#0f0e13 60%);color:#f4f1ea;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(560px,100%);margin:0 auto;padding:28px 16px 48px}
+a{color:#f5b83d}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin-bottom:28px}
+.top a{color:#cfcbd8;text-decoration:none}.top a:hover{color:#fff}
+h1{font-size:clamp(34px,8vw,52px);line-height:1;margin:0 0 10px;letter-spacing:-.02em}
+h1 span{color:#f5b83d}
+.lead{color:#b9b4c4;margin:0 0 22px}
+.games{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.games a{padding:9px 14px;border-radius:999px;background:#25232c;color:#f4f1ea;text-decoration:none;font-weight:600;font-size:14px}
+.games a:hover{background:#322f3b}
+#lb .slb{border-radius:20px}
+.off{padding:28px;border-radius:20px;background:#17161c;border:1px solid #2d2b35;color:#b9b4c4;text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><a href="../">← Sam</a><span style="color:#8f8a9c">Mis à jour en direct</span></div>
+  <h1>Classement <span>mondial</span></h1>
+  <p class="lead">Les meilleurs joueurs du monde entier sur les jeux de Sam. Joue, bats ton record, et prends la première place.</p>
+  <div class="games"><a href="../pigeon/">🐦 Jouer à Pigeon de Paris</a><a href="../garage/">🔧 Jouer à Garage Tycoon 2</a><a href="../sudoku/">🔢 Jouer au Sudoku</a></div>
+  <div id="lb"><div class="off">Chargement…</div></div>
+</main>
+<script src="../lb/lb.js"></script>
+<script>
+(function () {
+  const box = document.getElementById("lb");
+  if (!window.SamLB || !SamLB.on) { box.innerHTML = '<div class="off">Le classement arrive bientôt.</div>'; return; }
+  box.innerHTML = "";
+  const want = (location.hash || "").slice(1);
+  SamLB.open(["pigeon", "garage", "sudoku-facile", "sudoku-moyen", "sudoku-difficile", "sudoku-expert"], { into: box, board: want });
+})();
+</script>
+</body>
+</html>

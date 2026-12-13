@@ -32,6 +32,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
 .card p{margin:10px 0 0;font-size:16px;line-height:1.4}
 .btn{display:block;width:100%;font-family:inherit;font-weight:800;font-size:20px;line-height:1;border:0;border-radius:16px;min-height:56px;margin-top:12px;background:#e8434f;color:#fff;cursor:pointer;box-shadow:0 5px 0 #9e2531}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 #9e2531}
+.wl{display:block;width:100%;margin-top:12px;font:inherit;font-weight:800;font-size:16px;color:#ffd166;background:rgba(255,209,102,.12);border:2px solid rgba(255,209,102,.45);border-radius:14px;padding:11px;cursor:pointer}
+.wl:hover{background:rgba(255,209,102,.2)}
 .btn.alt{background:#2b1a3d;box-shadow:0 5px 0 #000}
 .btn.gold{background:#f2a93b;box-shadow:0 5px 0 #a8661a}
 .btn:disabled{opacity:.5;cursor:default}
@@ -76,6 +78,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
       <div class="stats"><div class="stat"><b id="tBest">0</b><span id="tBestL">Record</span></div><div class="stat"><b id="tBank">0</b><span id="tBankL">Miettes en poche</span></div></div>
       <button class="btn" id="bPlay">Jouer</button>
       <div class="row2"><button class="btn alt" id="bShop">Chapeaux</button><button class="btn alt" id="bHow">Comment jouer</button></div>
+      <button class="btn alt" id="bLb" hidden>🌍 Classement mondial</button>
       <div class="tog"><button class="btn alt" id="bSnd">🔊 Son</button><button class="btn alt" id="bMus">🎵 Musique</button><button class="btn alt" id="bLang" aria-label="Language">EN</button></div>
     </div>
   </div>
@@ -115,6 +118,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:
       <div class="logo" style="font-size:30px" id="oT">Pigeon de square</div>
       <div class="big" id="oS">0</div>
       <p id="oP"></p>
+      <button class="wl" id="oW" hidden></button>
       <button class="btn gold" id="bRevive">▶ Continuer</button>
       <button class="btn" id="bAgain">Rejouer</button>
       <div class="row2"><button class="btn alt" id="bShop2">Chapeaux</button><button class="btn alt" id="bMenu">Menu</button></div>
@@ -130,7 +134,7 @@ const cv=$('c');let x=cv.getContext('2d');
 
 /* ---------- Langue ---------- */
 const T={
-fr:{play:'Jouer',again:'Rejouer',shop:'Chapeaux',how:'Comment jouer',snd:'Son',mus:'Musique',best:'Record',bank:'Miettes en poche',sub:'Le roi des miettes',
+fr:{lb:'🌍 Classement mondial',play:'Jouer',again:'Rejouer',shop:'Chapeaux',how:'Comment jouer',snd:'Son',mus:'Musique',best:'Record',bank:'Miettes en poche',sub:'Le roi des miettes',
  h:['⬅️ ➡️ Flèches, A/D ou Q/D, ou glisse ton doigt pour courir.','🥐 Attrape les miettes. Le croissant doré vaut 5 miettes.','🪴 Évite les pots de fleurs : trois plumes, pas une de plus.','🔥 Enchaîne sans rien laisser tomber pour multiplier tes points.','🥖 Baguette = bouclier · 🧲 Aimant · ☕ Café = ralenti · ❤️ Vie'],
  go:"C'est parti",back:'Retour',resume:'Reprendre',menu:'Menu',revive:'▶ Continuer (vidéo)',reviveFree:'▶ Continuer',newBest:'Nouveau record !',bestIs:'Record : ',crumbs:'miettes',
  earned:'+{n} miettes en poche',equip:'Porté',buy:'Acheter',price:'{n} 🥐',owned:'À toi',bankIs:'En poche : {n} 🥐',
@@ -138,7 +142,7 @@ fr:{play:'Jouer',again:'Rejouer',shop:'Chapeaux',how:'Comment jouer',snd:'Son',m
  zones:['Montmartre','Le Marais','Saint-Germain','Belleville','Tour Eiffel','Paris la nuit'],
  shield:'Bouclier',magnet:'Aimant',slow:'Ralenti',life:'+1 vie',ouch:'Aïe !',saved:'Protégé !',combo:'Combo x{n} !',zone:'Quartier : {z}',
  hats:{none:'Aucun',beret:'Béret',cap:'Casquette',glasses:'Lunettes',chef:'Toque',scarf:'Écharpe',bow:'Nœud pap',crown:'Couronne',tophat:'Haut-de-forme'}},
-en:{play:'Play',again:'Play again',shop:'Hats',how:'How to play',snd:'Sound',mus:'Music',best:'Best',bank:'Crumbs saved',sub:'King of the crumbs',
+en:{lb:'🌍 World leaderboard',play:'Play',again:'Play again',shop:'Hats',how:'How to play',snd:'Sound',mus:'Music',best:'Best',bank:'Crumbs saved',sub:'King of the crumbs',
  h:['⬅️ ➡️ Arrow keys, A/D, or slide your finger to run.','🥐 Catch the crumbs. A golden croissant is worth 5.','🪴 Dodge the flower pots: three feathers, no more.','🔥 Don\'t let any crumb drop to build your combo.','🥖 Baguette = shield · 🧲 Magnet · ☕ Coffee = slow-mo · ❤️ Life'],
  go:"Let's go",back:'Back',resume:'Resume',menu:'Menu',revive:'▶ Continue (watch ad)',reviveFree:'▶ Continue',newBest:'New record!',bestIs:'Best: ',crumbs:'crumbs',
  earned:'+{n} crumbs saved',equip:'Wearing',buy:'Buy',price:'{n} 🥐',owned:'Yours',bankIs:'Saved: {n} 🥐',
@@ -476,7 +480,7 @@ function texts(){
   set('bPlay',t('play'));set('bShop',t('shop'));set('bHow',t('how'));set('tSub',t('sub'));set('tBestL',t('best'));set('tBankL',t('bank'));
   set('hT',t('how'));T[lang].h.forEach((s,i)=>set('h'+(i+1),s));set('bHowOk',t('go'));set('shT',t('shop'));set('bShopOk',t('back'));
   set('bResume',t('resume'));set('bQuit',t('menu'));set('bAgain',t('again'));set('bShop2',t('shop'));set('bMenu',t('menu'));
-  set('bLang',lang==='fr'?'EN':'FR');
+  set('bLang',lang==='fr'?'EN':'FR');set('bLb',t('lb'));if(LB)LB.setLang(lang);
   ['bSnd','bSnd2'].forEach(i=>set(i,(sndOn?'🔊 ':'🔇 ')+t('snd')));['bMus','bMus2'].forEach(i=>set(i,(musOn?'🎵 ':'🚫 ')+t('mus')));
   set('tBest',best);set('tBank',bank);
 }
@@ -497,6 +501,7 @@ function gameOver(){
   const ranks=T[lang].ranks,th=[0,20,60,140,260,450];let r=0;th.forEach((v,i)=>{if(s>=v)r=i});
   $('oT').textContent=ranks[r];$('oS').textContent=s;
   $('oP').textContent=(isBest&&s>0?t('newBest'):t('bestIs')+best)+' · '+t('earned',{n:s});
+  if(LB){const w=$('oW');w.hidden=false;w.textContent=t('lb');if(s>0)LB.submit('pigeon',s).then(r=>{if(mode==='over'&&r)w.textContent=LB.line(r)})}
   const rv=$('bRevive');rv.hidden=revived||s<10;rv.textContent=P.kind==='none'?t('reviveFree'):t('revive');rv.disabled=false;
   show('sOver');
 }
@@ -538,6 +543,10 @@ click('bShop',()=>shop('title'));click('bShop2',()=>shop('over'));click('bShopOk
 click('pauseB',pause);click('bResume',resume);click('bQuit',()=>{P.stop();title()});click('bMenu',title);click('bRevive',revive);
 const tgS=()=>{sndOn=!sndOn;save('snd',sndOn);audioInit();applyVol();texts()},tgM=()=>{musOn=!musOn;save('mus',musOn);audioInit();if(AC&&AC.state==='suspended')AC.resume();applyVol();texts()};
 click('bSnd',tgS);click('bSnd2',tgS);click('bMus',tgM);click('bMus2',tgM);
+/* ---------- Classement mondial (site uniquement, pas sur les portails) ---------- */
+var LB=null;
+if(!window.CrazyGames&&!window.PokiSDK){const sc=document.createElement('script');sc.src='../lb/lb.js';sc.onload=()=>{if(!window.SamLB||!SamLB.on)return;LB=SamLB;LB.setLang(lang);$('bLb').hidden=false;if(best>0)LB.submit('pigeon',best,{quiet:1})};document.head.appendChild(sc)}
+click('bLb',()=>LB&&LB.open('pigeon'));click('oW',()=>LB&&LB.open('pigeon'));
 click('bLang',()=>{lang=lang==='fr'?'en':'fr';save('lang',lang);texts()});
 addEventListener('keydown',e=>{
   const k=e.key;

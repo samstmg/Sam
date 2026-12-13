@@ -24,7 +24,7 @@ const TX = {
     towing: 'En remorque : {s} · {v}', free: 'Libre', away: 'Pendant ton absence', awayP: 'Tes dépanneurs ont travaillé {t}.', take: 'Récupérer', double: 'x2 avec une vidéo',
     turbo: 'Turbo x2', turboAd: 'Turbo x2 (vidéo)', turboOn: 'x2 · {s}', turboMsg: 'Turbo ! Tous les gains sont doublés pendant 3 minutes.',
     sound: 'Son', lang: 'English', close: 'Fermer', reset: 'Tout effacer', resetQ: 'Tout effacer ? Ta partie sera perdue.', yes: 'Oui, effacer', no: 'Annuler',
-    unlocked: 'Nouvel atelier : {s} !', vip: 'Client VIP ! x5', stats: 'Total gagné : {t} · Voitures réparées : {c}', perMin: '{v}/min', ctl: 'Joystick : touche et glisse n\'importe où. Clavier : flèches ou ZQSD, H pour klaxonner.',
+    unlocked: 'Nouvel atelier : {s} !', vip: 'Client VIP ! x5', lb: '🌍 Classement mondial', stats: 'Total gagné : {t} · Voitures réparées : {c}', perMin: '{v}/min', ctl: 'Joystick : touche et glisse n\'importe où. Clavier : flèches ou ZQSD, H pour klaxonner.',
     unit: ['', 'k', 'M', 'Md', 'T', 'Qa']
   },
   en: {
@@ -41,7 +41,7 @@ const TX = {
     towing: 'Towing: {s} · {v}', free: 'Free', away: 'While you were away', awayP: 'Your drivers worked for {t}.', take: 'Collect', double: 'x2 with an ad',
     turbo: 'Turbo x2', turboAd: 'Turbo x2 (ad)', turboOn: 'x2 · {s}', turboMsg: 'Turbo! All earnings doubled for 3 minutes.',
     sound: 'Sound', lang: 'Français', close: 'Close', reset: 'Reset all', resetQ: 'Reset everything? Your game will be lost.', yes: 'Yes, reset', no: 'Cancel',
-    unlocked: 'New workshop: {s}!', vip: 'VIP customer! x5', stats: 'Total earned: {t} · Cars repaired: {c}', perMin: '{v}/min', ctl: 'Joystick: touch and drag anywhere. Keyboard: arrows or WASD, H to honk.',
+    unlocked: 'New workshop: {s}!', vip: 'VIP customer! x5', lb: '🌍 World leaderboard', stats: 'Total earned: {t} · Cars repaired: {c}', perMin: '{v}/min', ctl: 'Joystick: touch and drag anywhere. Keyboard: arrows or WASD, H to honk.',
     unit: ['', 'k', 'M', 'B', 'T', 'Qa']
   }
 };
@@ -911,9 +911,18 @@ async function offline() {
   let k = 1; if (ch === 'b') { P.stop(); const ok = await P.rewarded(); P.start(); if (ok) k = 2; }
   G.m += g * k; G.tot += g * k; SFX.big(); save(); hud();
 }
-function optTexts() { $('oSnd').textContent = (snd ? '🔊 ' : '🔇 ') + t('sound'); $('oLang').textContent = lang === 'fr' ? '🇬🇧 English' : '🇫🇷 Français'; $('oClose').textContent = t('close'); $('oReset').textContent = t('reset'); $('oStats').textContent = t('stats', { t: fmt(G.tot), c: G.cars }); $('oCtl').textContent = t('ctl'); }
+function optTexts() { $('oSnd').textContent = (snd ? '🔊 ' : '🔇 ') + t('sound'); $('oLang').textContent = lang === 'fr' ? '🇬🇧 English' : '🇫🇷 Français'; $('oClose').textContent = t('close'); $('oReset').textContent = t('reset'); $('oStats').textContent = t('stats', { t: fmt(G.tot), c: G.cars }); $('oCtl').textContent = t('ctl'); if ($('oLb')) $('oLb').textContent = t('lb'); }
 $('bOpt').addEventListener('click', () => { optTexts(); $('mOpt').hidden = false; });
 $('oClose').addEventListener('click', () => { $('mOpt').hidden = true; });
+// Classement mondial : uniquement sur le site (pas sur les portails)
+let LB = null;
+if (!PORTAL) {
+  const sc = document.createElement('script'); sc.src = '../lb/lb.js';
+  sc.onload = () => { if (!window.SamLB || !SamLB.on) return; LB = SamLB; LB.setLang(lang); $('oLb').hidden = false; if (G.tot >= 1) LB.submit('garage', G.tot, { quiet: 1 }); };
+  document.head.appendChild(sc);
+  setInterval(() => { if (LB && G.tot >= 1) LB.submit('garage', G.tot, { quiet: 1 }); }, 60000);
+}
+if ($('oLb')) $('oLb').addEventListener('click', () => { if (!LB) return; LB.setLang(lang); LB.submit('garage', G.tot, { quiet: 1 }); $('mOpt').hidden = true; LB.open('garage'); });
 $('oSnd').addEventListener('click', () => { snd = !snd; sv('snd', snd); ai(); vol(); optTexts(); });
 $('oLang').addEventListener('click', () => { lang = lang === 'fr' ? 'en' : 'fr'; sv('lang', lang); document.documentElement.lang = lang; optTexts(); hud(); renderPanel(true); });
 $('oReset').addEventListener('click', async () => { $('mOpt').hidden = true; const r = await msg(t('reset'), t('resetQ'), '', t('no'), t('yes')); if (r === 'b') { localStorage.removeItem('gt2-save'); location.reload(); } });

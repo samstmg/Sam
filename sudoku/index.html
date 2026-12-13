@@ -94,6 +94,7 @@ button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var
     <div class="pad" id="pd"></div>
     <p class="hint">Clavier : chiffres pour écrire, flèches pour bouger, N pour les notes, Retour pour effacer, Ctrl+Z pour annuler. Trois erreurs et la partie s'arrête.</p>
     <button id="nw">Nouvelle grille</button>
+    <button id="wl" hidden>🌍 Classement mondial</button>
   </div>
 </div>
 </main>
@@ -216,12 +217,19 @@ function win(){
   const k='sudoku-record-'+S.lv;let best=0;try{best=+localStorage.getItem(k)||0}catch(e){}
   const rec=!best||S.t<best;if(rec)try{localStorage.setItem(k,S.t)}catch(e){}
   const e=S.err<0?3:S.err,stars='★'.repeat(3-e)+'☆'.repeat(e);
-  setTimeout(()=>over(stars,'Grille résolue !',`${LV.find(l=>l[0]===S.lv)[1]} en ${fmt(S.t)}. `+(rec?'Nouveau record.':'Record : '+fmt(best)+'.'),[['new','Grille suivante','big']].concat(S.lv!=='expert'?[['up','Niveau au-dessus']]:[])),700);
+  const fair=S.err>=0&&S.hints===3,lv=S.lv,t=S.t;
+  const res=LB&&fair?LB.submit('sudoku-'+lv,t):null;
+  setTimeout(()=>{
+    over(stars,'Grille résolue !',`${LV.find(l=>l[0]===lv)[1]} en ${fmt(t)}. `+(rec?'Nouveau record.':'Record : '+fmt(best)+'.'),[['new','Grille suivante','big']].concat(lv!=='expert'?[['up','Niveau au-dessus']]:[]).concat(LB?[['lb','🌍 Classement']]:[]));
+    if(LB&&!fair)$('op').textContent+=' Avec un indice ou plus de 3 erreurs, la grille ne compte pas pour le classement mondial.';
+    if(res)res.then(r=>{if(r&&S.over===1)$('op').textContent+=' '+LB.line(r)+'.'});
+  },700);
 }
 function lose(){S.over=2;setTimeout(()=>over('','Trois erreurs','La grille n’a pas eu le dernier mot. Tu peux continuer pour finir sans compter les erreurs, ou repartir de zéro.',[['cont','Continuer','big'],['new','Nouvelle grille']]),500)}
 
 $('ob').addEventListener('click',e=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;
   if(a==='new')newGame();
+  if(a==='lb'&&LB)LB.open(LV.map(l=>'sudoku-'+l[0]),{board:'sudoku-'+S.lv});
   if(a==='up')newGame(LV[LV.findIndex(l=>l[0]===S.lv)+1][0]);
   if(a==='cont'){S.over=0;S.err=-99;$('ov').hidden=true;render();save()}
 });
@@ -230,6 +238,10 @@ $('pd').addEventListener('click',e=>{const b=e.target.closest('button');if(b)inp
 $('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b)newGame(b.dataset.l)});
 $('un').onclick=undo;$('ea').onclick=erase;$('hn').onclick=hint;$('nw').onclick=()=>newGame();
 $('nt').onclick=()=>{S.note=!S.note;render()};
+/* Classement mondial */
+var LB=null;
+{const sc=document.createElement('script');sc.src='../lb/lb.js';sc.onload=()=>{if(!window.SamLB||!SamLB.on)return;LB=SamLB;$('wl').hidden=false};document.head.appendChild(sc)}
+$('wl').onclick=()=>LB&&LB.open(LV.map(l=>'sudoku-'+l[0]),{board:'sudoku-'+S.lv});
 addEventListener('keydown',e=>{
   if(e.target.closest&&e.target.closest('.ov'))return;
   const k=e.key;

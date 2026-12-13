@@ -1,0 +1,33 @@
+rules_version = '2';
+// Règles du classement mondial (à coller dans Firebase > Firestore Database > Règles).
+// Chaque joueur ne peut écrire que son propre document, seulement pour améliorer son score,
+// avec un pseudo valide et un score dans des limites possibles.
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    function bornes(b) {
+      return b == 'lb_pigeon' ? [1, 100000]
+        : b == 'lb_garage' ? [1, 1000000000000000]
+        : b in ['lb_sudoku_facile', 'lb_sudoku_moyen', 'lb_sudoku_difficile', 'lb_sudoku_expert'] ? [-86400, -20]
+        : [1, 0];
+    }
+
+    function valide(b) {
+      let d = request.resource.data;
+      let lim = bornes(b);
+      return d.keys().hasOnly(['n', 's', 't']) && d.keys().hasAll(['n', 's', 't'])
+        && d.n is string && d.n.size() >= 2 && d.n.size() <= 16
+        && d.n.matches('^[A-Za-z0-9À-ÖØ-öø-ÿ][A-Za-z0-9À-ÖØ-öø-ÿ _.-]*[A-Za-z0-9À-ÖØ-öø-ÿ_.-]$')
+        && d.s is int && d.s >= lim[0] && d.s <= lim[1]
+        && d.t == request.time;
+    }
+
+    match /{board}/{uid} {
+      allow read: if board.matches('lb_[a-z_]+');
+      allow create: if request.auth != null && request.auth.uid == uid && valide(board);
+      allow update: if request.auth != null && request.auth.uid == uid && valide(board)
+        && request.resource.data.s >= resource.data.s
+        && request.time > resource.data.t + duration.value(3, 's');
+    }
+  }
+}
