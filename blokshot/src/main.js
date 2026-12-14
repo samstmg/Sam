@@ -23,7 +23,9 @@ const BOT_NAMES = ['Hugo', 'Inès', 'Karim', 'Léna', 'Nora', 'Yanis', 'Chloé',
 const DIFF = [{ react: 0.75, err: 0.07, turn: 3.2 }, { react: 0.45, err: 0.04, turn: 5 }, { react: 0.28, err: 0.022, turn: 8 }];
 const TOUCH = matchMedia('(pointer:coarse)').matches && 'ontouchstart' in window;
 
-const SET = Object.assign({ sens: 1, fov: 85, vol: 0.6, auto: TOUCH }, ld('set', {}));
+const SET = Object.assign({ sens: 1, fov: 85, vol: 0.6, auto: true }, ld('set', {}));
+// Tir automatique activé par défaut partout (une fois, même pour ceux qui l'avaient déjà réglé).
+if (!SET.autoV2) { SET.auto = true; SET.autoV2 = 1; sv('set', SET); }
 // Profil du joueur (gardé sur l'appareil) : XP, tenue, camouflage, statistiques.
 const PROF = Object.assign({ xp: 0, skin: 'recrue', camo: 'acier', kills: 0, games: 0, wins: 0 }, ld('prof', {}));
 const myLvl = () => levelOf(PROF.xp).lvl;
