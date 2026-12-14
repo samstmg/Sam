@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { PSCALE, WEAPONS, kindOf } from './data.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { realGun, railScope, hasDrum } from './guns.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
 const box = (w, h, d, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; };
@@ -87,23 +88,26 @@ function addAtts(g, id, att) {
 }
 function gunVariant(id, camo) {
   const W = WEAPONS[id], L = (W && W.look) || {};
-  const g = baseGun(kindOf(id), camo, L);
-  if (!W || !W.base) return g;
+  // Modèle réaliste (d'après une vraie arme), sinon l'ancien modèle en blocs
+  const real = realGun(id, camo, L);
+  const g = real || baseGun(kindOf(id), camo, L);
+  if (!W || (!W.base && !real)) return g;
   // Variante : on agrandit ou raccourcit le corps, puis on ajoute les accessoires.
-  const sc = L.s || [1, 1, 1], marks = g.children.filter(o => !o.isMesh && !o.isGroup), b = new THREE.Group();
+  const sc = (!real && L.s) || [1, 1, 1], marks = g.children.filter(o => !o.isMesh && !o.isGroup), b = new THREE.Group();
   for (const o of g.children.slice()) if (!marks.includes(o)) b.add(o);
   b.scale.set(...sc); g.add(b);
   for (const m of marks) m.position.multiply(new THREE.Vector3(...sc));
   const mk = n => g.getObjectByName(n), tip = mk('tip'), sight = mk('sight'), mag = b.getObjectByName('mag');
   const dark = lam(L.poly || 0x1d1f23), metal = phong(0x2c3036, 50), steel = phong(0x7c838c, 80);
   if (L.sup && tip) { g.add(cyl(0.024, 0.16, dark, tip.position.x, tip.position.y, tip.position.z - 0.07, 12), cyl(0.026, 0.015, metal, tip.position.x, tip.position.y, tip.position.z + 0.005, 12)); tip.position.z -= 0.16; }
-  if (L.scope && sight) {
+  if (real && L.scope && sight) railScope(g, camo);
+  else if (L.scope && sight) {
     const y = sight.position.y, z = sight.position.z;
     g.add(cyl(0.03, 0.13, dark, 0, y, z - 0.02, 14), cyl(0.034, 0.03, dark, 0, y, z - 0.09, 14), box(0.03, 0.03, 0.05, metal, 0, y - 0.035, z - 0.02));
     const lens = new THREE.Mesh(new THREE.CircleGeometry(0.03, 14), phong(0x3a6ea0, 100)); lens.rotation.y = Math.PI; lens.position.set(0, y, z - 0.106); g.add(lens);
   }
   if (mag && L.ext) mag.scale.y = 1.45;
-  if (mag && L.drum) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.06, 18), dark); d.rotation.z = Math.PI / 2; d.position.set(0, -0.08, 0); mag.add(d, box(0.064, 0.012, 0.03, steel, 0, -0.08, 0)); }
+  if (mag && L.drum && !hasDrum(id)) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.06, 18), dark); d.rotation.z = Math.PI / 2; d.position.set(0, -0.08, 0); mag.add(d, box(0.064, 0.012, 0.03, steel, 0, -0.08, 0)); }
   return g;
 }
 function baseGun(id, camo, L) {
