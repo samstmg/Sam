@@ -1,0 +1,42 @@
+// Sons de synthèse (aucun fichier à charger).
+let ctx = null, master = null, noiseBuf = null, vol = 0.6;
+export function initAudio() {
+  if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    master = ctx.createGain(); master.gain.value = vol; master.connect(ctx.destination);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  } catch (e) { ctx = null; }
+}
+export function setVolume(v) { vol = v; if (master) master.gain.value = v; }
+function noise(freq, dur, gain, type = 'lowpass', q = 0.8) {
+  if (!ctx) return;
+  const s = ctx.createBufferSource(); s.buffer = noiseBuf;
+  const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+  const g = ctx.createGain(); const t = ctx.currentTime;
+  g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t + dur + 0.02);
+}
+function tone(freq, dur, gain, type = 'sine', to) {
+  if (!ctx) return;
+  const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+  g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+}
+export const SFX = {
+  shot(w, dist = 0) {
+    if (!w.sound[0]) { noise(3000, 0.08, 0.25 / (1 + dist * 0.06), 'bandpass', 2); return; }
+    const k = 1 / (1 + dist * 0.05);
+    noise(w.sound[0], w.sound[1] * 1.6, 0.9 * k); tone(w.sound[0] / 8 + 60, w.sound[1], 0.5 * k, 'triangle', 40);
+  },
+  hit(head) { tone(head ? 1500 : 1000, 0.06, 0.25, 'square'); },
+  kill() { tone(700, 0.09, 0.3, 'square'); setTimeout(() => tone(1100, 0.14, 0.3, 'square'), 90); },
+  hurt() { noise(400, 0.15, 0.5); },
+  reload() { tone(300, 0.05, 0.2, 'square'); setTimeout(() => tone(500, 0.05, 0.2, 'square'), 140); },
+  empty() { tone(900, 0.03, 0.15, 'square'); },
+  jump() { noise(800, 0.06, 0.12); },
+  step() { noise(300, 0.05, 0.06); },
+  ui() { tone(660, 0.05, 0.15, 'triangle'); }
+};

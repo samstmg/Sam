@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Blokshot · FPS en ligne entre amis</title>
+<meta name="description" content="Blokshot : jeu de tir en ligne gratuit dans le navigateur. Crée un salon privé, partage le code à tes amis. 6 armes, 3 cartes, 4 modes, des bots.">
+<meta name="theme-color" content="#12141a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312141a'/%3E%3Cpath d='M32 12v14M32 38v14M12 32h14M38 32h14' stroke='%23ffcc33' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#12141a;color:#f2f2f0;font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,select{font:inherit;color:#fff;background:#0d0f14;border:2px solid #333846;border-radius:12px;padding:12px 14px;outline:none;width:100%}
+input:focus,select:focus{border-color:#ffcc33}
+.scr{position:fixed;inset:0;display:flex;padding:20px;overflow:auto;z-index:10}.scr>*{margin:auto}
+.dim{background:rgba(10,12,18,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.panel{width:min(460px,100%);background:rgba(20,23,31,.94);border:1px solid #2c303d;border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel.wide{width:min(760px,100%)}
+.logo{font:900 54px/1 system-ui,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:0 0 4px;font-style:italic}
+.logo span{color:#ffcc33}
+.sub{color:#a9adbb;margin:0 0 22px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border-radius:14px;background:#ffcc33;color:#1a1405;font-weight:800;font-size:17px;margin-top:10px;box-shadow:0 4px 0 #b38a12;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b38a12}
+.btn.alt{background:#2a2f3c;color:#fff;box-shadow:0 4px 0 #171a22}
+.btn.red{background:#e0483f;color:#fff;box-shadow:0 4px 0 #8f241e}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.lab{display:block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a8fa0;margin:16px 0 6px}
+.sep{display:flex;align-items:center;gap:10px;color:#6c7182;font-size:13px;margin:18px 0 4px}.sep::before,.sep::after{content:"";flex:1;height:1px;background:#2c303d}
+.err{color:#ff8a80;font-size:14px;min-height:1.2em;margin:10px 0 0}
+.small{font-size:13px;color:#8a8fa0}
+.home{position:fixed;left:14px;top:12px;z-index:11;color:#a9adbb;text-decoration:none;font-size:14px}
+.code{font:900 44px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:#ffcc33;text-align:center;margin:6px 0 2px}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.plist li{display:flex;align-items:center;gap:10px;background:#1b1f29;border-radius:10px;padding:9px 12px}
+.plist i{width:10px;height:10px;border-radius:50%;background:#ffcc33}
+.plist small{margin-left:auto;color:#8a8fa0}.plist small+small{margin-left:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.opts{display:grid;gap:6px}
+.opt{text-align:left;padding:10px 12px;border-radius:12px;background:#1b1f29;border:2px solid transparent}
+.opt b{display:block}.opt span{font-size:13px;color:#8a8fa0}
+.opt[aria-pressed=true]{border-color:#ffcc33;background:#262118}
+.opt:disabled{cursor:default}
+.seg{display:flex;flex-wrap:wrap;gap:6px}#sPrim button,#dPrim button{flex:1 1 22%;font-size:13px;padding:9px 4px;white-space:nowrap}.seg button{flex:1;padding:9px 0;border-radius:10px;background:#1b1f29;font-weight:700}.seg button[aria-pressed=true]{background:#ffcc33;color:#1a1405}
+/* HUD */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+#xh,#hit{position:absolute;left:50%;top:50%;width:0;height:0;--g:4px}
+#xh i,#hit i{position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+#xh i:nth-child(1),#hit i:nth-child(1){left:-1px;top:calc(-8px - var(--g));width:2px;height:8px}
+#xh i:nth-child(2),#hit i:nth-child(2){left:-1px;top:var(--g);width:2px;height:8px}
+#xh i:nth-child(3),#hit i:nth-child(3){top:-1px;left:calc(-8px - var(--g));height:2px;width:8px}
+#xh i:nth-child(4),#hit i:nth-child(4){top:-1px;left:var(--g);height:2px;width:8px}
+#xh i:nth-child(5){left:-1px;top:-1px;width:2px;height:2px}
+#hit{transform:rotate(45deg);--g:7px;opacity:0}
+#hit.head i{background:#ff4b3e}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(200,0,0,.55));opacity:0}
+#ddir{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;opacity:0}
+#ddir::before{content:"";position:absolute;left:50%;top:-6px;width:60px;height:14px;margin-left:-30px;background:rgba(255,40,30,.85);border-radius:50% 50% 0 0}
+#scope{position:absolute;inset:0;background:radial-gradient(circle at center,transparent 0 31vmin,#000 31.3vmin);opacity:0}
+#scope::before,#scope::after{content:"";position:absolute;background:#000}
+#scope::before{left:50%;top:0;bottom:0;width:2px;margin-left:-1px}#scope::after{top:50%;left:0;right:0;height:2px;margin-top:-1px}
+.hb{position:absolute;bottom:22px;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+#hpbox{left:22px}#hpbox b{font-size:40px}#hpbox span{font-size:13px;color:#cfd2db;margin-left:4px}
+#hpbar{width:200px;height:8px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;margin-top:4px}#hpbar i{display:block;height:100%;background:#5ee07a;transition:width .15s}
+#ammobox{right:22px;text-align:right}#ammobox b{font-size:40px}#ammobox span{font-size:20px;color:#cfd2db}#ammobox small{display:block;font-size:14px;color:#ffcc33;letter-spacing:.04em}
+#slots{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}#slots span{font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.4);color:#cfd2db}#slots span.on{background:#ffcc33;color:#1a1405;text-shadow:none}
+#top{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+#top .t{background:rgba(0,0,0,.45);padding:6px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
+#top .r{background:#d2483f;padding:6px 12px;border-radius:10px}#top .b{background:#3b78d6;padding:6px 12px;border-radius:10px}#top .s{background:rgba(0,0,0,.45);padding:6px 12px;border-radius:10px;font-weight:700}
+#feed{position:absolute;top:56px;right:16px;display:grid;gap:5px;justify-items:end}
+#feed div{background:rgba(0,0,0,.5);padding:5px 10px;border-radius:8px;font-size:14px;font-weight:600}
+#feed .me{background:rgba(255,204,51,.3)}
+#msg{position:absolute;top:28%;left:50%;transform:translateX(-50%);font-weight:900;font-size:26px;text-align:center;text-shadow:0 3px 0 rgba(0,0,0,.5);white-space:nowrap}
+#board{position:fixed;inset:0;display:grid;place-items:center;z-index:8;pointer-events:none}
+#board table{border-collapse:collapse;min-width:min(520px,92vw);background:rgba(15,17,23,.92);border-radius:16px;overflow:hidden}
+#board th,#board td{padding:9px 14px;text-align:left}#board th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a8fa0}
+#board tr.me td{background:rgba(255,204,51,.16)}#board td.n{font-weight:700}#board td:not(.n){text-align:right;font-variant-numeric:tabular-nums}#board th:not(:first-child){text-align:right}
+#dead .panel{text-align:center}
+#dead h2{margin:0 0 4px;font-size:30px}
+/* Tactile */
+#touch{position:fixed;inset:0;z-index:6}
+#joy{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);display:none}
+#joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.35)}
+.tb{position:absolute;border-radius:50%;background:rgba(20,22,30,.55);border:2px solid rgba(255,255,255,.25);font-weight:800;font-size:13px;color:#fff;display:grid;place-items:center}
+#tFire{right:26px;bottom:110px;width:86px;height:86px;background:rgba(224,72,63,.55)}
+#tJump{right:126px;bottom:40px;width:64px;height:64px}
+#tReload{right:26px;bottom:24px;width:64px;height:64px}
+#tSwitch{right:124px;bottom:130px;width:58px;height:58px}
+#tZoom{right:40px;bottom:214px;width:58px;height:58px}
+body.touch #ammobox{right:auto;left:50%;transform:translateX(-50%);bottom:8px;text-align:center}body.touch #ammobox b{font-size:28px}body.touch #wname{display:none}body.touch #slots{justify-content:center}body.touch #feed{right:auto;left:14px;top:62px;justify-items:start}body.touch #feed div{font-size:12px}body.touch #hpbox b{font-size:30px}body.touch #hpbar{width:140px}
+#tPause{left:12px;top:10px;width:44px;height:44px;border-radius:12px}
+#tBoard{left:64px;top:10px;width:44px;height:44px;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#ffcc33;color:#1a1405;font-weight:800;padding:10px 18px;border-radius:12px;z-index:30;opacity:0;transition:opacity .2s}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px;color:#cfd2db;margin-top:8px}.keys b{color:#fff;font-weight:700}
+input[type=range]{padding:0;border:0;accent-color:#ffcc33;background:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<a class="home" id="home" href="../">← Sam</a>
+
+<!-- Menu -->
+<div class="scr" id="menu">
+  <div class="panel">
+    <h1 class="logo">Blok<span>shot</span></h1>
+    <p class="sub">Le FPS en ligne entre amis. Gratuit, sans compte.</p>
+    <label class="lab" for="name">Ton pseudo</label>
+    <input id="name" maxlength="14" autocomplete="off" spellcheck="false">
+    <button class="btn" id="bCreate">Créer un salon privé</button>
+    <div class="sep">ou rejoins tes amis</div>
+    <div class="row"><input id="jcode" maxlength="5" placeholder="CODE" autocomplete="off" spellcheck="false" style="text-transform:uppercase;letter-spacing:.2em;font-weight:800;text-align:center"><button class="btn alt" id="bJoin" style="margin:0;min-height:50px">Rejoindre</button></div>
+    <button class="btn alt" id="bSolo">Jouer seul contre des bots</button>
+    <p class="err" id="mErr"></p>
+    <div class="row" style="margin-top:4px"><button class="btn alt" id="bSet" style="min-height:42px;font-size:15px">Réglages</button><button class="btn alt" id="bHelp" style="min-height:42px;font-size:15px">Commandes</button></div>
+  </div>
+</div>
+
+<!-- Salon -->
+<div class="scr dim" id="lobby" hidden>
+  <div class="panel wide">
+    <div class="grid2">
+      <div>
+        <div id="lOnline">
+          <span class="lab" style="margin-top:0">Code du salon</span>
+          <div class="code" id="lCode">-----</div>
+          <button class="btn alt" id="lCopy" style="min-height:42px;font-size:15px">Copier le lien d'invitation</button>
+        </div>
+        <span class="lab" id="lPlTitle">Joueurs</span>
+        <ul class="plist" id="lPlayers"></ul>
+        <p class="small" id="lWait" hidden>L'hôte choisit la carte et le mode, puis lance la partie.</p>
+      </div>
+      <div>
+        <span class="lab" style="margin-top:0">Mode</span>
+        <div class="opts" id="sMode"></div>
+        <span class="lab">Carte</span>
+        <div class="seg" id="sMap"></div>
+        <span class="lab">Bots</span>
+        <div class="seg" id="sBots"></div>
+        <span class="lab">Niveau des bots</span>
+        <div class="seg" id="sDiff"></div>
+        <span class="lab">Ton arme principale</span>
+        <div class="seg" id="sPrim"></div>
+      </div>
+    </div>
+    <button class="btn" id="lStart">Lancer la partie</button>
+    <button class="btn alt" id="lLeave">Quitter le salon</button>
+    <p class="err" id="lErr"></p>
+  </div>
+</div>
+
+<!-- Interface en partie -->
+<div id="hud" hidden>
+  <div id="vig"></div><div id="ddir"></div><div id="scope"></div>
+  <div id="xh"><i></i><i></i><i></i><i></i><i></i></div><div id="hit"><i></i><i></i><i></i><i></i></div>
+  <div id="top"></div>
+  <div id="feed"></div>
+  <div id="msg"></div>
+  <div class="hb" id="hpbox"><b id="hp">100</b><span>PV</span><div id="hpbar"><i id="hpi" style="width:100%"></i></div></div>
+  <div class="hb" id="ammobox"><small id="wname"></small><b id="ammo">30</b><span id="amax">/30</span><div id="slots"></div></div>
+</div>
+<div id="board" hidden></div>
+
+<div class="scr" id="dead" hidden style="pointer-events:none">
+  <div class="panel" style="pointer-events:auto;width:min(420px,100%);margin-top:30vh">
+    <h2>Éliminé</h2>
+    <p class="sub" id="dBy" style="margin-bottom:10px"></p>
+    <div id="dPrimBox"><span class="lab" style="margin-top:4px">Arme principale (touches 4 à 7)</span><div class="seg" id="dPrim"></div></div>
+    <p class="small" id="dTime" style="margin:12px 0 0"></p>
+  </div>
+</div>
+
+<!-- Pause -->
+<div class="scr dim" id="pause" hidden>
+  <div class="panel">
+    <h2 style="margin:0 0 4px">Pause</h2>
+    <p class="small" id="pCode"></p>
+    <button class="btn" id="pResume">Reprendre</button>
+    <span class="lab">Sensibilité de la souris</span><input type="range" id="pSens" min="0.2" max="3" step="0.05">
+    <span class="lab">Champ de vision</span><input type="range" id="pFov" min="65" max="105" step="1">
+    <span class="lab">Volume</span><input type="range" id="pVol" min="0" max="1" step="0.05">
+    <button class="btn red" id="pQuit">Quitter la partie</button>
+  </div>
+</div>
+
+<!-- Fin de partie -->
+<div class="scr dim" id="end" hidden>
+  <div class="panel wide" style="width:min(560px,100%)">
+    <h2 class="logo" style="font-size:40px" id="eTitle"></h2>
+    <p class="sub" id="eSub"></p>
+    <div id="eTable"></div>
+    <button class="btn" id="eAgain">Rejouer</button>
+    <button class="btn alt" id="eLobby">Retour au salon</button>
+    <p class="small" id="eWait" hidden style="text-align:center;margin-top:14px">En attente de l'hôte…</p>
+  </div>
+</div>
+
+<!-- Réglages / commandes -->
+<div class="scr dim" id="info" hidden>
+  <div class="panel">
+    <h2 style="margin:0 0 8px" id="iTitle">Commandes</h2>
+    <div id="iBody"></div>
+    <button class="btn" id="iClose">OK</button>
+  </div>
+</div>
+
+<div id="touch" hidden>
+  <div id="joy"><i></i></div>
+  <button class="tb" id="tPause">II</button><button class="tb" id="tBoard">☰</button>
+  <button class="tb" id="tZoom">VISER</button><button class="tb" id="tSwitch">ARME</button>
+  <button class="tb" id="tFire">TIR</button><button class="tb" id="tJump">SAUT</button><button class="tb" id="tReload">RECH.</button>
+</div>
+<div class="toast" id="toast"></div>
+<script src="game.js?v=3"></script>
+</body>
+</html>
