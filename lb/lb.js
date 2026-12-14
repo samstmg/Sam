@@ -7,8 +7,8 @@
 
   // Configuration Firebase (publique par nature : la sécurité vient des règles).
   const CFG = Object.assign({
-    apiKey: "",
-    projectId: ""
+    apiKey: "AIzaSyC1hT4pmTUDPE8aauZ_90VzGQvxbatFFLQ",
+    projectId: "jeux-sam"
   }, window.SAMLB_CFG || {});
   const ON = !!(CFG.apiKey && CFG.projectId);
   const EMU = CFG.emulator; // "http://localhost" en test local
