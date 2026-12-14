@@ -1128,14 +1128,14 @@ function showDead(on, starting) {
 function wCard(w, attr, on, key) {
   const W = WEAPONS[w], d = W.dmg * (W.pellets || 1), lk = wLvl(w) > myLvl();
   const bars = [['Dégâts', Math.min(1, d / 130)], ['Cadence', Math.min(1, 0.055 / W.rate)], ['Portée', Math.min(1, W.range / 360)]];
-  return `<button class="wc${lk ? ' lk' : ''}" ${attr} aria-pressed="${on}" ${lk ? 'aria-disabled="true"' : ''} title="${esc(W.type)}${lk ? ' · se débloque au niveau ' + wLvl(w) : key ? ' · touche ' + key : ''}"><img src="${ICON.c[w] || ''}" alt=""><b>${lk ? '🔒 ' : ''}${esc(W.name)}</b><small>${lk ? 'Niveau ' + wLvl(w) : esc(W.type)}</small><span class="bars">${bars.map(([n, v]) => `<i title="${n}" style="--v:${Math.round(v * 100)}%"></i>`).join('')}</span></button>`;
+  return `<button class="wc${lk ? ' lk' : ''}" ${attr} aria-pressed="${on}" ${lk ? 'aria-disabled="true"' : ''} title="${esc(W.type)}${lk ? ' · se débloque au niveau ' + wLvl(w) : key ? ' · touche ' + key : ''}"><img src="${ICON.c[w] || ''}" alt=""><b>${lk ? '🔒 ' : ''}${esc(W.name)}</b><small>${lk ? 'Niveau ' + wLvl(w) : esc(W.type)}</small><span class="bars">${bars.map(([n, v]) => `<span class="bar" title="${n} : ${Math.round(v * 100)} / 100"><em>${n}</em><i style="--v:${Math.round(v * 100)}%"></i></span>`).join('')}</span></button>`;
 }
 // Choix des armes : catégorie d'arme principale, puis les armes de cette catégorie et les pistolets.
 let primCat = kindOf(ME.prim);
 const shownPrim = () => PRIMARIES.filter(p => kindOf(p) === primCat);
 function drawPrim(el) {
   const n = PRIMARIES.length + SECONDARIES.length + 1;
-  el.innerHTML = `<span class="wsep">Principale · ${n} armes en tout</span><div class="wcats">${PRIM_CATS.map(([k, t]) => `<button data-c="${k}" aria-pressed="${k === primCat}">${esc(t)}${kindOf(ME.prim) === k ? ' •' : ''}</button>`).join('')}</div>` +
+  el.innerHTML = `<span class="wsep">Principale · ${n} armes en tout</span><p class="wleg"><b>Dégâts</b> : force de chaque tir · <b>Cadence</b> : vitesse de tir · <b>Portée</b> : distance où l'arme reste efficace. Plus la barre est longue, mieux c'est.</p><div class="wcats">${PRIM_CATS.map(([k, t]) => `<button data-c="${k}" aria-pressed="${k === primCat}">${esc(t)}${kindOf(ME.prim) === k ? ' •' : ''}</button>`).join('')}</div>` +
     shownPrim().map((p, i) => wCard(p, `data-p="${p}"`, p === ME.prim, i < 5 ? i + 4 : 0)).join('') +
     `<span class="wsep">Secondaire</span>` + SECONDARIES.map(p => wCard(p, `data-s="${p}"`, p === ME.sec)).join('');
 }
