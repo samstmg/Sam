@@ -175,13 +175,17 @@ export const camoOf = id => CAMOS.find(s => s.id === id) || CAMOS[0];
 export const MODES = {
   ffa: { id: 'ffa', name: 'Chacun pour soi', desc: 'Tout le monde contre tout le monde. Premier à 25 éliminations.', limit: 25, time: 360, teams: false },
   tdm: { id: 'tdm', name: 'Équipes', desc: 'Rouges contre Bleus. Première équipe à 40 éliminations.', limit: 40, time: 480, teams: true },
-  gun: { id: 'gun', name: 'Course aux armes', desc: 'Chaque élimination te donne une nouvelle arme. Le premier qui gagne au couteau remporte la partie.', limit: 0, time: 480, teams: false },
+  gun: { id: 'gun', name: 'Course aux armes', desc: 'Toutes les armes du jeu, une par élimination. Le premier qui gagne au couteau remporte la partie.', limit: 0, time: 900, teams: false },
   chrono: { id: 'chrono', name: 'Chrono 10 min', desc: 'Tu as 10 minutes pour éliminer le plus de joueurs possible. Pas de limite : le meilleur total gagne.', limit: 0, time: 600, teams: false },
   snipe: { id: 'snipe', name: 'Snipers', desc: 'Sniper et couteau seulement. Une balle suffit.', limit: 20, time: 360, teams: false }
 };
 // Course aux armes : arme par niveau, et éliminations pour passer au suivant.
-export const GUN_LADDER = ['pistol', 'revolver', 'smg', 'shotgun', 'lmg', 'rifle', 'sniper', 'knife'];
-export const GUN_KILLS = 2;
+// Toutes les armes : mitraillettes, fusils d'assaut, mitrailleuses, pompes, snipers, puis pistolets, et le couteau pour finir.
+// Dans chaque famille, de la plus forte à la plus délicate. Une élimination par arme.
+const GUN_ORDER = ['smg', 'rifle', 'lmg', 'shotgun', 'sniper', 'pistol', 'revolver'];
+const GUN_LVL = id => (WEAPONS[id].lvl || 0);
+export const GUN_LADDER = [...GUN_ORDER.flatMap(k => Object.values(WEAPONS).filter(w => !w.thrown && !w.melee && (w.base || w.id) === k).sort((a, b) => GUN_LVL(b.id) - GUN_LVL(a.id)).map(w => w.id)), 'knife'];
+export const GUN_KILLS = 1;
 
 /* ---------- Cartes ----------
    Une boîte : [cx, y0, cz, sx, sy, sz, matériau] (centre en x/z, bas en y). */

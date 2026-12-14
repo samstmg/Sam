@@ -10,7 +10,7 @@ import { SET, saveSet, Q, QUALITY, TOUCH, ld, sv, isDown, actionOf, ACTIONS, bin
 import { Sky } from './sky.js';
 import ICON, { buildIcons, planCanvas, mapThumb, bustPic, petPic, gunPic, iconsDone } from './icons.js';
 
-const VERSION = 6;
+const VERSION = 7;
 const $ = id => document.getElementById(id);
 const now = () => performance.now() / 1000;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -1679,4 +1679,4 @@ menuWorld();
 buildXh(); applyAllSettings(); updateMenuLvl();
 show('menu');
 frame();
-window.__bs = { SFX, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
+window.__bs = { SFX, killP, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
