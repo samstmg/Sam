@@ -49,16 +49,16 @@ input:focus,select:focus{border-color:#ffcc33}
 /* HUD */
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5}
 #xh,#hit{position:absolute;left:50%;top:50%;width:0;height:0;--g:4px}
-#xh i,#hit i{position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
-#xh i:nth-child(1),#hit i:nth-child(1){left:-1px;top:calc(-8px - var(--g));width:2px;height:8px}
-#xh i:nth-child(2),#hit i:nth-child(2){left:-1px;top:var(--g);width:2px;height:8px}
-#xh i:nth-child(3),#hit i:nth-child(3){top:-1px;left:calc(-8px - var(--g));height:2px;width:8px}
-#xh i:nth-child(4),#hit i:nth-child(4){top:-1px;left:var(--g);height:2px;width:8px}
-#xh i:nth-child(5){left:-1px;top:-1px;width:2px;height:2px}
+#xh i,#hit i{position:absolute;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.45);border-radius:1px}
+#xh i:nth-child(1),#hit i:nth-child(1){left:-1.5px;top:calc(-14px - var(--g));width:3px;height:14px}
+#xh i:nth-child(2),#hit i:nth-child(2){left:-1.5px;top:var(--g);width:3px;height:14px}
+#xh i:nth-child(3),#hit i:nth-child(3){top:-1.5px;left:calc(-14px - var(--g));height:3px;width:14px}
+#xh i:nth-child(4),#hit i:nth-child(4){top:-1.5px;left:var(--g);height:3px;width:14px}
+#xh i:nth-child(5){left:-2.5px;top:-2.5px;width:5px;height:5px;border-radius:50%}
 #xh.on i{background:#ff4b3e}
-#autoTag{position:absolute;left:50%;top:calc(50% + 26px);transform:translateX(-50%);font-size:10px;font-weight:900;letter-spacing:.12em;color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#autoTag{position:absolute;left:50%;top:calc(50% + 44px);transform:translateX(-50%);font-size:10px;font-weight:900;letter-spacing:.12em;color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.6)}
 .chk{display:flex;gap:12px;align-items:flex-start;margin-top:16px;cursor:pointer}.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:#ffcc33;flex:none}.chk small{display:block;font-size:13px;color:#8a8fa0}
-#hit{transform:rotate(45deg);--g:7px;opacity:0}
+#hit{transform:rotate(45deg);--g:9px;opacity:0}
 #hit.head i{background:#ff4b3e}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,rgba(200,0,0,.55));opacity:0}
 #ddir{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;opacity:0}
@@ -257,6 +257,6 @@ input[type=range]{padding:0;border:0;accent-color:#ffcc33;background:none}
   <button class="tb" id="tFire">TIR</button><button class="tb" id="tJump">SAUT</button><button class="tb" id="tReload">RECH.</button>
 </div>
 <div class="toast" id="toast"></div>
-<script src="game.js?v=9"></script>
+<script src="game.js?v=10"></script>
 </body>
 </html>

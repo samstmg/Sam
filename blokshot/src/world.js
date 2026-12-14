@@ -1,6 +1,7 @@
 // Construction de la carte (rendu + collisions) et lancer de rayons.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { PSCALE as S } from './data.js';
 
 const MATS = {
   floor: ['#6f7378', 'grid'], wall: ['#c9c2b4', 'panel'], metal: ['#59626d', 'plate'], crate: ['#b9873f', 'crate'],
@@ -111,14 +112,14 @@ export class World {
 // Rayon contre un joueur (pieds en p) : renvoie {t, head} ou null.
 export function rayPlayer(o, d, p, maxT, cr = 0) {
   let best = null;
-  const dn = 0.5 * cr;
+  const dn = 0.5 * cr * S;
   // Tête : sphère
-  const hc = [p[0], p[1] + 1.62 - dn, p[2]], R = 0.3;
+  const hc = [p[0], p[1] + 1.62 * S - dn, p[2]], R = 0.3 * S;
   const oc = [o[0] - hc[0], o[1] - hc[1], o[2] - hc[2]];
   const bq = oc[0] * d[0] + oc[1] * d[1] + oc[2] * d[2], cq = oc[0] ** 2 + oc[1] ** 2 + oc[2] ** 2 - R * R, disc = bq * bq - cq;
   if (disc >= 0) { const t = -bq - Math.sqrt(disc); if (t > 0 && t < maxT) best = { t, head: true }; }
   // Corps : boîte
-  const mn = [p[0] - 0.38, p[1], p[2] - 0.38], mx = [p[0] + 0.38, p[1] + 1.38 - dn, p[2] + 0.38];
+  const w = 0.38 * S, mn = [p[0] - w, p[1], p[2] - w], mx = [p[0] + w, p[1] + 1.38 * S - dn, p[2] + w];
   let t0 = 0, t1 = maxT, ok = true;
   for (let a = 0; a < 3; a++) {
     if (Math.abs(d[a]) < 1e-9) { if (o[a] < mn[a] || o[a] > mx[a]) { ok = false; break; } continue; }

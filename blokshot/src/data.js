@@ -1,5 +1,8 @@
 // Blokshot : armes, modes et cartes.
 
+// Taille des personnages (dessin et zone touchable). 1 = taille d'origine.
+export const PSCALE = 1.25;
+
 // Armes. dmg = dégâts par balle, head = multiplicateur tête, rate = secondes entre deux tirs,
 // spread = dispersion (radians) à l'arrêt, move = dispersion ajoutée en mouvement.
 export const WEAPONS = {

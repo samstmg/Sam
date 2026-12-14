@@ -1,5 +1,6 @@
 // Personnages et armes en blocs.
 import * as THREE from 'three';
+import { PSCALE } from './data.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
 const box = (w, h, d, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; };
@@ -48,7 +49,7 @@ export class Character {
     this.upper.add(this.body, this.head, this.armR, this.armL);
     this.root.add(this.upper, this.legL, this.legR);
     this.tag = nameSprite(name, team === 'r' ? '#ffb3ab' : team === 'b' ? '#b5d0ff' : '#ffffff'); this.tag.position.y = 2.25; this.root.add(this.tag);
-    this.weapon = null; this.phase = 0; this.cr = 0;
+    this.weapon = null; this.phase = 0; this.cr = 0; this.root.scale.setScalar(PSCALE);
     scene.add(this.root);
   }
   setWeapon(id) {

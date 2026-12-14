@@ -1,12 +1,12 @@
 // Blokshot : boucle de jeu, joueurs, bots, modes, réseau et interface.
 import * as THREE from 'three';
-import { WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, NADE, STREAKS, XP, levelOf, SKINS, CAMOS, skinOf, camoOf } from './data.js';
+import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, NADE, STREAKS, XP, levelOf, SKINS, CAMOS, skinOf, camoOf } from './data.js';
 import { World, rayPlayer } from './world.js';
 import { Character, viewModel, nadeMesh, teamColor } from './models.js';
 import { initAudio, setVolume, SFX } from './audio.js';
 import * as NET from './net.js';
 
-const VERSION = 2;
+const VERSION = 3;
 const $ = id => document.getElementById(id);
 const now = () => performance.now() / 1000;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -156,7 +156,7 @@ function shoot(P, wid, spread) {
       if (o === P || !o.alive || ally(P, o)) continue;
       const dx = o.rp[0] - P.p[0], dz = o.rp[2] - P.p[2], dy = o.rp[1] - P.p[1], dd = Math.hypot(dx, dz);
       if (dd > W.range || Math.abs(dy) > 1.6) continue;
-      if ((dx * fx + dz * fz) / (dd || 1) > 0.72 && G.world.sees(eye, [o.rp[0], o.rp[1] + 1.2 - 0.5 * (o.cr || 0), o.rp[2]])) { hits.set(o.id, { n: 1, h: 0 }); break; }
+      if ((dx * fx + dz * fz) / (dd || 1) > 0.72 && G.world.sees(eye, [o.rp[0], o.rp[1] + (1.2 - 0.5 * (o.cr || 0)) * PSCALE, o.rp[2]])) { hits.set(o.id, { n: 1, h: 0 }); break; }
     }
     return { hits, end, eye };
   }
@@ -239,7 +239,7 @@ function aimTarget(P) {
   let best = null;
   for (const o of G.players.values()) {
     if (o === P || !o.alive || ally(P, o) || now() < (o.prot || 0)) continue;
-    const chest = [o.rp[0], o.rp[1] + 1.05 - 0.5 * (o.cr || 0), o.rp[2]];
+    const chest = [o.rp[0], o.rp[1] + (1.05 - 0.5 * (o.cr || 0)) * PSCALE, o.rp[2]];
     if (rayPlayer(eye, d, o.rp, tw, o.cr || 0)) return { o, pt: chest, ang: 0 };
     // Tolérance : environ 0,9 m autour du torse (plus large de près), sans traverser un mur
     const v = [chest[0] - eye[0], chest[1] - eye[1], chest[2] - eye[2]], L = Math.hypot(v[0], v[1], v[2]);
@@ -432,7 +432,7 @@ function botTick(b, dt) {
   let fx = 0, fz = 0, jump = false;
   const T = ai.target;
   if (T && T.alive) {
-    const dx = T.rp[0] - b.p[0], dz = T.rp[2] - b.p[2], dy = T.rp[1] + 1.2 - (b.p[1] + EYE), hd = Math.hypot(dx, dz);
+    const dx = T.rp[0] - b.p[0], dz = T.rp[2] - b.p[2], dy = T.rp[1] + (1.2 - 0.5 * (T.cr || 0)) * PSCALE - (b.p[1] + EYE), hd = Math.hypot(dx, dz);
     const wy = Math.atan2(-dx, -dz), wp = Math.atan2(dy, hd);
     b.yaw += clamp(angDiff(b.yaw, wy), -D.turn * dt, D.turn * dt); b.pitch += clamp(wp - b.pitch, -D.turn * dt, D.turn * dt);
     const pref = W.melee ? 1 : b.w === 'shotgun' ? 6 : b.w === 'sniper' ? 28 : b.w === 'smg' ? 10 : 16;
@@ -776,7 +776,7 @@ function updateHud() {
   const moving = Math.min(1, P.an / SPEED);
   let sp = W.zoom ? (ME.zoom ? W.spread : W.hip) : W.spread * (ME.zoom ? 0.55 : 1);
   sp += W.move * moving + (P.ground ? 0 : 0.04);
-  $('xh').style.setProperty('--g', (3 + sp * 220) + 'px');
+  $('xh').style.setProperty('--g', (5 + sp * 220) + 'px');
   $('xh').style.opacity = (ME.zoom && W.zoom) || !P.alive ? 0 : 1; $('xh').classList.toggle('on', !!ME.onT); $('autoTag').hidden = !SET.auto;
   $('scope').style.opacity = ME.zoom && W.zoom && P.alive && camera.fov < 40 ? 1 : 0;
   if (msgT > 0) { msgT -= 1 / 60; if (msgT <= 0) $('msg').textContent = ''; }
