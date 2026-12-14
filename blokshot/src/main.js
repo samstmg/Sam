@@ -20,7 +20,13 @@ const cleanName = s => (s || '').replace(/[<>"'&]/g, '').replace(/\s+/g, ' ').tr
 
 const EYE = 1.6, EYE_CR = 1.08, RAD = 0.35, HGT = 1.8, HGT_CR = 1.2, SPEED = 7.2, GRAV = 25, JUMP = 8.7, NGRAV = 20;
 const BOT_NAMES = ['Hugo', 'Inès', 'Karim', 'Léna', 'Nora', 'Yanis', 'Chloé', 'Malik', 'Zoé', 'Sacha'];
-const DIFF = [{ react: 0.75, err: 0.07, turn: 3.2 }, { react: 0.45, err: 0.04, turn: 5 }, { react: 0.28, err: 0.022, turn: 8 }];
+// Bots : temps de réaction, imprécision, vitesse pour tourner, dégâts (x), cadence (x plus lent),
+// distance de vue, balles par rafale, envie de lancer une grenade.
+const DIFF = [
+  { react: 1.2, err: 0.12, turn: 2.2, dmg: 0.45, rate: 1.9, sight: 38, burst: 3, nade: 0 },
+  { react: 0.8, err: 0.08, turn: 3.2, dmg: 0.65, rate: 1.45, sight: 55, burst: 5, nade: 0.1 },
+  { react: 0.5, err: 0.05, turn: 4.5, dmg: 0.85, rate: 1.15, sight: 75, burst: 8, nade: 0.18 }
+];
 const TOUCH = matchMedia('(pointer:coarse)').matches && 'ontouchstart' in window;
 
 const SET = Object.assign({ sens: 1, fov: 85, vol: 0.6, auto: true }, ld('set', {}));
@@ -424,7 +430,7 @@ function botTick(b, dt) {
     for (const o of G.players.values()) {
       if (o === b || !o.alive || ally(b, o)) continue;
       const d = dist(o.rp, b.p);
-      if (d < bd && d < 90 && G.world.sees(eye, [o.rp[0], o.rp[1] + 1.3, o.rp[2]])) { bd = d; best = o; }
+      if (d < bd && d < D.sight && G.world.sees(eye, [o.rp[0], o.rp[1] + 1.3, o.rp[2]])) { bd = d; best = o; }
     }
     if (best !== ai.target) { ai.target = best; ai.seen = t; }
     if (best) ai.last = best.rp.slice();
@@ -440,9 +446,9 @@ function botTick(b, dt) {
     if (t > ai.strafeT) { ai.strafe = Math.random() < 0.5 ? -1 : 1; ai.strafeT = t + 0.5 + Math.random() * 1.2; }
     fx = ai.strafe * (b.w === 'sniper' ? 0.3 : 0.8);
     const err = Math.abs(angDiff(b.yaw, wy)) + Math.abs(wp - b.pitch);
-    if (t - ai.seen > D.react && err < 0.15 && hd < W.range && t >= b.nextShot) botFire(b, D);
+    if (t - ai.seen > D.react && err < 0.15 && hd < W.range && t >= b.nextShot) botFire(b, D, T);
     // Grenade de temps en temps, sur une cible à moyenne distance
-    if (b.nades > 0 && hd > 8 && hd < 22 && t - ai.seen > 1 && Math.random() < dt * 0.25) {
+    if (b.nades > 0 && D.nade > 0 && hd > 8 && hd < 22 && t - ai.seen > 1.5 && Math.random() < dt * D.nade) {
       const pitch = Math.min(0.75, 0.5 * Math.asin(Math.min(1, NGRAV * hd / (NADE.speed * NADE.speed)))) + (Math.random() - 0.5) * 0.08;
       const f = dirFrom(wy + (Math.random() - 0.5) * 0.1, pitch, 0);
       hostNade(b, [b.p[0] + f[0] * 0.5, b.p[1] + EYE - 0.1, b.p[2] + f[2] * 0.5], [f[0] * NADE.speed, f[1] * NADE.speed + 2.5, f[2] * NADE.speed]);
@@ -464,18 +470,23 @@ function botTick(b, dt) {
   move(b, wx, wz, jump, dt, W.speed * 0.92);
   b.rp = b.p;
 }
-function botFire(b, D) {
+function botFire(b, D, T) {
   const W = WEAPONS[b.w], t = now();
-  if (W.melee) { b.nextShot = t + W.rate; } else {
-    if (b.mag <= 0) { b.mag = W.mag; b.nextShot = t + W.reload; return; }
-    b.mag--; b.nextShot = t + W.rate * (W.auto ? 1.15 : 1.6 + Math.random());
+  if (W.melee) { b.nextShot = t + W.rate * D.rate; } else {
+    if (b.mag <= 0) { b.mag = W.mag; b.nextShot = t + W.reload * 1.3; return; }
+    b.mag--; b.nextShot = t + W.rate * D.rate * (W.auto ? 1.15 : 1.6 + Math.random());
+    // Rafales : une pause après quelques balles
+    b.ai.shots = (b.ai.shots || 0) + 1;
+    if (b.ai.shots >= D.burst) { b.ai.shots = 0; b.nextShot = t + 0.6 + Math.random() * 0.7; }
   }
-  const spread = (W.zoom ? W.spread : W.spread) + D.err + W.move * Math.min(1, b.an / SPEED);
+  // Moins précis sur une cible qui bouge (et encore moins si elle est accroupie)
+  const tSpeed = T ? Math.min(1, (T.an || 0) / SPEED) : 0;
+  const spread = W.spread + D.err + W.move * Math.min(1, b.an / SPEED) + tSpeed * 0.045 + (T && T.cr ? 0.015 : 0);
   const { hits, end, eye } = shoot(b, b.w, spread);
   if (W.melee && !hits.size) return;
   if (end) { tracer([eye[0], eye[1] - 0.2, eye[2]], end); if (G.online) G.net.all({ t: 'shot', k: b.id, o: eye.map(r2), e: end.map(r2), w: b.w }); }
   const P = me(); SFX.shot(W, P ? dist(P.p, b.p) : 20);
-  for (const [id, h] of hits) { const v = G.players.get(id); if (v) hurt(v, b, dmgOf(b.w, h.n, h.h), h.h > 0, b.w); }
+  for (const [id, h] of hits) { const v = G.players.get(id); if (v) hurt(v, b, dmgOf(b.w, h.n, h.h) * (v.bot ? 1 : D.dmg), h.h > 0, b.w); }
 }
 
 /* ---------- Messages (tous) ---------- */
