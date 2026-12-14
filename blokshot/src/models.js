@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { PSCALE } from './data.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
 const box = (w, h, d, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; };
@@ -178,79 +179,139 @@ function ik2(S, T, l1, l2, pole, mid, end) {
 }
 
 // Teint de peau, couleur de cheveux : tirés du pseudo (toujours les mêmes pour un joueur).
-const SKIN_TONES = [0xf3cba5, 0xe8b88a, 0xd09a6c, 0xae7650, 0x8a5636, 0x5e3a24];
-const HAIR = [0x2a1c12, 0x4a2e1a, 0x15110e, 0x8a5a2a, 0xc9a050, 0x9a3a1c, 0x3a3a3a];
+const SKIN_TONES = [0xf6d0ac, 0xecbf94, 0xd6a073, 0xb77d55, 0x8f5b3b, 0x66402a];
+const HAIR = [0x2a1c12, 0x4a2e1a, 0x17120f, 0x8a5a2a, 0xd4a650, 0xa8401e, 0x3c3c40];
 function hashName(s) { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; }
+const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
 
-// Tête : visage en blocs, cheveux et couvre-chef de la tenue. Centre de la tête en (0, 0.21, 0) du cou.
+/* Pièces arrondies (style dessin animé) : boîte arrondie, gélule, boule. Toutes ont position, normale, uv, couleur. */
+function put(L, g, col, x, y, z, rx, ry, rz) {
+  if (rx || ry || rz) g.applyMatrix4(_m.makeRotationFromEuler(_e.set(rx, ry, rz)));
+  g.translate(x, y, z); if (g.index) { const n = g.toNonIndexed(); g.dispose(); g = n; } colorize(g, col); if (DETAIL) g.userData.det = 1; L.push(g);
+}
+// Les petits détails (yeux, bouche, doigts…) n'ont pas de contour noir
+let DETAIL = false;
+const det = f => { DETAIL = true; f(); DETAIL = false; };
+// Fusion + géométrie du contour (sans les détails)
+function mergedO(L) { const big = L.filter(g => !g.userData.det).map(g => g.clone()); const o = mergeGeometries(big); big.forEach(x => x.dispose()); const g = merged(L); g.userData.outline = o; return g; }
+function rb(L, w, h, d, r, col, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
+  r = Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3);
+  put(L, new RoundedBoxGeometry(w, h, d, 2, Math.max(0.002, r)), col, x, y, z, rx, ry, rz);
+}
+// Gélule le long de Y (longueur = partie droite), centrée
+function cap(L, r, len, col, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) { put(L, new THREE.CapsuleGeometry(r, Math.max(0.001, len), 3, 10), col, x, y, z, rx, ry, rz); }
+// Boule (ellipsoïde avec sx, sy, sz)
+function ball(L, r, col, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0) {
+  const g = new THREE.SphereGeometry(r, 14, 10); g.scale(sx, sy, sz); put(L, g, col, x, y, z, rx, ry, rz);
+}
+
+// Tête : grands yeux, sourcils, nez, oreilles, cheveux et couvre-chef de la tenue. Centre de la tête en (0, 0.22, 0) du cou.
 function headGeo(look, skinC, hairC) {
-  const L = [], hat = look.hat || 'band', band = look.band, Y = 0.21;
-  bx(L, 0.42, 0.42, 0.42, skinC, 0, Y, 0);
-  bx(L, 0.16, 0.06, 0.16, skinC, 0, -0.01, 0); // cou
-  const face = -0.212;
+  const L = [], hat = look.hat || 'band', band = look.band, Y = 0.22, F = -0.225, skinD = shade(skinC, 0.86);
+  cap(L, 0.075, 0.06, skinC, 0, 0.0, 0.01); // cou
+  rb(L, 0.46, 0.46, 0.44, 0.15, skinC, 0, Y, 0);
+  for (const s of [-1, 1]) ball(L, 0.055, skinD, s * 0.235, Y + 0.0, 0.02, 0.5, 1, 0.8);
   if (hat === 'mask') {
-    bx(L, 0.44, 0.44, 0.44, band, 0, Y + 0.01, 0); bx(L, 0.3, 0.1, 0.02, skinC, 0, Y + 0.05, face - 0.02);
-    bx(L, 0.07, 0.05, 0.01, 0xffffff, -0.08, Y + 0.05, face - 0.032); bx(L, 0.07, 0.05, 0.01, 0xffffff, 0.08, Y + 0.05, face - 0.032);
-    bx(L, 0.035, 0.045, 0.01, 0x1a1a1a, -0.07, Y + 0.05, face - 0.038); bx(L, 0.035, 0.045, 0.01, 0x1a1a1a, 0.09, Y + 0.05, face - 0.038);
-    return merged(L);
+    rb(L, 0.48, 0.5, 0.47, 0.14, band, 0, Y + 0.005, 0.005);
+    rb(L, 0.34, 0.12, 0.04, 0.04, skinC, 0, Y + 0.04, F - 0.012);
   }
-  // Yeux, sourcils, nez, bouche
+  // Yeux : blanc, iris, reflet
+  const ez = hat === 'mask' ? -0.032 : 0;
+  DETAIL = true;
   for (const s of [-1, 1]) {
-    bx(L, 0.08, 0.06, 0.01, 0xffffff, s * 0.09, Y + 0.04, face);
-    bx(L, 0.04, 0.05, 0.01, 0x22262e, s * 0.085 - 0.012, Y + 0.035, face - 0.006);
-    bx(L, 0.1, 0.025, 0.01, hairC, s * 0.09, Y + 0.105, face);
+    ball(L, 0.056, 0xffffff, s * 0.095, Y + 0.035, F - 0.002 + ez, 0.9, 1.15, 0.35);
+    ball(L, 0.034, 0x2b2a33, s * 0.09, Y + 0.03, F - 0.018 + ez, 0.9, 1.15, 0.3);
+    ball(L, 0.012, 0xffffff, s * 0.09 + 0.012, Y + 0.05, F - 0.028 + ez, 1, 1, 0.5);
+    if (hat !== 'mask') rb(L, 0.11, 0.028, 0.03, 0.012, hairC, s * 0.095, Y + 0.115, F + 0.005, 0, 0, -s * 0.12);
   }
-  bx(L, 0.05, 0.07, 0.03, new THREE.Color(skinC).multiplyScalar(0.88).getHex(), 0, Y - 0.02, face - 0.01);
-  bx(L, 0.13, 0.025, 0.01, 0x7a3a32, 0, Y - 0.1, face);
-  // Cheveux (dessus et nuque)
-  if (hat !== 'helmet' && hat !== 'visor') { bx(L, 0.44, 0.08, 0.44, hairC, 0, Y + 0.2, 0.0); bx(L, 0.44, 0.26, 0.06, hairC, 0, Y + 0.06, 0.2); bx(L, 0.04, 0.16, 0.36, hairC, -0.215, Y + 0.1, 0.03); bx(L, 0.04, 0.16, 0.36, hairC, 0.215, Y + 0.1, 0.03); }
-  if (hat === 'band') { bx(L, 0.45, 0.08, 0.45, band, 0, Y + 0.13, 0); bx(L, 0.04, 0.12, 0.1, band, 0.05, Y + 0.08, 0.24, 0.4); bx(L, 0.04, 0.12, 0.1, band, -0.04, Y + 0.06, 0.25, 0.6); }
+  if (hat !== 'mask') {
+    ball(L, 0.026, skinD, 0, Y - 0.04, F - 0.004, 1, 0.85, 0.7); // nez
+    rb(L, 0.075, 0.02, 0.02, 0.008, 0x6a2a2a, 0, Y - 0.11, F + 0.006); // bouche (petit sourire)
+    for (const s of [-1, 1]) rb(L, 0.028, 0.018, 0.02, 0.008, 0x6a2a2a, s * 0.045, Y - 0.1, F + 0.007, 0, 0, s * 0.55);
+    for (const s of [-1, 1]) ball(L, 0.035, 0xf08a7a, s * 0.14, Y - 0.06, F + 0.012, 1, 0.6, 0.3); // joues
+  }
+  DETAIL = false;
+  // Cheveux : calotte arrondie, mèche devant, nuque
+  const hairOn = hat !== 'helmet' && hat !== 'visor' && hat !== 'mask';
+  const covered = hat === 'cap' || hat === 'capBack' || hat === 'beanie' || hat === 'beret';
+  if (hairOn) {
+    if (!covered) {
+      ball(L, 0.255, hairC, 0, Y + 0.1, 0.02, 1, 0.68, 1);
+      for (const [x, r] of [[-0.12, 0.25], [0.0, -0.1], [0.12, -0.3]]) rb(L, 0.16, 0.08, 0.08, 0.035, hairC, x, Y + 0.19, F + 0.04, 0.4, 0, r);
+    }
+    rb(L, 0.46, covered ? 0.14 : 0.22, 0.1, 0.045, hairC, 0, Y + (covered ? 0.0 : 0.04), 0.185);
+    for (const s of [-1, 1]) rb(L, 0.04, 0.12, 0.12, 0.018, hairC, s * 0.228, Y + 0.06, 0.06);
+  }
+  const dk = shade(band, 0.75);
+  if (hat === 'band') { rb(L, 0.48, 0.075, 0.46, 0.035, band, 0, Y + 0.14, 0); rb(L, 0.04, 0.16, 0.08, 0.018, band, 0.05, Y + 0.08, 0.25, 0.4, 0, 0.2); rb(L, 0.04, 0.14, 0.08, 0.018, band, -0.04, Y + 0.07, 0.25, 0.6, 0, -0.2); }
   if (hat === 'cap' || hat === 'capBack') {
     const z = hat === 'cap' ? -1 : 1;
-    bx(L, 0.46, 0.14, 0.46, band, 0, Y + 0.22, 0); bx(L, 0.38, 0.03, 0.18, new THREE.Color(band).multiplyScalar(0.8).getHex(), 0, Y + 0.16, z * 0.3);
-    bx(L, 0.06, 0.03, 0.06, 0xffffff, 0, Y + 0.3, 0);
+    ball(L, 0.255, band, 0, Y + 0.13, 0, 1, 0.62, 1); rb(L, 0.48, 0.05, 0.47, 0.024, dk, 0, Y + 0.12, 0);
+    rb(L, 0.34, 0.03, 0.2, 0.014, dk, 0, Y + 0.12, z * 0.3, z * -0.12, 0, 0);
+    ball(L, 0.03, 0xffffff, 0, Y + 0.29, 0);
   }
-  if (hat === 'beanie') { bx(L, 0.47, 0.18, 0.47, band, 0, Y + 0.24, 0); bx(L, 0.48, 0.07, 0.48, new THREE.Color(band).multiplyScalar(0.78).getHex(), 0, Y + 0.15, 0); bx(L, 0.12, 0.1, 0.12, 0xffffff, 0, Y + 0.37, 0); }
+  if (hat === 'beanie') { ball(L, 0.262, band, 0, Y + 0.14, 0, 1, 0.75, 1); rb(L, 0.5, 0.09, 0.49, 0.04, dk, 0, Y + 0.13, 0); ball(L, 0.065, 0xffffff, 0, Y + 0.34, 0); }
   if (hat === 'helmet') {
-    bx(L, 0.5, 0.2, 0.5, band, 0, Y + 0.22, 0); bx(L, 0.54, 0.05, 0.54, band, 0, Y + 0.13, 0); bx(L, 0.44, 0.12, 0.06, band, 0, Y + 0.08, 0.23);
-    bx(L, 0.3, 0.07, 0.05, 0x22262e, 0, Y + 0.27, -0.26); bx(L, 0.1, 0.06, 0.02, 0x88c0e0, -0.07, Y + 0.27, -0.29); bx(L, 0.1, 0.06, 0.02, 0x88c0e0, 0.07, Y + 0.27, -0.29);
-    bx(L, 0.04, 0.14, 0.04, 0x2a2a22, -0.2, Y - 0.02, -0.08); bx(L, 0.04, 0.14, 0.04, 0x2a2a22, 0.2, Y - 0.02, -0.08);
+    ball(L, 0.285, band, 0, Y + 0.1, 0, 1, 0.78, 1.02); rb(L, 0.58, 0.05, 0.58, 0.024, dk, 0, Y + 0.08, 0);
+    rb(L, 0.34, 0.08, 0.07, 0.03, 0x22262e, 0, Y + 0.26, -0.2, -0.4); for (const s of [-1, 1]) ball(L, 0.045, 0x8fd0f0, s * 0.075, Y + 0.27, -0.24, 1, 0.8, 0.5);
+    for (const s of [-1, 1]) rb(L, 0.03, 0.18, 0.04, 0.014, 0x2a2a22, s * 0.215, Y - 0.04, -0.06);
   }
   if (hat === 'visor') {
-    bx(L, 0.48, 0.24, 0.48, band, 0, Y + 0.18, 0); bx(L, 0.46, 0.2, 0.06, band, 0, Y + 0.02, 0.22);
-    bx(L, 0.46, 0.1, 0.04, 0x46e6ff, 0, Y + 0.06, -0.225); bx(L, 0.06, 0.16, 0.04, band, -0.235, Y + 0.03, -0.18); bx(L, 0.06, 0.16, 0.04, band, 0.235, Y + 0.03, -0.18);
-    bx(L, 0.03, 0.14, 0.03, 0x46e6ff, 0.12, Y + 0.36, 0.08);
+    ball(L, 0.285, band, 0, Y + 0.06, 0.0, 1, 0.92, 1.02);
+    rb(L, 0.46, 0.13, 0.06, 0.05, 0x46e6ff, 0, Y + 0.04, -0.235); for (const s of [-1, 1]) ball(L, 0.06, dk, s * 0.27, Y + 0.02, 0, 0.5, 1, 1);
+    cap(L, 0.012, 0.14, 0x46e6ff, 0.12, Y + 0.36, 0.08);
   }
   if (hat === 'crown') {
-    bx(L, 0.46, 0.08, 0.46, 0xe0b23a, 0, Y + 0.25, 0);
-    for (const [x, z] of [[-0.19, -0.19], [0.19, -0.19], [-0.19, 0.19], [0.19, 0.19], [0, -0.21], [0, 0.21], [-0.21, 0], [0.21, 0]]) bx(L, 0.07, 0.1, 0.07, 0xe0b23a, x, Y + 0.33, z);
-    bx(L, 0.06, 0.06, 0.02, 0xd8323a, 0, Y + 0.25, -0.235);
+    rb(L, 0.46, 0.08, 0.46, 0.03, 0xe8b93a, 0, Y + 0.25, 0);
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; ball(L, 0.04, 0xf2c94a, Math.sin(a) * 0.21, Y + 0.32, Math.cos(a) * 0.21, 0.8, 1.6, 0.8); }
+    ball(L, 0.03, 0xd8323a, 0, Y + 0.25, -0.235, 1, 1, 0.5);
   }
-  if (hat === 'beret') { bx(L, 0.48, 0.07, 0.5, band, -0.03, Y + 0.25, 0.01, 0, 0, 0.12); bx(L, 0.06, 0.06, 0.02, 0xe0b23a, -0.12, Y + 0.22, -0.25); }
-  if (hat === 'shades' || hat === 'headset') {
-    if (hat === 'shades') { bx(L, 0.4, 0.07, 0.02, 0x111111, 0, Y + 0.05, face - 0.015); bx(L, 0.02, 0.03, 0.3, 0x111111, -0.215, Y + 0.06, -0.06); bx(L, 0.02, 0.03, 0.3, 0x111111, 0.215, Y + 0.06, -0.06); }
-    else { bx(L, 0.5, 0.04, 0.08, 0x222222, 0, Y + 0.24, 0); for (const sx of [-1, 1]) bx(L, 0.06, 0.16, 0.16, band, sx * 0.24, Y + 0.04, 0); bx(L, 0.02, 0.02, 0.18, 0x222222, -0.24, Y - 0.04, -0.12, 0.3); }
-  }
-  return merged(L);
+  if (hat === 'beret') { ball(L, 0.27, band, -0.03, Y + 0.2, 0.01, 1.02, 0.32, 1.04, 0, 0, 0.18); rb(L, 0.48, 0.04, 0.46, 0.02, dk, 0, Y + 0.15, 0); ball(L, 0.03, 0xe0b23a, -0.12, Y + 0.2, -0.24, 1, 1, 0.5); }
+  if (hat === 'shades') { for (const s of [-1, 1]) rb(L, 0.16, 0.08, 0.03, 0.03, 0x111318, s * 0.095, Y + 0.035, F - 0.03); rb(L, 0.06, 0.02, 0.02, 0.008, 0x111318, 0, Y + 0.05, F - 0.03); for (const s of [-1, 1]) rb(L, 0.02, 0.025, 0.3, 0.008, 0x111318, s * 0.23, Y + 0.05, -0.07); }
+  if (hat === 'headset') { rb(L, 0.06, 0.05, 0.52, 0.02, 0x222222, 0, Y + 0.25, 0, 0, Math.PI / 2, 0); for (const s of [-1, 1]) { ball(L, 0.085, band, s * 0.25, Y + 0.02, 0.01, 0.55, 1, 1); rb(L, 0.04, 0.2, 0.04, 0.018, 0x222222, s * 0.245, Y + 0.15, 0.01); } cap(L, 0.012, 0.16, 0x222222, -0.24, Y - 0.06, -0.12, 0.9); }
+  return mergedO(L);
 }
 
-// Torse : tee-shirt, gilet tactique, poches, ceinture. Origine = bassin.
+// Torse : buste en V (large aux épaules), tee-shirt, gilet tactique, poches, sangles, ceinture. Origine = bassin.
 function torsoGeo(shirt, vest, pants) {
-  const L = [];
-  bx(L, 0.54, 0.62, 0.3, shirt, 0, 0.31, 0);
-  bx(L, 0.58, 0.36, 0.34, vest, 0, 0.36, 0);
-  bx(L, 0.2, 0.06, 0.36, vest, -0.18, 0.56, 0); bx(L, 0.2, 0.06, 0.36, vest, 0.18, 0.56, 0);
-  const pk = new THREE.Color(vest).multiplyScalar(0.8).getHex();
-  for (const x of [-0.16, 0, 0.16]) bx(L, 0.14, 0.13, 0.05, pk, x, 0.3, -0.19);
-  bx(L, 0.3, 0.05, 0.04, 0x1a1a1a, 0.08, 0.47, -0.18);
-  bx(L, 0.4, 0.22, 0.06, pk, 0, 0.38, 0.19); // sac à dos léger
-  bx(L, 0.57, 0.08, 0.32, 0x2a2622, 0, 0.04, 0); bx(L, 0.08, 0.06, 0.02, 0xb0a070, 0, 0.04, -0.165);
-  bx(L, 0.52, 0.14, 0.28, pants, 0, -0.04, 0);
-  return merged(L);
+  const L = [], pk = shade(vest, 0.78), st = shade(vest, 0.6);
+  rb(L, 0.48, 0.26, 0.28, 0.1, shirt, 0, 0.2, 0);          // ventre
+  rb(L, 0.6, 0.32, 0.32, 0.12, shirt, 0, 0.44, 0);         // poitrine
+  for (const s of [-1, 1]) ball(L, 0.085, shirt, s * 0.3, 0.53, 0, 1, 0.9, 1); // épaules
+  rb(L, 0.24, 0.07, 0.24, 0.03, shade(shirt, 0.85), 0, 0.6, 0.0); // col
+  rb(L, 0.6, 0.34, 0.37, 0.09, vest, 0, 0.38, 0);          // gilet
+  for (const s of [-1, 1]) rb(L, 0.1, 0.05, 0.38, 0.02, st, s * 0.16, 0.56, 0);
+  for (const x of [-0.17, 0, 0.17]) { rb(L, 0.14, 0.13, 0.06, 0.03, pk, x, 0.29, -0.195); rb(L, 0.14, 0.03, 0.065, 0.012, st, x, 0.35, -0.197); }
+  rb(L, 0.16, 0.05, 0.03, 0.012, 0x1a1a1a, 0.12, 0.47, -0.19);
+  rb(L, 0.4, 0.26, 0.12, 0.05, pk, 0, 0.38, 0.22);         // sac
+  rb(L, 0.56, 0.075, 0.33, 0.03, 0x2a2622, 0, 0.06, 0);    // ceinture
+  rb(L, 0.08, 0.055, 0.02, 0.01, 0xc8b070, 0, 0.06, -0.17);
+  rb(L, 0.5, 0.18, 0.3, 0.08, pants, 0, -0.03, 0);         // bassin
+  return mergedO(L);
 }
-// Membres
-function limbGeo(len, w, d, col, extra) { const L = []; bx(L, w, len, d, col, 0, -len / 2, 0); if (extra) extra(L); return merged(L); }
-
+// Membres arrondis : gélule de l'articulation vers -Y (len), extras ajoutés par la fonction donnée
+function limbGeo(len, r, col, extra) { const L = []; cap(L, r, len, col, 0, -len / 2, 0); if (extra) extra(L); return mergedO(L); }
+// Main gantée (gant mitaine) : paume, doigts repliés qui dépassent, pouce. s = côté (-1 gauche, 1 droite). Fin du membre en y = -len.
+function handParts(L, len, s, glove, skin) {
+  const y = -len - 0.035;
+  rb(L, 0.1, 0.1, 0.07, 0.03, glove, 0, y, 0.0);
+  rb(L, 0.096, 0.06, 0.06, 0.026, skin, 0, y - 0.06, 0.025, 0.5, 0, 0); // doigts repliés
+  det(() => { for (let i = 0; i < 3; i++) rb(L, 0.004, 0.05, 0.062, 0.002, shade(skin, 0.75), -0.024 + i * 0.024, y - 0.06, 0.026, 0.5, 0, 0); rb(L, 0.1, 0.02, 0.03, 0.01, shade(glove, 1.5), 0, y + 0.02, -0.03); });
+  cap(L, 0.02, 0.035, skin, -s * 0.055, y - 0.02, 0.03, 0.7, 0, -s * 0.4); // pouce
+}
+// Ombrage façon dessin animé (3 tons) et contour noir (coque inversée, gonflée le long des normales)
+let RAMP = null, OUTLINE = null;
+function toonRamp() {
+  if (RAMP) return RAMP;
+  RAMP = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 190, 190, 190, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat);
+  RAMP.minFilter = RAMP.magFilter = THREE.NearestFilter; RAMP.needsUpdate = true; return RAMP;
+}
+function outlineMat() {
+  if (OUTLINE) return OUTLINE;
+  OUTLINE = new THREE.MeshBasicMaterial({ color: 0x14161c, side: THREE.BackSide });
+  OUTLINE.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed = position + normal * 0.009;'); };
+  return OUTLINE;
+}
 let BLOB = null;
 function blobTex() {
   if (BLOB) return BLOB;
@@ -272,27 +333,29 @@ export class Character {
     const Lk = look || { shirt: teamColor('n'), pants: 0x2b2f3a, band: teamColor('n') };
     const h = hashName(name || 'x'), skinC = SKIN_TONES[h % SKIN_TONES.length], hairC = HAIR[(h >> 5) % HAIR.length];
     const shirtC = team === 'r' || team === 'b' ? teamColor(team) : Lk.shirt, vestC = Lk.vest || 0x3b4030, glove = 0x1f2125;
-    this.mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-    const M = g => { const m = new THREE.Mesh(g, this.mat); m.castShadow = false; return m; };
+    this.mat = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonRamp() });
+    const outl = opts.outline !== false;
+    const M = g => { const m = new THREE.Mesh(g, this.mat); m.castShadow = false; if (outl) { const o = new THREE.Mesh(g.userData.outline || g, outlineMat()); o.castShadow = false; o.userData.outline = true; m.add(o); } return m; };
     this.root = new THREE.Group(); this.root.rotation.order = 'YXZ';
     this.pelvis = new THREE.Group(); this.root.add(this.pelvis);
     this.torso = M(torsoGeo(shirtC, vestC, Lk.pants)); this.pelvis.add(this.torso);
-    this.head = M(headGeo(Lk, skinC, hairC)); this.head.position.set(0, 0.63, 0); this.torso.add(this.head);
+    this.head = M(headGeo(Lk, skinC, hairC)); this.head.position.set(0, 0.62, 0); this.torso.add(this.head);
     this.aim = new THREE.Group(); this.aim.position.set(0, 0.5, 0); this.torso.add(this.aim);
     this.gunHolder = new THREE.Group(); this.aim.add(this.gunHolder);
-    // Bras : épaule, avant-bras + main gantée
-    const sleeveEnd = new THREE.Color(shirtC).multiplyScalar(0.85).getHex();
+    // Bras : manche, avant-bras, main gantée avec doigts (bouts nus)
+    const cuff = shade(shirtC, 0.8);
     this.arms = [-1, 1].map(s => {
-      const up = M(limbGeo(ARM1, 0.15, 0.16, shirtC, L => bx(L, 0.17, 0.08, 0.18, vestC, 0, -0.03, 0)));
-      const lo = M(limbGeo(ARM2, 0.13, 0.14, skinC, L => { bx(L, 0.145, 0.07, 0.155, sleeveEnd, 0, -0.02, 0); bx(L, 0.14, 0.12, 0.15, glove, 0, -ARM2 - 0.02, 0); bx(L, 0.04, 0.06, 0.07, glove, -s * 0.07, -ARM2 + 0.01, 0.03); }));
+      const up = M(limbGeo(ARM1, 0.078, shirtC, L => { cap(L, 0.088, 0.05, shirtC, 0, -0.02, 0); rb(L, 0.13, 0.07, 0.13, 0.03, vestC, s * 0.02, -0.12, 0); }));
+      const lo = M(limbGeo(ARM2 - 0.04, 0.066, skinC, L => { cap(L, 0.076, 0.03, cuff, 0, -0.03, 0); cap(L, 0.072, 0.03, glove, 0, -ARM2 + 0.05, 0); handParts(L, ARM2, s, glove, skinC); }));
       this.torso.add(up, lo);
-      return { s, up, lo, sh: new THREE.Vector3(s * 0.33, 0.52, 0), el: V(), hand: V(), tgt: V() };
+      return { s, up, lo, sh: new THREE.Vector3(s * 0.32, 0.52, 0), el: V(), hand: V(), tgt: V() };
     });
-    // Jambes : cuisse, tibia + genouillère, chaussure
+    // Jambes : cuisse, tibia + genouillère, chaussure arrondie
+    const pd = shade(Lk.pants, 0.78);
     this.legs = [-1, 1].map(s => {
-      const up = M(limbGeo(LEG1, 0.21, 0.23, Lk.pants, L => bx(L, 0.06, 0.12, 0.12, new THREE.Color(Lk.pants).multiplyScalar(0.8).getHex(), s * 0.125, -0.2, 0)));
-      const lo = M(limbGeo(LEG2, 0.19, 0.21, Lk.pants, L => bx(L, 0.17, 0.12, 0.05, 0x222428, 0, -0.04, 0.11)));
-      const boot = M((() => { const L = []; bx(L, 0.22, 0.13, 0.32, 0x1d1b19, 0, -0.035, -0.04); bx(L, 0.23, 0.035, 0.34, 0x0d0d0d, 0, -0.1, -0.04); bx(L, 0.2, 0.06, 0.04, 0x2e2a26, 0, 0.02, -0.19); return merged(L); })());
+      const up = M(limbGeo(LEG1, 0.105, Lk.pants, L => { rb(L, 0.06, 0.12, 0.13, 0.025, pd, s * 0.1, -0.2, 0); }));
+      const lo = M(limbGeo(LEG2, 0.092, Lk.pants, L => { rb(L, 0.16, 0.13, 0.07, 0.03, 0x24262b, 0, -0.04, 0.085); cap(L, 0.1, 0.04, pd, 0, -LEG2 + 0.04, 0); }));
+      const boot = M((() => { const L = []; rb(L, 0.2, 0.14, 0.3, 0.06, 0x2a2420, 0, -0.03, -0.04); rb(L, 0.215, 0.045, 0.33, 0.02, 0x121212, 0, -0.095, -0.04); rb(L, 0.18, 0.05, 0.08, 0.025, 0x3a322a, 0, 0.0, -0.17); return merged(L); })());
       this.root.add(up, lo, boot);
       return { s, up, lo, boot, hip: V(), knee: V(), foot: V(), tgt: V() };
     });
@@ -327,7 +390,7 @@ export class Character {
   fired() { if (this.muz) { this.muz.visible = true; this.muz.material.rotation = Math.random() * 6; this.muzT = 0.05; } this.kick = 1; }
   hitFlash() { this.flashT = 0.12; }
   muzzlePos() { if (!this.muz || !this.muz.parent || !this.root.visible) return null; const v = new THREE.Vector3(); this.muz.getWorldPosition(v); return [v.x, v.y, v.z]; }
-  setShadow(on) { this.shadowOn = on; this.root.traverse(o => { if (o.isMesh) o.castShadow = on; }); this.blob.visible = !on; }
+  setShadow(on) { this.shadowOn = on; this.root.traverse(o => { if (o.isMesh && !o.userData.outline) o.castShadow = on; }); this.blob.visible = !on; }
   // Barre de vie : la partie blanche montre les dégâts qui viennent d'être pris.
   setHp(hp, dt) {
     if (this.preview) return;
@@ -424,7 +487,8 @@ export class Character {
     this.blob.geometry.dispose(); this.blob.material.dispose();
     this.root.traverse(o => {
       if (o === this.gun || o.isSprite && o === this.muz) return;
-      if (o.geometry && !o.isSprite) o.geometry.dispose();
+      if (o.userData.outline) return;
+      if (o.geometry && !o.isSprite) { if (o.geometry.userData.outline) o.geometry.userData.outline.dispose(); o.geometry.dispose(); }
       if (o.material && o.material !== this.mat) { if (o.material.map && o.material.map !== FLASH_TEX) o.material.map.dispose(); o.material.dispose(); }
     });
     this.mat.dispose(); if (this.muz) this.muz.material.dispose();
@@ -436,13 +500,30 @@ const _fw = new THREE.Vector3(0, 0, -1), _pl = new THREE.Vector3(), _pa = new TH
 export function viewModel(id, camo, sleeveColor = 0x2b2f3a) {
   const g = new THREE.Group(), gloveM = phong(0x24262a, 25), knuckM = lam(0x3b3e44), sleeve = lam(sleeveColor), cuffM = lam(new THREE.Color(sleeveColor).multiplyScalar(0.7).getHex()), skinM = lam(0xd9a882);
   const gun = gunMesh(id, camo); g.add(gun);
-  // Main gantée (doigts repliés, phalanges, pouce) et manche avec revers
-  const hand = (x, y, z, left) => { const h = new THREE.Group(); h.position.set(x, y, z); h.add(box(0.09, 0.09, 0.12, gloveM), box(0.092, 0.025, 0.07, knuckM, 0, 0.035, -0.02), box(0.03, 0.035, 0.07, gloveM, left ? 0.05 : -0.05, 0.02, -0.03), box(0.08, 0.05, 0.03, gloveM, 0, -0.03, -0.065)); return h; };
-  const arm = (x, y, z, rx = 0) => { const a = new THREE.Group(); a.position.set(x, y, z); a.rotation.x = rx; a.add(box(0.11, 0.11, 0.4, sleeve), box(0.122, 0.122, 0.07, cuffM, 0, 0, -0.17), box(0.085, 0.085, 0.05, skinM, 0, 0, -0.215), box(0.06, 0.02, 0.12, cuffM, 0.035, 0.057, 0.05)); return a; };
+  // Main en mitaine (doigts repliés qui dépassent, phalanges, pouce) et manche arrondie avec revers
+  const RB = (w, h, d, r, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), m); o.position.set(x, y, z); return o; };
+  const CAP = (r, len, m, x = 0, y = 0, z = 0, rx = Math.PI / 2, rz = 0) => { const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 3, 10), m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); return o; };
+  const lineM = lam(0xa87656);
+  const hand = (x, y, z, left) => {
+    const h = new THREE.Group(); h.position.set(x, y, z); const sd = left ? 1 : -1;
+    h.add(RB(0.092, 0.092, 0.12, 0.03, gloveM), RB(0.094, 0.028, 0.07, 0.012, knuckM, 0, 0.038, -0.015));
+    h.add(RB(0.088, 0.05, 0.05, 0.02, skinM, 0, -0.035, -0.068));
+    for (let i = 0; i < 3; i++) h.add(box(0.003, 0.046, 0.052, lineM, -0.022 + i * 0.022, -0.035, -0.068));
+    h.add(CAP(0.019, 0.045, gloveM, sd * 0.05, 0.012, -0.035), CAP(0.017, 0.01, skinM, sd * 0.05, 0.012, -0.075));
+    return h;
+  };
+  const watch = lam(0x16181c), face = phong(0x3fa7d6, 90);
+  const arm = (x, y, z, rx = 0, w) => {
+    const a = new THREE.Group(); a.position.set(x, y, z); a.rotation.x = rx;
+    a.add(CAP(0.058, 0.3, sleeve), new THREE.Mesh(new THREE.CylinderGeometry(0.066, 0.066, 0.07, 14), cuffM), new THREE.Mesh(new THREE.CylinderGeometry(0.044, 0.046, 0.06, 12), skinM));
+    a.children[1].rotation.x = a.children[2].rotation.x = Math.PI / 2; a.children[1].position.z = -0.17; a.children[2].position.z = -0.215;
+    if (w) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.048, 0.025, 12), watch); b.rotation.x = Math.PI / 2; b.position.z = -0.225; a.add(b, RB(0.035, 0.012, 0.035, 0.005, face, 0, 0.05, -0.225)); }
+    return a;
+  };
   const handR = hand(0.02, -0.12, 0.05, false); g.add(handR);
   const armR = arm(0.05, -0.16, 0.3); g.add(armR);
-  if (id !== 'knife' && id !== 'pistol' && id !== 'revolver') { const hz = { sniper: -0.33, lmg: -0.42, rifle: -0.34, smg: -0.29 }[id] || -0.3; g.add(hand(-0.02, -0.075, hz, true)); g.add(arm(-0.12, -0.13, hz + 0.22)); }
-  else if (id === 'pistol' || id === 'revolver') { g.add(hand(-0.045, -0.11, 0.035, true)); g.add(arm(-0.11, -0.17, 0.3, 0.05)); }
+  if (id !== 'knife' && id !== 'pistol' && id !== 'revolver') { const hz = { sniper: -0.33, lmg: -0.42, rifle: -0.34, smg: -0.29 }[id] || -0.3; g.add(hand(-0.02, -0.075, hz, true)); g.add(arm(-0.12, -0.13, hz + 0.22, 0, true)); }
+  else if (id === 'pistol' || id === 'revolver') { g.add(hand(-0.045, -0.11, 0.035, true)); g.add(arm(-0.11, -0.17, 0.3, 0.05, true)); }
   // Flamme de bouche : une étoile face à nous et deux plans en croix le long du canon
   const fm = new THREE.MeshBasicMaterial({ map: flashTex(), color: 0xffd9a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
   const flash = new THREE.Group(), big = { shotgun: 1.4, sniper: 1.5, lmg: 1.2, revolver: 1.2, smg: 0.8, pistol: 0.75 }[id] || 1;

@@ -938,7 +938,7 @@ function reloadSounds(wid, p) {
 /* ---------- Interface ---------- */
 function show(id) {
   for (const s of ['menu', 'lobby', 'hud', 'pause', 'end', 'dead', 'prof']) $(s).hidden = s !== id && !(id === 'hud' && s === 'dead' && !$('dead').hidden);
-  $('home').hidden = id !== 'menu'; $('touch').hidden = !(TOUCH && id === 'hud'); $('showcase').hidden = id !== 'menu';
+  $('touch').hidden = !(TOUCH && id === 'hud'); $('showcase').hidden = id !== 'menu';
   if (id !== 'hud') $('board').hidden = true;
 }
 let toastT = 0;
@@ -1454,7 +1454,7 @@ function drawProfile() {
   $('prSkins').hidden = prTab !== 'sk'; $('prCamos').hidden = prTab !== 'cm';
   for (const b of $('prTabs').children) b.setAttribute('aria-selected', b.dataset.t === prTab);
 }
-$('bProf').onclick = () => { initAudio(); drawProfile(); $('menu').hidden = true; $('prof').hidden = false; $('home').hidden = true; };
+$('bProf').onclick = () => { initAudio(); drawProfile(); $('menu').hidden = true; $('prof').hidden = false; };
 $('prClose').onclick = () => { $('prof').hidden = true; updateMenuLvl(); show('menu'); };
 $('prTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prTab = b.dataset.t; SFX.ui(); drawProfile(); });
 $('prof').addEventListener('click', e => {
