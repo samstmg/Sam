@@ -38,6 +38,12 @@ export const WEAPONS = {
   harpon: { id: 'harpon', base: 'sniper', lvl: 16, name: 'Harpon', type: 'Sniper lourd', slot: 1, dmg: 130, head: 2.5, rate: 1.4, mag: 4, reload: 2.6, spread: 0.0, hip: 0.04, move: 0.05, range: 360, ads: 4.5, auto: false, recoil: 0.12, speed: 0.86, zoom: true, sound: [220, 0.28], look: { s: [1.1, 1.1, 1.15], poly: 0x1a1a1a } },
   rhino: { id: 'rhino', base: 'lmg', lvl: 11, name: 'Rhino', type: 'Mitrailleuse lourde', slot: 1, dmg: 27, head: 1.5, rate: 0.1, mag: 80, reload: 3.0, spread: 0.012, move: 0.022, range: 210, ads: 1.5, auto: true, recoil: 0.014, speed: 0.8, sound: [620, 0.12], look: { s: [1.05, 1.05, 1.05], poly: 0x4a4030 } },
   bison: { id: 'bison', base: 'lmg', lvl: 18, name: 'Bison', type: 'Mitrailleuse rapide', slot: 1, dmg: 18, head: 1.5, rate: 0.065, mag: 100, reload: 2.8, spread: 0.013, move: 0.02, range: 190, ads: 1.5, auto: true, recoil: 0.011, speed: 0.84, sound: [820, 0.08], look: { drum: 1, poly: 0x2a3440 } },
+  mamba: { id: 'mamba', base: 'smg', lvl: 21, name: 'Mamba', type: 'Mitraillette lourde', slot: 1, dmg: 24, head: 1.6, rate: 0.09, mag: 28, reload: 1.5, spread: 0.01, move: 0.012, range: 150, ads: 1.4, auto: true, recoil: 0.013, speed: 1.03, sound: [1300, 0.08], look: { s: [1.05, 1.05, 1.15], poly: 0x1e3a2a } },
+  lynx: { id: 'lynx', base: 'rifle', lvl: 23, name: 'Lynx', type: "Fusil d'assaut", slot: 1, dmg: 28, head: 1.9, rate: 0.092, mag: 30, reload: 1.5, spread: 0.0045, move: 0.014, range: 220, ads: 1.6, auto: true, recoil: 0.014, speed: 0.98, sound: [880, 0.09], look: { s: [1, 1, 1.04], poly: 0xd8d2c4 } },
+  grizzli: { id: 'grizzli', base: 'lmg', lvl: 25, name: 'Grizzli', type: 'Mitrailleuse lourde', slot: 1, dmg: 31, head: 1.5, rate: 0.12, mag: 70, reload: 3.2, spread: 0.011, move: 0.024, range: 230, ads: 1.5, auto: true, recoil: 0.017, speed: 0.78, sound: [520, 0.13], look: { s: [1.1, 1.1, 1.1], drum: 1, poly: 0x5a3a22 } },
+  mirage: { id: 'mirage', base: 'pistol', lvl: 26, name: 'Mirage', type: 'Pistolet rapide', slot: 2, dmg: 22, head: 1.8, rate: 0.09, mag: 18, reload: 1.1, spread: 0.008, move: 0.01, range: 130, ads: 1.3, auto: true, recoil: 0.014, speed: 1.03, sound: [1500, 0.07], look: { ext: 1, poly: 0x7a5adf } },
+  barracuda: { id: 'barracuda', base: 'shotgun', lvl: 30, name: 'Barracuda', type: 'Pompe tactique', slot: 1, dmg: 14, pellets: 8, head: 1.4, rate: 0.5, mag: 8, reload: 1.9, spread: 0.05, move: 0.01, range: 48, ads: 1.25, auto: false, recoil: 0.06, speed: 1.0, sound: [480, 0.15], look: { poly: 0x2a4a5a } },
+  sentinelle: { id: 'sentinelle', base: 'sniper', lvl: 34, name: 'Sentinelle', type: 'Sniper longue portée', slot: 1, dmg: 105, head: 2.6, rate: 1.1, mag: 5, reload: 2.4, spread: 0.0, hip: 0.035, move: 0.045, range: 400, ads: 5, auto: false, recoil: 0.1, speed: 0.9, zoom: true, sound: [260, 0.25], look: { s: [1.05, 1.05, 1.25], poly: 0x3a4a5a } },
   // Pas une arme en main : sert au fil des éliminations.
   nade: { id: 'nade', name: 'Grenade', type: 'Grenade', slot: 0, dmg: 0, head: 1, rate: 0, mag: 0, reload: 0, spread: 0, move: 0, range: 0, auto: false, recoil: 0, speed: 1, thrown: true, sound: [0, 0] }
 };
@@ -71,7 +77,16 @@ export const SKINS = [
   { id: 'or', name: 'Or', lvl: 20, shirt: 0xe0b23a, pants: 0x8a6a1a, band: 0xfff2b0, hat: 'crown', vest: 0x6a5020 },
   { id: 'commando', name: 'Commando', lvl: 22, shirt: 0x4a5a3a, pants: 0x2e3826, band: 0x8a1c1c, hat: 'beret', vest: 0x2e3826 },
   { id: 'diamant', name: 'Diamant', lvl: 25, shirt: 0x7fe6ff, pants: 0x2f6f8a, band: 0xe8f8ff, hat: 'visor', vest: 0x2f6f8a },
-  { id: 'agent', name: 'Agent', lvl: 30, shirt: 0x17191f, pants: 0x101114, band: 0xffffff, hat: 'shades', vest: 0x23262e }
+  { id: 'agent', name: 'Agent', lvl: 30, shirt: 0x17191f, pants: 0x101114, band: 0xffffff, hat: 'shades', vest: 0x23262e },
+  { id: 'ninja', name: 'Ninja', lvl: 27, shirt: 0x22242e, pants: 0x15161c, band: 0xd23a3a, hat: 'mask', vest: 0x2a1a1a },
+  { id: 'pirate', name: 'Pirate', lvl: 29, shirt: 0xf2efe6, pants: 0x2a2238, band: 0xb8322b, hat: 'pirate', vest: 0x5a2a22 },
+  { id: 'cowboy', name: 'Cow-boy', lvl: 32, shirt: 0xb8743a, pants: 0x3a4a6a, band: 0x8a5a2a, hat: 'cowboy', vest: 0x6a4a2a },
+  { id: 'astro', name: 'Astronaute', lvl: 35, shirt: 0xe8ecf0, pants: 0xc8ced6, band: 0xff8a2a, hat: 'astro', vest: 0xff8a2a },
+  { id: 'viking', name: 'Viking', lvl: 38, shirt: 0x6a4a2a, pants: 0x3a2e22, band: 0xc8b48a, hat: 'viking', vest: 0x8a7a5a },
+  { id: 'chef', name: 'Chef', lvl: 40, shirt: 0xffffff, pants: 0x22252c, band: 0xd8323a, hat: 'chef', vest: 0xe8e8e8 },
+  { id: 'robot', name: 'Robot', lvl: 43, shirt: 0x8a96a6, pants: 0x4a5260, band: 0x46d8ff, hat: 'antenna', vest: 0x5a6676 },
+  { id: 'roi', name: 'Roi', lvl: 48, shirt: 0x6a2a8a, pants: 0x2a1a3a, band: 0xffd24a, hat: 'crown', vest: 0xd9a92a },
+  { id: 'ange', name: 'Ange', lvl: 50, shirt: 0xfaf6ea, pants: 0xe8e2d0, band: 0xffe9a0, hat: 'halo', vest: 0xf0e2b0 }
 ];
 // Camouflages d'arme (couleur du corps de l'arme).
 export const CAMOS = [
@@ -82,8 +97,78 @@ export const CAMOS = [
   { id: 'rose', name: 'Bonbon', lvl: 12, color: 0xe58fb5 },
   { id: 'rouge', name: 'Rubis', lvl: 15, color: 0xb8322b },
   { id: 'or', name: 'Or', lvl: 18, color: 0xd9a92a },
-  { id: 'diamant', name: 'Diamant', lvl: 24, color: 0x7fe6ff }
+  { id: 'diamant', name: 'Diamant', lvl: 24, color: 0x7fe6ff },
+  { id: 'tigre', name: 'Tigre', lvl: 27, color: 0xe08a2a, c2: 0x1a1410, pat: 'stripes' },
+  { id: 'digital', name: 'Numérique', lvl: 30, color: 0x6a7a5a, c2: 0x3a4632, pat: 'pixels' },
+  { id: 'urbain', name: 'Urbain', lvl: 33, color: 0x9aa0a8, c2: 0x4a4e56, pat: 'pixels' },
+  { id: 'vague', name: 'Océan', lvl: 36, color: 0x2a7ab8, c2: 0x9fe0ff, pat: 'waves' },
+  { id: 'lave', name: 'Lave', lvl: 39, color: 0x2a1410, c2: 0xff5a1a, pat: 'cracks' },
+  { id: 'galaxie', name: 'Galaxie', lvl: 42, color: 0x2a1650, c2: 0xffffff, pat: 'stars' },
+  { id: 'zebre', name: 'Zèbre', lvl: 44, color: 0xf2f2ee, c2: 0x15161a, pat: 'stripes' },
+  { id: 'arcenciel', name: 'Arc-en-ciel', lvl: 46, color: 0xff4a4a, c2: 0, pat: 'rainbow' },
+  { id: 'damier', name: 'Damier', lvl: 49, color: 0x15161a, c2: 0xe0b23a, pat: 'check' }
 ];
+// Couvre-chefs (au choix, sinon celui de la tenue).
+export const HATS = [
+  { id: 'auto', name: 'Celui de la tenue', lvl: 1 }, { id: 'none', name: 'Aucun', lvl: 1 }, { id: 'band', name: 'Bandeau', lvl: 1 }, { id: 'cap', name: 'Casquette', lvl: 2 },
+  { id: 'beanie', name: 'Bonnet', lvl: 3 }, { id: 'capBack', name: 'Casquette à l\'envers', lvl: 5 }, { id: 'mask', name: 'Cagoule', lvl: 7 }, { id: 'helmet', name: 'Casque', lvl: 10 },
+  { id: 'shades', name: 'Lunettes noires', lvl: 12 }, { id: 'headset', name: 'Casque audio', lvl: 16 }, { id: 'crown', name: 'Couronne', lvl: 20 }, { id: 'cowboy', name: 'Chapeau de cow-boy', lvl: 21 },
+  { id: 'beret', name: 'Béret', lvl: 22 }, { id: 'pirate', name: 'Tricorne de pirate', lvl: 23 }, { id: 'visor', name: 'Visière', lvl: 25 }, { id: 'tophat', name: 'Haut-de-forme', lvl: 26 },
+  { id: 'party', name: 'Chapeau de fête', lvl: 28 }, { id: 'viking', name: 'Casque de viking', lvl: 31 }, { id: 'chef', name: 'Toque de chef', lvl: 34 }, { id: 'astro', name: 'Casque d\'astronaute', lvl: 37 },
+  { id: 'antenna', name: 'Antenne de robot', lvl: 41 }, { id: 'halo', name: 'Auréole', lvl: 45 }
+];
+// Animaux qui te suivent.
+export const PETS = [
+  { id: 'none', name: 'Aucun', lvl: 1 }, { id: 'chien', name: 'Chien', lvl: 4 }, { id: 'chat', name: 'Chat', lvl: 9 }, { id: 'poussin', name: 'Poussin', lvl: 14 },
+  { id: 'renard', name: 'Renard', lvl: 19 }, { id: 'panda', name: 'Panda', lvl: 24 }, { id: 'lapin', name: 'Lapin', lvl: 29 }, { id: 'pingouin', name: 'Pingouin', lvl: 33 },
+  { id: 'dragon', name: 'Bébé dragon', lvl: 39 }, { id: 'drone', name: 'Drone', lvl: 47 }
+];
+// Accessoires d'arme, par emplacement. k = effets (multiplicateurs), lvl = niveau pour le débloquer.
+export const ATTS = {
+  m: { name: 'Bouche', list: [
+    { id: '', name: 'Aucun', lvl: 1 },
+    { id: 'sil', name: 'Silencieux', lvl: 6, desc: 'Tir discret, pas de flamme', k: { quiet: 1, recoil: 0.9 } },
+    { id: 'frein', name: 'Frein de bouche', lvl: 9, desc: 'Recul −30 %', k: { recoil: 0.7 } },
+    { id: 'comp', name: 'Compensateur', lvl: 17, desc: 'Recul −15 %, précision en mouvement +25 %', k: { recoil: 0.85, move: 0.75 } }] },
+  o: { name: 'Viseur', list: [
+    { id: '', name: 'Aucun', lvl: 1 },
+    { id: 'red', name: 'Point rouge', lvl: 5, desc: 'Visée un peu plus proche', k: { ads: 1.1 } },
+    { id: 'holo', name: 'Holographique', lvl: 13, desc: 'Visée plus proche', k: { ads: 1.2 } },
+    { id: 'acog', name: 'Lunette ×2', lvl: 21, desc: 'Grossissement ×2,2', k: { adsMin: 2.2 } }] },
+  g: { name: 'Chargeur', list: [
+    { id: '', name: 'Standard', lvl: 1 },
+    { id: 'long', name: 'Chargeur long', lvl: 8, desc: '+50 % de balles, recharge un peu plus lente', k: { mag: 1.5, reload: 1.15 } },
+    { id: 'rapide', name: 'Chargeur rapide', lvl: 15, desc: 'Recharge −30 %', k: { reload: 0.7 } }] },
+  p: { name: 'Poignée', list: [
+    { id: '', name: 'Aucune', lvl: 1 },
+    { id: 'grip', name: 'Poignée verticale', lvl: 11, desc: 'Dispersion en mouvement −30 %', k: { move: 0.7 } },
+    { id: 'laser', name: 'Laser', lvl: 19, desc: 'Tir sans viser plus précis −25 %', k: { spread: 0.75 } }] }
+};
+// Emplacements possibles selon l'arme.
+export function attSlots(id) {
+  const W = WEAPONS[id]; if (!W || W.melee || W.thrown) return [];
+  const k = kindOf(id), s = ['m'];
+  if (!W.zoom && k !== 'revolver') s.push('o');
+  if (k !== 'revolver' && !(k === 'shotgun' && !W.auto && W.mag <= 2)) s.push('g');
+  if (W.slot === 1) s.push('p');
+  return s;
+}
+export const attOf = (slot, id) => ATTS[slot].list.find(a => a.id === id) || ATTS[slot].list[0];
+// Caractéristiques d'une arme avec ses accessoires (att = { m, o, g, p }).
+export function withAtts(id, att) {
+  const W = WEAPONS[id]; if (!W || !att) return W;
+  const R = Object.assign({}, W);
+  for (const sl of attSlots(id)) {
+    const k = attOf(sl, att[sl]).k; if (!k) continue;
+    if (k.recoil) R.recoil *= k.recoil; if (k.move) R.move *= k.move; if (k.spread) { R.spread *= k.spread; if (R.hip) R.hip *= k.spread; }
+    if (k.ads) R.ads *= k.ads; if (k.adsMin) R.ads = Math.max(R.ads, k.adsMin);
+    if (k.mag) R.mag = Math.round(R.mag * k.mag); if (k.reload) R.reload *= k.reload;
+    if (k.quiet) { R.quiet = 1; R.sound = [Math.min(4000, R.sound[0] * 1.8 + 600), R.sound[1] * 0.45]; }
+  }
+  return R;
+}
+export const hatOf = id => HATS.find(h => h.id === id) || HATS[0];
+export const petOf = id => PETS.find(h => h.id === id) || PETS[0];
 export const skinOf = id => SKINS.find(s => s.id === id) || SKINS[0];
 export const camoOf = id => CAMOS.find(s => s.id === id) || CAMOS[0];
 
@@ -249,4 +334,81 @@ function mapBase() {
   };
 }
 
-export const MAPS = { warehouse: mapWarehouse(), rooftops: mapRooftops(), arena: mapArena(), night: mapNight(), base: mapBase() };
+
+// Plage : sable, eau peu profonde, paillotes, tour de sauveteur, palmiers.
+function mapBeach() {
+  const L = []; walls(L, 76, 56, 3, 'palm', 'sand');
+  L.push([0, 0, 23, 76, 0.04, 10, 'water']);
+  for (const s of [-1, 1]) L.push([s * 20, 0, 21, 4, 0.45, 12, 'wood'], [s * 30, 0, 14, 2.2, 1.2, 5, 'carB']);
+  for (const s of [-1, 1]) { L.push([s * 24, 0, -14, 6, 3, 5, 'wood'], [s * 24, 3, -14, 7, 0.4, 6, 'roof']); }
+  L.push([0, 0, -4, 5, 3, 5, 'wood']); stairs(L, 2.5, -4, 1, 0, 2.5, 6, 'wood'); stairs(L, -2.5, -4, -1, 0, 2.5, 6, 'wood');
+  for (const [x, z] of [[2.2, -1.8], [-2.2, -1.8], [2.2, -6.2], [-2.2, -6.2]]) L.push([x, 3, z, 0.3, 2, 0.3, 'wood']);
+  L.push([0, 5, -4, 5.6, 0.3, 5.6, 'roof']);
+  for (const [x, z] of [[10, -20], [32, 2], [14, 8]]) { mirror4(L, [x, 0, z, 0.6, 5, 0.6, 'palm']); mirror4(L, [x, 5, z, 3.4, 0.5, 3.4, 'leaves']); }
+  mirror4(L, [8, 0, -12, 2, 1.2, 1.2, 'crate']); mirror4(L, [6, 0, 2, 4, 1, 1, 'sandbag']); mirror4(L, [20, 0, -2, 1.2, 1.2, 3, 'crate']);
+  return {
+    id: 'beach', name: 'Plage', sky: 0x9fd4f0, fog: 0xbfe6f5,
+    env: { top: 0x2a8ad8, hor: 0xbfe6f5, low: 0xd8c89a, sun: [0.4, 0.75, 0.35], sunCol: 0xfff6e0, clouds: 0.5 }, light: { hemi: 1.3, sun: 1.6, sunColor: 0xfff4e0 }, size: [76, 56], boxes: L,
+    spawns: [[-34, 0, -24], [34, 0, -24], [-34, 0, 0], [34, 0, 0], [0, 0, -24], [-14, 0, -6], [14, 0, -6], [0, 0, 10], [-12, 0, 16], [12, 0, 16], [0, 3, -4]],
+    teamSpawns: { r: [[-34, 0, -24], [-34, 0, -12], [-34, 0, 0], [-34, 0, 8], [-30, 0, -20]], b: [[34, 0, -24], [34, 0, -12], [34, 0, 0], [34, 0, 8], [30, 0, -20]] }
+  };
+}
+
+// Montagne : neige, lac gelé, chalets, sapins, pylône de télésiège.
+function mapSnow() {
+  const L = []; walls(L, 70, 70, 4, 'rock', 'snow');
+  L.push([0, 0, 0, 14, 0.04, 14, 'ice']);
+  mirror4(L, [22, 0, 22, 8, 3.5, 6, 'wood']); mirror4(L, [22, 3.5, 22, 9, 0.5, 7, 'roof']);
+  for (const [x, z] of [[10, 22], [28, 8], [8, 12]]) { mirror4(L, [x, 0, z, 0.5, 2, 0.5, 'wood']); mirror4(L, [x, 2, z, 3, 1.4, 3, 'pine']); mirror4(L, [x, 3.4, z, 2, 1.2, 2, 'pine']); mirror4(L, [x, 4.6, z, 1, 1, 1, 'pine']); }
+  for (const s of [-1, 1]) { L.push([0, 0, s * 24, 6, 3, 4, 'metal']); stairs(L, 3, s * 24, 1, 0, 3, 6, 'metal'); stairs(L, -3, s * 24, -1, 0, 3, 6, 'metal'); }
+  mirror4(L, [14, 0, 6, 3, 2, 2.5, 'rock']); mirror4(L, [6, 0, 16, 2, 1.5, 2, 'rock']);
+  mirror4(L, [18, 0, 4, 1.2, 1.2, 1.2, 'snow']); mirror4(L, [18, 1.2, 4, 0.8, 0.8, 0.8, 'snow']); mirror4(L, [26, 0, 2, 2, 1.2, 4, 'crate']);
+  return {
+    id: 'snow', name: 'Montagne', sky: 0xcfdbe6, fog: 0xdfe8f0,
+    env: { top: 0x6a8fb8, hor: 0xe6eef5, low: 0xc8d2dc, sun: [0.3, 0.6, 0.5], sunCol: 0xfff6ea, clouds: 0.9 }, fogNear: 50, fogFar: 200, light: { hemi: 1.35, sun: 1.3, sunColor: 0xf4f8ff }, size: [70, 70], boxes: L,
+    spawns: [[-31, 0, -31], [31, 0, 31], [-31, 0, 31], [31, 0, -31], [-31, 0, 0], [31, 0, 0], [0, 0, -31], [0, 0, 31], [0, 3, -24], [0, 3, 24], [-12, 0, 0], [12, 0, 0]],
+    teamSpawns: { r: [[-31, 0, -31], [-31, 0, -15], [-31, 0, 0], [-31, 0, 15], [-31, 0, 31]], b: [[31, 0, -31], [31, 0, -15], [31, 0, 0], [31, 0, 15], [31, 0, 31]] }
+  };
+}
+
+// Chantier : immeuble en construction (étage accessible), échafaudages, conteneurs, grue.
+function mapSite() {
+  const L = []; walls(L, 72, 60, 5, 'concrete', 'sand');
+  L.push([0, 4, 0, 16, 0.5, 12, 'concrete']); mirror4(L, [7.5, 0, 5.5, 1, 4, 1, 'concrete']); mirror4(L, [7.5, 4.5, 5.5, 1, 2.5, 1, 'concrete']);
+  stairs(L, 8, 0, 1, 0, 3, 9, 'concrete'); stairs(L, -8, 0, -1, 0, 3, 9, 'concrete');
+  mirrorZ(L, [0, 4.5, 5.8, 6, 1, 0.4, 'brick']);
+  mirror4(L, [14, 2.7, 25, 12, 0.3, 3, 'metal']); mirror4(L, [8.3, 0, 25, 0.3, 2.7, 0.3, 'metal']); mirror4(L, [19.7, 0, 25, 0.3, 2.7, 0.3, 'metal']);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) stairs(L, sx * 20, sz * 25, sx, 0, 3, 6, 'metal');
+  mirror4(L, [28, 0, 10, 5, 2.6, 2.6, 'contR']); for (const s of [-1, 1]) L.push([s * 26, 0, 0, 2.6, 2.6, 6, 'contG']);
+  L.push([30, 0, -18, 1.2, 14, 1.2, 'accent'], [22, 14, -18, 18, 0.8, 0.8, 'accent']);
+  mirror4(L, [10, 0, 14, 6, 0.8, 0.8, 'metal']); mirror4(L, [18, 0, 10, 4, 1.5, 4, 'sand']); mirror4(L, [4, 0, 16, 3, 1, 1, 'sandbag']);
+  return {
+    id: 'site', name: 'Chantier', sky: 0xd8c8a8, fog: 0xe8d8bc,
+    env: { top: 0x5a8ac0, hor: 0xf0dcc0, low: 0xb0a080, sun: [-0.5, 0.6, 0.4], sunCol: 0xffe2b8, clouds: 0.6 }, fogNear: 60, fogFar: 230, light: { hemi: 1.15, sun: 1.7, sunColor: 0xffe6c0 }, size: [72, 60], boxes: L,
+    spawns: [[-33, 0, -27], [33, 0, 27], [-33, 0, 27], [33, 0, -27], [-33, 0, 0], [33, 0, 0], [0, 0, -20], [0, 0, 20], [0, 4.5, 0], [-15, 0, -4], [15, 0, 4]],
+    teamSpawns: { r: [[-33, 0, -27], [-33, 0, -14], [-33, 0, 0], [-33, 0, 14], [-33, 0, 27]], b: [[33, 0, -27], [33, 0, -14], [33, 0, 0], [33, 0, 14], [33, 0, 27]] }
+  };
+}
+
+// Heure de la journée choisie dans le salon (auto = celle de la carte).
+export const TODS = [['auto', 'Auto'], ['jour', 'Jour'], ['soir', 'Coucher'], ['nuit', 'Nuit']];
+const TOD = {
+  jour: { env: { top: 0x3f74b8, hor: 0xb9d2ea, low: 0x8a9aa8, sun: [0.45, 0.8, 0.3], sunCol: 0xfff2d8, clouds: 0.7 }, light: { hemi: 1.2, sun: 1.5, sunColor: 0xffffff }, sky: 0x8fb4d8, fog: 0xa9c4de, fogNear: 60, fogFar: 220 },
+  soir: { env: { top: 0x4a5c9c, hor: 0xffb98a, low: 0x9a7a70, sun: [-0.8, 0.22, 0.35], sunCol: 0xffb070, clouds: 0.55 }, light: { hemi: 1.0, sun: 1.9, sunColor: 0xffc48a }, sky: 0xf2b38a, fog: 0xf0c4a0, fogNear: 60, fogFar: 220 },
+  nuit: { env: { top: 0x03060f, hor: 0x1e2a4a, low: 0x0a0e18, sun: [0.35, 0.55, -0.6], sunCol: 0xc8d4ff, clouds: 0.25, stars: 0.9, moon: true }, light: { hemi: 0.5, sun: 0.4, sunColor: 0x8fa6ff }, sky: 0x121a2c, fog: 0x18213a, fogNear: 40, fogFar: 160 }
+};
+export function timed(map, tod) {
+  const T = TOD[tod]; if (!T || !map) return map;
+  const M = Object.assign({}, map, { env: T.env, sky: T.sky, fog: T.fog, fogNear: T.fogNear, fogFar: T.fogFar, tod });
+  M.light = Object.assign({}, T.light, { lamps: (map.light && map.light.lamps) || [] });
+  // La nuit : des lampadaires (lampe + lumière) aux quatre coins du centre, s'il n'y en a pas déjà
+  if (tod === 'nuit' && !M.light.lamps.length) {
+    const [w, h] = map.size, pts = [[w / 4, h / 4], [-w / 4, h / 4], [w / 4, -h / 4], [-w / 4, -h / 4], [0, 0]];
+    M.light.lamps = pts.map(([x, z]) => [x, 4.3, z]);
+    M.boxes = map.boxes.concat(pts.flatMap(([x, z]) => [[x, 0, z, 0.25, 4, 0.25, 'metal'], [x, 4, z, 0.7, 0.3, 0.7, 'lamp']]));
+  }
+  if (tod !== 'nuit' && map.light && map.light.lamps && map.light.lamps.length) M.light.lamps = [];
+  return M;
+}
+
+export const MAPS = { warehouse: mapWarehouse(), rooftops: mapRooftops(), arena: mapArena(), night: mapNight(), base: mapBase(), beach: mapBeach(), snow: mapSnow(), site: mapSite() };

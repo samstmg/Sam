@@ -24,7 +24,68 @@ const grp = (x, y, z, rx, ...kids) => { const g = new THREE.Group(); g.position.
 const mark = (n, x, y, z) => { const o = new THREE.Object3D(); o.name = n; o.position.set(x, y, z); return o; };
 // Pontet et détente sous la carcasse (y = bas de la carcasse, z = position de la détente)
 const trigger = (g, M, y, z) => g.add(box(0.012, 0.006, 0.07, M.metal, 0, y - 0.04, z), box(0.012, 0.04, 0.006, M.metal, 0, y - 0.02, z - 0.035), box(0.007, 0.028, 0.007, M.metal, 0, y - 0.018, z + 0.005));
-export function gunMesh(id, camo = 0x23262b) {
+// Motifs de revêtement (dessinés une fois par revêtement).
+const PAT_TEX = {};
+function patTex(C) {
+  const key = C.id || (C.pat + C.color);
+  if (PAT_TEX[key]) return PAT_TEX[key];
+  const N = 128, c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d');
+  const hx = v => '#' + new THREE.Color(v).getHexString();
+  let sd = 7; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = hx(C.color); g.fillRect(0, 0, N, N); g.fillStyle = hx(C.c2);
+  if (C.pat === 'stripes') for (let i = 0; i < 9; i++) { g.beginPath(); const y = r() * N, w = 4 + r() * 8; g.moveTo(0, y); g.bezierCurveTo(N * 0.3, y - 20 + r() * 40, N * 0.6, y - 20 + r() * 40, N, y + 10 - r() * 20); g.lineTo(N, y + w); g.bezierCurveTo(N * 0.6, y + w, N * 0.3, y + w + 6, 0, y + w * 0.6); g.fill(); }
+  if (C.pat === 'pixels') { for (let i = 0; i < 70; i++) { const k = 8; g.fillRect(Math.floor(r() * N / k) * k, Math.floor(r() * N / k) * k, k * (1 + (r() * 2 | 0)), k); } g.fillStyle = hx(new THREE.Color(C.color).multiplyScalar(1.2).getHex()); for (let i = 0; i < 40; i++) g.fillRect(Math.floor(r() * 16) * 8, Math.floor(r() * 16) * 8, 8, 8); }
+  if (C.pat === 'waves') { g.strokeStyle = hx(C.c2); g.lineWidth = 5; for (let y = 8; y < N; y += 18) { g.beginPath(); for (let x = 0; x <= N; x += 4) g.lineTo(x, y + Math.sin(x / 10 + y) * 5); g.stroke(); } }
+  if (C.pat === 'cracks') { g.strokeStyle = hx(C.c2); g.shadowColor = hx(C.c2); g.shadowBlur = 6; g.lineWidth = 2.5; for (let i = 0; i < 14; i++) { g.beginPath(); let x = r() * N, y = r() * N; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 40; y += (r() - 0.5) * 40; g.lineTo(x, y); } g.stroke(); } }
+  if (C.pat === 'stars') { const gr = g.createLinearGradient(0, 0, N, N); gr.addColorStop(0, '#2a1650'); gr.addColorStop(0.5, '#6a2a8a'); gr.addColorStop(1, '#1a2a6a'); g.fillStyle = gr; g.fillRect(0, 0, N, N); g.fillStyle = '#fff'; for (let i = 0; i < 90; i++) { const z = r() < 0.85 ? 1 : 2.5; g.fillRect(r() * N, r() * N, z, z); } }
+  if (C.pat === 'rainbow') { const cols = ['#ff4a4a', '#ff9a2a', '#ffe14a', '#4ad86a', '#3a9aff', '#8a5aff']; for (let i = 0; i < 12; i++) { g.fillStyle = cols[i % 6]; g.fillRect(0, i * N / 12, N, N / 12 + 1); } }
+  if (C.pat === 'check') for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if ((x + y) % 2) g.fillRect(x * 16, y * 16, 16, 16);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.NearestFilter;
+  return PAT_TEX[key] = t;
+}
+// camo : couleur, ou revêtement { color, c2, pat }. att : accessoires { m, o, g, p }.
+export function gunMesh(id, camo = 0x23262b, att = null) {
+  const C = typeof camo === 'object' && camo ? camo : { color: camo };
+  const g = gunVariant(id, C.color);
+  if (C.pat) g.traverse(o => { if (o.isMesh && o.material.userData && o.material.userData.body) { o.material.map = patTex(C); o.material.color.set(0xffffff); o.material.needsUpdate = true; } });
+  if (att) addAtts(g, id, att);
+  return g;
+}
+// Accessoires posés sur l'arme : bouche (silencieux, frein, compensateur), viseur, chargeur, poignée.
+function addAtts(g, id, att) {
+  const W = WEAPONS[id]; if (!W || W.melee) return;
+  const mk = n => g.getObjectByName(n), tip = mk('tip'), sight = mk('sight'), mag = g.getObjectByName('mag'), hL = mk('hL');
+  const dark = lam(0x1d1f23), metal = phong(0x3a3f46, 60), steel = phong(0x7c838c, 80), k = kindOf(id), pist = W.slot === 2;
+  if (tip && att.m) {
+    const T = tip.position, r = pist ? 0.02 : 0.026;
+    if (att.m === 'sil') { g.add(cyl(r, pist ? 0.15 : 0.2, dark, T.x, T.y, T.z - (pist ? 0.07 : 0.095), 14), cyl(r + 0.003, 0.014, metal, T.x, T.y, T.z + 0.004, 14)); T.z -= pist ? 0.15 : 0.2; }
+    if (att.m === 'frein') { g.add(box(r * 2.2, r * 2.2, 0.09, metal, T.x, T.y, T.z - 0.04)); for (const z of [-0.02, -0.045, -0.07]) for (const sd of [-1, 1]) g.add(box(0.004, r * 1.4, 0.012, dark, T.x + sd * r * 1.11, T.y, T.z + z)); T.z -= 0.09; }
+    if (att.m === 'comp') { g.add(cyl(r * 1.15, 0.08, metal, T.x, T.y, T.z - 0.035, 12)); for (const z of [-0.015, -0.04, -0.062]) g.add(box(0.016, 0.006, 0.008, dark, T.x, T.y + r * 1.15, T.z + z)); T.z -= 0.08; }
+  }
+  if (sight && att.o && !W.zoom) {
+    const S = sight.position, base = !['rifle', 'smg'].includes(k), y = base ? S.y + 0.045 : S.y, z = S.z - (pist ? 0.02 : 0.06);
+    if (base) g.add(box(0.026, 0.02, 0.07, metal, 0, y - 0.035, z));
+    if (att.o === 'red') { g.add(box(0.05, 0.008, 0.05, dark, 0, y - 0.028, z), box(0.008, 0.05, 0.03, dark, 0.024, y, z), box(0.008, 0.05, 0.03, dark, -0.024, y, z), box(0.05, 0.008, 0.03, dark, 0, y + 0.026, z), box(0.04, 0.04, 0.002, new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.2, depthWrite: false }), 0, y, z - 0.012), box(0.005, 0.005, 0.002, new THREE.MeshBasicMaterial({ color: 0xff2a2a }), 0, y, z - 0.014)); }
+    if (att.o === 'holo') { g.add(box(0.064, 0.012, 0.09, dark, 0, y - 0.034, z), box(0.009, 0.064, 0.09, dark, 0.03, y, z), box(0.009, 0.064, 0.09, dark, -0.03, y, z), box(0.064, 0.01, 0.09, dark, 0, y + 0.034, z), box(0.05, 0.05, 0.003, new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.2, depthWrite: false }), 0, y, z - 0.04), box(0.012, 0.002, 0.002, new THREE.MeshBasicMaterial({ color: 0x3aff6a }), 0, y, z - 0.042), box(0.002, 0.012, 0.002, new THREE.MeshBasicMaterial({ color: 0x3aff6a }), 0, y, z - 0.042)); }
+    if (att.o === 'acog') {
+      // Tube ouvert : on voit à travers quand on vise, avec un réticule au bout
+      const tube = (r, l, zz) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, l, 16, 1, true), new THREE.MeshPhongMaterial({ color: 0x1d1f23, side: THREE.DoubleSide })); m.rotation.x = Math.PI / 2; m.position.set(0, y, zz); return m; };
+      g.add(tube(0.032, 0.15, z), tube(0.038, 0.035, z - 0.085), tube(0.036, 0.03, z + 0.08));
+      const glass = new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.16, depthWrite: false }), ret = new THREE.MeshBasicMaterial({ color: 0x111111 });
+      g.add(box(0.064, 0.064, 0.002, glass, 0, y, z - 0.1), box(0.07, 0.0016, 0.001, ret, 0, y, z - 0.098), box(0.0016, 0.07, 0.001, ret, 0, y, z - 0.098), box(0.004, 0.004, 0.001, new THREE.MeshBasicMaterial({ color: 0xff3a2a }), 0, y, z - 0.097));
+      g.add(box(0.03, 0.03, 0.05, dark, 0, y - 0.04, z));
+    }
+    S.y = y;
+  }
+  if (mag && att.g === 'long') mag.scale.y *= 1.4;
+  if (mag && att.g === 'rapide') mag.add(box(0.07, 0.03, 0.075, lam(0xe0a92c), 0, -0.02, 0), box(0.02, 0.05, 0.02, lam(0x1d1f23), 0, -0.07, 0.04));
+  if (hL && W.slot === 1 && att.p) {
+    const H = hL.position;
+    if (att.p === 'grip') g.add(box(0.036, 0.09, 0.04, dark, H.x, H.y - 0.07, H.z), box(0.04, 0.012, 0.05, metal, H.x, H.y - 0.02, H.z));
+    if (att.p === 'laser') g.add(box(0.03, 0.03, 0.07, dark, 0.04, H.y + 0.02, H.z), box(0.006, 0.006, 0.002, new THREE.MeshBasicMaterial({ color: 0xff2a2a }), 0.04, H.y + 0.02, H.z - 0.036));
+  }
+}
+function gunVariant(id, camo) {
   const W = WEAPONS[id], L = (W && W.look) || {};
   const g = baseGun(kindOf(id), camo, L);
   if (!W || !W.base) return g;
@@ -48,7 +109,7 @@ export function gunMesh(id, camo = 0x23262b) {
 function baseGun(id, camo, L) {
   const g = new THREE.Group();
   const M = {
-    body: phong(camo, 30), poly: lam(L.poly || 0x1d1f23), metal: phong(0x2c3036, 50), steel: phong(0x7c838c, 80), wood: lam(0x6e4426),
+    body: (() => { const m = phong(camo, 30); m.userData.body = 1; return m; })(), poly: lam(L.poly || 0x1d1f23), metal: phong(0x2c3036, 50), steel: phong(0x7c838c, 80), wood: lam(0x6e4426),
     brass: phong(0xc9a24a, 70), lens: phong(0x1f4e7a, 100), red: new THREE.MeshBasicMaterial({ color: 0xff2a2a }),
     glass: new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.22, depthWrite: false })
   };
@@ -221,6 +282,9 @@ function rb(L, w, h, d, r, col, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) {
 }
 // Gélule le long de Y (longueur = partie droite), centrée
 function cap(L, r, len, col, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) { put(L, new THREE.CapsuleGeometry(r, Math.max(0.001, len), 3, 10), col, x, y, z, rx, ry, rz); }
+// Cylindre ou cône le long de Y
+function cyl3(L, rt, rb_, h, col, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, seg = 18) { put(L, new THREE.CylinderGeometry(rt, rb_, h, seg), col, x, y, z, rx, ry, rz); }
+function torus(L, r, t, col, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) { put(L, new THREE.TorusGeometry(r, t, 8, 24), col, x, y, z, rx, ry, rz); }
 // Boule (ellipsoïde avec sx, sy, sz)
 function ball(L, r, col, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, rx = 0, ry = 0, rz = 0) {
   const g = new THREE.SphereGeometry(r, 14, 10); g.scale(sx, sy, sz); put(L, g, col, x, y, z, rx, ry, rz);
@@ -253,8 +317,8 @@ function headGeo(look, skinC, hairC) {
   }
   DETAIL = false;
   // Cheveux : calotte arrondie, mèche devant, nuque
-  const hairOn = hat !== 'helmet' && hat !== 'visor' && hat !== 'mask';
-  const covered = hat === 'cap' || hat === 'capBack' || hat === 'beanie' || hat === 'beret';
+  const hairOn = hat !== 'helmet' && hat !== 'visor' && hat !== 'mask' && hat !== 'astro';
+  const covered = ['cap', 'capBack', 'beanie', 'beret', 'cowboy', 'pirate', 'tophat', 'viking', 'chef'].includes(hat);
   if (hairOn) {
     if (!covered) {
       ball(L, 0.255, hairC, 0, Y + 0.1, 0.02, 1, 0.68, 1);
@@ -290,6 +354,15 @@ function headGeo(look, skinC, hairC) {
   if (hat === 'beret') { ball(L, 0.27, band, -0.03, Y + 0.2, 0.01, 1.02, 0.32, 1.04, 0, 0, 0.18); rb(L, 0.48, 0.04, 0.46, 0.02, dk, 0, Y + 0.15, 0); ball(L, 0.03, 0xe0b23a, -0.12, Y + 0.2, -0.24, 1, 1, 0.5); }
   if (hat === 'shades') { for (const s of [-1, 1]) rb(L, 0.16, 0.08, 0.03, 0.03, 0x111318, s * 0.095, Y + 0.035, F - 0.03); rb(L, 0.06, 0.02, 0.02, 0.008, 0x111318, 0, Y + 0.05, F - 0.03); for (const s of [-1, 1]) rb(L, 0.02, 0.025, 0.3, 0.008, 0x111318, s * 0.23, Y + 0.05, -0.07); }
   if (hat === 'headset') { rb(L, 0.06, 0.05, 0.52, 0.02, 0x222222, 0, Y + 0.25, 0, 0, Math.PI / 2, 0); for (const s of [-1, 1]) { ball(L, 0.085, band, s * 0.25, Y + 0.02, 0.01, 0.55, 1, 1); rb(L, 0.04, 0.2, 0.04, 0.018, 0x222222, s * 0.245, Y + 0.15, 0.01); } cap(L, 0.012, 0.16, 0x222222, -0.24, Y - 0.06, -0.12, 0.9); }
+  if (hat === 'cowboy') { cyl3(L, 0.42, 0.42, 0.03, 0x7a4e26, 0, Y + 0.19, 0); cyl3(L, 0.2, 0.25, 0.22, 0x8a5a2a, 0, Y + 0.31, 0); cyl3(L, 0.252, 0.252, 0.05, 0x3a2414, 0, Y + 0.23, 0); ball(L, 0.21, 0x8a5a2a, 0, Y + 0.42, 0, 1, 0.25, 1.1); }
+  if (hat === 'pirate') { ball(L, 0.3, 0x1c1c24, 0, Y + 0.26, 0, 1.15, 0.42, 1.1); for (let i = 0; i < 3; i++) { const a = i / 3 * Math.PI * 2; rb(L, 0.3, 0.12, 0.06, 0.03, 0x1c1c24, Math.sin(a) * 0.2, Y + 0.3, Math.cos(a) * 0.2, 0.25, a, 0); } det(() => { ball(L, 0.045, 0xf2efe6, 0, Y + 0.33, -0.27, 1, 1, 0.5); rb(L, 0.07, 0.015, 0.01, 0.005, 0xf2efe6, 0, Y + 0.28, -0.275, 0, 0, 0.6); }); }
+  if (hat === 'tophat') { cyl3(L, 0.34, 0.34, 0.025, 0x16161a, 0, Y + 0.2, 0); cyl3(L, 0.2, 0.2, 0.36, 0x1c1c22, 0, Y + 0.39, 0); cyl3(L, 0.205, 0.205, 0.06, 0xb8322b, 0, Y + 0.25, 0); }
+  if (hat === 'party') { cyl3(L, 0.006, 0.17, 0.38, 0xff4fa0, 0, Y + 0.42, 0); torus(L, 0.12, 0.018, 0x46d8ff, 0, Y + 0.33, 0, Math.PI / 2); torus(L, 0.07, 0.014, 0xffd24a, 0, Y + 0.45, 0, Math.PI / 2); ball(L, 0.05, 0xffd24a, 0, Y + 0.62, 0); }
+  if (hat === 'viking') { ball(L, 0.258, 0x9aa0a8, 0, Y + 0.13, 0, 1, 0.72, 1); torus(L, 0.24, 0.025, 0x7a6a4a, 0, Y + 0.12, 0, Math.PI / 2); for (const sd of [-1, 1]) { cap(L, 0.045, 0.14, 0xf2ead6, sd * 0.3, Y + 0.28, 0, 0, 0, -sd * 0.7); ball(L, 0.035, 0xf2ead6, sd * 0.38, Y + 0.38, 0); } }
+  if (hat === 'chef') { cyl3(L, 0.235, 0.235, 0.14, 0xffffff, 0, Y + 0.26, 0); ball(L, 0.27, 0xfafafa, 0, Y + 0.44, 0, 1, 0.62, 1); }
+  if (hat === 'astro') { ball(L, 0.33, 0xf2f4f6, 0, Y + 0.02, 0.02, 1, 1.02, 1); rb(L, 0.38, 0.24, 0.08, 0.08, 0x1d3a6a, 0, Y + 0.02, -0.29); det(() => rb(L, 0.1, 0.05, 0.02, 0.02, 0x8fd0ff, -0.09, Y + 0.08, -0.33)); torus(L, 0.24, 0.05, 0xff8a2a, 0, -0.12, 0.02, Math.PI / 2); }
+  if (hat === 'antenna') { rb(L, 0.48, 0.07, 0.47, 0.03, 0x6a7686, 0, Y + 0.16, 0); cap(L, 0.015, 0.2, 0x8a96a6, 0, Y + 0.34, 0); ball(L, 0.05, 0xff3a3a, 0, Y + 0.47, 0); for (const sd of [-1, 1]) ball(L, 0.06, 0x46d8ff, sd * 0.25, Y + 0.05, 0, 0.6, 1, 1); }
+  if (hat === 'halo') { torus(L, 0.19, 0.028, 0xffd75a, 0, Y + 0.46, 0, Math.PI / 2); }
   return mergedO(L);
 }
 
@@ -518,9 +591,9 @@ export class Character {
 const _fw = new THREE.Vector3(0, 0, -1), _pl = new THREE.Vector3(), _pa = new THREE.Vector3(), _sh = new THREE.Vector3();
 
 // Arme à la première personne, avec des mains.
-export function viewModel(id, camo, sleeveColor = 0x2b2f3a) {
+export function viewModel(id, camo, sleeveColor = 0x2b2f3a, att = null) {
   const g = new THREE.Group(), gloveM = phong(0x24262a, 25), knuckM = lam(0x3b3e44), sleeve = lam(sleeveColor), cuffM = lam(new THREE.Color(sleeveColor).multiplyScalar(0.7).getHex()), skinM = lam(0xd9a882);
-  const gun = gunMesh(id, camo); g.add(gun);
+  const gun = gunMesh(id, camo, att); g.add(gun);
   id = kindOf(id);
   // Main en mitaine (doigts repliés qui dépassent, phalanges, pouce) et manche arrondie avec revers
   const RB = (w, h, d, r, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), m); o.position.set(x, y, z); return o; };
@@ -643,4 +716,95 @@ export function nadeMesh() {
   const g = new THREE.Group();
   g.add(box(0.18, 0.22, 0.18, lam(0x3f5a32)), box(0.06, 0.06, 0.06, lam(0x9a9a95), 0, 0.14, 0), box(0.03, 0.03, 0.1, lam(0xe0a92c), 0.05, 0.14, 0));
   return g;
+}
+
+/* ---------- Animaux de compagnie ----------
+   Petits animaux arrondis qui suivent leur joueur (derrière lui, sur le côté). Face vers -Z, pattes au sol (y = 0). */
+function petGeo(kind) {
+  const L = [];
+  const eyes = (y, z, x = 0.06, r = 0.032) => det(() => { for (const s of [-1, 1]) { ball(L, r, 0x15161a, s * x, y, z, 1, 1.1, 0.6); ball(L, r * 0.35, 0xffffff, s * x - 0.008, y + 0.012, z - 0.014); } });
+  const legs4 = (c, w, l, h = 0.14, r = 0.045) => { for (const sx of [-1, 1]) for (const sz of [-1, 1]) cap(L, r, h * 0.5, c, sx * w, h * 0.5, sz * l); };
+  if (kind === 'chien' || kind === 'renard' || kind === 'chat' || kind === 'panda') {
+    const C = { chien: [0xb07a45, 0x7a4e28, 0xf0e0c8], renard: [0xe0772a, 0x2a1c14, 0xfaf2e6], chat: [0x9a9aa2, 0x5a5a62, 0xf2f2ee], panda: [0xf6f6f2, 0x1c1c20, 0xf6f6f2] }[kind];
+    const [main, dark, light] = C, small = kind === 'chat' ? 0.85 : 1;
+    rb(L, 0.26 * small, 0.22 * small, 0.42 * small, 0.1, main, 0, 0.3 * small, 0.02);
+    rb(L, 0.18 * small, 0.12, 0.2, 0.05, light, 0, 0.24 * small, -0.1);
+    legs4(kind === 'panda' ? dark : main, 0.085 * small, 0.14 * small, 0.2 * small);
+    const hy = 0.47 * small, hz = -0.24 * small;
+    rb(L, 0.26 * small, 0.24 * small, 0.24 * small, 0.1, main, 0, hy, hz);
+    if (kind === 'chien') { rb(L, 0.12, 0.09, 0.12, 0.04, light, 0, hy - 0.05, hz - 0.15); det(() => ball(L, 0.03, 0x15161a, 0, hy - 0.02, hz - 0.21)); for (const s of [-1, 1]) rb(L, 0.07, 0.16, 0.05, 0.03, dark, s * 0.14, hy - 0.02, hz + 0.02, 0, 0, s * 0.3); cap(L, 0.03, 0.14, main, 0, 0.42, 0.26, 0.8, 0, 0); }
+    if (kind === 'renard') { rb(L, 0.1, 0.08, 0.14, 0.035, light, 0, hy - 0.06, hz - 0.15); det(() => ball(L, 0.025, 0x15161a, 0, hy - 0.04, hz - 0.23)); for (const s of [-1, 1]) cyl3(L, 0.002, 0.06, 0.13, main, s * 0.08, hy + 0.16, hz, 0, 0, -s * 0.2, 4); ball(L, 0.1, main, 0, 0.36, 0.38, 0.9, 0.9, 1.8, -0.5); ball(L, 0.06, light, 0, 0.42, 0.52); }
+    if (kind === 'chat') { for (const s of [-1, 1]) cyl3(L, 0.002, 0.05, 0.09, main, s * 0.07, hy + 0.13, hz, 0, 0, -s * 0.15, 4); cap(L, 0.025, 0.24, main, 0, 0.44, 0.24, -0.4, 0, 0); det(() => ball(L, 0.018, 0xff9aa8, 0, hy - 0.03, hz - 0.12)); }
+    if (kind === 'panda') { for (const s of [-1, 1]) ball(L, 0.055, dark, s * 0.11, hy + 0.12, hz); det(() => { for (const s of [-1, 1]) ball(L, 0.05, dark, s * 0.065, hy + 0.01, hz - 0.11, 1, 1.2, 0.5); ball(L, 0.025, dark, 0, hy - 0.05, hz - 0.13); }); rb(L, 0.27, 0.1, 0.2, 0.04, dark, 0, 0.38, -0.08); }
+    eyes(hy + 0.02, hz - 0.122 * small, 0.06 * small, kind === 'panda' ? 0.022 : 0.032);
+    return { geo: mergedO(L), fly: 0 };
+  }
+  if (kind === 'lapin') {
+    ball(L, 0.17, 0xf4f2ee, 0, 0.2, 0.03, 1, 1, 1.15); ball(L, 0.13, 0xf4f2ee, 0, 0.38, -0.12);
+    for (const s of [-1, 1]) { cap(L, 0.04, 0.16, 0xf4f2ee, s * 0.055, 0.6, -0.1, 0, 0, -s * 0.15); det(() => cap(L, 0.02, 0.12, 0xffb4c4, s * 0.055, 0.6, -0.125, 0, 0, -s * 0.15)); }
+    ball(L, 0.06, 0xffffff, 0, 0.25, 0.22); for (const s of [-1, 1]) ball(L, 0.06, 0xe8e4dc, s * 0.09, 0.05, -0.08, 0.8, 0.6, 1.4);
+    det(() => ball(L, 0.02, 0xff9aa8, 0, 0.37, -0.245)); eyes(0.41, -0.235, 0.05, 0.026);
+    return { geo: mergedO(L), fly: 0, hop: 1 };
+  }
+  if (kind === 'poussin') {
+    ball(L, 0.16, 0xffd84a, 0, 0.18, 0); ball(L, 0.12, 0xffe36a, 0, 0.36, -0.04);
+    cyl3(L, 0.002, 0.035, 0.07, 0xff8a2a, 0, 0.35, -0.17, -Math.PI / 2, 0, 0, 6);
+    for (const s of [-1, 1]) { ball(L, 0.07, 0xffc83a, s * 0.15, 0.2, 0.02, 0.4, 0.8, 1); rb(L, 0.06, 0.02, 0.08, 0.01, 0xff8a2a, s * 0.06, 0.01, -0.02); }
+    ball(L, 0.03, 0xffc83a, 0, 0.49, -0.03, 1, 1.4, 1); eyes(0.39, -0.145, 0.05, 0.022);
+    return { geo: mergedO(L), fly: 0, hop: 1 };
+  }
+  if (kind === 'pingouin') {
+    ball(L, 0.18, 0x1c1e26, 0, 0.28, 0, 1, 1.4, 1); ball(L, 0.14, 0xf6f6f2, 0, 0.25, -0.07, 1, 1.4, 0.8);
+    cyl3(L, 0.002, 0.03, 0.08, 0xffa22a, 0, 0.44, -0.2, -Math.PI / 2, 0, 0, 6);
+    for (const s of [-1, 1]) { ball(L, 0.06, 0x1c1e26, s * 0.18, 0.28, 0, 0.35, 1.3, 0.8, 0, 0, s * 0.3); rb(L, 0.08, 0.025, 0.1, 0.012, 0xffa22a, s * 0.07, 0.012, -0.04); }
+    eyes(0.47, -0.15, 0.05, 0.024);
+    return { geo: mergedO(L), fly: 0 };
+  }
+  if (kind === 'dragon') {
+    rb(L, 0.24, 0.22, 0.36, 0.1, 0x3fa05a, 0, 0.0, 0.02); rb(L, 0.16, 0.12, 0.24, 0.05, 0xe8d27a, 0, -0.05, -0.02);
+    rb(L, 0.24, 0.2, 0.24, 0.09, 0x3fa05a, 0, 0.16, -0.2); rb(L, 0.14, 0.09, 0.12, 0.04, 0x4ab868, 0, 0.12, -0.33);
+    for (const s of [-1, 1]) { cyl3(L, 0.002, 0.03, 0.1, 0xf2ead6, s * 0.07, 0.3, -0.16, 0.4, 0, 0, 5); rb(L, 0.34, 0.02, 0.2, 0.01, 0x2e7a44, s * 0.24, 0.1, 0.04, 0, 0, s * 0.35); }
+    cap(L, 0.04, 0.24, 0x3fa05a, 0, 0.0, 0.3, Math.PI / 2 + 0.3, 0, 0); cyl3(L, 0.002, 0.05, 0.08, 0xff7a3a, 0, 0.02, 0.48, Math.PI / 2, 0, 0, 4);
+    eyes(0.2, -0.322, 0.06, 0.03);
+    return { geo: mergedO(L), fly: 0.75 };
+  }
+  // drone
+  rb(L, 0.26, 0.08, 0.26, 0.03, 0x4a5260, 0, 0, 0); rb(L, 0.12, 0.06, 0.12, 0.03, 0x2a2e36, 0, -0.06, -0.04);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { rb(L, 0.2, 0.025, 0.03, 0.01, 0x2a2e36, sx * 0.17, 0.02, sz * 0.17, 0, sx * sz * Math.PI / 4, 0); cyl3(L, 0.09, 0.09, 0.012, 0x8a96a6, sx * 0.24, 0.05, sz * 0.24); }
+  det(() => { ball(L, 0.03, 0x46d8ff, 0, -0.06, -0.1, 1, 1, 0.6); ball(L, 0.015, 0xff3a3a, 0, 0.045, 0.12); });
+  return { geo: mergedO(L), fly: 1.9 };
+}
+const PET_GEO = {};
+export class Pet {
+  constructor(scene, kind) {
+    this.scene = scene; this.kind = kind;
+    const G = PET_GEO[kind] || (PET_GEO[kind] = petGeo(kind));
+    this.fly = G.fly; this.hopper = !!G.hop;
+    this.mat = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonRamp() });
+    this.root = new THREE.Group(); this.body = new THREE.Mesh(G.geo, this.mat);
+    const o = new THREE.Mesh(G.geo.userData.outline || G.geo, outlineMat()); o.userData.outline = true; this.body.add(o);
+    this.root.add(this.body); this.root.scale.setScalar(PSCALE); scene.add(this.root);
+    this.p = null; this.yaw = 0; this.t = Math.random() * 10; this.moving = 0;
+  }
+  setShadow(on) { this.body.castShadow = on; }
+  // p = pieds du joueur, yaw = direction du regard
+  update(p, yaw, dt, alive) {
+    this.t += dt; this.root.visible = alive !== false;
+    const side = 0.95 * PSCALE, back = 0.75 * PSCALE, s = Math.sin(yaw), c = Math.cos(yaw);
+    const tx = p[0] + c * side + s * back, tz = p[2] - s * side + c * back, ty = p[1];
+    if (!this.p || Math.hypot(tx - this.p[0], tz - this.p[2]) > 9 || Math.abs(ty - this.p[1]) > 4) this.p = [tx, ty, tz];
+    const dx = tx - this.p[0], dz = tz - this.p[2], d = Math.hypot(dx, dz);
+    const sp = Math.min(d, (2 + d * 4) * dt);
+    if (d > 0.05) { this.p[0] += dx / d * sp; this.p[2] += dz / d * sp; }
+    this.p[1] += (ty - this.p[1]) * Math.min(1, dt * 10);
+    this.moving += ((d > 0.25 ? 1 : 0) - this.moving) * Math.min(1, dt * 8);
+    const want = d > 0.25 ? Math.atan2(-dx, -dz) : yaw;
+    let a = want - this.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); this.yaw += a * Math.min(1, dt * 8);
+    let y = this.p[1];
+    if (this.fly) y += this.fly * PSCALE + Math.sin(this.t * 2.4) * 0.08;
+    else y += Math.abs(Math.sin(this.t * (this.hopper ? 9 : 13))) * (this.hopper ? 0.14 : 0.06) * this.moving;
+    this.root.position.set(this.p[0], y, this.p[2]); this.root.rotation.y = this.yaw;
+    this.body.rotation.z = this.fly ? Math.sin(this.t * 1.7) * 0.08 : Math.sin(this.t * 13) * 0.05 * this.moving;
+  }
+  dispose() { this.scene.remove(this.root); this.mat.dispose(); }
 }

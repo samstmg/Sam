@@ -7,7 +7,9 @@ const MATS = {
   floor: ['#6f7378', 'grid'], wall: ['#c9c2b4', 'panel'], metal: ['#59626d', 'plate'], crate: ['#b9873f', 'crate'],
   wood: ['#8a5a32', 'plank'], concrete: ['#9a9a95', 'noise'], brick: ['#a5553d', 'brick'], carR: ['#c43a35', 'car'],
   carB: ['#2f6fb8', 'car'], accent: ['#e0a92c', 'stripe'], asphalt: ['#3a3d44', 'road'], sand: ['#c9b083', 'noise'],
-  camo: ['#5f6b45', 'camo'], sandbag: ['#b59b6a', 'bag'], contR: ['#a8432f', 'ribs'], contG: ['#4f7a4a', 'ribs']
+  camo: ['#5f6b45', 'camo'], sandbag: ['#b59b6a', 'bag'], contR: ['#a8432f', 'ribs'], contG: ['#4f7a4a', 'ribs'],
+  snow: ['#eef2f5', 'noise'], ice: ['#a8d8ea', 'grid'], water: ['#2f86c0', 'noise'], leaves: ['#4f8a3a', 'camo'], pine: ['#2f5a34', 'noise'],
+  palm: ['#8a6a3a', 'plank'], roof: ['#8a3a2a', 'plank'], rock: ['#7a7470', 'noise']
 };
 export const matColor = m => parseInt(((MATS[m] || ['#888888'])[0]).slice(1), 16) || 0x888888;
 // Matériaux lumineux : pas d'ombrage.
@@ -144,7 +146,7 @@ export class World {
       const [col, kind] = MATS[m] || ['#888888', 'noise'];
       const mat = GLOW[m] ? new THREE.MeshBasicMaterial({ color: GLOW[m] }) : new THREE.MeshLambertMaterial({ map: makeTexture(col, kind, seed++), vertexColors: true });
       const mesh = new THREE.Mesh(mergeGeometries(byMat[m]), mat);
-      mesh.castShadow = !GLOW[m] && m !== 'floor' && m !== 'asphalt' && m !== 'sand'; mesh.receiveShadow = !GLOW[m];
+      mesh.castShadow = !GLOW[m] && !['floor', 'asphalt', 'sand', 'snow', 'water', 'ice'].includes(m); mesh.receiveShadow = !GLOW[m];
       this.group.add(mesh);
       byMat[m].forEach(g => g.dispose());
     }

@@ -1,16 +1,16 @@
 // Blokshot : boucle de jeu, joueurs, bots, modes, réseau et interface.
 import * as THREE from 'three';
-import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, kindOf, PRIM_CATS, wLvl, NADE, STREAKS, XP, levelOf, SKINS, CAMOS, skinOf, camoOf } from './data.js';
+import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, TODS, timed, kindOf, PRIM_CATS, wLvl, NADE, STREAKS, XP, levelOf, SKINS, CAMOS, skinOf, camoOf, HATS, PETS, ATTS, attSlots, attOf, withAtts, hatOf, petOf } from './data.js';
 import { World, rayPlayer, matColor } from './world.js';
 import { FX } from './fx.js';
-import { Character, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
+import { Character, Pet, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
 import { initAudio, setVolume, SFX } from './audio.js';
 import * as NET from './net.js';
 import { SET, saveSet, Q, QUALITY, TOUCH, ld, sv, isDown, actionOf, ACTIONS, bindOf, keyName, DEFAULTS } from './settings.js';
 import { Sky } from './sky.js';
-import ICON, { buildIcons, planCanvas, mapThumb } from './icons.js';
+import ICON, { buildIcons, planCanvas, mapThumb, bustPic, petPic, gunPic, iconsDone } from './icons.js';
 
-const VERSION = 5;
+const VERSION = 6;
 const $ = id => document.getElementById(id);
 const now = () => performance.now() / 1000;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -32,10 +32,15 @@ const DIFF = [
 
 const PROT = 1.2; // protection après l'apparition (s)
 // Profil du joueur (gardé sur l'appareil) : XP, tenue, camouflage, statistiques.
-const PROF = Object.assign({ xp: 0, skin: 'recrue', camo: 'acier', kills: 0, games: 0, wins: 0 }, ld('prof', {}));
+const PROF = Object.assign({ xp: 0, skin: 'recrue', camo: 'acier', hat: 'auto', pet: 'none', att: {}, kills: 0, games: 0, wins: 0 }, ld('prof', {}));
 const myLvl = () => levelOf(PROF.xp).lvl;
+// Caractéristiques de mes armes, avec mes accessoires.
+const WS = id => withAtts(id, PROF.att && PROF.att[id]);
 if (skinOf(PROF.skin).lvl > myLvl()) PROF.skin = 'recrue';
 if (camoOf(PROF.camo).lvl > myLvl()) PROF.camo = 'acier';
+if (hatOf(PROF.hat).lvl > myLvl()) PROF.hat = 'auto'; if (petOf(PROF.pet).lvl > myLvl()) PROF.pet = 'none';
+// Tenue avec le couvre-chef choisi
+const lookOf = (sk, ht) => { const k = skinOf(sk); return ht && ht !== 'auto' && hatOf(ht).id === ht ? Object.assign({}, k, { hat: ht }) : k; };
 const saveProf = () => sv('prof', PROF);
 setVolume(SET.vol);
 
@@ -64,6 +69,7 @@ const vmScene = new THREE.Scene(), vmCam = new THREE.PerspectiveCamera(60, 1, 0.
 const vmHemi = new THREE.HemisphereLight(0xffffff, 0x555555, 1.3), vmSun = new THREE.DirectionalLight(0xffffff, 1.1);
 vmSun.position.set(1, 2, 1); vmScene.add(vmHemi, vmSun);
 function setWorld(map) {
+  map = timed(map, G.phase === 'menu' ? 'auto' : G.room.tod);
   G.world = new World(scene, map, { shadow: Q().shadow });
   const L = map.light || {}, E = map.env;
   hemi.intensity = L.hemi != null ? L.hemi : 1.2; sun.intensity = L.sun != null ? L.sun : 1.5; sun.color.setHex(L.sunColor || 0xffffff);
@@ -99,7 +105,7 @@ addEventListener('resize', resize);
 /* ---------- État ---------- */
 const G = {
   phase: 'menu', online: false, host: true, net: null, code: '',
-  room: Object.assign({ map: 'warehouse', mode: 'ffa', bots: 5, diff: 1 }, ld('room', {})),
+  room: Object.assign({ map: 'warehouse', mode: 'ffa', bots: 5, diff: 1, tod: 'auto' }, ld('room', {})),
   myId: 'h', players: new Map(), world: null, scores: { r: 0, b: 0 }, endsAt: 0, tl: 0,
   peers: new Map(), nextId: 1, lastEnd: null, nades: new Map(), nadeId: 1
 };
@@ -122,7 +128,7 @@ function weaponsOf(P) {
   return { 1: P.prim, 2: P.sec || 'pistol', 3: 'knife' };
 }
 function curW() { const P = me(), ws = weaponsOf(P); return ws[ME.slot] || ws[1]; }
-function resetAmmo() { ME.ammo = {}; for (const k in WEAPONS) ME.ammo[k] = WEAPONS[k].mag; ME.reloadEnd = 0; }
+function resetAmmo() { ME.ammo = {}; for (const k in WEAPONS) ME.ammo[k] = WS(k).mag; ME.reloadEnd = 0; }
 function selectSlot(n) {
   const P = me(); if (!P || !P.alive) return;
   const ws = weaponsOf(P); if (!ws[n] || n === ME.slot) return;
@@ -131,7 +137,7 @@ function selectSlot(n) {
 const SWITCH = 0.15; // temps pour sortir une arme (s)
 function cycleSlot(d) { const P = me(); if (!P) return; const ks = Object.keys(weaponsOf(P)).map(Number); let i = ks.indexOf(ME.slot); i = (i + d + ks.length) % ks.length; selectSlot(ks[i]); }
 function reload() {
-  const P = me(), w = curW(), W = WEAPONS[w];
+  const P = me(), w = curW(), W = WS(w);
   if (!P || !P.alive || W.melee || ME.ammo[w] >= W.mag || now() < ME.reloadEnd) return;
   ME.reloadEnd = now() + W.reload; ME.reloadW = w; ME.zoom = false; SFX.reload();
 }
@@ -293,7 +299,7 @@ function mySpread(P, W, t) {
 // Renvoie true si l'arme a tiré.
 function fire() {
   const P = me(), t = now(); if (!P || !P.alive || G.phase !== 'play') return false;
-  const wid = curW(), W = WEAPONS[wid];
+  const wid = curW(), W = WS(wid);
   if (t < ME.nextShot || t < ME.switchEnd) return false;
   if (t < ME.reloadEnd) {
     // Tirer coupe le rechargement s'il reste des balles dans le chargeur
@@ -307,7 +313,7 @@ function fire() {
   P.rp = P.p;
   const { hits, end, eye } = shoot(P, wid, spread);
   SFX.shot(W); ME.kick = 1;
-  if (ME.vm && ME.vm.userData.flash && !W.melee) { const fl = ME.vm.userData.flash; fl.visible = true; fl.rotation.z = Math.random() * 3; fl.scale.setScalar(0.8 + Math.random() * 0.45); ME.flashT = 0.045; }
+  if (ME.vm && ME.vm.userData.flash && !W.melee && !W.quiet) { const fl = ME.vm.userData.flash; fl.visible = true; fl.rotation.z = Math.random() * 3; fl.scale.setScalar(0.8 + Math.random() * 0.45); ME.flashT = 0.045; }
   if (!W.melee) { const mz = muzzle(); muzLight.position.set(mz[0], mz[1], mz[2]); muzLight.intensity = 14; ME.lightT = 0.05; }
   const kd = kindOf(wid);
   if ((kd === 'sniper' || kd === 'shotgun') && !W.semi && !W.auto) ME.cyc = { t, d: W.rate * (kd === 'sniper' ? 0.85 : 0.7), w: wid, ej: false };
@@ -340,7 +346,7 @@ function predictHit(v, amount, wid, head) {
 // Le viseur est-il sur un ennemi visible, à portée de l'arme ?
 // Renvoie l'ennemi visé (ou proche du viseur) et le point à viser, sinon null.
 function aimTarget(P) {
-  const W = WEAPONS[curW()], eye = [P.p[0], P.p[1] + eyeOf(P), P.p[2]], d = dirFrom(P.yaw, P.pitch, 0);
+  const W = WS(curW()), eye = [P.p[0], P.p[1] + eyeOf(P), P.p[2]], d = dirFrom(P.yaw, P.pitch, 0);
   const maxT = Math.min(W.range, 320), tw = G.world.ray(eye, d, maxT);
   let best = null;
   for (const o of G.players.values()) {
@@ -462,7 +468,7 @@ function startGame() {
   for (let i = 0; i < nb; i++) {
     const b = mkPlayer('b' + i, 'BOT ' + BOT_NAMES[i % BOT_NAMES.length], assignTeam(), true);
     b.prim = PRIMARIES[Math.floor(Math.random() * PRIMARIES.length)]; b.sec = SECONDARIES[Math.floor(Math.random() * SECONDARIES.length)];
-    b.lv = 1 + Math.floor(Math.random() * 18); { const ok = SKINS.filter(k => k.lvl <= b.lv), oc = CAMOS.filter(k => k.lvl <= b.lv); b.sk = ok[Math.floor(Math.random() * ok.length)].id; b.cm = oc[Math.floor(Math.random() * oc.length)].id; }
+    b.lv = 1 + Math.floor(Math.random() * 18); { const ok = SKINS.filter(k => k.lvl <= b.lv), oc = CAMOS.filter(k => k.lvl <= b.lv); b.sk = ok[Math.floor(Math.random() * ok.length)].id; b.ht = Math.random() < 0.4 ? HATS[2 + Math.floor(Math.random() * (HATS.length - 2))].id : 'auto'; b.pt = Math.random() < 0.3 ? PETS[1 + Math.floor(Math.random() * (PETS.length - 1))].id : 'none'; b.cm = oc[Math.floor(Math.random() * oc.length)].id; }
     b.ai = { next: 0, target: null, seen: 0, strafe: 1, strafeT: 0, goal: null, goalT: 0, prev: [0, 0, 0], stuckT: 0, last: null };
     G.players.set(b.id, b);
   }
@@ -536,7 +542,7 @@ function throwNade() {
 }
 
 function snapList() {
-  return [...G.players.values()].map(P => [P.id, P.name, P.team, P.bot ? 1 : 0, r2(P.p[0]), r2(P.p[1]), r2(P.p[2]), r2(P.yaw), r2(P.pitch), Math.round(P.hp), P.alive ? 1 : 0, P.w, P.kills, P.deaths, P.lvl, r2(P.an), P.sk, P.cm, P.lv, P.cr ? 1 : 0, P.rl ? 1 : 0]);
+  return [...G.players.values()].map(P => [P.id, P.name, P.team, P.bot ? 1 : 0, r2(P.p[0]), r2(P.p[1]), r2(P.p[2]), r2(P.yaw), r2(P.pitch), Math.round(P.hp), P.alive ? 1 : 0, P.w, P.kills, P.deaths, P.lvl, r2(P.an), P.sk, P.cm, P.lv, P.cr ? 1 : 0, P.rl ? 1 : 0, P.ht || 'auto', P.pt || 'none']);
 }
 
 /* ---------- Bots ---------- */
@@ -616,10 +622,10 @@ function onMsg(m, local) {
   if (m.t === 'snap' && !G.host) {
     const seen = new Set();
     for (const a of m.pl) {
-      const [id, name, team, bot, x, y, z, yaw, pitch, hp, alive, w, kills, deaths, lvl, an, sk, cm, lv, cr, rl] = a;
+      const [id, name, team, bot, x, y, z, yaw, pitch, hp, alive, w, kills, deaths, lvl, an, sk, cm, lv, cr, rl, ht, pt] = a;
       seen.add(id);
       let P = G.players.get(id); if (!P) { P = mkPlayer(id, name, team, bot); G.players.set(id, P); }
-      P.name = name; P.team = team; P.bot = !!bot; P.hp = hp; P.kills = kills; P.deaths = deaths; P.sk = sk; P.cm = cm; P.lv = lv;
+      P.name = name; P.team = team; P.bot = !!bot; P.hp = hp; P.kills = kills; P.deaths = deaths; P.sk = sk; P.cm = cm; P.lv = lv; P.ht = ht; P.pt = pt;
       if (id === G.myId) { const before = P.lvl; P.lvl = lvl; if (before !== lvl && G.room.mode === 'gun') { ME.slot = 1; resetAmmo(); } continue; }
       P.alive = !!alive; P.w = w; P.lvl = lvl; P.an = an; P.cr = cr; P.rl = rl;
       P.buf.push({ t, p: [x, y, z], yaw, pitch }); if (P.buf.length > 12) P.buf.shift();
@@ -671,7 +677,7 @@ function onMsg(m, local) {
   }
   if (m.t === 'start') {
     G.room = m.room; loadWorld(); G.phase = 'play';
-    if (!G.host) { G.endsAt = 0; for (const a of m.pl) { let P = G.players.get(a[0]); if (!P) G.players.set(a[0], P = mkPlayer(a[0], a[1], a[2], a[3])); P.team = a[2]; P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.alive = false; } }
+    if (!G.host) { G.endsAt = 0; for (const a of m.pl) { let P = G.players.get(a[0]); if (!P) G.players.set(a[0], P = mkPlayer(a[0], a[1], a[2], a[3])); P.team = a[2]; P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; P.alive = false; } }
     ME.xpGain = 0; ME.mk = 0; ME.played = true; ME.st = { shots: 0, hitShots: 0, heads: 0, dmg: 0, kills: 0, deaths: 0, best: 0, cur: 0 }; ME.killerId = null; ME.deathPos = null; dropBody(null); clearDmgNums(); mmBuild();
     $('mmInfo').textContent = MODES[G.room.mode].name + ' · ' + G.world.map.name;
     $('feed').innerHTML = ''; show('hud'); ME.killer = ''; showDead(true, true);
@@ -705,7 +711,7 @@ function hostOnMsg(peer, m) {
     if (humans >= 8) { G.net.send(peer, { t: 'err', m: 'Le salon est plein (8 joueurs).' }); return; }
     const id = 'p' + (G.nextId++), P = mkPlayer(id, cleanName(m.name) || 'Joueur', 'n', false);
     if (PRIMARIES.includes(m.prim)) P.prim = m.prim; if (SECONDARIES.includes(m.se)) P.sec = m.se;
-    P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.lv = clamp(m.lv | 0, 1, 999);
+    P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.lv = clamp(m.lv | 0, 1, 999); P.ht = hatOf(m.ht).id; P.pt = petOf(m.pt).id;
     G.peers.set(peer, id); G.players.set(id, P);
     if (G.phase === 'play') {
       // Retire un bot si la partie est pleine
@@ -749,7 +755,7 @@ function clientOnMsg(m) {
   if (!m || typeof m !== 'object') return;
   if (m.t === 'welcome') {
     G.myId = m.id; G.room = m.room; G.code = m.code;
-    for (const a of m.pl) { const P = mkPlayer(a[0], a[1], a[2], a[3]); P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; G.players.set(a[0], P); }
+    for (const a of m.pl) { const P = mkPlayer(a[0], a[1], a[2], a[3]); P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; G.players.set(a[0], P); }
     if (!G.players.has(G.myId)) G.players.set(G.myId, mkPlayer(G.myId, myName(), 'n', false));
     if (m.phase === 'play') onMsg({ t: 'start', room: m.room, pl: m.pl }); else { G.phase = 'lobby'; G.lobbyPl = m.pl.filter(a => !a[3]).map(a => [a[0], a[1], a[18], a[16]]); showLobby(); }
     return;
@@ -782,7 +788,7 @@ function localUpdate(dt) {
   fx += touch.mx; fz += touch.mz;
   const s = Math.sin(P.yaw), c = Math.cos(P.yaw);
   let wx = fx * c + fz * s, wz = -fx * s + fz * c; const L = Math.hypot(wx, wz); if (L > 1) { wx /= L; wz /= L; }
-  const W = WEAPONS[curW()];
+  const W = WS(curW());
   const wasGround = P.ground;
   setCrouch(P, !!(isDown(keys, 'crouch') || touch.crouch));
   const mul = W.speed * (ME.zoom ? 0.6 : 1) * (P.cr && P.slideT <= 0 ? 0.5 : 1);
@@ -790,7 +796,7 @@ function localUpdate(dt) {
   P.rp = P.p; P.w = curW(); P.rl = ME.reloadEnd > now() ? 1 : 0;
   if (P.ground && P.an > 2) { ME.stepT -= dt * P.an; if (ME.stepT <= 0) { ME.stepT = 2.6; SFX.step(); } }
   if (!wasGround && P.ground) ME.land = 0.15;
-  if (ME.reloadEnd && now() >= ME.reloadEnd && ME.reloadW) { ME.ammo[ME.reloadW] = WEAPONS[ME.reloadW].mag; ME.reloadW = null; ME.reloadEnd = 0; }
+  if (ME.reloadEnd && now() >= ME.reloadEnd && ME.reloadW) { ME.ammo[ME.reloadW] = WS(ME.reloadW).mag; ME.reloadW = null; ME.reloadEnd = 0; }
   // Tir automatique : l'arme tire seule quand le viseur est sur un ennemi (après un très court délai).
   const T = aimTarget(P);
   ME.onT = !!T;
@@ -816,6 +822,21 @@ function netTick(dt) {
     if (P && P.alive) G.net.send({ t: 'st', p: P.p.map(r2), y: r2(P.yaw), pi: r2(P.pitch), w: P.w, an: r2(P.an), pr: ME.prim, se: ME.sec, c: P.cr ? 1 : 0, r: P.rl ? 1 : 0, l: P.life });
   }
 }
+// Animaux de compagnie de tous les joueurs (le mien compris).
+const PETS_ON = new Map();
+function updatePets(dt) {
+  const live = G.phase === 'play' || G.phase === 'end';
+  for (const P of live ? G.players.values() : []) {
+    const kind = P.id === G.myId ? PROF.pet : P.pt;
+    let o = PETS_ON.get(P.id);
+    if (o && o.kind !== kind) { o.dispose(); PETS_ON.delete(P.id); o = null; }
+    if (!kind || kind === 'none' || !petOf(kind) || petOf(kind).id !== kind) continue;
+    if (!o) { o = new Pet(scene, kind); o.setShadow(Q().dyn && Q().shadow > 0); PETS_ON.set(P.id, o); }
+    const mine = P.id === G.myId, pos = mine ? P.p : P.rp;
+    if (pos) o.update(pos, (mine ? P.yaw : P.ryaw) || 0, dt, P.alive && !(P.pk));
+  }
+  for (const [id, o] of PETS_ON) if (!live || !G.players.has(id)) { o.dispose(); PETS_ON.delete(id); }
+}
 function updateOthers(dt) {
   const rt = now() - (G.host ? 0.1 : G.net && G.net.relay ? 0.22 : 0.13); // par le relais, un peu plus de marge
   for (const P of G.players.values()) {
@@ -831,8 +852,8 @@ function updateOthers(dt) {
         P.ryaw = a.yaw + angDiff(a.yaw, b.yaw) * k; P.rpitch = a.pitch + (b.pitch - a.pitch) * k;
       } else { P.ryaw = P.yaw; P.rpitch = P.pitch; }
     } else { P.ryaw = P.yaw; P.rpitch = P.pitch; }
-    const key = P.name + '|' + P.team + '|' + P.sk + '|' + P.cm;
-    if (!P.char || P.charKey !== key) { if (P.char) P.char.dispose(scene); P.char = new Character(scene, P.name, P.team, skinOf(P.sk), camoOf(P.cm).color); P.charKey = key; P.char.setShadow(Q().dyn && Q().shadow > 0); }
+    const key = P.name + '|' + P.team + '|' + P.sk + '|' + P.cm + '|' + P.ht;
+    if (!P.char || P.charKey !== key) { if (P.char) P.char.dispose(scene); P.char = new Character(scene, P.name, P.team, lookOf(P.sk, P.ht), camoOf(P.cm).color); P.charKey = key; P.char.setShadow(Q().dyn && Q().shadow > 0); }
     if (!P.gyT || now() > P.gyT) { P.gyT = now() + 0.1; P.char.groundY = groundAt(P.rp); }
     if (P.pk && now() - P.pk > (G.net && G.net.relay ? 2 : 1)) { P.pk = 0; P.hp = Math.max(P.hp, 1); } // l'hôte n'a pas confirmé : on annule
     P.char.setWeapon(P.w);
@@ -849,7 +870,7 @@ function updateOthers(dt) {
 /* ---------- Caméra et arme en main ---------- */
 function updateCamera(dt) {
   const P = me(); if (!P) return;
-  const W = WEAPONS[curW()];
+  const W = WS(curW());
   const targetFov = ME.zoom ? zoomFov(W) : baseFov() + (P.slideT > 0 ? 6 : 0);
   camera.fov += (targetFov - camera.fov) * Math.min(1, dt * 22); camera.updateProjectionMatrix();
   ME.kick = Math.max(0, ME.kick - dt * 9);
@@ -866,11 +887,11 @@ function updateCamera(dt) {
   } else deathCam(P, dt);
   // Arme en main
   const wid = curW();
-  const sleeve = teamsOn() && (P.team === 'r' || P.team === 'b') ? teamColor(P.team) : skinOf(PROF.skin).shirt, vk = wid + '|' + PROF.camo + '|' + sleeve;
-  if (ME.vmW !== vk) { if (ME.vm) { vmScene.remove(ME.vm); ME.vm.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); } ME.vm = viewModel(wid, camoOf(PROF.camo).color, sleeve); ME.vmW = vk; vmScene.add(ME.vm); }
+  const sleeve = teamsOn() && (P.team === 'r' || P.team === 'b') ? teamColor(P.team) : skinOf(PROF.skin).shirt, vk = wid + '|' + PROF.camo + '|' + sleeve + '|' + JSON.stringify(PROF.att[wid] || {});
+  if (ME.vmW !== vk) { if (ME.vm) { vmScene.remove(ME.vm); ME.vm.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); } ME.vm = viewModel(wid, camoOf(PROF.camo), sleeve, PROF.att[wid]); ME.vmW = vk; vmScene.add(ME.vm); }
   const vm = ME.vm, t = now();
   const sw = ME.switchEnd > t ? (ME.switchEnd - t) / SWITCH : 0;
-  const rp = ME.reloadEnd > t ? clamp(1 - (ME.reloadEnd - t) / WEAPONS[ME.reloadW || wid].reload, 0, 1) : 0;
+  const rp = ME.reloadEnd > t ? clamp(1 - (ME.reloadEnd - t) / WS(ME.reloadW || wid).reload, 0, 1) : 0;
   reloadSounds(wid, rp);
   const RL = poseReload(vm, wid, rp);
   let cy = 0;
@@ -884,7 +905,7 @@ function updateCamera(dt) {
   updateShells(dt);
   if (ME.lightT > 0) { ME.lightT -= dt; if (ME.lightT <= 0) muzLight.intensity = 0; }
   // Visée : le viseur de l'arme vient au centre de l'écran
-  const Wn = WEAPONS[wid], wantAds = ME.zoom && !Wn.melee && !rp ? 1 : 0;
+  const Wn = WS(wid), wantAds = ME.zoom && !Wn.melee && !rp ? 1 : 0;
   ME.ads = (ME.ads || 0) + (wantAds - (ME.ads || 0)) * Math.min(1, dt * 14);
   const A = ME.ads, sg = vm.userData.sight;
   const bob = (P.ground ? Math.min(1, P.an / SPEED) * (rp ? 0.4 : 1) : 0) * (SET.bob ? 1 : 0.3) * (1 - A * 0.85);
@@ -1033,7 +1054,7 @@ function drawMinimap() {
 let hudCache = '', fpsN = 0, fpsT = 0, lowSat = 1, heartT = 0;
 function updateHud(dt) {
   const P = me(); if (!P) return;
-  const wid = curW(), W = WEAPONS[wid], M = MODES[G.room.mode], t = now();
+  const wid = curW(), W = WS(wid), M = MODES[G.room.mode], t = now();
   let top = `<span class="tm${G.tl < 30 ? ' lo' : ''}">${fmtT(G.tl)}</span>`;
   if (M.teams) {
     const pr = x => Math.min(100, x / M.limit * 100).toFixed(1);
@@ -1126,7 +1147,7 @@ function setSec(p) {
   for (const el of [$('dPrim'), $('sPrim')]) if (el) drawPrim(el);
   resetAmmo(); SFX.ui();
 }
-function myLook(P) { P.prim = ME.prim; P.sec = ME.sec; P.sk = PROF.skin; P.cm = PROF.camo; P.lv = myLvl(); }
+function myLook(P) { P.prim = ME.prim; P.sec = ME.sec; P.sk = PROF.skin; P.cm = PROF.camo; P.ht = PROF.hat; P.pt = PROF.pet; P.lv = myLvl(); }
 // XP de fin de partie : renvoie le détail pour l'écran de fin.
 function awardXp(m) {
   if (!ME.played) return null;
@@ -1137,7 +1158,7 @@ function awardXp(m) {
   PROF.deaths = (PROF.deaths || 0) + ME.st.deaths; PROF.heads = (PROF.heads || 0) + ME.st.heads; PROF.best = Math.max(PROF.best || 0, ME.st.best);
   saveProf();
   lbSend();
-  const after = myLvl(), un = [...SKINS, ...CAMOS, ...Object.values(WEAPONS).filter(w => w.lvl)].filter(x => x.lvl > before && x.lvl <= after);
+  const after = myLvl(), un = []; for (let l = before + 1; l <= after; l++) un.push(...rewardsAt(l));
   if (P) P.lv = after;
   if (after > before) setTimeout(() => SFX.level(), 300);
   return { gain, won, before, after, un };
@@ -1163,6 +1184,7 @@ function showLobby() {
   $('sMode').innerHTML = Object.values(MODES).map(m => `<button class="opt" data-v="${m.id}" aria-pressed="${G.room.mode === m.id}" ${dis ? 'disabled' : ''}><b>${esc(m.name)}</b><span>${esc(m.desc)}</span></button>`).join('');
   $('sMap').innerHTML = Object.values(MAPS).map(m => `<button class="mapc" data-v="${m.id}" aria-pressed="${G.room.map === m.id}" ${dis ? 'disabled' : ''}><img src="${mapThumb(m)}" alt=""><b>${esc(m.name)}</b></button>`).join('');
   $('sBots').innerHTML = [0, 1, 3, 5, 7].map(n => `<button data-v="${n}" aria-pressed="${G.room.bots === n}" ${dis ? 'disabled' : ''}>${n}</button>`).join('');
+  $('sTod').innerHTML = TODS.map(([v, n]) => `<button data-v="${v}" aria-pressed="${(G.room.tod || 'auto') === v}" ${dis ? 'disabled' : ''}>${n}</button>`).join('');
   $('sDiff').innerHTML = ['Facile', 'Normal', 'Difficile'].map((n, i) => `<button data-v="${i}" aria-pressed="${G.room.diff === i}" ${dis ? 'disabled' : ''}>${n}</button>`).join('');
   drawPrim($('sPrim'));
   $('lStart').hidden = !G.host; $('lWait').hidden = G.host;
@@ -1170,11 +1192,12 @@ function showLobby() {
   lobbyWorld();
 }
 // Dans le salon, on survole la carte choisie
-function lobbyWorld() { if (G.phase === 'lobby' && (!G.world || G.world.map.id !== G.room.map)) { unloadWorld(); setWorld(MAPS[G.room.map] || MAPS.warehouse); } }
+function lobbyWorld() { if (G.phase === 'lobby' && (!G.world || G.world.map.id !== G.room.map || (G.world.map.tod || 'auto') !== (G.room.tod || 'auto'))) { unloadWorld(); setWorld(MAPS[G.room.map] || MAPS.warehouse); } }
 function setRoom(k, v) { if (!G.host) return; G.room[k] = v; sv('room', G.room); SFX.ui(); sendLobby(); }
 $('sMode').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('mode', b.dataset.v); });
 $('sMap').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('map', b.dataset.v); });
 $('sBots').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('bots', +b.dataset.v); });
+$('sTod').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { setRoom('tod', b.dataset.v); lobbyWorld(); } });
 $('sDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('diff', +b.dataset.v); });
 $('sPrim').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { primCat = b.dataset.c; redrawPrim(); SFX.ui(); } else b.dataset.s ? setSec(b.dataset.s) : setPrim(b.dataset.p); });
 
@@ -1197,7 +1220,7 @@ function showEnd(m) {
   if (X) {
     const L = levelOf(PROF.xp);
     $('eXp').innerHTML = `<div class="xprow"><b>+${X.gain} XP</b><span>${X.after > X.before ? `Niveau ${X.before} → <b>${X.after}</b> !` : `Niveau ${X.after}`}</span></div><div class="xpbar"><i style="width:${Math.round(L.into / L.need * 100)}%"></i></div><small class="small">${L.into} / ${L.need} XP pour le niveau ${X.after + 1}</small>` +
-      (X.un.length ? `<p class="unl">Débloqué : ${X.un.map(u => esc((u.slot ? 'arme ' : u.color != null ? 'camo ' : 'tenue ') + u.name)).join(', ')}. Équipe-le dans Profil ou dans le choix des armes.</p>` : '');
+      (X.un.length ? `<p class="unl">Débloqué : ${X.un.map(u => esc(u[2].toLowerCase() + ' ' + u[1])).join(', ')}. Équipe-le dans Profil ou dans le choix des armes.</p>` : '');
   }
   $('eAgain').hidden = !G.host; $('eLobby').hidden = !G.host; $('eWait').hidden = G.host;
   $('eLobby').textContent = G.online ? 'Retour au salon' : 'Changer de carte';
@@ -1233,7 +1256,7 @@ async function joinRoom() {
     resetPlayers(); G.online = true; G.host = false; G.code = code; G.myId = '?';
     history.replaceState(null, '', '?salon=' + code + keepPeer());
     if (G.net.relay) toast('Connexion directe bloquée : tu passes par le relais');
-    G.net.send({ t: 'hello', v: VERSION, name: myName(), prim: ME.prim, se: ME.sec, sk: PROF.skin, cm: PROF.camo, lv: myLvl() });
+    G.net.send({ t: 'hello', v: VERSION, name: myName(), prim: ME.prim, se: ME.sec, sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, lv: myLvl() });
     setBusy(false);
   } catch (e) { setBusy(false); $('mErr').textContent = NET.errText(e); }
 }
@@ -1457,17 +1480,61 @@ function drawProfile() {
   $('prHead').innerHTML = `<div class="xprow"><b><span class="lv big">${L.lvl}</span>Niveau ${L.lvl}</b><span class="small">${L.into} / ${L.need} XP</span></div><div class="xpbar"><i style="width:${Math.round(L.into / L.need * 100)}%"></i></div>
     <div class="stats"><div><b>${PROF.games}</b><span>parties</span></div><div><b>${PROF.wins}</b><span>victoires</span></div><div><b>${PROF.kills}</b><span>éliminations</span></div><div><b>${(PROF.kills / Math.max(1, PROF.deaths || 0)).toFixed(1)}</b><span>ratio</span></div><div><b>${PROF.heads || 0}</b><span>tirs à la tête</span></div><div><b>${PROF.best || 0}</b><span>meilleure série</span></div></div>
     <p class="small" style="margin:8px 0 0">XP : ${XP.kill} par élimination, +${XP.head} à la tête, bonus de série, ${XP.game} par partie, ${XP.win} pour une victoire.</p>`;
-  $('prSkins').innerHTML = SKINS.map(k => { const lock = k.lvl > L.lvl; return `<button class="sk" data-k="${k.id}" aria-pressed="${PROF.skin === k.id}" ${lock ? 'disabled' : ''}><img src="${pic(k.id)}" alt=""><b>${esc(k.name)}</b><small>${lock ? '🔒 niveau ' + k.lvl : PROF.skin === k.id ? 'équipée' : 'disponible'}</small></button>`; }).join('');
-  $('prCamos').innerHTML = CAMOS.map(k => { const lock = k.lvl > L.lvl; return `<button class="sk" data-c="${k.id}" aria-pressed="${PROF.camo === k.id}" ${lock ? 'disabled' : ''}><img class="g" src="${ICON.cm[k.id] || ''}" alt=""><b>${esc(k.name)}</b><small>${lock ? '🔒 niveau ' + k.lvl : PROF.camo === k.id ? 'équipé' : 'disponible'}</small></button>`; }).join('');
-  $('prSkins').hidden = prTab !== 'sk'; $('prCamos').hidden = prTab !== 'cm';
-  for (const b of $('prTabs').children) b.setAttribute('aria-selected', b.dataset.t === prTab);
+  const card = (attr, on, lock, img, name, lvl, cls = '') => `<button class="sk" ${attr} aria-pressed="${on}" ${lock ? 'disabled' : ''}>${img ? `<img ${cls} src="${img}" alt="">` : `<span class="noimg">∅</span>`}<b>${esc(name)}</b><small>${lock ? '🔒 niveau ' + lvl : on ? 'équipé' : 'disponible'}</small></button>`;
+  const tab = prTab;
+  if (tab === 'sk') $('prSkins').innerHTML = SKINS.map(k => card(`data-k="${k.id}"`, PROF.skin === k.id, k.lvl > L.lvl, pic(k.id), k.name, k.lvl)).join('');
+  if (tab === 'ht') $('prHats').innerHTML = HATS.map(h => card(`data-h="${h.id}"`, PROF.hat === h.id, h.lvl > L.lvl, bustPic(PROF.skin + '|' + h.id, lookOf(PROF.skin, h.id)), h.name, h.lvl)).join('');
+  if (tab === 'pt') $('prPets').innerHTML = PETS.map(h => card(`data-pt="${h.id}"`, PROF.pet === h.id, h.lvl > L.lvl, petPic(h.id), h.name, h.lvl)).join('');
+  if (tab === 'cm') $('prCamos').innerHTML = CAMOS.map(k => card(`data-c="${k.id}"`, PROF.camo === k.id, k.lvl > L.lvl, ICON.cm[k.id] || '', k.name, k.lvl, 'class="g"')).join('');
+  if (tab === 'ar') drawArmory(L.lvl);
+  if (tab === 'tr') drawTiers(L.lvl);
+  iconsDone();
+  const box = { sk: 'prSkins', ht: 'prHats', pt: 'prPets', cm: 'prCamos', ar: 'prArm', tr: 'prTiers' };
+  for (const k in box) $(box[k]).hidden = k !== tab;
+  for (const b of $('prTabs').children) b.setAttribute('aria-selected', b.dataset.t === tab);
+}
+// Armurerie : accessoires de chaque arme, avec l'effet sur ses caractéristiques.
+let arW = null;
+function drawArmory(lvl) {
+  if (!arW || !WEAPONS[arW] || !attSlots(arW).length) arW = ME.prim;
+  const groups = [...PRIM_CATS, ['pistol', 'Pistolets']];
+  const sel = `<select id="arSel" aria-label="Arme">${groups.map(([k, t]) => `<optgroup label="${esc(t)}">${Object.values(WEAPONS).filter(w => attSlots(w.id).length && (k === 'pistol' ? w.slot === 2 : w.slot === 1 && kindOf(w.id) === k)).map(w => `<option value="${w.id}" ${w.id === arW ? 'selected' : ''}>${esc(w.name)} · ${esc(w.type)}${wLvl(w.id) > lvl ? ' 🔒' : ''}</option>`).join('')}</optgroup>`).join('')}</select>`;
+  const cur = PROF.att[arW] || {}, B = WEAPONS[arW], A = withAtts(arW, cur);
+  const rows = attSlots(arW).map(sl => `<div class="arow"><span>${esc(ATTS[sl].name)}</span><div class="aopts">${ATTS[sl].list.map(a => `<button data-sl="${sl}" data-a="${a.id}" aria-pressed="${(cur[sl] || '') === a.id}" ${a.lvl > lvl ? 'disabled' : ''}>${esc(a.name)}<small>${a.lvl > lvl ? '🔒 niveau ' + a.lvl : esc(a.desc || 'De base')}</small></button>`).join('')}</div></div>`).join('');
+  const cmp = (name, b, a, fmt, lowGood) => { const d = a - b, cls = Math.abs(d) < 1e-9 ? '' : (d < 0) === !!lowGood ? 'up' : 'dn'; return `<div>${name}<b class="${cls}">${fmt(a)}${cls ? ` <small>(avant ${fmt(b)})</small>` : ''}</b></div>`; };
+  const pc = v => Math.round(v * 1000) / 10 + '', sec = v => v.toFixed(2).replace('.', ',') + ' s';
+  const stats = `<div class="astats">${cmp('Recul', B.recoil, A.recoil, v => pc(v), true)}${cmp('Dispersion en mouvement', B.move, A.move, v => pc(v), true)}${cmp('Dispersion sans viser', B.zoom ? B.hip : B.spread, A.zoom ? A.hip : A.spread, v => pc(v), true)}${cmp('Chargeur', B.mag, A.mag, v => v + ' balles')}${cmp('Recharge', B.reload, A.reload, sec, true)}${cmp('Grossissement', B.ads, A.ads, v => '×' + v.toFixed(1).replace('.', ','))}<div>Son<b class="${A.quiet ? 'up' : ''}">${A.quiet ? 'Discret' : 'Normal'}</b></div></div>`;
+  $('prArm').innerHTML = sel + `<img class="apic" src="${gunPic(arW, camoOf(PROF.camo), cur)}" alt="">` + (wLvl(arW) > lvl ? `<p class="small">🔒 Cette arme se débloque au niveau ${wLvl(arW)}. Tu peux déjà préparer ses accessoires.</p>` : '') + rows + stats;
+  $('arSel').onchange = e => { arW = e.target.value; SFX.ui(); drawProfile(); };
+}
+// Paliers : ce que chaque niveau débloque, du niveau 1 au niveau 50.
+function rewardsAt(l) {
+  const R = [];
+  for (const k of SKINS) if (k.lvl === l) R.push([pic(k.id), k.name, 'Tenue']);
+  for (const h of HATS) if (h.lvl === l && h.id !== 'auto' && h.id !== 'none') R.push([bustPic(PROF.skin + '|' + h.id, lookOf(PROF.skin, h.id)), h.name, 'Chapeau']);
+  for (const h of PETS) if (h.lvl === l && h.id !== 'none') R.push([petPic(h.id), h.name, 'Animal']);
+  for (const k of CAMOS) if (k.lvl === l) R.push([ICON.cm[k.id] || '', k.name, 'Revêtement']);
+  for (const w of Object.values(WEAPONS)) if ((w.lvl || 1) === l && w.slot) R.push([ICON.c[w.id] || '', w.name, w.type]);
+  for (const sl in ATTS) for (const a of ATTS[sl].list) if (a.id && a.lvl === l) R.push(['🔧', a.name, 'Accessoire · ' + ATTS[sl].name]);
+  return R;
+}
+function drawTiers(lvl) {
+  let h = `<p class="small" style="margin:0 0 8px">Gagne de l'XP en jouant : chaque niveau débloque des récompenses. Tu es au niveau <b>${lvl}</b>.</p>`;
+  for (let l = 1; l <= 50; l++) {
+    const R = rewardsAt(l); if (!R.length) continue;
+    h += `<div class="tier ${l < lvl ? 'done' : l === lvl ? 'cur' : 'lock'}" ${l === lvl ? 'id="trCur"' : ''}><b><em>${l <= lvl ? '✅' : '🔒'}</em>Niv. ${l}</b><div class="rw">${R.map(([img, n, t]) => `<span>${img.startsWith('data:') ? `<img src="${img}" alt="">` : `<b class="ico">${img || '🎁'}</b>`}<span style="display:block;background:none;padding:0">${esc(n)}<i>${esc(t)}</i></span></span>`).join('')}</div></div>`;
+  }
+  $('prTiers').innerHTML = h;
+  const c = $('trCur') || [...$('prTiers').querySelectorAll('.tier.lock')][0]; if (c) setTimeout(() => c.scrollIntoView({ block: 'center' }), 30);
 }
 $('bProf').onclick = () => { initAudio(); drawProfile(); $('menu').hidden = true; $('prof').hidden = false; };
 $('prClose').onclick = () => { $('prof').hidden = true; updateMenuLvl(); show('menu'); };
 $('prTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prTab = b.dataset.t; SFX.ui(); drawProfile(); });
 $('prof').addEventListener('click', e => {
+  const ab = e.target.closest('button[data-sl]');
+  if (ab && !ab.disabled) { const c = PROF.att[arW] = Object.assign({}, PROF.att[arW]); c[ab.dataset.sl] = ab.dataset.a; if (!c[ab.dataset.sl]) delete c[ab.dataset.sl]; saveProf(); resetAmmo(); SFX.ui(); drawProfile(); return; }
   const b = e.target.closest('button.sk'); if (!b || b.disabled) return;
-  if (b.dataset.k) PROF.skin = b.dataset.k; if (b.dataset.c) PROF.camo = b.dataset.c;
+  if (b.dataset.k) PROF.skin = b.dataset.k; if (b.dataset.c) PROF.camo = b.dataset.c; if (b.dataset.h) PROF.hat = b.dataset.h; if (b.dataset.pt) PROF.pet = b.dataset.pt;
   saveProf(); SFX.ui(); drawProfile(); updateMenuLvl();
 });
 
@@ -1512,17 +1579,21 @@ function menuWorld() { if (G.world) return; setWorld(MAPS.warehouse); }
 let showChar = null, showKey = '';
 const mouse = { x: 0, y: 0 };
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
+let showPet = null;
 function showcase(dt, t) {
   const on = G.phase === 'menu' && G.world && G.world.map.id === 'warehouse';
-  if (!on) { if (showChar) { showChar.dispose(scene); showChar = null; showKey = ''; } return false; }
-  const key = PROF.skin + '|' + PROF.camo + '|' + myName() + '|' + ME.prim;
+  if (!on) { if (showChar) { showChar.dispose(scene); showChar = null; showKey = ''; } if (showPet) { showPet.dispose(); showPet = null; } return false; }
+  const key = PROF.skin + '|' + PROF.camo + '|' + myName() + '|' + ME.prim + '|' + PROF.hat;
   if (!showChar || showKey !== key) {
     if (showChar) showChar.dispose(scene);
-    showChar = new Character(scene, myName(), 'n', skinOf(PROF.skin), camoOf(PROF.camo).color, { preview: true }); showChar.setWeapon(ME.prim); showChar.setShadow(Q().shadow > 0); showKey = key;
+    showChar = new Character(scene, myName(), 'n', lookOf(PROF.skin, PROF.hat), camoOf(PROF.camo).color, { preview: true }); showChar.setWeapon(ME.prim); showChar.setShadow(Q().shadow > 0); showKey = key;
     renderer.shadowMap.needsUpdate = true;
   }
   const narrow = innerWidth < 760, X = narrow ? 0 : 1;
   showChar.update([0, 3, 0], Math.PI - 0.35 + mouse.x * 0.45, -mouse.y * 0.3 + 0.04, 0, dt, true);
+  if (showPet && showPet.kind !== PROF.pet) { showPet.dispose(); showPet = null; }
+  if (!showPet && PROF.pet !== 'none') showPet = new Pet(scene, PROF.pet);
+  if (showPet) showPet.update([0, 3, 0], Math.PI - 0.6, dt, true);
   if (Q().shadow > 0 && !Q().dyn) renderer.shadowMap.needsUpdate = true;
   camera.fov = 42; camera.updateProjectionMatrix();
   camera.position.set(-2.4 * X + Math.sin(t * 0.25) * 0.25, 4.6, 5.6); camera.lookAt(-1.25 * X, 4.05, 0);
@@ -1547,10 +1618,10 @@ function frame() {
   if (G.phase === 'play' && G.world && me()) {
     localUpdate(dt);
     if (G.host) hostTick(dt); else G.tl = Math.max(0, G.tl - dt);
-    netTick(dt); updateOthers(dt); updateNades(dt); updateCamera(dt); updateFx(dt); updateHud(dt);
+    netTick(dt); updateOthers(dt); updatePets(dt); updateNades(dt); updateCamera(dt); updateFx(dt); updateHud(dt);
   } else if (G.world) {
     if (G.phase === 'play') netTick(dt);
-    if (G.phase === 'end' || G.phase === 'play') { if (G.host) hostTick(dt); updateOthers(dt); if (G.phase === 'play') updateNades(dt); }
+    if (G.phase === 'end' || G.phase === 'play') { if (G.host) hostTick(dt); updateOthers(dt); updatePets(dt); if (G.phase === 'play') updateNades(dt); }
     updateFx(dt);
     if (!G.camHold && !showcase(dt, t)) orbit(t);
     if (G.phase === 'end') netTick(dt);
