@@ -19,7 +19,7 @@ export const WEAPONS = {
   nade: { id: 'nade', name: 'Grenade', type: 'Grenade', slot: 0, dmg: 0, head: 1, rate: 0, mag: 0, reload: 0, spread: 0, move: 0, range: 0, auto: false, recoil: 0, speed: 1, thrown: true, sound: [0, 0] }
 };
 // Grenade : dégâts au centre, rayon, délai avant l'explosion, vitesse de lancer, nombre par vie.
-export const NADE = { dmg: 110, radius: 6.5, fuse: 1.7, speed: 17, perLife: 2, modes: ['ffa', 'tdm'] };
+export const NADE = { dmg: 110, radius: 6.5, fuse: 1.7, speed: 17, perLife: 2, modes: ['ffa', 'tdm', 'chrono'] };
 // Séries d'éliminations sans mourir : message et récompense.
 export const STREAKS = { 3: { name: 'Triplé !', nade: 1 }, 5: { name: 'Inarrêtable !', nade: 1, heal: true }, 8: { name: 'Légendaire !', nade: 2, heal: true }, 12: { name: 'Divin !', nade: 2, heal: true } };
 export const PRIMARIES = ['rifle', 'smg', 'shotgun', 'sniper', 'lmg'];
@@ -63,6 +63,7 @@ export const MODES = {
   ffa: { id: 'ffa', name: 'Chacun pour soi', desc: 'Tout le monde contre tout le monde. Premier à 25 éliminations.', limit: 25, time: 360, teams: false },
   tdm: { id: 'tdm', name: 'Équipes', desc: 'Rouges contre Bleus. Première équipe à 40 éliminations.', limit: 40, time: 480, teams: true },
   gun: { id: 'gun', name: 'Course aux armes', desc: 'Chaque élimination te donne une nouvelle arme. Le premier qui gagne au couteau remporte la partie.', limit: 0, time: 480, teams: false },
+  chrono: { id: 'chrono', name: 'Chrono 10 min', desc: 'Tu as 10 minutes pour éliminer le plus de joueurs possible. Pas de limite : le meilleur total gagne.', limit: 0, time: 600, teams: false },
   snipe: { id: 'snipe', name: 'Snipers', desc: 'Sniper et couteau seulement. Une balle suffit.', limit: 20, time: 360, teams: false }
 };
 // Course aux armes : arme par niveau, et éliminations pour passer au suivant.

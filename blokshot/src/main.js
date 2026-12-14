@@ -418,7 +418,7 @@ function checkWin() {
   let win = null;
   if (G.room.mode === 'gun') { const w = P.find(p => p.lvl >= GUN_LADDER.length); if (w) win = w.id; }
   else if (M.teams) { if (G.scores.r >= M.limit) win = 'r'; else if (G.scores.b >= M.limit) win = 'b'; }
-  else { const w = P.find(p => p.kills >= M.limit); if (w) win = w.id; }
+  else if (M.limit) { const w = P.find(p => p.kills >= M.limit); if (w) win = w.id; }
   if (win) endGame(win);
 }
 function ranking() {
@@ -1038,7 +1038,7 @@ function updateHud(dt) {
     const pr = x => Math.min(100, x / M.limit * 100).toFixed(1);
     top = `<span class="r"><b>${G.scores.r}</b><span class="pb"><i style="width:${pr(G.scores.r)}%;background:#d2483f"></i></span></span>` + top + `<span class="b"><b>${G.scores.b}</b><span class="pb"><i style="width:${pr(G.scores.b)}%;background:#3b78d6"></i></span></span>`;
   } else if (G.room.mode === 'gun') top += `<span class="s">Arme <em>${Math.min(P.lvl + 1, GUN_LADDER.length)}/${GUN_LADDER.length}</em>&nbsp;${esc(WEAPONS[GUN_LADDER[Math.min(P.lvl, GUN_LADDER.length - 1)]].name)}</span>`;
-  else { const r = ranking(), pos = r.indexOf(P) + 1, lead = r[0]; top += `<span class="s"><em>${pos}${pos === 1 ? 'er' : 'e'}</em>${P.kills} / ${M.limit}${lead && lead !== P ? ' · ' + esc(lead.name) + ' ' + lead.kills : ''}</span>`; }
+  else { const r = ranking(), pos = r.indexOf(P) + 1, lead = r[0]; top += `<span class="s"><em>${pos}${pos === 1 ? 'er' : 'e'}</em>${P.kills}${M.limit ? ' / ' + M.limit : ' élim.'}${lead && lead !== P ? ' · ' + esc(lead.name) + ' ' + lead.kills : ''}</span>`; }
   const reloading = ME.reloadEnd > t, ammo = W.melee ? '∞' : ME.ammo[wid];
   const ws = weaponsOf(P), nOk = NADE.modes.includes(G.room.mode);
   const key = top + '|' + Math.ceil(P.hp) + '|' + ammo + '|' + wid + '|' + ME.slot + '|' + reloading + '|' + ME.nades + '|' + ME.st.cur;
@@ -1098,7 +1098,7 @@ function showDead(on, starting) {
   $('dBy').innerHTML = starting ? 'La partie commence…' : k && k.id !== G.myId
     ? `<div class="kcard"><img class="p" src="${pic(k.sk)}" alt=""><div><b class="${nameCls(k)}">${esc(k.name)}</b><small>${wIcon(ME.killerW, 'w')} ${esc(WEAPONS[ME.killerW] ? WEAPONS[ME.killerW].name : '')}${k.alive ? ' · il lui reste ' + Math.max(1, Math.round(k.hp)) + ' PV' : ''}</small></div></div>`
     : 'Tu es tombé.';
-  const free = G.room.mode === 'ffa' || G.room.mode === 'tdm';
+  const free = ['ffa', 'tdm', 'chrono'].includes(G.room.mode);
   $('dPrimBox').hidden = !free;
   if (free) drawPrim($('dPrim'));
 }
@@ -1489,8 +1489,11 @@ $('bHelp').onclick = () => {
 /* ---------- Classement mondial (lb/lb.js, chargé à part) ---------- */
 let LB = null;
 function lbShow(r) { const b = $('eLb'); if (!LB) { b.hidden = true; return; } b.hidden = false; b.textContent = (r && LB.line(r)) || '🌍 Classement mondial'; }
-function lbSend() { if (!LB || !(PROF.kills > 0)) return; lbShow(null); LB.submit('blokshot', PROF.kills).then(r => { if (G.phase !== 'hud') lbShow(r); }).catch(() => {}); }
-function lbOpen() { if (!LB) return; initAudio(); if (document.pointerLockElement) document.exitPointerLock(); LB.open('blokshot', { onClose: () => { if (!$('end').hidden && LB.name) lbShow(null); } }); }
+function lbSend() {
+  if (!LB) return;
+  if (G.room.mode === 'chrono' && ME.mk > 0) { lbShow(null); LB.submit('blokshot-chrono', ME.mk).then(r => { if (G.phase !== 'hud') lbShow(r); }).catch(() => {}); LB.submit('blokshot', PROF.kills, { quiet: 1 }).catch(() => {}); return; }
+  if (!(PROF.kills > 0)) return; lbShow(null); LB.submit('blokshot', PROF.kills).then(r => { if (G.phase !== 'hud') lbShow(r); }).catch(() => {}); }
+function lbOpen() { if (!LB) return; initAudio(); if (document.pointerLockElement) document.exitPointerLock(); LB.open(['blokshot', 'blokshot-chrono'], { board: G.room.mode === 'chrono' ? 'blokshot-chrono' : 'blokshot', onClose: () => { if (!$('end').hidden && LB.name) lbShow(null); } }); }
 $('bLb').onclick = lbOpen; $('eLb').onclick = lbOpen;
 { const sc = document.createElement('script'); sc.src = '../lb/lb.js'; sc.onload = () => { if (!window.SamLB || !SamLB.on) return; LB = SamLB; $('bLb').hidden = false; if (PROF.kills > 0) LB.submit('blokshot', PROF.kills, { quiet: 1 }); }; document.head.appendChild(sc); }
 $('bSet').onclick = () => { initAudio(); openPause(true); };

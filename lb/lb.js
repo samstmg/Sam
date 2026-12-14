@@ -28,7 +28,8 @@
   };
   const BOARDS = {
     pigeon: { game: "Pigeon de Paris", t: { fr: "Record", en: "Best score" }, f: (v, l) => Math.round(v).toLocaleString(l) + (l === "fr" ? " miettes" : " crumbs") },
-    blokshot: { game: "Blokshot", t: { fr: "Éliminations", en: "Eliminations" }, f: (v, l) => Math.round(v).toLocaleString(l) + (l === "fr" ? " élim." : " kills") },
+    blokshot: { game: "Blokshot", sub: 1, t: { fr: "Éliminations", en: "Eliminations" }, f: (v, l) => Math.round(v).toLocaleString(l) + (l === "fr" ? " élim." : " kills") },
+    "blokshot-chrono": { game: "Blokshot", sub: 1, t: { fr: "Chrono 10 min", en: "10-min blitz" }, f: (v, l) => Math.round(v).toLocaleString(l) + (l === "fr" ? " élim." : " kills") },
     garage: { game: "Garage Tycoon 2", t: { fr: "Total gagné", en: "Total earned" }, f: big },
     "sudoku-facile": { game: "Sudoku", t: { fr: "Facile", en: "Easy" }, time: 1, f: mmss },
     "sudoku-moyen": { game: "Sudoku", t: { fr: "Moyen", en: "Medium" }, time: 1, f: mmss },
@@ -237,7 +238,7 @@
     if (!ui) return;
     const u = ui, b = u.cur, B = BOARDS[b];
     const game = B.game;
-    const tabs = u.boards.length > 1 ? `<div class="slb-tabs" role="tablist">${u.boards.map(x => `<button role="tab" data-b="${x}" aria-pressed="${x === b}">${esc(new Set(u.boards.map(y => BOARDS[y].game)).size === 1 ? BOARDS[x].t[lang] : BOARDS[x].game + (BOARDS[x].time ? " · " + BOARDS[x].t[lang] : ""))}</button>`).join("")}</div>` : "";
+    const tabs = u.boards.length > 1 ? `<div class="slb-tabs" role="tablist">${u.boards.map(x => `<button role="tab" data-b="${x}" aria-pressed="${x === b}">${esc(new Set(u.boards.map(y => BOARDS[y].game)).size === 1 ? BOARDS[x].t[lang] : BOARDS[x].game + ((BOARDS[x].time || BOARDS[x].sub) ? " · " + BOARDS[x].t[lang] : ""))}</button>`).join("")}</div>` : "";
     const needName = !name || u.editing;
     const form = needName ? `<form class="slb-form"><p>${esc(T("ask"))}</p><div><input maxlength="16" autocomplete="nickname" spellcheck="false" placeholder="${esc(T("pseudo"))}" value="${esc(name)}" aria-label="${esc(T("pseudo"))}"><button class="slb-btn" type="submit">${esc(T("save"))}</button></div><small></small></form>` : "";
     u.ov.innerHTML = `<div class="slb">

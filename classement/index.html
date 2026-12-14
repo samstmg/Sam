@@ -38,7 +38,7 @@ h1 span{color:#f5b83d}
   if (!window.SamLB || !SamLB.on) { box.innerHTML = '<div class="off">Le classement arrive bientôt.</div>'; return; }
   box.innerHTML = "";
   const want = (location.hash || "").slice(1);
-  SamLB.open(["pigeon", "blokshot", "garage", "sudoku-facile", "sudoku-moyen", "sudoku-difficile", "sudoku-expert"], { into: box, board: want });
+  SamLB.open(["pigeon", "blokshot", "blokshot-chrono", "garage", "sudoku-facile", "sudoku-moyen", "sudoku-difficile", "sudoku-expert"], { into: box, board: want });
 })();
 </script>
 </body>
