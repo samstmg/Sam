@@ -232,14 +232,22 @@ function fire() {
   if (!W.melee && ME.ammo[wid] === 0) setTimeout(reload, 150);
 }
 // Le viseur est-il sur un ennemi visible, à portée de l'arme ?
+// Renvoie l'ennemi visé (ou proche du viseur) et le point à viser, sinon null.
 function aimTarget(P) {
   const W = WEAPONS[curW()], eye = [P.p[0], P.p[1] + eyeOf(P), P.p[2]], d = dirFrom(P.yaw, P.pitch, 0);
   const maxT = Math.min(W.range, 200), tw = G.world.ray(eye, d, maxT);
+  let best = null;
   for (const o of G.players.values()) {
     if (o === P || !o.alive || ally(P, o) || now() < (o.prot || 0)) continue;
-    if (rayPlayer(eye, d, o.rp, tw, o.cr || 0)) return true;
+    const chest = [o.rp[0], o.rp[1] + 1.05 - 0.5 * (o.cr || 0), o.rp[2]];
+    if (rayPlayer(eye, d, o.rp, tw, o.cr || 0)) return { o, pt: chest, ang: 0 };
+    // Tolérance : environ 0,9 m autour du torse (plus large de près), sans traverser un mur
+    const v = [chest[0] - eye[0], chest[1] - eye[1], chest[2] - eye[2]], L = Math.hypot(v[0], v[1], v[2]);
+    if (L > maxT || L < 0.5) continue;
+    const ang = Math.acos(clamp((v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / L, -1, 1)), tol = Math.max(0.035, Math.atan((TOUCH ? 1.0 : 0.8) / L));
+    if (ang < tol && (!best || ang < best.ang) && G.world.sees(eye, chest)) best = { o, pt: chest, ang };
   }
-  return false;
+  return best;
 }
 function sendShot(o, e, w) {
   const m = { t: 'shot', k: G.myId, o: o.map(r2), e: e.map(r2), w };
@@ -641,9 +649,16 @@ function localUpdate(dt) {
   if (!wasGround && P.ground) ME.land = 0.15;
   if (ME.reloadEnd && now() >= ME.reloadEnd && ME.reloadW) { ME.ammo[ME.reloadW] = WEAPONS[ME.reloadW].mag; ME.reloadW = null; ME.reloadEnd = 0; }
   // Tir automatique : l'arme tire seule quand le viseur est sur un ennemi (après un très court délai).
-  ME.onT = aimTarget(P);
-  ME.afT = ME.onT ? (ME.afT || 0) + dt : 0;
-  if (ME.firing || (SET.auto && ME.onT && ME.afT > 0.08)) fire();
+  const T = aimTarget(P);
+  ME.onT = !!T;
+  ME.afT = T ? (ME.afT || 0) + dt : 0;
+  if (T && SET.auto && T.ang > 0) {
+    // Aide à la visée : le viseur se recentre doucement sur l'ennemi
+    const eye = [P.p[0], P.p[1] + eyeOf(P), P.p[2]], dx = T.pt[0] - eye[0], dy = T.pt[1] - eye[1], dz = T.pt[2] - eye[2];
+    const k = Math.min(1, dt * 9);
+    P.yaw += angDiff(P.yaw, Math.atan2(-dx, -dz)) * k; P.pitch += (Math.atan2(dy, Math.hypot(dx, dz)) - P.pitch) * k;
+  }
+  if (ME.firing || (SET.auto && T && ME.afT > 0.1)) fire();
   if (G.host && P.p[1] < -25) killP(P, null, 'knife', false);
 }
 let sendT = 0, snapT = 0;
@@ -762,7 +777,7 @@ function updateHud() {
   let sp = W.zoom ? (ME.zoom ? W.spread : W.hip) : W.spread * (ME.zoom ? 0.55 : 1);
   sp += W.move * moving + (P.ground ? 0 : 0.04);
   $('xh').style.setProperty('--g', (3 + sp * 220) + 'px');
-  $('xh').style.opacity = (ME.zoom && W.zoom) || !P.alive ? 0 : 1; $('xh').classList.toggle('on', !!ME.onT);
+  $('xh').style.opacity = (ME.zoom && W.zoom) || !P.alive ? 0 : 1; $('xh').classList.toggle('on', !!ME.onT); $('autoTag').hidden = !SET.auto;
   $('scope').style.opacity = ME.zoom && W.zoom && P.alive && camera.fov < 40 ? 1 : 0;
   if (msgT > 0) { msgT -= 1 / 60; if (msgT <= 0) $('msg').textContent = ''; }
   if (!$('dead').hidden) {
