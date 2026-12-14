@@ -32,16 +32,18 @@ export const xpNeed = l => 400 + 100 * l;
 export function levelOf(xp) { let l = 1; while (xp >= xpNeed(l)) { xp -= xpNeed(l); l++; } return { lvl: l, into: xp, need: xpNeed(l) }; }
 // Tenues (couleur du haut, du pantalon, du bandeau). En équipe, le haut prend la couleur de l'équipe.
 export const SKINS = [
-  { id: 'recrue', name: 'Recrue', lvl: 1, shirt: 0x8e6bd8, pants: 0x2b2f3a, band: 0x8e6bd8 },
-  { id: 'citron', name: 'Citron', lvl: 2, shirt: 0xd8cf3b, pants: 0x3a3a2b, band: 0x5a8f29 },
-  { id: 'menthe', name: 'Menthe', lvl: 3, shirt: 0x3bc9a0, pants: 0x234a40, band: 0xffffff },
-  { id: 'corail', name: 'Corail', lvl: 5, shirt: 0xff7a5c, pants: 0x34303a, band: 0xffd27a },
-  { id: 'nuit', name: 'Nuit', lvl: 7, shirt: 0x1d2333, pants: 0x12151e, band: 0x6a7cff },
-  { id: 'treillis', name: 'Treillis', lvl: 10, shirt: 0x5f6b45, pants: 0x3e4630, band: 0x2b2f22 },
-  { id: 'neige', name: 'Neige', lvl: 13, shirt: 0xeeeeea, pants: 0xb9c3cc, band: 0x5aa9e6 },
-  { id: 'lave', name: 'Lave', lvl: 16, shirt: 0xff4d1a, pants: 0x2a1410, band: 0xffc23b },
-  { id: 'or', name: 'Or', lvl: 20, shirt: 0xe0b23a, pants: 0x8a6a1a, band: 0xfff2b0 },
-  { id: 'diamant', name: 'Diamant', lvl: 25, shirt: 0x7fe6ff, pants: 0x2f6f8a, band: 0xffffff }
+  { id: 'recrue', name: 'Recrue', lvl: 1, shirt: 0x8e6bd8, pants: 0x2b2f3a, band: 0x8e6bd8, hat: 'band' },
+  { id: 'citron', name: 'Citron', lvl: 2, shirt: 0xd8cf3b, pants: 0x3a3a2b, band: 0x5a8f29, hat: 'cap', vest: 0x4a5a2a },
+  { id: 'menthe', name: 'Menthe', lvl: 3, shirt: 0x3bc9a0, pants: 0x234a40, band: 0xffffff, hat: 'beanie', vest: 0x2a4a44 },
+  { id: 'corail', name: 'Corail', lvl: 5, shirt: 0xff7a5c, pants: 0x34303a, band: 0xffd27a, hat: 'capBack', vest: 0x4a3a3a },
+  { id: 'nuit', name: 'Nuit', lvl: 7, shirt: 0x1d2333, pants: 0x12151e, band: 0x1a1d26, hat: 'mask', vest: 0x2a3048 },
+  { id: 'treillis', name: 'Treillis', lvl: 10, shirt: 0x5f6b45, pants: 0x3e4630, band: 0x4f5a38, hat: 'helmet', vest: 0x3e4630 },
+  { id: 'neige', name: 'Neige', lvl: 13, shirt: 0xeeeeea, pants: 0xb9c3cc, band: 0x5aa9e6, hat: 'beanie', vest: 0xc9d2da },
+  { id: 'lave', name: 'Lave', lvl: 16, shirt: 0xff4d1a, pants: 0x2a1410, band: 0xffc23b, hat: 'headset', vest: 0x2a1a16 },
+  { id: 'or', name: 'Or', lvl: 20, shirt: 0xe0b23a, pants: 0x8a6a1a, band: 0xfff2b0, hat: 'crown', vest: 0x6a5020 },
+  { id: 'commando', name: 'Commando', lvl: 22, shirt: 0x4a5a3a, pants: 0x2e3826, band: 0x8a1c1c, hat: 'beret', vest: 0x2e3826 },
+  { id: 'diamant', name: 'Diamant', lvl: 25, shirt: 0x7fe6ff, pants: 0x2f6f8a, band: 0xe8f8ff, hat: 'visor', vest: 0x2f6f8a },
+  { id: 'agent', name: 'Agent', lvl: 30, shirt: 0x17191f, pants: 0x101114, band: 0xffffff, hat: 'shades', vest: 0x23262e }
 ];
 // Camouflages d'arme (couleur du corps de l'arme).
 export const CAMOS = [
@@ -108,7 +110,8 @@ function mapWarehouse() {
   // Piliers
   mirror4(L, [10, 0, 16, 1, 8, 1, 'concrete']);
   return {
-    id: 'warehouse', name: 'Entrepôt', sky: 0x8fb4d8, fog: 0x8fb4d8, size: [64, 48], boxes: L,
+    id: 'warehouse', name: 'Entrepôt', sky: 0x8fb4d8, fog: 0xa9c4de,
+    env: { top: 0x3f74b8, hor: 0xb9d2ea, low: 0x8a9aa8, sun: [0.45, 0.8, 0.3], sunCol: 0xfff2d8, clouds: 0.7 }, size: [64, 48], boxes: L,
     spawns: [[-29, 0, -12], [-29, 0, 0], [-29, 0, 12], [29, 0, -12], [29, 0, 0], [29, 0, 12], [0, 3, 0], [-14, 0, 0], [14, 0, 0], [0, 3, -21], [0, 3, 21], [-20, 0, 14], [20, 0, -14]],
     teamSpawns: { r: [[-29, 0, -12], [-29, 0, 0], [-29, 0, 12], [-24, 0, -6], [-24, 0, 6]], b: [[29, 0, -12], [29, 0, 0], [29, 0, 12], [24, 0, -6], [24, 0, 6]] }
   };
@@ -131,7 +134,9 @@ function mapRooftops() {
   mirror4(L, [8, 0, 12, 4, 1.4, 2, 'carR']); mirror4(L, [12, 0, 6, 2, 1.4, 4, 'carB']);
   mirror4(L, [30, 0, 8, 2, 1.2, 4, 'wood']); mirror4(L, [6, 0, 30, 4, 1.2, 2, 'wood']);
   return {
-    id: 'rooftops', name: 'Toits', sky: 0xf2b38a, fog: 0xf0c4a0, size: [70, 70], boxes: L,
+    id: 'rooftops', name: 'Toits', sky: 0xf2b38a, fog: 0xf0c4a0,
+    env: { top: 0x4a5c9c, hor: 0xffb98a, low: 0x9a7a70, sun: [-0.8, 0.22, 0.35], sunCol: 0xffb070, clouds: 0.55 },
+    light: { hemi: 1.0, sun: 1.9, sunColor: 0xffc48a }, size: [70, 70], boxes: L,
     spawns: [[-32, 0, 0], [32, 0, 0], [0, 0, -32], [0, 0, 32], [-20, 6, -20], [20, 6, 20], [-20, 6, 20], [20, 6, -20], [0, 4, 0], [-30, 0, -30], [30, 0, 30], [-30, 0, 30], [30, 0, -30]],
     teamSpawns: { r: [[-32, 0, -6], [-32, 0, 6], [-30, 0, -30], [-30, 0, 30], [-20, 6, -20]], b: [[32, 0, -6], [32, 0, 6], [30, 0, -30], [30, 0, 30], [20, 6, 20]] }
   };
@@ -147,7 +152,8 @@ function mapArena() {
   mirror4(L, [14, 0, 14, 2, 2, 2, 'crate']); mirror4(L, [18, 0, 11, 1.2, 2.5, 1.2, 'concrete']);
   mirror4(L, [9, 0, 18, 3, 2, 1, 'wood']);
   return {
-    id: 'arena', name: 'Arène', sky: 0x9cc9b9, fog: 0xa9d1c3, size: [44, 44], boxes: L,
+    id: 'arena', name: 'Arène', sky: 0x9cc9b9, fog: 0xb4d8cc,
+    env: { top: 0x3c8fa8, hor: 0xc4e4da, low: 0x7e9a90, sun: [0.3, 0.85, -0.4], sunCol: 0xfff8e0, clouds: 0.45 }, size: [44, 44], boxes: L,
     spawns: [[-19, 0, -19], [19, 0, 19], [-19, 0, 19], [19, 0, -19], [0, 0, -19], [0, 0, 19], [-19, 0, 0], [19, 0, 0], [0, 1.5, 0]],
     teamSpawns: { r: [[-6, 0, -19], [0, 0, -19], [6, 0, -19], [-12, 0, -19], [12, 0, -19]], b: [[-6, 0, 19], [0, 0, 19], [6, 0, 19], [-12, 0, 19], [12, 0, 19]] }
   };
@@ -175,7 +181,8 @@ function mapNight() {
   // Conteneurs et poubelles
   mirror4(L, [33, 0, 17, 2.6, 2.6, 5, 'contR']); mirror4(L, [2.5, 0, 25, 1.4, 1.2, 1.4, 'metal']); mirror4(L, [13.5, 0, 22, 2, 1.1, 1.2, 'wood']);
   return {
-    id: 'night', name: 'Ville la nuit', sky: 0x121a2c, fog: 0x18213a, fogNear: 35, fogFar: 150, size: [72, 56], boxes: L,
+    id: 'night', name: 'Ville la nuit', sky: 0x121a2c, fog: 0x18213a,
+    env: { top: 0x03060f, hor: 0x1e2a4a, low: 0x0a0e18, sun: [0.35, 0.55, -0.6], sunCol: 0xc8d4ff, clouds: 0.25, stars: 0.9, moon: true }, fogNear: 35, fogFar: 150, size: [72, 56], boxes: L,
     light: { hemi: 0.45, sun: 0.35, sunColor: 0x8fa6ff, lamps: [[15, 4, 9], [-15, 4, -9], [-15, 4, 9], [15, 4, -9], [0, 3.5, 0], [33, 4, 0], [-33, 4, 0]] },
     spawns: [[-34, 0, -25], [34, 0, 25], [-34, 0, 25], [34, 0, -25], [0, 0, -25], [0, 0, 25], [-34, 0, 0], [34, 0, 0], [-24, 3, 0], [24, 3, 0], [-14, 0, 0], [14, 0, 0], [-20, 0, 26], [20, 0, -26]],
     teamSpawns: { r: [[-34, 0, -25], [-34, 0, 0], [-34, 0, 25], [-34, 0, -8], [-34, 0, 8]], b: [[34, 0, -25], [34, 0, 0], [34, 0, 25], [34, 0, -8], [34, 0, 8]] }
@@ -205,7 +212,8 @@ function mapBase() {
   mirror4(L, [9, 0, 8, 4, 1.1, 0.8, 'sandbag']); mirror4(L, [15, 0, 3, 0.8, 1.1, 4, 'sandbag']); mirror4(L, [6, 0, 14, 2, 1.6, 4, 'camo']);
   mirror4(L, [36, 0, 13, 3, 1.1, 0.8, 'sandbag']); mirror4(L, [20, 0, 13, 1.2, 1.2, 1.2, 'crate']);
   return {
-    id: 'base', name: 'Base militaire', sky: 0xc9d5c0, fog: 0xc3ccb6, fogNear: 70, fogFar: 250, size: [80, 60], boxes: L,
+    id: 'base', name: 'Base militaire', sky: 0xc9d5c0, fog: 0xc8d2c0,
+    env: { top: 0x5a86b8, hor: 0xdfe4d6, low: 0xa39a80, sun: [0.5, 0.7, 0.45], sunCol: 0xfff0d0, clouds: 0.8 }, fogNear: 70, fogFar: 250, size: [80, 60], boxes: L,
     light: { hemi: 1.25, sun: 1.6, sunColor: 0xfff1d6 },
     spawns: [[-37, 0, -26], [37, 0, 26], [-37, 0, 26], [37, 0, -26], [-26, 0, 0], [26, 0, 0], [0, 4.5, 0], [0, 3, -22], [0, 3, 22], [-12, 0, 0], [12, 0, 0], [0, 0, -27], [0, 0, 27], [-37, 0, 0], [37, 0, 0]],
     teamSpawns: { r: [[-37, 0, -22], [-37, 0, 0], [-37, 0, 22], [-26, 0, -4], [-26, 0, 4]], b: [[37, 0, -22], [37, 0, 0], [37, 0, 22], [26, 0, -4], [26, 0, 4]] }
