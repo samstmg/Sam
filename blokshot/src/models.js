@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { PSCALE, WEAPONS, kindOf } from './data.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { realGun, railScope, hasDrum } from './guns.js';
+import { realGun, railScope, hasDrum, MODELS } from './guns.js';
 
 const lam = c => new THREE.MeshLambertMaterial({ color: c });
 const box = (w, h, d, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); return m; };
@@ -598,6 +598,7 @@ const _fw = new THREE.Vector3(0, 0, -1), _pl = new THREE.Vector3(), _pa = new TH
 export function viewModel(id, camo, sleeveColor = 0x2b2f3a, att = null) {
   const g = new THREE.Group(), gloveM = phong(0x24262a, 25), knuckM = lam(0x3b3e44), sleeve = lam(sleeveColor), cuffM = lam(new THREE.Color(sleeveColor).multiplyScalar(0.7).getHex()), skinM = lam(0xd9a882);
   const gun = gunMesh(id, camo, att); g.add(gun);
+  const real = !!MODELS[id];
   id = kindOf(id);
   // Main en mitaine (doigts repliés qui dépassent, phalanges, pouce) et manche arrondie avec revers
   const RB = (w, h, d, r, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), m); o.position.set(x, y, z); return o; };
@@ -621,7 +622,7 @@ export function viewModel(id, camo, sleeveColor = 0x2b2f3a, att = null) {
   };
   const handR = hand(0.02, -0.12, 0.05, false); g.add(handR);
   const armR = arm(0.05, -0.16, 0.3); g.add(armR);
-  if (id !== 'knife' && id !== 'pistol' && id !== 'revolver') { const hz = { sniper: -0.33, lmg: -0.42, rifle: -0.34, smg: -0.29 }[id] || -0.3; g.add(hand(-0.02, -0.075, hz, true)); g.add(arm(-0.12, -0.13, hz + 0.22, 0, true)); }
+  if (id !== 'knife' && id !== 'pistol' && id !== 'revolver') { const hLm = gun.getObjectByName('hL'), hz = hLm && real ? hLm.position.z : ({ sniper: -0.33, lmg: -0.42, rifle: -0.34, smg: -0.29 }[id] || -0.3); g.add(hand(-0.02, -0.075, hz, true)); g.add(arm(-0.12, -0.13, hz + 0.22, 0, true)); }
   else if (id === 'pistol' || id === 'revolver') { g.add(hand(-0.045, -0.11, 0.035, true)); g.add(arm(-0.11, -0.17, 0.3, 0.05, true)); }
   // Flamme de bouche : une étoile face à nous et deux plans en croix le long du canon
   const fm = new THREE.MeshBasicMaterial({ map: flashTex(), color: 0xffd9a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
@@ -637,8 +638,8 @@ export function viewModel(id, camo, sleeveColor = 0x2b2f3a, att = null) {
   rh.visible = false; g.add(rh);
   const shell = box(0.035, 0.035, 0.08, lam(0xc0392b), 0, 0.05, 0); shell.visible = false; rh.add(shell);
   const mag = gun.getObjectByName('mag'), pump = gun.getObjectByName('pump'), bolt = gun.getObjectByName('bolt');
-  const sight = gun.getObjectByName('sight');
-  Object.assign(g.userData, { lh, rh, shell, mag, pump, bolt, port: gun.getObjectByName('port'), sight: sight ? sight.position.clone() : null, magRest: mag ? mag.position.clone() : null, magRot: mag ? mag.rotation.x : 0, pumpRest: pump ? pump.position.clone() : null, boltRest: bolt ? bolt.position.clone() : null });
+  const sight = gun.getObjectByName('sight'), eye = gun.getObjectByName('eye');
+  Object.assign(g.userData, { lh, rh, shell, mag, pump, bolt, port: gun.getObjectByName('port'), sight: sight ? (eye ? new THREE.Vector3(sight.position.x, sight.position.y, eye.position.z) : sight.position.clone()) : null, magRest: mag ? mag.position.clone() : null, magRot: mag ? mag.rotation.x : 0, pumpRest: pump ? pump.position.clone() : null, boltRest: bolt ? bolt.position.clone() : null });
   return g;
 }
 
