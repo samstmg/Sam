@@ -1129,6 +1129,7 @@ function awardXp(m) {
   PROF.xp += gain; PROF.games++; PROF.kills += ME.mk; if (won) PROF.wins++;
   PROF.deaths = (PROF.deaths || 0) + ME.st.deaths; PROF.heads = (PROF.heads || 0) + ME.st.heads; PROF.best = Math.max(PROF.best || 0, ME.st.best);
   saveProf();
+  lbSend();
   const after = myLvl(), un = [...SKINS, ...CAMOS].filter(x => x.lvl > before && x.lvl <= after);
   if (P) P.lv = after;
   if (after > before) setTimeout(() => SFX.level(), 300);
@@ -1485,6 +1486,13 @@ $('bHelp').onclick = () => {
     ? '<div class="keys"><b>Joystick gauche</b><span>Se déplacer</span><b>Glisser à droite</b><span>Regarder</span><b>TIR</b><span>Tirer (glisse dessus pour viser en tirant)</span><b>VISER</b><span>Viser / zoom</span><b>ARME</b><span>Changer d\'arme</span><b>ACCR.</b><span>S\'accroupir (en courant : glisser)</span><b>GREN.</b><span>Lancer une grenade</span><b>II</b><span>Pause et réglages</span></div>'
     : `<div class="keys"><b>${K('fwd')} ${K('left')} ${K('back')} ${K('right')}</b><span>Se déplacer</span><b>Souris</b><span>Viser</span><b>Clic gauche</b><span>Tirer</span><b>Clic droit</b><span>Viser / zoom</span><b>${K('jump')}</b><span>Sauter</span><b>${K('crouch')}</b><span>S'accroupir (en courant : glisser)</span><b>${K('nade')}</b><span>Lancer une grenade</span><b>${K('reload')}</b><span>Recharger</span><b>${K('melee')}</b><span>Couteau</span><b><span class="kb">1</span> <span class="kb">2</span> <span class="kb">3</span> molette</b><span>Changer d'arme</span><b>${K('board')}</b><span>Classement</span><b><span class="kb">Échap</span></b><span>Pause et réglages</span></div><p class="small">Les touches se changent dans Réglages › Touches.</p>`);
 };
+/* ---------- Classement mondial (lb/lb.js, chargé à part) ---------- */
+let LB = null;
+function lbShow(r) { const b = $('eLb'); if (!LB) { b.hidden = true; return; } b.hidden = false; b.textContent = (r && LB.line(r)) || '🌍 Classement mondial'; }
+function lbSend() { if (!LB || !(PROF.kills > 0)) return; lbShow(null); LB.submit('blokshot', PROF.kills).then(r => { if (G.phase !== 'hud') lbShow(r); }).catch(() => {}); }
+function lbOpen() { if (!LB) return; initAudio(); if (document.pointerLockElement) document.exitPointerLock(); LB.open('blokshot', { onClose: () => { if (!$('end').hidden && LB.name) lbShow(null); } }); }
+$('bLb').onclick = lbOpen; $('eLb').onclick = lbOpen;
+{ const sc = document.createElement('script'); sc.src = '../lb/lb.js'; sc.onload = () => { if (!window.SamLB || !SamLB.on) return; LB = SamLB; $('bLb').hidden = false; if (PROF.kills > 0) LB.submit('blokshot', PROF.kills, { quiet: 1 }); }; document.head.appendChild(sc); }
 $('bSet').onclick = () => { initAudio(); openPause(true); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) { for (const k in keys) keys[k] = false; ME.firing = false; } });
 

@@ -28,6 +28,7 @@
   };
   const BOARDS = {
     pigeon: { game: "Pigeon de Paris", t: { fr: "Record", en: "Best score" }, f: (v, l) => Math.round(v).toLocaleString(l) + (l === "fr" ? " miettes" : " crumbs") },
+    blokshot: { game: "Blokshot", t: { fr: "Éliminations", en: "Eliminations" }, f: (v, l) => Math.round(v).toLocaleString(l) + (l === "fr" ? " élim." : " kills") },
     garage: { game: "Garage Tycoon 2", t: { fr: "Total gagné", en: "Total earned" }, f: big },
     "sudoku-facile": { game: "Sudoku", t: { fr: "Facile", en: "Easy" }, time: 1, f: mmss },
     "sudoku-moyen": { game: "Sudoku", t: { fr: "Moyen", en: "Medium" }, time: 1, f: mmss },

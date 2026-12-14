@@ -28,7 +28,7 @@ h1 span{color:#f5b83d}
   <div class="top"><a href="../">← Sam</a><span style="color:#8f8a9c">Mis à jour en direct</span></div>
   <h1>Classement <span>mondial</span></h1>
   <p class="lead">Les meilleurs joueurs du monde entier sur les jeux de Sam. Joue, bats ton record, et prends la première place.</p>
-  <div class="games"><a href="../pigeon/">🐦 Jouer à Pigeon de Paris</a><a href="../garage/">🔧 Jouer à Garage Tycoon 2</a><a href="../sudoku/">🔢 Jouer au Sudoku</a></div>
+  <div class="games"><a href="../pigeon/">🐦 Jouer à Pigeon de Paris</a><a href="../blokshot/">🎯 Jouer à Blokshot</a><a href="../garage/">🔧 Jouer à Garage Tycoon 2</a><a href="../sudoku/">🔢 Jouer au Sudoku</a></div>
   <div id="lb"><div class="off">Chargement…</div></div>
 </main>
 <script src="../lb/lb.js"></script>
@@ -38,7 +38,7 @@ h1 span{color:#f5b83d}
   if (!window.SamLB || !SamLB.on) { box.innerHTML = '<div class="off">Le classement arrive bientôt.</div>'; return; }
   box.innerHTML = "";
   const want = (location.hash || "").slice(1);
-  SamLB.open(["pigeon", "garage", "sudoku-facile", "sudoku-moyen", "sudoku-difficile", "sudoku-expert"], { into: box, board: want });
+  SamLB.open(["pigeon", "blokshot", "garage", "sudoku-facile", "sudoku-moyen", "sudoku-difficile", "sudoku-expert"], { into: box, board: want });
 })();
 </script>
 </body>

@@ -7,6 +7,7 @@ service cloud.firestore {
 
     function bornes(b) {
       return b == 'lb_pigeon' ? [1, 100000]
+        : b == 'lb_blokshot' ? [1, 1000000]
         : b == 'lb_garage' ? [1, 1000000000000000]
         : b in ['lb_sudoku_facile', 'lb_sudoku_moyen', 'lb_sudoku_difficile', 'lb_sudoku_expert'] ? [-86400, -20]
         : [1, 0];
