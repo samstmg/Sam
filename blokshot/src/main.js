@@ -1242,13 +1242,15 @@ function startHostLocal() {
 }
 async function createRoom() {
   initAudio(); saveName(); setBusy(true);
+  const tok = connTok;
   for (let i = 0; i < 3; i++) {
     const code = NET.newCode();
     try {
-      G.net = await NET.host(code, { join: hostOnJoin, msg: hostOnMsg, leave: hostOnLeave, error: e => toast(NET.errText(e)) });
-      G.online = true; G.code = code; history.replaceState(null, '', '?salon=' + code + keepPeer());
+      const n = await NET.host(code, { join: hostOnJoin, msg: hostOnMsg, leave: hostOnLeave, error: e => toast(NET.errText(e)) });
+      if (tok !== connTok) { try { n.close(); } catch (e) { } return; }
+      G.net = n; G.online = true; G.code = code; history.replaceState(null, '', '?salon=' + code + keepPeer());
       startHostLocal(); setBusy(false); return;
-    } catch (e) { if (!e || e.type !== 'unavailable-id') { setBusy(false); $('mErr').textContent = NET.errText(e); return; } }
+    } catch (e) { if (tok !== connTok) return; if (!e || e.type !== 'unavailable-id') { setBusy(false); $('mErr').textContent = NET.errText(e); return; } }
   }
   setBusy(false); $('mErr').textContent = 'Impossible de créer le salon. Réessaie.';
 }
@@ -1256,19 +1258,24 @@ async function joinRoom() {
   initAudio(); saveName();
   const code = NET.cleanCode($('jcode').value);
   if (code.length !== 5) { $('mErr').textContent = 'Le code fait 5 caractères.'; return; }
-  setBusy(true);
+  setBusy(true); const tok = connTok;
   try {
-    G.net = await NET.join(code, { msg: clientOnMsg, close: () => { if (G.net) leave('L\'hôte a quitté la partie, ou la connexion a été perdue.'); }, error: () => { } });
+    const n = await NET.join(code, { msg: clientOnMsg, close: () => { if (G.net === n) leave('L\'hôte a quitté la partie, ou la connexion a été perdue.'); }, error: () => { } });
+    if (tok !== connTok) { try { n.close(); } catch (e) { } return; }
+    G.net = n;
     resetPlayers(); G.online = true; G.host = false; G.code = code; G.myId = '?';
     history.replaceState(null, '', '?salon=' + code + keepPeer());
     if (G.net.relay) toast('Connexion directe bloquée : tu passes par le relais');
     G.net.send({ t: 'hello', v: VERSION, name: myName(), prim: ME.prim, se: ME.sec, sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, lv: myLvl() });
     setBusy(false);
-  } catch (e) { setBusy(false); $('mErr').textContent = NET.errText(e); }
+  } catch (e) { if (tok !== connTok) return; setBusy(false); $('mErr').textContent = NET.errText(e); }
 }
 function keepPeer() { const q = new URLSearchParams(location.search).get('peer'); return q ? '&peer=' + q : ''; }
 function playSolo() { initAudio(); saveName(); G.online = false; G.net = null; G.code = ''; startHostLocal(); }
-function setBusy(b) { for (const id of ['bCreate', 'bJoin', 'bSolo']) $(id).disabled = b; $('mErr').textContent = b ? 'Connexion…' : ''; }
+// Connexion en cours : on peut l'annuler (le numéro change, la connexion qui arrive après est fermée).
+let connTok = 0;
+function setBusy(b) { for (const id of ['bCreate', 'bJoin', 'bSolo']) $(id).disabled = b; $('mErr').textContent = b ? 'Connexion…' : ''; $('mCancel').hidden = !b; if (b) connTok++; }
+$('mCancel').onclick = () => { connTok++; setBusy(false); connTok++; SFX.ui(); };
 function saveName() { sv('name', myName()); }
 function leave(reason) {
   const net = G.net; G.net = null;
@@ -1557,6 +1564,11 @@ if (qCode) { $('jcode').value = qCode; $('mErr').textContent = 'Invitation au sa
 $('bCreate').onclick = createRoom; $('bJoin').onclick = joinRoom; $('bSolo').onclick = playSolo;
 $('lStart').onclick = () => { initAudio(); startGame(); };
 $('lLeave').onclick = () => leave();
+$('lBack').onclick = () => { SFX.ui(); leave(); };
+$('eBack').onclick = () => { SFX.ui(); leave(); };
+$('prBack').onclick = () => $('prClose').onclick();
+$('pBack').onclick = () => $('pResume').onclick();
+$('iBack').onclick = () => $('iClose').onclick();
 $('lCopy').onclick = () => {
   const url = location.origin + location.pathname + '?salon=' + G.code;
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Lien copié : envoie-le à tes amis'), () => toast('Code : ' + G.code));
