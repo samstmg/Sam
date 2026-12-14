@@ -1671,4 +1671,4 @@ menuWorld();
 buildXh(); applyAllSettings(); updateMenuLvl();
 show('menu');
 frame();
-window.__bs = { scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
+window.__bs = { SFX, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
