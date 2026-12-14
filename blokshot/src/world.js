@@ -72,7 +72,7 @@ export class World {
     for (const l of (map.light && map.light.lamps) || []) { const pl = new THREE.PointLight(0xffd59a, 30, 16, 1.6); pl.position.set(l[0], l[1] - 0.3, l[2]); this.group.add(pl); }
     scene.add(this.group);
     scene.background = new THREE.Color(map.sky);
-    scene.fog = new THREE.Fog(map.fog, map.fogNear || 40, map.fogFar || 140);
+    scene.fog = new THREE.Fog(map.fog, map.fogNear || 60, map.fogFar || 220);
   }
   dispose(scene) {
     scene.remove(this.group);

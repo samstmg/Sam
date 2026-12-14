@@ -4,15 +4,16 @@
 export const PSCALE = 1.25;
 
 // Armes. dmg = dégâts par balle, head = multiplicateur tête, rate = secondes entre deux tirs,
-// spread = dispersion (radians) à l'arrêt, move = dispersion ajoutée en mouvement.
+// spread = dispersion (radians) à l'arrêt, move = dispersion ajoutée en mouvement,
+// range = portée (m), ads = grossissement quand on vise.
 export const WEAPONS = {
-  pistol: { id: 'pistol', name: 'P-9', type: 'Pistolet', slot: 2, dmg: 26, head: 2, rate: 0.17, mag: 12, reload: 1.1, spread: 0.008, move: 0.02, range: 90, auto: false, recoil: 0.022, speed: 1.0, sound: [1400, 0.09] },
-  smg: { id: 'smg', name: 'Vipère', type: 'Mitraillette', slot: 1, dmg: 17, head: 1.6, rate: 0.068, mag: 32, reload: 1.5, spread: 0.022, move: 0.02, range: 70, auto: true, recoil: 0.011, speed: 1.06, sound: [1900, 0.06] },
-  rifle: { id: 'rifle', name: 'Faucon', type: "Fusil d'assaut", slot: 1, dmg: 25, head: 1.8, rate: 0.1, mag: 30, reload: 1.9, spread: 0.009, move: 0.035, range: 120, auto: true, recoil: 0.015, speed: 0.97, sound: [900, 0.09] },
-  shotgun: { id: 'shotgun', name: 'Bourrasque', type: 'Fusil à pompe', slot: 1, dmg: 13, pellets: 9, head: 1.4, rate: 0.8, mag: 6, reload: 2.1, spread: 0.075, move: 0.02, range: 32, auto: false, recoil: 0.07, speed: 1.0, sound: [500, 0.16] },
-  sniper: { id: 'sniper', name: 'Longue-Vue', type: 'Sniper', slot: 1, dmg: 90, head: 2.5, rate: 1.15, mag: 5, reload: 2.5, spread: 0.0, hip: 0.1, move: 0.08, range: 250, auto: false, recoil: 0.09, speed: 0.92, zoom: true, sound: [300, 0.22] },
-  revolver: { id: 'revolver', name: 'Tonnerre', type: 'Revolver', slot: 2, dmg: 48, head: 2, rate: 0.5, mag: 6, reload: 2.2, spread: 0.006, move: 0.03, range: 100, auto: false, recoil: 0.06, speed: 1.0, sound: [600, 0.14] },
-  lmg: { id: 'lmg', name: 'Mastodonte', type: 'Mitrailleuse', slot: 1, dmg: 22, head: 1.5, rate: 0.085, mag: 60, reload: 3.2, spread: 0.02, move: 0.05, range: 100, auto: true, recoil: 0.012, speed: 0.85, sound: [700, 0.1] },
+  pistol: { id: 'pistol', name: 'P-9', type: 'Pistolet', slot: 2, dmg: 26, head: 2, rate: 0.15, mag: 12, reload: 1.0, spread: 0.005, move: 0.01, range: 150, ads: 1.3, auto: false, recoil: 0.022, speed: 1.0, sound: [1400, 0.09] },
+  smg: { id: 'smg', name: 'Vipère', type: 'Mitraillette', slot: 1, dmg: 17, head: 1.6, rate: 0.068, mag: 32, reload: 1.3, spread: 0.013, move: 0.012, range: 130, ads: 1.35, auto: true, recoil: 0.011, speed: 1.06, sound: [1900, 0.06] },
+  rifle: { id: 'rifle', name: 'Faucon', type: "Fusil d'assaut", slot: 1, dmg: 25, head: 1.8, rate: 0.1, mag: 30, reload: 1.6, spread: 0.005, move: 0.015, range: 200, ads: 1.6, auto: true, recoil: 0.015, speed: 0.97, sound: [900, 0.09] },
+  shotgun: { id: 'shotgun', name: 'Bourrasque', type: 'Fusil à pompe', slot: 1, dmg: 13, pellets: 9, head: 1.4, rate: 0.7, mag: 6, reload: 1.8, spread: 0.06, move: 0.01, range: 45, ads: 1.2, auto: false, recoil: 0.07, speed: 1.0, sound: [500, 0.16] },
+  sniper: { id: 'sniper', name: 'Longue-Vue', type: 'Sniper', slot: 1, dmg: 90, head: 2.5, rate: 0.95, mag: 5, reload: 2.1, spread: 0.0, hip: 0.03, move: 0.04, range: 320, ads: 4, auto: false, recoil: 0.09, speed: 0.92, zoom: true, sound: [300, 0.22] },
+  revolver: { id: 'revolver', name: 'Tonnerre', type: 'Revolver', slot: 2, dmg: 48, head: 2, rate: 0.42, mag: 6, reload: 1.8, spread: 0.004, move: 0.015, range: 170, ads: 1.4, auto: false, recoil: 0.06, speed: 1.0, sound: [600, 0.14] },
+  lmg: { id: 'lmg', name: 'Mastodonte', type: 'Mitrailleuse', slot: 1, dmg: 22, head: 1.5, rate: 0.085, mag: 60, reload: 2.6, spread: 0.011, move: 0.02, range: 200, ads: 1.5, auto: true, recoil: 0.012, speed: 0.85, sound: [700, 0.1] },
   knife: { id: 'knife', name: 'Lame', type: 'Couteau', slot: 3, dmg: 55, head: 1, rate: 0.45, mag: Infinity, reload: 0, spread: 0, move: 0, range: 2.4, auto: true, recoil: 0, speed: 1.12, melee: true, sound: [0, 0] },
   // Pas une arme en main : sert au fil des éliminations.
   nade: { id: 'nade', name: 'Grenade', type: 'Grenade', slot: 0, dmg: 0, head: 1, rate: 0, mag: 0, reload: 0, spread: 0, move: 0, range: 0, auto: false, recoil: 0, speed: 1, thrown: true, sound: [0, 0] }
@@ -174,7 +175,7 @@ function mapNight() {
   // Conteneurs et poubelles
   mirror4(L, [33, 0, 17, 2.6, 2.6, 5, 'contR']); mirror4(L, [2.5, 0, 25, 1.4, 1.2, 1.4, 'metal']); mirror4(L, [13.5, 0, 22, 2, 1.1, 1.2, 'wood']);
   return {
-    id: 'night', name: 'Ville la nuit', sky: 0x121a2c, fog: 0x18213a, fogNear: 25, fogFar: 95, size: [72, 56], boxes: L,
+    id: 'night', name: 'Ville la nuit', sky: 0x121a2c, fog: 0x18213a, fogNear: 35, fogFar: 150, size: [72, 56], boxes: L,
     light: { hemi: 0.45, sun: 0.35, sunColor: 0x8fa6ff, lamps: [[15, 4, 9], [-15, 4, -9], [-15, 4, 9], [15, 4, -9], [0, 3.5, 0], [33, 4, 0], [-33, 4, 0]] },
     spawns: [[-34, 0, -25], [34, 0, 25], [-34, 0, 25], [34, 0, -25], [0, 0, -25], [0, 0, 25], [-34, 0, 0], [34, 0, 0], [-24, 3, 0], [24, 3, 0], [-14, 0, 0], [14, 0, 0], [-20, 0, 26], [20, 0, -26]],
     teamSpawns: { r: [[-34, 0, -25], [-34, 0, 0], [-34, 0, 25], [-34, 0, -8], [-34, 0, 8]], b: [[34, 0, -25], [34, 0, 0], [34, 0, 25], [34, 0, -8], [34, 0, 8]] }
@@ -204,7 +205,7 @@ function mapBase() {
   mirror4(L, [9, 0, 8, 4, 1.1, 0.8, 'sandbag']); mirror4(L, [15, 0, 3, 0.8, 1.1, 4, 'sandbag']); mirror4(L, [6, 0, 14, 2, 1.6, 4, 'camo']);
   mirror4(L, [36, 0, 13, 3, 1.1, 0.8, 'sandbag']); mirror4(L, [20, 0, 13, 1.2, 1.2, 1.2, 'crate']);
   return {
-    id: 'base', name: 'Base militaire', sky: 0xc9d5c0, fog: 0xc3ccb6, fogNear: 45, fogFar: 150, size: [80, 60], boxes: L,
+    id: 'base', name: 'Base militaire', sky: 0xc9d5c0, fog: 0xc3ccb6, fogNear: 70, fogFar: 250, size: [80, 60], boxes: L,
     light: { hemi: 1.25, sun: 1.6, sunColor: 0xfff1d6 },
     spawns: [[-37, 0, -26], [37, 0, 26], [-37, 0, 26], [37, 0, -26], [-26, 0, 0], [26, 0, 0], [0, 4.5, 0], [0, 3, -22], [0, 3, 22], [-12, 0, 0], [12, 0, 0], [0, 0, -27], [0, 0, 27], [-37, 0, 0], [37, 0, 0]],
     teamSpawns: { r: [[-37, 0, -22], [-37, 0, 0], [-37, 0, 22], [-26, 0, -4], [-26, 0, 4]], b: [[37, 0, -22], [37, 0, 0], [37, 0, 22], [26, 0, -4], [26, 0, 4]] }

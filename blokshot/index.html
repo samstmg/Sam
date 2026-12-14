@@ -68,7 +68,7 @@ input:focus,select:focus{border-color:#ffcc33}
 #scope::before{left:50%;top:0;bottom:0;width:2px;margin-left:-1px}#scope::after{top:50%;left:0;right:0;height:2px;margin-top:-1px}
 .hb{position:absolute;bottom:22px;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.5)}
 #hpbox{left:22px}#hpbox b{font-size:40px}#hpbox span{font-size:13px;color:#cfd2db;margin-left:4px}
-#hpbar{width:200px;height:8px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;margin-top:4px}#hpbar i{display:block;height:100%;background:#5ee07a;transition:width .15s}
+#hpbar{width:220px;height:12px;background:rgba(0,0,0,.45);border-radius:9px;overflow:hidden;margin-top:4px}#hpbar i{display:block;height:100%;background:#5ee07a;transition:width .15s}
 #ammobox{right:22px;text-align:right}#ammobox b{font-size:40px}#ammobox span{font-size:20px;color:#cfd2db}#ammobox small{display:block;font-size:14px;color:#ffcc33;letter-spacing:.04em}
 #slots{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}#slots span{font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(0,0,0,.4);color:#cfd2db}#slots span.on{background:#ffcc33;color:#1a1405;text-shadow:none}
 #top{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.4)}
@@ -94,7 +94,7 @@ input:focus,select:focus{border-color:#ffcc33}
 #tReload{right:26px;bottom:24px;width:64px;height:64px}
 #tSwitch{right:124px;bottom:130px;width:58px;height:58px}
 #tZoom{right:40px;bottom:214px;width:58px;height:58px}
-body.touch #ammobox{right:auto;left:calc(50% - 70px);transform:translateX(-50%);bottom:8px;text-align:center}body.touch #ammobox b{font-size:28px}body.touch #wname{display:none}body.touch #slots{justify-content:center}body.touch #feed{right:auto;left:14px;top:62px;justify-items:start}body.touch #feed div{font-size:12px}body.touch #hpbox b{font-size:30px}body.touch #hpbar{width:140px}
+body.touch #ammobox{right:auto;left:calc(50% - 70px);transform:translateX(-50%);bottom:8px;text-align:center}body.touch #ammobox b{font-size:28px}body.touch #wname{display:none}body.touch #slots{justify-content:center}body.touch #feed{right:auto;left:14px;top:62px;justify-items:start}body.touch #feed div{font-size:12px}body.touch #hpbox b{font-size:30px}body.touch #hpbar{width:160px;height:10px}
 #tPause{left:12px;top:10px;width:44px;height:44px;border-radius:12px}
 #tBoard{left:64px;top:10px;width:44px;height:44px;border-radius:12px}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#ffcc33;color:#1a1405;font-weight:800;padding:10px 18px;border-radius:12px;z-index:30;opacity:0;transition:opacity .2s}
@@ -209,7 +209,7 @@ input[type=range]{padding:0;border:0;accent-color:#ffcc33;background:none}
     <p class="small" id="pCode"></p>
     <button class="btn" id="pResume">Reprendre</button>
     <span class="lab">Sensibilité de la souris</span><input type="range" id="pSens" min="0.2" max="3" step="0.05">
-    <span class="lab">Champ de vision</span><input type="range" id="pFov" min="65" max="105" step="1">
+    <span class="lab">Champ de vision</span><input type="range" id="pFov" min="70" max="120" step="1">
     <span class="lab">Volume</span><input type="range" id="pVol" min="0" max="1" step="0.05">
     <label class="chk"><input type="checkbox" id="pAuto"><span><b>Tir automatique</b><small>L'arme tire toute seule quand le viseur est sur un ennemi.</small></span></label>
     <button class="btn red" id="pQuit">Quitter la partie</button>
@@ -257,6 +257,6 @@ input[type=range]{padding:0;border:0;accent-color:#ffcc33;background:none}
   <button class="tb" id="tFire">TIR</button><button class="tb" id="tJump">SAUT</button><button class="tb" id="tReload">RECH.</button>
 </div>
 <div class="toast" id="toast"></div>
-<script src="game.js?v=11"></script>
+<script src="game.js?v=12"></script>
 </body>
 </html>
