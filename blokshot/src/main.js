@@ -655,10 +655,10 @@ function localUpdate(dt) {
   if (T && SET.auto && T.ang > 0) {
     // Aide à la visée : le viseur se recentre doucement sur l'ennemi
     const eye = [P.p[0], P.p[1] + eyeOf(P), P.p[2]], dx = T.pt[0] - eye[0], dy = T.pt[1] - eye[1], dz = T.pt[2] - eye[2];
-    const k = Math.min(1, dt * 9);
+    const k = ME.afT <= dt + 1e-6 ? 1 : Math.min(1, dt * 20); // premier instant : on se cale direct sur la cible
     P.yaw += angDiff(P.yaw, Math.atan2(-dx, -dz)) * k; P.pitch += (Math.atan2(dy, Math.hypot(dx, dz)) - P.pitch) * k;
   }
-  if (ME.firing || (SET.auto && T && ME.afT > 0.1)) fire();
+  if (ME.firing || (SET.auto && T)) fire();
   if (G.host && P.p[1] < -25) killP(P, null, 'knife', false);
 }
 let sendT = 0, snapT = 0;
