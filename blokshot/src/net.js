@@ -7,7 +7,14 @@ export const newCode = () => Array.from({ length: 5 }, () => LETTERS[Math.floor(
 export const cleanCode = s => (s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
 
 function peerOptions() {
-  const o = { debug: 0, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } };
+  // STUN pour trouver son adresse, puis des relais (TURN) pour les réseaux qui bloquent la connexion directe
+  // (wifi d'école ou d'entreprise, partage de connexion, box qui isole les appareils).
+  // Ports 80 et 443 : ceux du web, rarement bloqués.
+  const o = { debug: 0, config: { iceServers: [
+    { urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302'] },
+    { urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:us-0.turn.peerjs.com:3478'], username: 'peerjs', credential: 'peerjsp' },
+    { urls: ['turn:openrelay.metered.ca:80', 'turn:openrelay.metered.ca:443', 'turn:openrelay.metered.ca:443?transport=tcp', 'turns:openrelay.metered.ca:443'], username: 'openrelayproject', credential: 'openrelayproject' }
+  ], sdpSemantics: 'unified-plan' } };
   // Serveur local pour les tests : ?peer=127.0.0.1:9000
   const q = new URLSearchParams(location.search).get('peer');
   if (q) { const [host, port] = q.split(':'); Object.assign(o, { host, port: +port || 9000, path: '/', secure: false }); }
@@ -16,11 +23,11 @@ function peerOptions() {
 
 const ERR = {
   'peer-unavailable': 'Salon introuvable. Vérifie le code, ou demande à ton ami de recréer le salon.',
-  'network': 'Impossible de joindre le serveur de connexion. Vérifie ta connexion internet.',
+  'network': 'Impossible de joindre le serveur de connexion : pas d\'internet, ou ce réseau le bloque (certains wifi d\'école ou d\'entreprise). Essaie en 4G/5G.',
   'server-error': 'Le serveur de connexion ne répond pas. Réessaie dans un moment.',
   'browser-incompatible': 'Ton navigateur ne permet pas le jeu en ligne. Essaie Chrome, Firefox ou Safari à jour.',
   'unavailable-id': 'Ce code est déjà pris.',
-  'webrtc': 'La connexion directe a échoué (réseau trop strict, par exemple certains wifi d\'école). Essaie avec un autre réseau ou la 4G.'
+  'webrtc': 'Impossible de relier les deux appareils, même par relais : ce réseau bloque le jeu en ligne. Essaie en 4G/5G (sur celui qui crée le salon et sur celui qui rejoint).'
 };
 export const errText = e => ERR[e && e.type] || ('Erreur de connexion' + (e && e.type ? ' (' + e.type + ')' : '') + '.');
 
@@ -56,7 +63,7 @@ export function join(code, on) {
     const peer = new Peer(peerOptions());
     let done = false;
     const fail = e => { if (done) return; done = true; try { peer.destroy(); } catch (x) { } reject(e); };
-    const timer = setTimeout(() => fail({ type: 'webrtc' }), 15000);
+    const timer = setTimeout(() => fail({ type: 'webrtc' }), 25000);
     peer.on('error', e => { if (!done) fail(e); else on.error && on.error(e); });
     peer.on('open', () => {
       const c = peer.connect(PREFIX + code, { reliable: true, serialization: 'json' });
