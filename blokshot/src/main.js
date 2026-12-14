@@ -725,7 +725,7 @@ function netTick(dt) {
   }
 }
 function updateOthers(dt) {
-  const rt = now() - (G.host ? 0.1 : 0.13);
+  const rt = now() - (G.host ? 0.1 : G.net && G.net.relay ? 0.22 : 0.13); // par le relais, un peu plus de marge
   for (const P of G.players.values()) {
     if (P.id === G.myId) continue;
     if (!(G.host && P.bot)) {
@@ -741,7 +741,7 @@ function updateOthers(dt) {
     } else { P.ryaw = P.yaw; P.rpitch = P.pitch; }
     const key = P.name + '|' + P.team + '|' + P.sk + '|' + P.cm;
     if (!P.char || P.charKey !== key) { if (P.char) P.char.dispose(scene); P.char = new Character(scene, P.name, P.team, skinOf(P.sk), camoOf(P.cm).color); P.charKey = key; }
-    if (P.pk && now() - P.pk > 1) { P.pk = 0; P.hp = Math.max(P.hp, 1); } // l'hôte n'a pas confirmé : on annule
+    if (P.pk && now() - P.pk > (G.net && G.net.relay ? 2 : 1)) { P.pk = 0; P.hp = Math.max(P.hp, 1); } // l'hôte n'a pas confirmé : on annule
     P.char.setWeapon(P.w);
     P.char.update(P.rp, P.ryaw || 0, P.rpitch || 0, P.an || 0, dt, P.alive && !P.pk, P.cr, P.alive && now() < (P.prot || 0), P.rl);
     P.char.setHp(P.pk ? 0 : P.hp, dt);
@@ -968,6 +968,7 @@ async function joinRoom() {
     G.net = await NET.join(code, { msg: clientOnMsg, close: () => { if (G.net) leave('L\'hôte a quitté la partie, ou la connexion a été perdue.'); }, error: () => { } });
     resetPlayers(); G.online = true; G.host = false; G.code = code; G.myId = '?';
     history.replaceState(null, '', '?salon=' + code + keepPeer());
+    if (G.net.relay) toast('Connexion directe bloquée : tu passes par le relais');
     G.net.send({ t: 'hello', v: VERSION, name: myName(), prim: ME.prim, se: ME.sec, sk: PROF.skin, cm: PROF.camo, lv: myLvl() });
     setBusy(false);
   } catch (e) { setBusy(false); $('mErr').textContent = NET.errText(e); }

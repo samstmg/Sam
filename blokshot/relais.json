@@ -1,4 +1,4 @@
 {
-  "metered": "",
-  "apiKey": ""
+  "firebase": "",
+  "metered": { "app": "", "apiKey": "" }
 }

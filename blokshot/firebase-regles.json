@@ -1,0 +1,12 @@
+{
+  "rules": {
+    "bs": {
+      "$code": {
+        ".read": "$code.matches(/^[A-Z0-9]{5}$/)",
+        ".write": "$code.matches(/^[A-Z0-9]{5}$/)",
+        "up": { "$k": { ".validate": "newData.child('f').isString() && newData.child('m').isString() && newData.child('m').val().length < 20000" } },
+        "down": { "$c": { "$k": { ".validate": "newData.child('m').isString() && newData.child('m').val().length < 60000" } } }
+      }
+    }
+  }
+}
