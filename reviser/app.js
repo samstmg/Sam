@@ -242,10 +242,10 @@ function units(c){
   (f.essentiel||[]).forEach(x=>U.push({k:'fiche',h:"L'essentiel",txt:x,tab:'fiche'}));
   (f.pieges||[]).forEach(x=>U.push({k:'fiche',h:'Piège à éviter',txt:x,tab:'fiche'}));
   if(f.exemple)U.push({k:'fiche',h:'Exemple',txt:f.exemple,tab:'fiche'});
-  (c.flash||[]).forEach((x,i)=>U.push({k:'flash',h:'Flashcard',txt:x[0]+' → '+x[1],tab:'flash',card:'f'+i}));
+  (c.flash||[]).forEach((x,i)=>U.push({k:'flash',h:'',txt:x[0]+' → '+x[1],tab:'flash',card:'f'+i}));
   (c.exos||[]).forEach((x,i)=>U.push({k:'exo',h:'Exercice '+(i+1)+' · '+NV[x.n]+' · '+x.t,txt:x.t+'. '+x.e.join(' ')+' '+x.q.join(' ')+' Correction : '+x.c.join(' '),tab:'exos',w:.8}));
-  (c.qcm||[]).forEach(q=>U.push({k:'qcm',h:'Question de QCM',txt:q.q+' Réponse : '+q.o[q.a]+'. '+q.e,tab:'qcm',w:.8}));
-  if(c.carte)c.carte.b.forEach(b=>U.push({k:'carte',h:'Carte mentale',txt:b[0]+' : '+b[1].join(', '),tab:'carte',w:.9}));
+  (c.qcm||[]).forEach(q=>U.push({k:'qcm',h:'',txt:q.q+' Réponse : '+q.o[q.a]+'. '+q.e,tab:'qcm',w:.8}));
+  if(c.carte)c.carte.b.forEach(b=>U.push({k:'carte',h:'',txt:b[0]+' : '+b[1].join(', '),tab:'carte',w:.9}));
   return c._u=U;
 }
 let SQ='',sAll=null,sT=0;
@@ -261,7 +261,7 @@ async function openSearch(q){
 }
 function hitHTML(c,u,rg,extra){
   const same=(c.niveau||'Terminale')===NIV;
-  return `<a class="hit${extra?' more':''}" href="${same?'':OTHER}#${esc(c.id)}" data-id="${esc(c.id)}" data-tab="${u.tab}" data-card="${u.card||''}"><span class="hk k-${u.k}">${KIND[u.k]}</span>${u.k!=='def'&&u.k!=='titre'&&u.h!==u.txt?`<span class="hh">${esc(u.h)}</span>`:''}<span class="hs">${hl(u.txt,rg,u.k==='def'?400:230)}</span></a>`;
+  return `<a class="hit${extra?' more':''}" href="${same?'':OTHER}#${esc(c.id)}" data-id="${esc(c.id)}" data-tab="${u.tab}" data-card="${u.card||''}"><span class="hk k-${u.k}">${KIND[u.k]}</span>${u.h&&u.k!=='def'&&u.k!=='titre'&&u.h!==u.txt?`<span class="hh">${esc(u.h)}</span>`:''}<span class="hs">${hl(u.txt,rg,u.k==='def'?400:230)}</span></a>`;
 }
 function drawSearch(){
   if(!$('sq')||!sAll)return;
