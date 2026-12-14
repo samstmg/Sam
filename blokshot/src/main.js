@@ -1,6 +1,6 @@
 // Blokshot : boucle de jeu, joueurs, bots, modes, réseau et interface.
 import * as THREE from 'three';
-import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, TODS, timed, kindOf, PRIM_CATS, wLvl, NADE, STREAKS, XP, levelOf, SKINS, CAMOS, skinOf, camoOf, HATS, PETS, ATTS, attSlots, attOf, withAtts, hatOf, petOf } from './data.js';
+import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, TODS, timed, kindOf, PRIM_CATS, wLvl, NADE, STREAKS, XP, xpNeed, levelOf, SKINS, CAMOS, skinOf, camoOf, HATS, PETS, ATTS, attSlots, attOf, withAtts, hatOf, petOf } from './data.js';
 import { World, rayPlayer, matColor } from './world.js';
 import { FX } from './fx.js';
 import { Character, Pet, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
@@ -1559,6 +1559,18 @@ $('prof').addEventListener('click', e => {
 /* ---------- Menu ---------- */
 $('name').value = ld('name', '') || 'Joueur' + Math.floor(100 + Math.random() * 900);
 $('name').addEventListener('input', () => updateMenuLvl());
+// Lien du créateur (?createur=CODE) : passe le profil au niveau 50. Seule l'empreinte du code est dans le jeu.
+(async () => {
+  const q = new URLSearchParams(location.search), c = q.get('createur'); if (!c) return;
+  q.delete('createur'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : ''));
+  try {
+    const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('blokshot:' + c.trim().toUpperCase())))].map(x => x.toString(16).padStart(2, '0')).join('');
+    if (h !== 'ae291b4408776647acd0369961750d3d4f7098f2ecf82a8eb7e5fc15eaae0ff9') { toast('Code créateur incorrect'); return; }
+    let need = 0; for (let l = 1; l < 50; l++) need += xpNeed(l);
+    if (PROF.xp < need) PROF.xp = need;
+    saveProf(); updateMenuLvl(); toast('Mode créateur : niveau 50 débloqué !'); SFX.level && SFX.level();
+  } catch (e) { toast('Code créateur : navigateur non compatible'); }
+})();
 const qCode = NET.cleanCode(new URLSearchParams(location.search).get('salon'));
 if (qCode) { $('jcode').value = qCode; $('mErr').textContent = 'Invitation au salon ' + qCode + ' : choisis ton pseudo et clique sur Rejoindre.'; }
 $('bCreate').onclick = createRoom; $('bJoin').onclick = joinRoom; $('bSolo').onclick = playSolo;
