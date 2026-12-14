@@ -86,19 +86,21 @@ export class World {
     return null;
   }
   // Rayon contre le décor : distance du premier impact (ou Infinity).
+  // lastN : direction de la face touchée (pour les impacts).
   ray(o, d, maxT = 500) {
-    let best = maxT;
+    let best = maxT, bn = 1;
     for (const b of this.boxes) {
-      let t0 = 0, t1 = best, ok = true;
+      let t0 = 0, t1 = best, ok = true, ax = 1;
       for (let a = 0; a < 3; a++) {
         if (Math.abs(d[a]) < 1e-9) { if (o[a] < b.min[a] || o[a] > b.max[a]) { ok = false; break; } continue; }
         let ta = (b.min[a] - o[a]) / d[a], tb = (b.max[a] - o[a]) / d[a];
         if (ta > tb) { const s = ta; ta = tb; tb = s; }
-        if (ta > t0) t0 = ta; if (tb < t1) t1 = tb;
+        if (ta > t0) { t0 = ta; ax = a; } if (tb < t1) t1 = tb;
         if (t0 > t1) { ok = false; break; }
       }
-      if (ok && t0 < best) best = t0;
+      if (ok && t0 < best) { best = t0; bn = ax; }
     }
+    this.lastN = [0, 0, 0]; this.lastN[bn] = d[bn] > 0 ? -1 : 1;
     return best;
   }
   // Ligne de vue entre deux points.

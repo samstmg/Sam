@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, NADE, STREAKS, XP, levelOf, SKINS, CAMOS, skinOf, camoOf } from './data.js';
 import { World, rayPlayer } from './world.js';
-import { Character, viewModel, nadeMesh, teamColor, poseReload } from './models.js';
+import { Character, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
 import { initAudio, setVolume, SFX } from './audio.js';
 import * as NET from './net.js';
 
@@ -59,6 +59,8 @@ function baseFov() { return clamp(2 * Math.atan(Math.tan(SET.hfov * DEG / 2) / (
 function zoomFov(W) { return 2 * Math.atan(Math.tan(baseFov() * DEG / 2) / (W.ads || 1.3)) / DEG; }
 const hemi = new THREE.HemisphereLight(0xffffff, 0x6b6150, 1.2); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.position.set(30, 60, 20); scene.add(sun);
+// Lueur du coup de feu (toujours présente, éteinte entre deux tirs : pas de recalcul des matières)
+const muzLight = new THREE.PointLight(0xffc070, 0, 9, 2); scene.add(muzLight);
 function setWorld(map) { G.world = new World(scene, map); const L = map.light || {}; hemi.intensity = L.hemi != null ? L.hemi : 1.2; sun.intensity = L.sun != null ? L.sun : 1.5; sun.color.setHex(L.sunColor || 0xffffff); }
 const vmScene = new THREE.Scene(), vmCam = new THREE.PerspectiveCamera(60, 1, 0.01, 10);
 vmScene.add(new THREE.HemisphereLight(0xffffff, 0x555555, 1.3)); { const l = new THREE.DirectionalLight(0xffffff, 1.1); l.position.set(1, 2, 1); vmScene.add(l); }
@@ -178,7 +180,7 @@ function shoot(P, wid, spread) {
     return { hits, end, eye };
   }
   for (let i = 0; i < (W.pellets || 1); i++) {
-    const d = dirFrom(P.yaw, P.pitch, spread), tw = G.world.ray(eye, d, W.range);
+    const d = dirFrom(P.yaw, P.pitch, spread), tw = G.world.ray(eye, d, W.range), nw = G.world.lastN;
     let best = null, bo = null;
     for (const o of G.players.values()) {
       if (o === P || !o.alive || o.pk || ally(P, o)) continue;
@@ -188,7 +190,7 @@ function shoot(P, wid, spread) {
     const t = best ? best.t : tw, e = [eye[0] + d[0] * t, eye[1] + d[1] * t, eye[2] + d[2] * t];
     if (!end) end = e;
     if (bo) { const h = hits.get(bo.id) || { n: 0, h: 0 }; h.n++; if (best.head) h.h++; hits.set(bo.id, h); puff(e, bo.team === 'b' ? 0x3b78d6 : bo.team === 'r' ? 0xd2483f : 0xe8b88a, 4); }
-    else if (tw < W.range) puff(e, 0xcfcac0, 3);
+    else if (tw < W.range) { puff(e, 0xcfcac0, 3); if (P.id === G.myId) bulletHole(e, nw); }
   }
   return { hits, end, eye };
 }
@@ -223,6 +225,42 @@ function muzzle() {
   return [P.p[0] + f[0] * 0.7 + rx * 0.22, P.p[1] + eyeOf(P) + f[1] * 0.7 - 0.18, P.p[2] + f[2] * 0.7 + rz * 0.22];
 }
 
+/* ---------- Douilles et impacts ---------- */
+// Douilles éjectées de l'arme en main (dans la scène de l'arme, devant la caméra).
+const shells = [];
+const shellGeo = new THREE.CylinderGeometry(0.007, 0.007, 0.032, 6), shellBig = new THREE.CylinderGeometry(0.012, 0.012, 0.045, 8);
+const brassMat = new THREE.MeshPhongMaterial({ color: 0xd4aa4f, shininess: 80, specular: 0x666666 }), redMat = new THREE.MeshLambertMaterial({ color: 0xb8302a });
+function ejectShell(wid) {
+  const vm = ME.vm, port = vm && vm.userData.port; if (!port) return;
+  vm.updateMatrixWorld(true);
+  const m = new THREE.Mesh(wid === 'shotgun' ? shellBig : shellGeo, wid === 'shotgun' ? redMat : brassMat);
+  port.getWorldPosition(m.position); m.rotation.set(Math.random() * 3, Math.random() * 3, Math.PI / 2);
+  vmScene.add(m);
+  shells.push({ m, v: [1.1 + Math.random() * 0.7, 0.9 + Math.random() * 0.6, 0.25 + Math.random() * 0.3], s: [8 + Math.random() * 14, 6 + Math.random() * 10], t: 0.55 });
+  if (shells.length > 24) { const o = shells.shift(); vmScene.remove(o.m); }
+}
+function updateShells(dt) {
+  for (let i = shells.length - 1; i >= 0; i--) {
+    const o = shells[i]; o.t -= dt; o.v[1] -= 7 * dt;
+    o.m.position.x += o.v[0] * dt; o.m.position.y += o.v[1] * dt; o.m.position.z += o.v[2] * dt;
+    o.m.rotation.x += o.s[0] * dt; o.m.rotation.y += o.s[1] * dt;
+    if (o.t <= 0) { vmScene.remove(o.m); shells.splice(i, 1); }
+  }
+}
+// Trous de balle sur les murs (les plus vieux s'effacent).
+const holes = [], holeGeo = new THREE.PlaneGeometry(0.09, 0.09);
+const holeTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); const g = x.createRadialGradient(16, 16, 1, 16, 16, 15); g.addColorStop(0, 'rgba(10,10,10,1)'); g.addColorStop(0.35, 'rgba(25,22,20,.9)'); g.addColorStop(1, 'rgba(40,35,30,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })();
+const holeMat = new THREE.MeshBasicMaterial({ map: holeTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+function bulletHole(p, n) {
+  if (!n) return;
+  const m = new THREE.Mesh(holeGeo, holeMat);
+  m.position.set(p[0] + n[0] * 0.01, p[1] + n[1] * 0.01, p[2] + n[2] * 0.01);
+  m.lookAt(p[0] + n[0], p[1] + n[1], p[2] + n[2]); m.rotateZ(Math.random() * 6);
+  scene.add(m); holes.push(m);
+  if (holes.length > 40) scene.remove(holes.shift());
+}
+function clearHoles() { while (holes.length) scene.remove(holes.pop()); while (shells.length) vmScene.remove(shells.pop().m); }
+
 /* ---------- Tir du joueur local ---------- */
 // Dispersion du tir local : plus serrée en visant, accroupi, et pour le premier tir après une pause.
 function mySpread(P, W, t) {
@@ -250,7 +288,10 @@ function fire() {
   P.rp = P.p;
   const { hits, end, eye } = shoot(P, wid, spread);
   SFX.shot(W); ME.kick = 1;
-  if (ME.vm && ME.vm.userData.flash && !W.melee) { const fl = ME.vm.userData.flash; fl.visible = true; fl.rotation.z = Math.random() * 3; ME.flashT = 0.045; }
+  if (ME.vm && ME.vm.userData.flash && !W.melee) { const fl = ME.vm.userData.flash; fl.visible = true; fl.rotation.z = Math.random() * 3; fl.scale.setScalar(0.8 + Math.random() * 0.45); ME.flashT = 0.045; }
+  if (!W.melee) { const mz = muzzle(); muzLight.position.set(mz[0], mz[1], mz[2]); muzLight.intensity = 14; ME.lightT = 0.05; }
+  if (wid === 'sniper' || wid === 'shotgun') ME.cyc = { t, d: W.rate * (wid === 'sniper' ? 0.85 : 0.7), w: wid, ej: false };
+  else if (!W.melee && wid !== 'revolver') ejectShell(wid);
   if (end) { tracer(muzzle(), end); sendShot(eye, end, wid); }
   let any = false, head = false;
   for (const [id, h] of hits) {
@@ -523,6 +564,7 @@ function botFire(b, D, T) {
   const spread = W.spread * 1.7 + D.err + W.move * 2 * Math.min(1, b.an / SPEED) + tSpeed * 0.045 + (T && T.cr ? 0.015 : 0);
   const { hits, end, eye } = shoot(b, b.w, spread);
   if (W.melee && !hits.size) return;
+  if (b.char && !W.melee) b.char.fired();
   if (end) { tracer([eye[0], eye[1] - 0.2, eye[2]], end); if (G.online) G.net.all({ t: 'shot', k: b.id, o: eye.map(r2), e: end.map(r2), w: b.w }); }
   const P = me(); SFX.shot(W, P ? dist(P.p, b.p) : 20);
   for (const [id, h] of hits) { const v = G.players.get(id); if (v) hurt(v, b, dmgOf(b.w, h.n, h.h) * (v.bot ? 1 : D.dmg), h.h > 0, b.w); }
@@ -549,6 +591,7 @@ function onMsg(m, local) {
     if (m.k === G.myId) return;
     const P = me(), W = WEAPONS[m.w];
     if (!local || G.host) tracer(m.o, m.e);
+    const S = G.players.get(m.k); if (S && S.char && W && !W.melee) S.char.fired();
     if (W) SFX.shot(W, P ? dist(P.p, m.o) : 20);
   }
   if (m.t === 'dmg') {
@@ -674,7 +717,7 @@ function loadWorld() {
 function unloadWorld() {
   if (G.world) { G.world.dispose(scene); G.world = null; }
   for (const P of G.players.values()) if (P.char) { P.char.dispose(scene); P.char = null; P.charKey = ''; }
-  clearFx(); clearNades();
+  clearFx(); clearNades(); clearHoles();
 }
 
 /* ---------- Mise à jour du joueur local ---------- */
@@ -777,9 +820,19 @@ function updateCamera(dt) {
   const rp = ME.reloadEnd > t ? clamp(1 - (ME.reloadEnd - t) / WEAPONS[ME.reloadW || wid].reload, 0, 1) : 0;
   reloadSounds(wid, rp);
   const RL = poseReload(vm, wid, rp);
+  let cy = 0;
+  if (ME.cyc && ME.cyc.w === wid && !rp) {
+    cy = (t - ME.cyc.t) / ME.cyc.d;
+    if (!ME.cyc.ej && cy > 0.4) { ME.cyc.ej = true; ejectShell(wid); SFX.rack(); }
+    if (cy >= 1) ME.cyc = null;
+  } else if (ME.cyc && (ME.cyc.w !== wid || rp)) ME.cyc = null;
+  const CY = poseCycle(vm, wid, cy);
+  RL.x += CY.x; RL.y += CY.y; RL.z += CY.z; RL.rx += CY.rx; RL.rz += CY.rz;
+  updateShells(dt);
+  if (ME.lightT > 0) { ME.lightT -= dt; if (ME.lightT <= 0) muzLight.intensity = 0; }
   const bob = P.ground ? Math.min(1, P.an / SPEED) * (rp ? 0.4 : 1) : 0;
   vm.position.set(0.3 + Math.sin(ME.bob) * 0.015 * bob + RL.x, -0.3 - sw * 0.35 + RL.y - Math.sin(ME.throwT / 0.35 * Math.PI) * 0.25 + Math.abs(Math.cos(ME.bob)) * 0.015 * bob, -0.78 + ME.kick * 0.08 + RL.z);
-  vm.rotation.set(ME.kick * 0.12 + RL.rx + (WEAPONS[wid].melee ? -ME.kick * 0.9 : 0), WEAPONS[wid].melee ? ME.kick * 0.6 : 0, RL.rz);
+  vm.rotation.set(ME.kick * (0.08 + WEAPONS[wid].recoil * 2.2) + RL.rx + (WEAPONS[wid].melee ? -ME.kick * 0.9 : 0), WEAPONS[wid].melee ? ME.kick * 0.6 : 0, RL.rz);
   if (ME.zoom && !WEAPONS[wid].zoom) { vm.position.x = 0; vm.position.y += 0.1; }
   vm.visible = P.alive && !(ME.zoom && WEAPONS[wid].zoom);
   if (ME.flashT !== undefined) { ME.flashT -= dt; if (ME.flashT <= 0 && vm.userData.flash) vm.userData.flash.visible = false; }

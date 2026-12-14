@@ -28,8 +28,10 @@ function tone(freq, dur, gain, type = 'sine', to) {
 export const SFX = {
   shot(w, dist = 0) {
     if (!w.sound[0]) { noise(3000, 0.08, 0.25 / (1 + dist * 0.06), 'bandpass', 2); return; }
-    const k = 1 / (1 + dist * 0.05);
-    noise(w.sound[0], w.sound[1] * 1.6, 0.9 * k); tone(w.sound[0] / 8 + 60, w.sound[1], 0.5 * k, 'triangle', 40);
+    const k = 1 / (1 + dist * 0.05), near = 1 / (1 + dist * 0.15), [f, d] = w.sound;
+    noise(Math.min(9000, f * 3), 0.035, 0.55 * near, 'highpass', 0.7); // claquement sec (s'entend surtout de près)
+    noise(f, d * 1.6, 0.9 * k); tone(f / 8 + 55, d * 1.1, 0.55 * k, 'triangle', 35);
+    noise(Math.max(250, f * 0.45), d * 5 + 0.15, 0.13 * k); // écho
   },
   hit(head) { tone(head ? 1500 : 1000, 0.06, 0.25, 'square'); },
   kill() { tone(700, 0.09, 0.3, 'square'); setTimeout(() => tone(1100, 0.14, 0.3, 'square'), 90); },
