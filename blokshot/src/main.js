@@ -23,7 +23,7 @@ const BOT_NAMES = ['Hugo', 'Inès', 'Karim', 'Léna', 'Nora', 'Yanis', 'Chloé',
 const DIFF = [{ react: 0.75, err: 0.07, turn: 3.2 }, { react: 0.45, err: 0.04, turn: 5 }, { react: 0.28, err: 0.022, turn: 8 }];
 const TOUCH = matchMedia('(pointer:coarse)').matches && 'ontouchstart' in window;
 
-const SET = Object.assign({ sens: 1, fov: 85, vol: 0.6 }, ld('set', {}));
+const SET = Object.assign({ sens: 1, fov: 85, vol: 0.6, auto: TOUCH }, ld('set', {}));
 // Profil du joueur (gardé sur l'appareil) : XP, tenue, camouflage, statistiques.
 const PROF = Object.assign({ xp: 0, skin: 'recrue', camo: 'acier', kills: 0, games: 0, wins: 0 }, ld('prof', {}));
 const myLvl = () => levelOf(PROF.xp).lvl;
@@ -228,6 +228,16 @@ function fire() {
   if (any) { hitMarker(head); SFX.hit(head); }
   P.pitch = clamp(P.pitch + W.recoil * (ME.zoom ? 0.5 : 1), -1.5, 1.5); P.yaw += (Math.random() - 0.5) * W.recoil * 0.4;
   if (!W.melee && ME.ammo[wid] === 0) setTimeout(reload, 150);
+}
+// Le viseur est-il sur un ennemi visible, à portée de l'arme ?
+function aimTarget(P) {
+  const W = WEAPONS[curW()], eye = [P.p[0], P.p[1] + eyeOf(P), P.p[2]], d = dirFrom(P.yaw, P.pitch, 0);
+  const maxT = Math.min(W.range, 200), tw = G.world.ray(eye, d, maxT);
+  for (const o of G.players.values()) {
+    if (o === P || !o.alive || ally(P, o) || now() < (o.prot || 0)) continue;
+    if (rayPlayer(eye, d, o.rp, tw, o.cr || 0)) return true;
+  }
+  return false;
 }
 function sendShot(o, e, w) {
   const m = { t: 'shot', k: G.myId, o: o.map(r2), e: e.map(r2), w };
@@ -628,7 +638,10 @@ function localUpdate(dt) {
   if (P.ground && P.an > 2) { ME.stepT -= dt * P.an; if (ME.stepT <= 0) { ME.stepT = 2.6; SFX.step(); } }
   if (!wasGround && P.ground) ME.land = 0.15;
   if (ME.reloadEnd && now() >= ME.reloadEnd && ME.reloadW) { ME.ammo[ME.reloadW] = WEAPONS[ME.reloadW].mag; ME.reloadW = null; ME.reloadEnd = 0; }
-  if (ME.firing && W.auto) fire();
+  // Tir automatique : l'arme tire seule quand le viseur est sur un ennemi (après un très court délai).
+  ME.onT = aimTarget(P);
+  ME.afT = ME.onT ? (ME.afT || 0) + dt : 0;
+  if (ME.firing || (SET.auto && ME.onT && ME.afT > 0.08)) fire();
   if (G.host && P.p[1] < -25) killP(P, null, 'knife', false);
 }
 let sendT = 0, snapT = 0;
@@ -747,7 +760,7 @@ function updateHud() {
   let sp = W.zoom ? (ME.zoom ? W.spread : W.hip) : W.spread * (ME.zoom ? 0.55 : 1);
   sp += W.move * moving + (P.ground ? 0 : 0.04);
   $('xh').style.setProperty('--g', (3 + sp * 220) + 'px');
-  $('xh').style.opacity = (ME.zoom && W.zoom) || !P.alive ? 0 : 1;
+  $('xh').style.opacity = (ME.zoom && W.zoom) || !P.alive ? 0 : 1; $('xh').classList.toggle('on', !!ME.onT);
   $('scope').style.opacity = ME.zoom && W.zoom && P.alive && camera.fov < 40 ? 1 : 0;
   if (msgT > 0) { msgT -= 1 / 60; if (msgT <= 0) $('msg').textContent = ''; }
   if (!$('dead').hidden) {
@@ -905,12 +918,13 @@ document.addEventListener('pointerlockchange', () => {
 function openPause() {
   $('pause').hidden = false;
   $('pCode').textContent = G.online ? 'Code du salon : ' + G.code + (G.host ? ' (tu es l\'hôte : si tu quittes, la partie s\'arrête)' : '') : 'Partie solo (le jeu continue en fond).';
-  $('pSens').value = SET.sens; $('pFov').value = SET.fov; $('pVol').value = SET.vol;
+  $('pSens').value = SET.sens; $('pFov').value = SET.fov; $('pVol').value = SET.vol; $('pAuto').checked = !!SET.auto;
 }
 $('pResume').onclick = () => { $('pause').hidden = true; if (G.phase === 'play') lockPointer(); };
 $('pQuit').onclick = () => { $('pause').hidden = true; leave(); };
 $('pSens').oninput = e => { SET.sens = +e.target.value; sv('set', SET); };
 $('pFov').oninput = e => { SET.fov = +e.target.value; sv('set', SET); };
+$('pAuto').onchange = e => { SET.auto = e.target.checked; sv('set', SET); };
 $('pVol').oninput = e => { SET.vol = +e.target.value; setVolume(SET.vol); sv('set', SET); };
 canvas.addEventListener('mousedown', e => {
   if (G.phase !== 'play' || TOUCH) return;
@@ -1027,7 +1041,7 @@ function info(title, html) { $('iTitle').textContent = title; $('iBody').innerHT
 $('iClose').onclick = () => { $('info').hidden = true; };
 $('bHelp').onclick = () => info('Commandes', TOUCH
   ? '<div class="keys"><b>Joystick gauche</b><span>Se déplacer</span><b>Glisser à droite</b><span>Regarder</span><b>TIR</b><span>Tirer (glisse dessus pour viser en tirant)</span><b>VISER</b><span>Zoom</span><b>ARME</b><span>Changer d\'arme</span><b>ACCR.</b><span>S\'accroupir (en courant : glisser)</span><b>GREN.</b><span>Lancer une grenade</span></div>'
-  : '<div class="keys"><b>ZQSD / WASD</b><span>Se déplacer</span><b>Souris</b><span>Viser</span><b>Clic gauche</b><span>Tirer</span><b>Clic droit</b><span>Zoom</span><b>Espace</b><span>Sauter</span><b>C ou Maj</b><span>S\'accroupir (en courant : glisser)</span><b>G</b><span>Lancer une grenade</span><b>R</b><span>Recharger</span><b>1 2 3 / molette</b><span>Changer d\'arme</span><b>Tab</b><span>Classement</span><b>Échap</b><span>Pause et réglages</span></div>');
+  : '<div class="keys"><b>ZQSD / WASD</b><span>Se déplacer</span><b>Souris</b><span>Viser</span><b>Clic gauche</b><span>Tirer</span><b>Clic droit</b><span>Zoom</span><b>Espace</b><span>Sauter</span><b>C ou Maj</b><span>S\'accroupir (en courant : glisser)</span><b>G</b><span>Lancer une grenade</span><b>R</b><span>Recharger</span><b>1 2 3 / molette</b><span>Changer d\'arme</span><b>Tab</b><span>Classement</span><b>Échap</b><span>Pause et réglages (dont le tir automatique)</span></div>');
 $('bSet').onclick = () => { openPause(); $('pResume').textContent = 'OK'; $('pQuit').hidden = true; $('pCode').textContent = 'Réglages'; };
 $('pause').addEventListener('click', e => { if (e.target.id === 'pResume' && G.phase !== 'play') { $('pause').hidden = true; } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { for (const k in keys) keys[k] = false; ME.firing = false; } });
