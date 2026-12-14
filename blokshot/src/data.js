@@ -8,9 +8,50 @@ export const WEAPONS = {
   rifle: { id: 'rifle', name: 'Faucon', type: "Fusil d'assaut", slot: 1, dmg: 25, head: 1.8, rate: 0.1, mag: 30, reload: 1.9, spread: 0.009, move: 0.035, range: 120, auto: true, recoil: 0.015, speed: 0.97, sound: [900, 0.09] },
   shotgun: { id: 'shotgun', name: 'Bourrasque', type: 'Fusil à pompe', slot: 1, dmg: 13, pellets: 9, head: 1.4, rate: 0.8, mag: 6, reload: 2.1, spread: 0.075, move: 0.02, range: 32, auto: false, recoil: 0.07, speed: 1.0, sound: [500, 0.16] },
   sniper: { id: 'sniper', name: 'Longue-Vue', type: 'Sniper', slot: 1, dmg: 90, head: 2.5, rate: 1.15, mag: 5, reload: 2.5, spread: 0.0, hip: 0.1, move: 0.08, range: 250, auto: false, recoil: 0.09, speed: 0.92, zoom: true, sound: [300, 0.22] },
-  knife: { id: 'knife', name: 'Lame', type: 'Couteau', slot: 3, dmg: 55, head: 1, rate: 0.45, mag: Infinity, reload: 0, spread: 0, move: 0, range: 2.4, auto: true, recoil: 0, speed: 1.12, melee: true, sound: [0, 0] }
+  revolver: { id: 'revolver', name: 'Tonnerre', type: 'Revolver', slot: 2, dmg: 48, head: 2, rate: 0.5, mag: 6, reload: 2.2, spread: 0.006, move: 0.03, range: 100, auto: false, recoil: 0.06, speed: 1.0, sound: [600, 0.14] },
+  lmg: { id: 'lmg', name: 'Mastodonte', type: 'Mitrailleuse', slot: 1, dmg: 22, head: 1.5, rate: 0.085, mag: 60, reload: 3.2, spread: 0.02, move: 0.05, range: 100, auto: true, recoil: 0.012, speed: 0.85, sound: [700, 0.1] },
+  knife: { id: 'knife', name: 'Lame', type: 'Couteau', slot: 3, dmg: 55, head: 1, rate: 0.45, mag: Infinity, reload: 0, spread: 0, move: 0, range: 2.4, auto: true, recoil: 0, speed: 1.12, melee: true, sound: [0, 0] },
+  // Pas une arme en main : sert au fil des éliminations.
+  nade: { id: 'nade', name: 'Grenade', type: 'Grenade', slot: 0, dmg: 0, head: 1, rate: 0, mag: 0, reload: 0, spread: 0, move: 0, range: 0, auto: false, recoil: 0, speed: 1, thrown: true, sound: [0, 0] }
 };
-export const PRIMARIES = ['rifle', 'smg', 'shotgun', 'sniper'];
+// Grenade : dégâts au centre, rayon, délai avant l'explosion, vitesse de lancer, nombre par vie.
+export const NADE = { dmg: 110, radius: 6.5, fuse: 1.7, speed: 17, perLife: 2, modes: ['ffa', 'tdm'] };
+// Séries d'éliminations sans mourir : message et récompense.
+export const STREAKS = { 3: { name: 'Triplé !', nade: 1 }, 5: { name: 'Inarrêtable !', nade: 1, heal: true }, 8: { name: 'Légendaire !', nade: 2, heal: true }, 12: { name: 'Divin !', nade: 2, heal: true } };
+export const PRIMARIES = ['rifle', 'smg', 'shotgun', 'sniper', 'lmg'];
+export const SECONDARIES = ['pistol', 'revolver'];
+
+/* ---------- Progression ----------
+   XP gagnée en partie ; chaque niveau demande un peu plus que le précédent. */
+export const XP = { kill: 100, head: 50, streak: 50, game: 100, win: 300 };
+export const xpNeed = l => 400 + 100 * l;
+export function levelOf(xp) { let l = 1; while (xp >= xpNeed(l)) { xp -= xpNeed(l); l++; } return { lvl: l, into: xp, need: xpNeed(l) }; }
+// Tenues (couleur du haut, du pantalon, du bandeau). En équipe, le haut prend la couleur de l'équipe.
+export const SKINS = [
+  { id: 'recrue', name: 'Recrue', lvl: 1, shirt: 0x8e6bd8, pants: 0x2b2f3a, band: 0x8e6bd8 },
+  { id: 'citron', name: 'Citron', lvl: 2, shirt: 0xd8cf3b, pants: 0x3a3a2b, band: 0x5a8f29 },
+  { id: 'menthe', name: 'Menthe', lvl: 3, shirt: 0x3bc9a0, pants: 0x234a40, band: 0xffffff },
+  { id: 'corail', name: 'Corail', lvl: 5, shirt: 0xff7a5c, pants: 0x34303a, band: 0xffd27a },
+  { id: 'nuit', name: 'Nuit', lvl: 7, shirt: 0x1d2333, pants: 0x12151e, band: 0x6a7cff },
+  { id: 'treillis', name: 'Treillis', lvl: 10, shirt: 0x5f6b45, pants: 0x3e4630, band: 0x2b2f22 },
+  { id: 'neige', name: 'Neige', lvl: 13, shirt: 0xeeeeea, pants: 0xb9c3cc, band: 0x5aa9e6 },
+  { id: 'lave', name: 'Lave', lvl: 16, shirt: 0xff4d1a, pants: 0x2a1410, band: 0xffc23b },
+  { id: 'or', name: 'Or', lvl: 20, shirt: 0xe0b23a, pants: 0x8a6a1a, band: 0xfff2b0 },
+  { id: 'diamant', name: 'Diamant', lvl: 25, shirt: 0x7fe6ff, pants: 0x2f6f8a, band: 0xffffff }
+];
+// Camouflages d'arme (couleur du corps de l'arme).
+export const CAMOS = [
+  { id: 'acier', name: 'Acier', lvl: 1, color: 0x23262b },
+  { id: 'sable', name: 'Sable', lvl: 4, color: 0xb89b6a },
+  { id: 'foret', name: 'Forêt', lvl: 6, color: 0x4a5e3a },
+  { id: 'glace', name: 'Glace', lvl: 9, color: 0x9fd4ff },
+  { id: 'rose', name: 'Bonbon', lvl: 12, color: 0xe58fb5 },
+  { id: 'rouge', name: 'Rubis', lvl: 15, color: 0xb8322b },
+  { id: 'or', name: 'Or', lvl: 18, color: 0xd9a92a },
+  { id: 'diamant', name: 'Diamant', lvl: 24, color: 0x7fe6ff }
+];
+export const skinOf = id => SKINS.find(s => s.id === id) || SKINS[0];
+export const camoOf = id => CAMOS.find(s => s.id === id) || CAMOS[0];
 
 export const MODES = {
   ffa: { id: 'ffa', name: 'Chacun pour soi', desc: 'Tout le monde contre tout le monde. Premier à 25 éliminations.', limit: 25, time: 360, teams: false },
@@ -19,7 +60,7 @@ export const MODES = {
   snipe: { id: 'snipe', name: 'Snipers', desc: 'Sniper et couteau seulement. Une balle suffit.', limit: 20, time: 360, teams: false }
 };
 // Course aux armes : arme par niveau, et éliminations pour passer au suivant.
-export const GUN_LADDER = ['pistol', 'smg', 'shotgun', 'rifle', 'sniper', 'knife'];
+export const GUN_LADDER = ['pistol', 'revolver', 'smg', 'shotgun', 'lmg', 'rifle', 'sniper', 'knife'];
 export const GUN_KILLS = 2;
 
 /* ---------- Cartes ----------
@@ -41,8 +82,8 @@ function stairs(list, x0, z0, dx, dz, width, n, m, y0 = 0, h = 0.5, d = 0.6) {
     list.push([cx, y0, cz, dx ? d : width, hh, dz ? d : width, m]);
   }
 }
-function walls(list, sx, sz, h, m) {
-  list.push([0, -1, 0, sx + 2, 1, sz + 2, 'floor']);
+function walls(list, sx, sz, h, m, floor = 'floor') {
+  list.push([0, -1, 0, sx + 2, 1, sz + 2, floor]);
   list.push([0, 0, -sz / 2 - 0.5, sx + 2, h, 1, m], [0, 0, sz / 2 + 0.5, sx + 2, h, 1, m]);
   list.push([-sx / 2 - 0.5, 0, 0, 1, h, sz, m], [sx / 2 + 0.5, 0, 0, 1, h, sz, m]);
 }
@@ -108,4 +149,63 @@ function mapArena() {
   };
 }
 
-export const MAPS = { warehouse: mapWarehouse(), rooftops: mapRooftops(), arena: mapArena() };
+// Ville la nuit : rues entre des immeubles, place centrale, deux passerelles.
+function mapNight() {
+  const L = []; walls(L, 72, 56, 10, 'brick', 'asphalt');
+  // Immeubles (pleins)
+  mirror4(L, [24, 0, 17, 14, 9, 10, 'brick']); mirror4(L, [8, 0, 19, 8, 7, 6, 'concrete']);
+  // Enseignes lumineuses sur les façades
+  mirror4(L, [24, 4, 11.9, 6, 1, 0.2, 'neonP']); mirror4(L, [16.9, 3, 17, 0.2, 1, 5, 'neonB']); mirror4(L, [8, 3.5, 15.9, 4, 0.8, 0.2, 'neonB']);
+  // Place centrale : fontaine et statue
+  L.push([0, 0, 0, 5, 0.8, 5, 'concrete'], [0, 0.8, 0, 1, 2.2, 1, 'metal']);
+  // Passerelles de chaque côté, avec trois escaliers
+  for (const s of [-1, 1]) {
+    L.push([s * 24, 0, 0, 10, 3, 6, 'metal']);
+    stairs(L, s * 19, 0, -s, 0, 3, 6, 'metal'); stairs(L, s * 24, 3, 0, 1, 3, 6, 'metal'); stairs(L, s * 24, -3, 0, -1, 3, 6, 'metal');
+  }
+  // Voitures et bus
+  mirror4(L, [12, 0, 6, 4.2, 1.4, 2, 'carR']); mirror4(L, [6, 0, 9.5, 2, 1.4, 4.2, 'carB']);
+  mirrorZ(L, [0, 0, 12, 9, 2.8, 2.6, 'carB']);
+  // Lampadaires
+  for (const [x, z] of [[15, 9], [31, 9], [15, 25], [31, 25], [33, 0]]) { mirror4(L, [x, 0, z, 0.25, 4, 0.25, 'metal']); mirror4(L, [x, 4, z, 0.7, 0.3, 0.7, 'lamp']); }
+  // Conteneurs et poubelles
+  mirror4(L, [33, 0, 17, 2.6, 2.6, 5, 'contR']); mirror4(L, [2.5, 0, 25, 1.4, 1.2, 1.4, 'metal']); mirror4(L, [13.5, 0, 22, 2, 1.1, 1.2, 'wood']);
+  return {
+    id: 'night', name: 'Ville la nuit', sky: 0x121a2c, fog: 0x18213a, fogNear: 25, fogFar: 95, size: [72, 56], boxes: L,
+    light: { hemi: 0.45, sun: 0.35, sunColor: 0x8fa6ff, lamps: [[15, 4, 9], [-15, 4, -9], [-15, 4, 9], [15, 4, -9], [0, 3.5, 0], [33, 4, 0], [-33, 4, 0]] },
+    spawns: [[-34, 0, -25], [34, 0, 25], [-34, 0, 25], [34, 0, -25], [0, 0, -25], [0, 0, 25], [-34, 0, 0], [34, 0, 0], [-24, 3, 0], [24, 3, 0], [-14, 0, 0], [14, 0, 0], [-20, 0, 26], [20, 0, -26]],
+    teamSpawns: { r: [[-34, 0, -25], [-34, 0, 0], [-34, 0, 25], [-34, 0, -8], [-34, 0, 8]], b: [[34, 0, -25], [34, 0, 0], [34, 0, 25], [34, 0, -8], [34, 0, 8]] }
+  };
+}
+
+// Base militaire : deux hangars ouverts, une tour de guet, des conteneurs et des sacs de sable.
+function mapBase() {
+  const L = []; walls(L, 80, 60, 4, 'concrete', 'sand');
+  for (const s of [-1, 1]) {
+    // Hangar ouvert vers le centre
+    L.push([s * 26, 6.5, 0, 14, 0.5, 20, 'metal'], [s * 32.75, 0, 0, 0.5, 6.5, 20, 'metal']);
+    L.push([s * 26, 0, 9.75, 14, 6.5, 0.5, 'metal'], [s * 26, 0, -9.75, 14, 6.5, 0.5, 'metal']);
+    L.push([s * 29, 0, 5, 2, 2, 2, 'crate'], [s * 29, 0, -6, 3, 1.2, 2, 'wood'], [s * 24, 0, -2, 1.2, 1.2, 1.2, 'crate']);
+    // Baraquement avec toit accessible
+    L.push([0, 0, s * 22, 12, 3, 6, 'camo']);
+    stairs(L, 6, s * 22, 1, 0, 3, 6, 'wood'); stairs(L, -6, s * 22, -1, 0, 3, 6, 'wood');
+  }
+  // Tour de guet au centre
+  mirror4(L, [2.2, 0, 2.2, 0.4, 4, 0.4, 'wood']);
+  L.push([0, 4, 0, 5, 0.5, 5, 'wood']);
+  mirrorZ(L, [0, 4.5, 2.3, 5, 0.9, 0.3, 'wood']); L.push([2.3, 4.5, 0.85, 0.3, 0.9, 3.3, 'wood'], [-2.3, 4.5, 0, 0.3, 0.9, 4.6, 'wood']);
+  stairs(L, 2.5, -1.6, 1, 0, 1.4, 9, 'wood');
+  // Conteneurs
+  mirror4(L, [14, 0, 21, 6, 2.6, 2.5, 'contR']); mirror4(L, [14, 2.6, 21, 6, 2.6, 2.5, 'contG']); mirror4(L, [33, 0, 22, 2.5, 2.6, 6, 'contG']);
+  // Sacs de sable et jeeps
+  mirror4(L, [9, 0, 8, 4, 1.1, 0.8, 'sandbag']); mirror4(L, [15, 0, 3, 0.8, 1.1, 4, 'sandbag']); mirror4(L, [6, 0, 14, 2, 1.6, 4, 'camo']);
+  mirror4(L, [36, 0, 13, 3, 1.1, 0.8, 'sandbag']); mirror4(L, [20, 0, 13, 1.2, 1.2, 1.2, 'crate']);
+  return {
+    id: 'base', name: 'Base militaire', sky: 0xc9d5c0, fog: 0xc3ccb6, fogNear: 45, fogFar: 150, size: [80, 60], boxes: L,
+    light: { hemi: 1.25, sun: 1.6, sunColor: 0xfff1d6 },
+    spawns: [[-37, 0, -26], [37, 0, 26], [-37, 0, 26], [37, 0, -26], [-26, 0, 0], [26, 0, 0], [0, 4.5, 0], [0, 3, -22], [0, 3, 22], [-12, 0, 0], [12, 0, 0], [0, 0, -27], [0, 0, 27], [-37, 0, 0], [37, 0, 0]],
+    teamSpawns: { r: [[-37, 0, -22], [-37, 0, 0], [-37, 0, 22], [-26, 0, -4], [-26, 0, 4]], b: [[37, 0, -22], [37, 0, 0], [37, 0, 22], [26, 0, -4], [26, 0, 4]] }
+  };
+}
+
+export const MAPS = { warehouse: mapWarehouse(), rooftops: mapRooftops(), arena: mapArena(), night: mapNight(), base: mapBase() };

@@ -5,8 +5,11 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 const MATS = {
   floor: ['#6f7378', 'grid'], wall: ['#c9c2b4', 'panel'], metal: ['#59626d', 'plate'], crate: ['#b9873f', 'crate'],
   wood: ['#8a5a32', 'plank'], concrete: ['#9a9a95', 'noise'], brick: ['#a5553d', 'brick'], carR: ['#c43a35', 'car'],
-  carB: ['#2f6fb8', 'car'], accent: ['#e0a92c', 'stripe']
+  carB: ['#2f6fb8', 'car'], accent: ['#e0a92c', 'stripe'], asphalt: ['#3a3d44', 'road'], sand: ['#c9b083', 'noise'],
+  camo: ['#5f6b45', 'camo'], sandbag: ['#b59b6a', 'bag'], contR: ['#a8432f', 'ribs'], contG: ['#4f7a4a', 'ribs']
 };
+// Matériaux lumineux : pas d'ombrage.
+const GLOW = { lamp: 0xffe2a0, neonP: 0xff4fd8, neonB: 0x46d8ff };
 
 function rnd(seed) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
 function makeTexture(color, kind, seed) {
@@ -23,6 +26,10 @@ function makeTexture(color, kind, seed) {
   if (kind === 'plank') { for (let y = 0; y < S; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke(); } }
   if (kind === 'brick') { g.strokeStyle = 'rgba(230,220,200,.35)'; for (let y = 0; y < S; y += 32) { g.beginPath(); g.moveTo(0, y); g.lineTo(S, y); g.stroke(); for (let x = (y / 32) % 2 ? 32 : 0; x < S; x += 64) { g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + 32); g.stroke(); } } }
   if (kind === 'car') { g.fillStyle = 'rgba(20,30,45,.55)'; g.fillRect(S * 0.15, S * 0.12, S * 0.7, S * 0.3); }
+  if (kind === 'road') { g.strokeStyle = 'rgba(255,255,255,.08)'; g.strokeRect(1, 1, S - 2, S - 2); }
+  if (kind === 'ribs') { g.strokeStyle = 'rgba(0,0,0,.28)'; g.lineWidth = 5; for (let x = 8; x < S; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, S); g.stroke(); } }
+  if (kind === 'camo') { for (const c of ['#7d8a5a', '#3e4630', '#8b7a52']) { g.fillStyle = c; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(r() * S, r() * S, 10 + r() * 18, 6 + r() * 12, r() * 3, 0, 7); g.fill(); } } }
+  if (kind === 'bag') { g.strokeStyle = 'rgba(70,50,20,.45)'; g.lineWidth = 3; for (let y = 0; y < S; y += 32) for (let x = (y / 32) % 2 ? -32 : 0; x < S; x += 64) { g.beginPath(); if (g.roundRect) g.roundRect(x + 2, y + 2, 60, 28, 12); else g.rect(x + 2, y + 2, 60, 28); g.stroke(); } }
   if (kind === 'stripe') { g.fillStyle = 'rgba(20,20,20,.55)'; for (let x = -S; x < S; x += 32) { g.beginPath(); g.moveTo(x, S); g.lineTo(x + 16, S); g.lineTo(x + 16 + S, 0); g.lineTo(x + S, 0); g.fill(); } }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
@@ -55,14 +62,16 @@ export class World {
     let seed = 7;
     for (const m in byMat) {
       const [col, kind] = MATS[m] || ['#888888', 'noise'];
-      const mat = new THREE.MeshLambertMaterial({ map: makeTexture(col, kind, seed++) });
+      const mat = GLOW[m] ? new THREE.MeshBasicMaterial({ color: GLOW[m] }) : new THREE.MeshLambertMaterial({ map: makeTexture(col, kind, seed++) });
       const mesh = new THREE.Mesh(mergeGeometries(byMat[m]), mat);
       this.group.add(mesh);
       byMat[m].forEach(g => g.dispose());
     }
+    // Lampadaires : quelques lumières ponctuelles
+    for (const l of (map.light && map.light.lamps) || []) { const pl = new THREE.PointLight(0xffd59a, 30, 16, 1.6); pl.position.set(l[0], l[1] - 0.3, l[2]); this.group.add(pl); }
     scene.add(this.group);
     scene.background = new THREE.Color(map.sky);
-    scene.fog = new THREE.Fog(map.fog, 40, 140);
+    scene.fog = new THREE.Fog(map.fog, map.fogNear || 40, map.fogFar || 140);
   }
   dispose(scene) {
     scene.remove(this.group);
@@ -100,15 +109,16 @@ export class World {
 }
 
 // Rayon contre un joueur (pieds en p) : renvoie {t, head} ou null.
-export function rayPlayer(o, d, p, maxT) {
+export function rayPlayer(o, d, p, maxT, cr = 0) {
   let best = null;
+  const dn = 0.5 * cr;
   // Tête : sphère
-  const hc = [p[0], p[1] + 1.62, p[2]], R = 0.3;
+  const hc = [p[0], p[1] + 1.62 - dn, p[2]], R = 0.3;
   const oc = [o[0] - hc[0], o[1] - hc[1], o[2] - hc[2]];
   const bq = oc[0] * d[0] + oc[1] * d[1] + oc[2] * d[2], cq = oc[0] ** 2 + oc[1] ** 2 + oc[2] ** 2 - R * R, disc = bq * bq - cq;
   if (disc >= 0) { const t = -bq - Math.sqrt(disc); if (t > 0 && t < maxT) best = { t, head: true }; }
   // Corps : boîte
-  const mn = [p[0] - 0.38, p[1], p[2] - 0.38], mx = [p[0] + 0.38, p[1] + 1.38, p[2] + 0.38];
+  const mn = [p[0] - 0.38, p[1], p[2] - 0.38], mx = [p[0] + 0.38, p[1] + 1.38 - dn, p[2] + 0.38];
   let t0 = 0, t1 = maxT, ok = true;
   for (let a = 0; a < 3; a++) {
     if (Math.abs(d[a]) < 1e-9) { if (o[a] < mn[a] || o[a] > mx[a]) { ok = false; break; } continue; }

@@ -38,5 +38,11 @@ export const SFX = {
   empty() { tone(900, 0.03, 0.15, 'square'); },
   jump() { noise(800, 0.06, 0.12); },
   step() { noise(300, 0.05, 0.06); },
-  ui() { tone(660, 0.05, 0.15, 'triangle'); }
+  ui() { tone(660, 0.05, 0.15, 'triangle'); },
+  boom(dist = 0) { const k = 1 / (1 + dist * 0.04); noise(260, 0.5, 1.1 * k); tone(90, 0.45, 0.8 * k, 'sine', 30); noise(1600, 0.2, 0.3 * k, 'bandpass', 1); },
+  throw() { noise(1200, 0.12, 0.18, 'bandpass', 1.5); },
+  bounce() { tone(900, 0.04, 0.08, 'square'); },
+  slide() { noise(500, 0.35, 0.22, 'bandpass', 0.7); },
+  streak() { [660, 880, 1100, 1320].forEach((f, i) => setTimeout(() => tone(f, 0.12, 0.22, 'square'), i * 70)); },
+  level() { [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => tone(f, 0.22, 0.25, 'triangle'), i * 110)); }
 };
