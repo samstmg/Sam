@@ -341,7 +341,7 @@ function predictHit(v, amount, wid, head) {
   if (v.hp > 0) return;
   v.pk = now();
   fxs.hit([v.rp[0], v.rp[1] + 1.1 * PSCALE, v.rp[2]], hitColor(v), true);
-  SFX.kill(); SFX.killConfirm(head); hitMarker(head, true);
+  hitMarker(head, true);
 }
 // Le viseur est-il sur un ennemi visible, à portée de l'arme ?
 // Renvoie l'ennemi visé (ou proche du viseur) et le point à viser, sinon null.
@@ -580,15 +580,23 @@ function botTick(b, dt) {
       hostNade(b, [b.p[0] + f[0] * 0.5, b.p[1] + EYE - 0.1, b.p[2] + f[2] * 0.5], [f[0] * NADE.speed, f[1] * NADE.speed + 2.5, f[2] * NADE.speed]);
     }
   } else {
+    const nav = G.world.map.nav;
     if (!ai.goal || Math.hypot(ai.goal[0] - b.p[0], ai.goal[2] - b.p[2]) < 2 || t > ai.goalT) {
-      const sp = G.world.map.spawns; ai.goal = ai.last && Math.random() < 0.7 ? ai.last : sp[Math.floor(Math.random() * sp.length)];
-      ai.last = null; ai.goalT = t + 7;
+      const sp = nav && Math.random() < 0.6 ? nav.pts : G.world.map.spawns; ai.goal = ai.last && Math.random() < 0.7 ? ai.last : sp[Math.floor(Math.random() * sp.length)];
+      ai.last = null; ai.goalT = t + (nav ? 16 : 7); ai.path = null;
     }
-    const wy = Math.atan2(-(ai.goal[0] - b.p[0]), -(ai.goal[2] - b.p[2]));
+    // Grandes cartes : suivre les points de passage (rues, portes, escaliers)
+    let aim = ai.goal;
+    if (nav) {
+      if (!ai.path) ai.path = G.world.path(b.p, ai.goal) || [ai.goal];
+      while (ai.path.length > 1 && Math.hypot(ai.path[0][0] - b.p[0], ai.path[0][2] - b.p[2]) < 1.1 && Math.abs(ai.path[0][1] - b.p[1]) < 2) ai.path.shift();
+      aim = ai.path[0];
+    }
+    const wy = Math.atan2(-(aim[0] - b.p[0]), -(aim[2] - b.p[2]));
     b.yaw += clamp(angDiff(b.yaw, wy), -4 * dt, 4 * dt); b.pitch *= 0.9; fz = -1;
   }
   if (t > ai.stuckT) {
-    if (Math.hypot(b.p[0] - ai.prev[0], b.p[2] - ai.prev[2]) < 0.6 && (fx || fz)) { jump = true; ai.strafe *= -1; if (!T) ai.goal = null; }
+    if (Math.hypot(b.p[0] - ai.prev[0], b.p[2] - ai.prev[2]) < 0.6 && (fx || fz)) { jump = true; ai.strafe *= -1; ai.path = null; ai.stk = (ai.stk || 0) + 1; if (!T && (!G.world.map.nav || ai.stk % 3 === 0)) ai.goal = null; }
     ai.prev = b.p.slice(); ai.stuckT = t + 0.6;
   }
   const s = Math.sin(b.yaw), c = Math.cos(b.yaw);
@@ -653,7 +661,7 @@ function onMsg(m, local) {
     if (v) { v.alive = false; v.hp = 0; v.pk = 0; }
     feed(k, v, m.w, m.h);
     if (m.k === G.myId && m.v !== G.myId) {
-      if (!told) { SFX.kill(); SFX.killConfirm(!!m.h); hitMarker(!!m.h, true); }
+      if (!told) hitMarker(!!m.h, true);
       ME.xpGain += XP.kill + (m.h ? XP.head : 0); ME.mk++;
       ME.st.kills++; ME.st.cur++; ME.st.best = Math.max(ME.st.best, ME.st.cur);
       const L = [['Élimination · ' + (v ? v.name : ''), XP.kill, true]]; if (m.h) L.push(['Tir à la tête', XP.head]);
@@ -662,7 +670,7 @@ function onMsg(m, local) {
     const R = STREAKS[m.st];
     if (R && k) {
       feedText(`${k.name} : ${R.name} (${m.st} d'affilée)`);
-      if (m.k === G.myId) { showMsg(R.name + ' ' + m.st + ' éliminations d\'affilée' + (R.nade && NADE.modes.includes(G.room.mode) ? ' · +' + R.nade + ' grenade' + (R.nade > 1 ? 's' : '') : '') + (R.heal ? ' · soigné' : ''), 2.2); SFX.streak(); ME.xpGain += XP.streak * m.st; if (NADE.modes.includes(G.room.mode)) ME.nades += R.nade; }
+      if (m.k === G.myId) { showMsg(R.name + ' ' + m.st + ' éliminations d\'affilée' + (R.nade && NADE.modes.includes(G.room.mode) ? ' · +' + R.nade + ' grenade' + (R.nade > 1 ? 's' : '') : '') + (R.heal ? ' · soigné' : ''), 2.2); ME.xpGain += XP.streak * m.st; if (NADE.modes.includes(G.room.mode)) ME.nades += R.nade; }
     }
     if (m.v === G.myId) {
       const P = me(); ME.killer = k ? k.name : ''; ME.killerId = m.k; ME.killerW = m.w; ME.zoom = false; ME.firing = false; ME.st.deaths++; ME.st.cur = 0;

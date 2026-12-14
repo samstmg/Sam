@@ -390,6 +390,263 @@ function mapSite() {
   };
 }
 
+/* ---------- Petites villes : bâtiments où l'on peut entrer ---------- */
+const SH = 3.5; // hauteur d'un étage
+// Bâtiment : murs percés (portes au rez-de-chaussée, fenêtres), étages, escaliers intérieurs,
+// toit plat (accessible si o.roof). Ajoute ses points de passage pour les bots dans N.
+// o : { fl: étages, m: matériau, y: hauteur du sol, doors: côtés avec porte ('n' = -z, 's' = +z, 'e' = +x, 'w' = -x), roof, rm: matériau du toit }
+function bld(L, N, cx, cz, w, d, o) {
+  const fl = o.fl || 1, m = o.m || 'plasW', y0 = o.y || 0, t = 0.4, doors = o.doors || ['s'], rm = o.rm || 'concrete';
+  const xi0 = cx - w / 2 + t, xi1 = cx + w / 2 - t, zi0 = cz - d / 2 + t, zi1 = cz + d / 2 - t;
+  const base = doors.includes('n') && !doors.includes('s') ? 's' : 'n';
+  const sw = f => (f % 2 ? (base === 'n' ? 's' : 'n') : base);
+  const flights = fl - 1 + (o.roof ? 1 : 0), RUN = 4.2, BW = 1.4, x0 = xi0 + 1.2, hx1 = x0 + RUN + 0.3;
+  const bandZ = s => s === 'n' ? [zi0, zi0 + BW + 0.1] : [zi1 - BW - 0.1, zi1];
+  const midZ = s => s === 'n' ? zi0 + BW / 2 : zi1 - BW / 2;
+  const P = (p, flag) => { N.pts.push(flag ? [...p, 1] : p); return N.pts.length - 1; };
+  // Murs, étage par étage
+  for (let f = 0; f < fl; f++) {
+    const yb = y0 + f * SH;
+    for (const side of ['n', 's', 'e', 'w']) {
+      const ns = side === 'n' || side === 's', len = ns ? w : d - 2 * t, ops = [];
+      const door = f === 0 && doors.includes(side), du = 0;
+      if (door) ops.push([du - 0.9, du + 0.9, 0, 2.6]);
+      const nw = Math.floor(len / 4.5);
+      for (let i = 0; i < nw; i++) {
+        const u = -len / 2 + len * (i + 0.5) / nw;
+        if (door && Math.abs(u - du) < 2.2) continue;
+        if (u - 0.75 < -len / 2 + 0.6 || u + 0.75 > len / 2 - 0.6) continue;
+        ops.push([u - 0.75, u + 0.75, 1.1, 2.4]);
+      }
+      ops.sort((a, b) => a[0] - b[0]);
+      const put = (u0, u1, h0, h1) => {
+        if (u1 - u0 < 0.01 || h1 - h0 < 0.01) return;
+        const uc = (u0 + u1) / 2;
+        if (ns) L.push([cx + uc, yb + h0, side === 'n' ? cz - d / 2 + t / 2 : cz + d / 2 - t / 2, u1 - u0, h1 - h0, t, m]);
+        else L.push([side === 'w' ? cx - w / 2 + t / 2 : cx + w / 2 - t / 2, yb + h0, cz + uc, t, h1 - h0, u1 - u0, m]);
+      };
+      let u = -len / 2;
+      for (const [a, b, h0, h1] of ops) { put(u, a, 0, SH); put(a, b, 0, h0); put(a, b, h1, SH); u = b; }
+      put(u, len / 2, 0, SH);
+    }
+  }
+  // Planchers (et toit), percés au-dessus des escaliers
+  const slab = (X0, X1, Z0, Z1, y, th, mm, hole) => {
+    const R = (a, b, c, e) => { if (b - a > 0.01 && e - c > 0.01) L.push([(a + b) / 2, y, (c + e) / 2, b - a, th, e - c, mm]); };
+    if (!hole) return R(X0, X1, Z0, Z1);
+    const [hx0, hx1_, hz0, hz1] = hole;
+    R(X0, X1, Z0, hz0); R(X0, X1, hz1, Z1); R(X0, hx0, hz0, hz1); R(hx1_, X1, hz0, hz1);
+  };
+  for (let k = 1; k <= fl; k++) {
+    const roof = k === fl, f = k - 1, hasHole = f < flights, [hz0, hz1] = bandZ(sw(f));
+    const hole = hasHole ? [x0, hx1, hz0, hz1] : null, top = y0 + k * SH;
+    if (roof) {
+      slab(cx - w / 2 - 0.15, cx + w / 2 + 0.15, cz - d / 2 - 0.15, cz + d / 2 + 0.15, top, 0.3, rm, hole ? [x0, hx1, sw(f) === 'n' ? cz - d / 2 - 0.15 + t + 0.15 : hz0, sw(f) === 'n' ? hz1 : cz + d / 2 + 0.15 - t - 0.15] : null);
+      if (o.roof) {
+        L.push([cx, top + 0.3, cz - d / 2 - 0.0, w + 0.3, 0.9, 0.3, m], [cx, top + 0.3, cz + d / 2, w + 0.3, 0.9, 0.3, m]);
+        L.push([cx - w / 2, top + 0.3, cz, 0.3, 0.9, d - 0.3, m], [cx + w / 2, top + 0.3, cz, 0.3, 0.9, d - 0.3, m]);
+      }
+    } else slab(xi0, xi1, zi0, zi1, top - 0.3, 0.3, 'concrete', hole);
+    if (hasHole) { // garde-corps le long du trou
+      const ze = sw(f) === 'n' ? hz1 + 0.06 : hz0 - 0.06;
+      L.push([(x0 + 0.8 + hx1) / 2, roof ? top + 0.3 : top, ze, hx1 - x0 - 0.8, 1, 0.12, 'metal']);
+    }
+  }
+  // Escaliers
+  for (let f = 0; f < flights; f++) stairs(L, x0, midZ(sw(f)), 1, 0, BW, 7, 'concrete', y0 + f * SH);
+  // Points de passage : centre de chaque étage, bas et haut des escaliers, portes
+  const away = s => s === 'n' ? Math.min(zi1 - 0.8, zi0 + BW + 1.2) : Math.max(zi0 + 0.8, zi1 - BW - 1.2);
+  const centers = [];
+  for (let f = 0; f <= fl - 1 + (o.roof ? 1 : 0); f++) {
+    const yb = y0 + f * SH + (f === fl ? 0.3 : 0);
+    const sideHere = f < flights ? sw(f) : sw(Math.max(0, f - 1));
+    centers.push(P([Math.min(xi1 - 0.8, cx + 1.2), yb, (zi0 + zi1) / 2 + (sideHere === 'n' ? 1 : -1) * Math.min(1.2, (zi1 - zi0) / 2 - BW - 0.4)]));
+  }
+  for (let f = 0; f < flights; f++) {
+    const yb = y0 + f * SH, s = sw(f), zm = midZ(s), yTop = y0 + (f + 1) * SH + (f + 1 === fl ? 0.3 : 0);
+    const bot = P([Math.min(xi1 - 0.5, x0 + RUN + 0.7), yb, zm]);
+    const top = P([xi0 + 0.6, yTop, zm], 1), out = P([xi0 + 0.6, yTop, away(s)]);
+    N.links.push([bot, top], [top, out], [bot, centers[f]], [out, centers[f + 1]]);
+  }
+  for (const side of doors) {
+    const dx = side === 'e' ? 1 : side === 'w' ? -1 : 0, dz = side === 's' ? 1 : side === 'n' ? -1 : 0;
+    const ex = cx + dx * w / 2, ez = cz + dz * d / 2;
+    const a = P([ex + dx * 1.3, y0, ez + dz * 1.3]), b = P([ex - dx * 1.3, y0, ez - dz * 1.3]);
+    N.links.push([a, b], [b, centers[0]]);
+  }
+}
+// Arbre : tronc et feuillage
+function tree(L, x, z, y = 0, h = 2.6) { L.push([x, y, z, 0.5, h, 0.5, 'wood'], [x, y + h, z, 2.8, 1.8, 2.8, 'leaves'], [x, y + h + 1.8, z, 1.6, 0.9, 1.6, 'leaves']); }
+function lamp(L, x, z, y = 0) { L.push([x, y, z, 0.25, 4, 0.25, 'metal'], [x, y + 4, z, 0.7, 0.3, 0.7, 'lamp']); }
+function stall(L, x, z, aw) { L.push([x, 0, z, 3, 1, 1.4, 'wood'], [x - 1.45, 1, z - 0.6, 0.15, 1.5, 0.15, 'wood'], [x + 1.45, 1, z - 0.6, 0.15, 1.5, 0.15, 'wood'], [x, 2.5, z, 3.4, 0.15, 2, aw]); }
+// Moitié ouest -> carte entière (symétrie gauche/droite), avec échange de matériaux pour varier.
+function symX(L, N, H, HN, swap = {}) {
+  for (const b of H) { L.push(b); if (b[0] !== 0) L.push([-b[0], b[1], b[2], b[3], b[4], b[5], swap[b[6]] || b[6]]); }
+  const o = N.pts.length, map = [];
+  HN.pts.forEach(p => { map.push(N.pts.length); N.pts.push(p); });
+  const o2 = N.pts.length; HN.pts.forEach(p => N.pts.push(p[0] === 0 ? [p[0] + 0.01, ...p.slice(1)] : [-p[0], ...p.slice(1)]));
+  for (const [a, b] of HN.links) N.links.push([o + a, o + b], [o2 + a, o2 + b]);
+}
+const mirX = l => l.map(([x, y, z]) => [-x, y, z]);
+
+// Quartier : un carrefour, quatre pâtés de maisons avec immeubles, boutiques et maisons où entrer.
+function mapQuartier() {
+  const L = [], N = { pts: [], links: [] }, H = [], HN = { pts: [], links: [] };
+  walls(L, 96, 80, 12, 'brick', 'asphalt');
+  const y = 0.15;
+  // Trottoirs des pâtés (côté ouest)
+  H.push([-26.5, 0, -23, 41, y, 34, 'pave'], [-26.5, 0, 23, 41, y, 34, 'pave']);
+  // Nord-ouest : immeuble de 3 étages (toit accessible) et boutique
+  bld(H, HN, -34, -24, 14, 12, { fl: 3, roof: true, m: 'plasY', y, doors: ['s'] });
+  bld(H, HN, -15, -26, 10, 9, { fl: 1, m: 'brick', y, doors: ['s', 'e'] });
+  H.push([-15, y + 2.6, -20.9, 4.4, 0.15, 1.4, 'awnR']);
+  H.push([-24, y, -12, 2, 2, 2, 'crate'], [-21.6, y, -12.4, 1.2, 1.2, 1.2, 'crate'], [-40, y, -10, 6, 1.1, 0.4, 'brick'], [-45.5, y, -26, 2.6, 2.6, 5, 'contR']);
+  tree(H, -10, -10, y); tree(H, -27, -35, y);
+  // Sud-ouest : maison à étage (toit accessible), garage, jardin
+  bld(H, HN, -32, 24, 12, 10, { fl: 2, roof: true, m: 'plasB', y, doors: ['n'] });
+  bld(H, HN, -14, 26, 9, 9, { fl: 1, m: 'plasW', y, doors: ['n', 'w'] });
+  H.push([-23, y, 12, 10, 0.03, 6, 'grass'], [-23, y, 9.2, 10, 1.3, 0.7, 'hedge'], [-42, y, 12, 6, 1, 0.4, 'brick'], [-23, y, 33, 2, 1.2, 4, 'crate']);
+  tree(H, -10, 11, y); tree(H, -44, 35, y);
+  // Voitures dans les rues
+  H.push([-22, 0, -3, 4.2, 1.4, 2, 'carR'], [-36, 0, 3, 4.2, 1.4, 2, 'carB'], [-12, 0, 3.2, 5, 2.2, 2.2, 'carB'], [-3, 0, -22, 2, 1.4, 4.2, 'carR'], [-3.2, 0, 28, 2, 1.4, 4.2, 'carB']);
+  lamp(H, -8, -8, y); lamp(H, -8, 8, y); lamp(H, -30, -7, y); lamp(H, -30, 7, y);
+  // Points de passage dans les rues et les cours
+  for (const p of [[-44, 0, 0], [-30, 0, 0], [-18, 0, 0], [-8, 0, 0], [0, 0, -36], [0, 0, -22], [0, 0, -10], [0, 0, 10], [0, 0, 22], [0, 0, 36],
+    [-43, y, -36], [-24, y, -36], [-8, y, -36], [-43, y, -15], [-24, y, -15], [-8, y, -16], [-43, y, 15], [-24, y, 17], [-8, y, 18], [-41, y, 33], [-30, y, 36], [-8, y, 36]]) HN.pts.push(p);
+  symX(L, N, H, HN, { plasY: 'plasP', plasB: 'plasY', carR: 'carB', carB: 'carR', awnR: 'awnG' });
+  // Rond-point central
+  L.push([0, 0, 0, 5, 0.5, 5, 'pave'], [0, 0.5, 0, 1, 2.4, 1, 'concrete']);
+  const sp = [[-44, 0, -3], [-44, 0, 3], [-34, y, -16], [-32, y, 17], [-24, y, -36], [-41, y, 33], [-15, y, -26], [-14, y, 26], [-34, y + 7, -26], [-8, y, -36], [-8, y, 36]];
+  return {
+    id: 'quartier', name: 'Quartier', sky: 0x9cc3e6, fog: 0xbcd4ea,
+    env: { top: 0x3f74b8, hor: 0xc9dcee, low: 0x8a9aa8, sun: [0.5, 0.75, 0.35], sunCol: 0xfff2d8, clouds: 0.7 }, fogNear: 70, fogFar: 240,
+    light: { hemi: 1.2, sun: 1.6, sunColor: 0xfff4e0 }, nightLamps: [[-8, 4.3, -8], [8, 4.3, 8], [-8, 4.3, 8], [8, 4.3, -8], [-30, 4.3, -7], [30, 4.3, 7], [-30, 4.3, 7], [30, 4.3, -7]],
+    size: [96, 80], boxes: L, nav: N,
+    spawns: [...sp, ...mirX(sp)],
+    teamSpawns: { r: [[-44, 0, -3], [-44, 0, 3], [-43, y, -15], [-43, y, 15], [-34, y, -16]], b: mirX([[-44, 0, -3], [-44, 0, 3], [-43, y, -15], [-43, y, 15], [-34, y, -16]]) }
+  };
+}
+
+// Centre-ville : grande place avec marché et fontaine, tour de l'horloge, café, mairie.
+function mapCentre() {
+  const L = [], N = { pts: [], links: [] }, H = [], HN = { pts: [], links: [] };
+  walls(L, 100, 84, 14, 'brick', 'asphalt');
+  const y = 0.15;
+  // Pâtés ouest (trottoirs) et moitié ouest de la place
+  H.push([-39, 0, -27.5, 22, y, 29, 'pave'], [-39, 0, 27.5, 22, y, 29, 'pave'], [-39, 0, 0, 22, y, 16, 'pave']);
+  H.push([-9, 0, 0, 18, y, 28, 'pave'], [-9, 0, -33, 18, y, 18, 'pave'], [-9, 0, 33, 18, y, 18, 'pave']);
+  // Café (terrasse) et mairie
+  bld(H, HN, -38, -24, 12, 10, { fl: 2, roof: true, m: 'plasP', y, doors: ['e', 's'] });
+  H.push([-31.4, y + 2.6, -24, 1.4, 0.15, 6, 'awnR']);
+  for (const [x, z] of [[-29, -21], [-29, -27], [-34, -16.5]]) H.push([x, y, z, 1, 0.9, 1, 'wood']);
+  bld(H, HN, -37, 24, 14, 12, { fl: 2, roof: true, m: 'plasW', y, doors: ['e'] });
+  H.push([-29.2, y, 20, 0.6, 3.2, 0.6, 'concrete'], [-29.2, y, 28, 0.6, 3.2, 0.6, 'concrete']);
+  // Parking couvert à l'ouest
+  bld(H, HN, -41, 0, 10, 8, { fl: 1, roof: true, m: 'concrete', y, doors: ['e'] });
+  H.push([-31, 0, -3, 2, 1.4, 4.2, 'carR'], [-31, 0, 4, 2, 1.4, 4.2, 'carB']);
+  // Petits immeubles au nord et au sud de la place
+  bld(H, HN, -10, -34, 10, 9, { fl: 1, m: 'plasY', y, doors: ['s'] });
+  bld(H, HN, -10, 34, 10, 8, { fl: 2, m: 'brick', y, doors: ['n'] });
+  // Marché sur la place
+  stall(H, -11, -6, 'awnR'); stall(H, -11, 6, 'awnG'); stall(H, -5, -10, 'awnG'); stall(H, -5, 10, 'awnR');
+  H.push([-16, y, 0, 1, 1, 4, 'crate'], [-15, y, -12, 2.5, 0.5, 0.7, 'wood'], [-15, y, 12, 2.5, 0.5, 0.7, 'wood']);
+  tree(H, -17, -12.8, y); tree(H, -17, 12.8, y);
+  // Voitures
+  H.push([-23, 0, -14, 2, 1.4, 4.2, 'carB'], [-23.5, 0, 16, 2, 1.4, 4.2, 'carR'], [-12, 0, -21, 4.2, 1.4, 2, 'carR'], [-14, 0, 21.5, 5, 2.2, 2.2, 'carB']);
+  lamp(H, -17.5, -13.5, y); lamp(H, -17.5, 13.5, y); lamp(H, -28.5, 0, y);
+  for (const p of [[-23, 0, -36], [-23, 0, -24], [-23, 0, -8], [-23, 0, 8], [-23, 0, 24], [-23, 0, 36], [-40, 0, -10.5], [-40, 0, 10.5], [-30, 0, -10.5], [-30, 0, 10.5], [-6, 0, -19], [-6, 0, 19], [0.01, 0, -20], [0.01, 0, 20],
+    [-14, y, -2], [-6, y, 0], [-14, y, -13], [-14, y, 13], [-3, y, -13], [-3, y, 13], [-45, y, -38], [-30, y, -38], [-45, y, 38], [-30, y, 38], [-17, y, -40], [-17, y, 40]]) HN.pts.push(p);
+  symX(L, N, H, HN, { plasP: 'plasB', plasY: 'plasP', carR: 'carB', carB: 'carR', awnR: 'awnG', awnG: 'awnR' });
+  // Fontaine et tour de l'horloge (au centre)
+  L.push([0, y, 0, 6, 0.8, 6, 'concrete'], [0, y + 0.8, 0, 1.2, 2, 1.2, 'pave']);
+  bld(L, N, 0, -36, 8, 8, { fl: 4, roof: true, m: 'brick', y, doors: ['s'] });
+  L.push([0, y, 34, 3, 1.2, 1.2, 'wood']);
+  const sp = [[-48.5, y, -6], [-48.5, y, 6], [-38, y, -24], [-37, y, 24], [-23, 0, -36], [-23, 0, 36], [-14, y, -2], [-10, y, -34], [-10, y, 34], [-41, y + 3.8, 0]];
+  return {
+    id: 'centre', name: 'Centre-ville', sky: 0xa8c8e0, fog: 0xc4d8e8,
+    env: { top: 0x4a7ab8, hor: 0xd2e0ec, low: 0x9a9a98, sun: [-0.45, 0.72, 0.4], sunCol: 0xfff0d6, clouds: 0.65 }, fogNear: 70, fogFar: 250,
+    light: { hemi: 1.2, sun: 1.6, sunColor: 0xfff2dc }, nightLamps: [[-17.5, 4.4, -13.5], [17.5, 4.4, 13.5], [-17.5, 4.4, 13.5], [17.5, 4.4, -13.5], [-28.5, 4.4, 0], [28.5, 4.4, 0]],
+    size: [100, 84], boxes: L, nav: N,
+    spawns: [...sp, ...mirX(sp), [0, y, -30]],
+    teamSpawns: { r: [[-48.5, y, -6], [-48.5, y, 6], [-45, y, -38], [-45, y, 38], [-40, 0, -10.5]], b: mirX([[-48.5, y, -6], [-48.5, y, 6], [-45, y, -38], [-45, y, 38], [-40, 0, -10.5]]) }
+  };
+}
+
+// Banlieue : maisons avec jardins, haies et clôtures, station-service, parc.
+function mapBanlieue() {
+  const L = [], N = { pts: [], links: [] }, H = [], HN = { pts: [], links: [] };
+  walls(L, 104, 84, 10, 'hedge', 'asphalt');
+  const y = 0.1;
+  // Jardins (côté ouest)
+  for (const z of [-24, 24]) H.push([-41, 0, z, 18, y, 34, 'grass'], [-14, 0, z, 16, y, 34, 'grass']);
+  // Maisons
+  bld(H, HN, -41, -26, 11, 9, { fl: 2, m: 'plasY', rm: 'tile', y, doors: ['s'] });
+  bld(H, HN, -41, 26, 11, 9, { fl: 2, m: 'plasB', rm: 'tile', y, doors: ['n'] });
+  bld(H, HN, -13, -28, 10, 9, { fl: 1, roof: true, m: 'plasW', rm: 'tile', y, doors: ['s', 'e'] });
+  bld(H, HN, -13, 27, 10, 9, { fl: 2, roof: true, m: 'plasP', rm: 'tile', y, doors: ['n'] });
+  // Clôtures (avec un portail) et haies
+  for (const z of [-7.6, 7.6]) {
+    H.push([-46, y, z, 8, 1, 0.2, 'wood'], [-35, y, z, 8, 1, 0.2, 'wood']);
+    H.push([-18.5, y, z, 7, 1, 0.2, 'wood'], [-9, y, z, 6, 1, 0.2, 'wood']);
+  }
+  H.push([-31.6, y, -31, 0.8, 1.5, 14, 'hedge'], [-22.4, y, 31, 0.8, 1.5, 14, 'hedge']);
+  // Voitures dans les allées et dans la rue
+  H.push([-34, y, -14, 2, 1.4, 4.2, 'carR'], [-10, y, 13, 2, 1.4, 4.2, 'carB'], [-24, 0, -3, 4.2, 1.4, 2, 'carB'], [-44, 0, 3, 4.2, 1.4, 2, 'carR']);
+  // Cabane de jardin, bac à sable, trampoline (bloc), bois coupé
+  H.push([-47, y, -38, 3, 2.4, 3, 'wood'], [-20, y, 37, 3, 0.4, 3, 'sand'], [-47, y, 14, 2, 1, 1, 'wood'], [-20, y, -16, 1.2, 1.2, 1.2, 'crate']);
+  tree(H, -36, -38, y); tree(H, -22, -38, y); tree(H, -36, 38, y); tree(H, -6, 38, y); tree(H, -30, 14, y);
+  lamp(H, -30, -6); lamp(H, -30, 6);
+  for (const p of [[-48, 0, 0], [-36, 0, 0], [-24, 0, 0], [-12, 0, 0], [-29.5, 0, -6], [-29.5, 0, 6],
+    [-47, y, -14], [-37.5, y, -14], [-41, y, -38], [-47, y, -30], [-20, y, -14], [-8, y, -14], [-20, y, -38], [-6, y, -38],
+    [-44, y, 11], [-35, y, 14], [-41, y, 38], [-20, y, 14], [-8, y, 14], [-16, y, 38], [-30, y, 38], [-30, y, -38]]) HN.pts.push(p);
+  // Portails des clôtures : ouvertures en x = -41 et x = -13 (rien à ajouter)
+  symX(L, N, H, HN, { plasY: 'plasP', plasB: 'plasW', plasW: 'plasB', plasP: 'plasY', carR: 'carB', carB: 'carR' });
+  // Station-service au nord, parc au sud (au centre)
+  for (const [x, z] of [[-5, -10], [5, -10], [-5, -17], [5, -17]]) L.push([x, 0, z, 0.5, 4, 0.5, 'metal']);
+  L.push([0, 4, -13.5, 12, 0.4, 9, 'awnR'], [-2, 0, -13.5, 0.9, 1.6, 1.4, 'metal'], [2, 0, -13.5, 0.9, 1.6, 1.4, 'metal'], [3.5, 0, -11.5, 2, 1.4, 4.2, 'carB']);
+  bld(L, N, 0, -29, 10, 8, { fl: 1, roof: true, m: 'plasW', doors: ['s'] });
+  L.push([0, 0, 22, 12, y, 28, 'grass'], [-4, y, 13, 2, 1.4, 0.8, 'hedge'], [4, y, 13, 2, 1.4, 0.8, 'hedge']);
+  for (const [x, z] of [[-2.5, 22.5], [2.5, 22.5], [-2.5, 27.5], [2.5, 27.5]]) L.push([x, y, z, 0.3, 2.8, 0.3, 'wood']);
+  L.push([0, y + 2.8, 25, 6.2, 0.3, 6.2, 'roof'], [0, y, 34, 3, 0.5, 0.8, 'wood'], [-4, y, 18, 1.4, 1.4, 1.4, 'crate']);
+  tree(L, -5, 31, y); tree(L, 5, 31, y);
+  for (const p of [[0.01, 0, 0], [0.01, 0, -7], [-8, y, -13.5], [8, y, -13.5], [0.01, y, 17], [0.01, y, 25], [-5, y, 36], [5, y, 36]]) N.pts.push(p);
+  const sp = [[-50, 0, -2], [-50, 0, 2], [-41, y, -18], [-41, y, 18], [-13, y, -19], [-13, y, 20], [-44, y, -38], [-16, y, 38], [-41, y + 3.5, -26]];
+  return {
+    id: 'banlieue', name: 'Banlieue', sky: 0xa6d0ee, fog: 0xc8e2f2,
+    env: { top: 0x3a86d0, hor: 0xcfe6f4, low: 0x8aa080, sun: [0.35, 0.8, -0.4], sunCol: 0xfff6e2, clouds: 0.55 }, fogNear: 70, fogFar: 250,
+    light: { hemi: 1.3, sun: 1.6, sunColor: 0xfff6e4 }, nightLamps: [[-30, 4.3, -6], [30, 4.3, 6], [-30, 4.3, 6], [30, 4.3, -6], [0, 3.8, -13.5]],
+    size: [104, 84], boxes: L, nav: N,
+    spawns: [...sp, ...mirX(sp), [0, y, 37], [0, 0, -38]],
+    teamSpawns: { r: [[-50, 0, -2], [-50, 0, 2], [-47, y, -14], [-44, y, 11], [-41, y, -38]], b: mirX([[-50, 0, -2], [-50, 0, 2], [-47, y, -14], [-44, y, 11], [-41, y, -38]]) }
+  };
+}
+
+// Arène urbaine : la taille de l'Arène, avec quatre petits bâtiments aux coins.
+function mapCour() {
+  const L = [], N = { pts: [], links: [] };
+  walls(L, 44, 44, 9, 'wall', 'pave');
+  L.push([0, 0, 0, 6, 1.5, 6, 'metal']);
+  stairs(L, 3, 0, 1, 0, 2, 3, 'metal'); stairs(L, -3, 0, -1, 0, 2, 3, 'metal');
+  stairs(L, 0, 3, 0, 1, 2, 3, 'metal'); stairs(L, 0, -3, 0, -1, 2, 3, 'metal');
+  mirror4(L, [7.5, 0, 7.5, 2, 4, 2, 'concrete']);
+  mirror4(L, [16, 0, 4, 4, 1.2, 1, 'accent']); mirror4(L, [4, 0, 16, 1, 1.2, 4, 'accent']);
+  // Bâtiments : un à étage par équipe (toit accessible), un bas par équipe
+  bld(L, N, 15, -15, 9, 9, { fl: 2, roof: true, m: 'plasY', doors: ['w', 's'] });
+  bld(L, N, -15, 15, 9, 9, { fl: 2, roof: true, m: 'plasB', doors: ['e', 'n'] });
+  bld(L, N, -15, -15, 9, 9, { fl: 1, m: 'brick', doors: ['e', 's'] });
+  bld(L, N, 15, 15, 9, 9, { fl: 1, m: 'brick', doors: ['w', 'n'] });
+  L.push([-8.5, 0, -18.5, 3, 2, 1, 'wood'], [8.5, 0, 18.5, 3, 2, 1, 'wood'], [19.5, 0, -4, 1.4, 1.4, 1.4, 'crate'], [-19.5, 0, 4, 1.4, 1.4, 1.4, 'crate']);
+  for (const p of [[0, 0, -19], [0, 0, 19], [-19, 0, 0], [19, 0, 0], [-8, 0, -4], [8, 0, 4], [-4, 0, 8], [4, 0, -8], [10, 0, 0], [-10, 0, 0], [0, 0, 10], [0, 0, -10], [0, 1.5, 0]]) N.pts.push(p);
+  N.links.push([N.pts.length - 1, N.pts.length - 2], [N.pts.length - 1, N.pts.length - 3], [N.pts.length - 1, N.pts.length - 4], [N.pts.length - 1, N.pts.length - 5]);
+  return {
+    id: 'cour', name: 'Arène urbaine', sky: 0xb4cfe0, fog: 0xc8dce8,
+    env: { top: 0x3c86b8, hor: 0xcde2ea, low: 0x8a9a98, sun: [-0.35, 0.8, 0.45], sunCol: 0xfff6e0, clouds: 0.5 }, size: [44, 44], boxes: L, nav: N,
+    light: { hemi: 1.2, sun: 1.5, sunColor: 0xfff4e0 },
+    spawns: [[-19, 0, -6], [19, 0, 6], [-6, 0, 19], [6, 0, -19], [0, 0, -19], [0, 0, 19], [-19, 0, 0], [19, 0, 0], [0, 1.5, 0], [15, 0, -15], [-15, 0, 15], [-15, 0, -15], [15, 0, 15]],
+    teamSpawns: { r: [[-6, 0, -19.5], [0, 0, -19.5], [6, 0, -19.5], [-15, 0, -15], [15, 0, -15]], b: [[-6, 0, 19.5], [0, 0, 19.5], [6, 0, 19.5], [-15, 0, 15], [15, 0, 15]] }
+  };
+}
+
 // Heure de la journée choisie dans le salon (auto = celle de la carte).
 export const TODS = [['auto', 'Auto'], ['jour', 'Jour'], ['soir', 'Coucher'], ['nuit', 'Nuit']];
 const TOD = {
@@ -402,6 +659,7 @@ export function timed(map, tod) {
   const M = Object.assign({}, map, { env: T.env, sky: T.sky, fog: T.fog, fogNear: T.fogNear, fogFar: T.fogFar, tod });
   M.light = Object.assign({}, T.light, { lamps: (map.light && map.light.lamps) || [] });
   // La nuit : des lampadaires (lampe + lumière) aux quatre coins du centre, s'il n'y en a pas déjà
+  if (tod === 'nuit' && !M.light.lamps.length && map.nightLamps) M.light.lamps = map.nightLamps;
   if (tod === 'nuit' && !M.light.lamps.length) {
     const [w, h] = map.size, pts = [[w / 4, h / 4], [-w / 4, h / 4], [w / 4, -h / 4], [-w / 4, -h / 4], [0, 0]];
     M.light.lamps = pts.map(([x, z]) => [x, 4.3, z]);
@@ -411,4 +669,4 @@ export function timed(map, tod) {
   return M;
 }
 
-export const MAPS = { warehouse: mapWarehouse(), rooftops: mapRooftops(), arena: mapArena(), night: mapNight(), base: mapBase(), beach: mapBeach(), snow: mapSnow(), site: mapSite() };
+export const MAPS = { warehouse: mapWarehouse(), rooftops: mapRooftops(), arena: mapArena(), night: mapNight(), base: mapBase(), beach: mapBeach(), snow: mapSnow(), site: mapSite(), quartier: mapQuartier(), centre: mapCentre(), banlieue: mapBanlieue(), cour: mapCour() };

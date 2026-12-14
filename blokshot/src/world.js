@@ -9,7 +9,9 @@ const MATS = {
   carB: ['#2f6fb8', 'car'], accent: ['#e0a92c', 'stripe'], asphalt: ['#3a3d44', 'road'], sand: ['#c9b083', 'noise'],
   camo: ['#5f6b45', 'camo'], sandbag: ['#b59b6a', 'bag'], contR: ['#a8432f', 'ribs'], contG: ['#4f7a4a', 'ribs'],
   snow: ['#eef2f5', 'noise'], ice: ['#a8d8ea', 'grid'], water: ['#2f86c0', 'noise'], leaves: ['#4f8a3a', 'camo'], pine: ['#2f5a34', 'noise'],
-  palm: ['#8a6a3a', 'plank'], roof: ['#8a3a2a', 'plank'], rock: ['#7a7470', 'noise']
+  palm: ['#8a6a3a', 'plank'], roof: ['#8a3a2a', 'plank'], rock: ['#7a7470', 'noise'],
+  grass: ['#5f8f45', 'noise'], pave: ['#b4aea2', 'grid'], plasY: ['#e2c88e', 'panel'], plasW: ['#e6e0d4', 'panel'], plasB: ['#93b2c8', 'panel'],
+  plasP: ['#d9a3a0', 'panel'], tile: ['#a04a32', 'plank'], hedge: ['#3f7a34', 'camo'], awnR: ['#c8403a', 'stripe'], awnG: ['#3f8a4a', 'stripe']
 };
 export const matColor = m => parseInt(((MATS[m] || ['#888888'])[0]).slice(1), 16) || 0x888888;
 // Matériaux lumineux : pas d'ombrage.
@@ -133,6 +135,7 @@ export class World {
     this.boxes = map.boxes.map(([cx, y, cz, sx, sy, sz, m]) => ({
       min: [cx - sx / 2, y, cz - sz / 2], max: [cx + sx / 2, y + sy, cz + sz / 2], m
     }));
+    this.grid(map);
     this.group = new THREE.Group();
     const byMat = {};
     map.boxes.forEach(([cx, y, cz, sx, sy, sz, m]) => {
@@ -166,27 +169,59 @@ export class World {
     scene.remove(this.group);
     this.group.traverse(o => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.material.map && o.material.map !== HALO) o.material.map.dispose(); o.material.dispose(); } });
   }
+  // Grille de recherche (cases de C m) : on ne teste que les boîtes proches.
+  grid(map) {
+    const C = this.C = 6, [W, H] = map.size; this.gx0 = -W / 2 - 2; this.gz0 = -H / 2 - 2;
+    this.nx = Math.ceil((W + 4) / C); this.nz = Math.ceil((H + 4) / C);
+    this.cells = Array.from({ length: this.nx * this.nz }, () => []);
+    this.stamp = new Uint32Array(this.boxes.length); this.tick = 0;
+    this.boxes.forEach((b, i) => {
+      const [x0, z0] = this.cell(b.min[0], b.min[2]), [x1, z1] = this.cell(b.max[0], b.max[2]);
+      for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) this.cells[x * this.nz + z].push(i);
+    });
+  }
+  cell(x, z) { return [Math.max(0, Math.min(this.nx - 1, Math.floor((x - this.gx0) / this.C))), Math.max(0, Math.min(this.nz - 1, Math.floor((z - this.gz0) / this.C)))]; }
   // Une boîte de joueur (pieds en p, demi-largeur r, hauteur h) touche-t-elle le décor ?
   overlaps(x, y, z, r, h) {
-    for (const b of this.boxes) {
+    const [x0, z0] = this.cell(x - r, z - r), [x1, z1] = this.cell(x + r, z + r);
+    for (let cx = x0; cx <= x1; cx++) for (let cz = z0; cz <= z1; cz++) for (const i of this.cells[cx * this.nz + cz]) {
+      const b = this.boxes[i];
       if (x + r > b.min[0] && x - r < b.max[0] && y + h > b.min[1] && y < b.max[1] && z + r > b.min[2] && z - r < b.max[2]) return b;
     }
     return null;
   }
   // Rayon contre le décor : distance du premier impact (ou Infinity).
-  // lastN : direction de la face touchée (pour les impacts).
+  // lastN : direction de la face touchée (pour les impacts). Parcourt les cases traversées (DDA).
   ray(o, d, maxT = 500) {
     let best = maxT, bn = 1; this.lastB = null;
-    for (const b of this.boxes) {
-      let t0 = 0, t1 = best, ok = true, ax = 1;
+    if (++this.tick >= 4294967295) { this.stamp.fill(0); this.tick = 1; }
+    const tk = this.tick, C = this.C;
+    const test = i => {
+      if (this.stamp[i] === tk) return; this.stamp[i] = tk;
+      const b = this.boxes[i];
+      let t0 = 0, t1 = best, ax = 1;
       for (let a = 0; a < 3; a++) {
-        if (Math.abs(d[a]) < 1e-9) { if (o[a] < b.min[a] || o[a] > b.max[a]) { ok = false; break; } continue; }
+        if (Math.abs(d[a]) < 1e-9) { if (o[a] < b.min[a] || o[a] > b.max[a]) return; continue; }
         let ta = (b.min[a] - o[a]) / d[a], tb = (b.max[a] - o[a]) / d[a];
         if (ta > tb) { const s = ta; ta = tb; tb = s; }
         if (ta > t0) { t0 = ta; ax = a; } if (tb < t1) t1 = tb;
-        if (t0 > t1) { ok = false; break; }
+        if (t0 > t1) return;
       }
-      if (ok && t0 < best) { best = t0; bn = ax; this.lastB = b; }
+      if (t0 < best) { best = t0; bn = ax; this.lastB = b; }
+    };
+    // Parcours des cases en x/z
+    let [cx, cz] = this.cell(o[0], o[2]);
+    const sx = d[0] > 0 ? 1 : -1, sz = d[2] > 0 ? 1 : -1;
+    const ddx = Math.abs(d[0]) < 1e-9 ? Infinity : C / Math.abs(d[0]), ddz = Math.abs(d[2]) < 1e-9 ? Infinity : C / Math.abs(d[2]);
+    const bx = this.gx0 + (cx + (sx > 0 ? 1 : 0)) * C, bz = this.gz0 + (cz + (sz > 0 ? 1 : 0)) * C;
+    let tx = Math.abs(d[0]) < 1e-9 ? Infinity : (bx - o[0]) / d[0], tz = Math.abs(d[2]) < 1e-9 ? Infinity : (bz - o[2]) / d[2];
+    if (tx < 0) tx = 0; if (tz < 0) tz = 0;
+    for (let guard = 0; guard < 400; guard++) {
+      for (const i of this.cells[cx * this.nz + cz]) test(i);
+      const tn = Math.min(tx, tz);
+      if (tn >= best) break;
+      if (tx < tz) { cx += sx; tx += ddx; } else { cz += sz; tz += ddz; }
+      if (cx < 0 || cz < 0 || cx >= this.nx || cz >= this.nz) break;
     }
     this.lastN = [0, 0, 0]; this.lastN[bn] = d[bn] > 0 ? -1 : 1;
     return best;
@@ -196,6 +231,41 @@ export class World {
     const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], L = Math.hypot(d[0], d[1], d[2]);
     if (L < 1e-6) return true;
     return this.ray(a, [d[0] / L, d[1] / L, d[2] / L], L) >= L - 0.05;
+  }
+  // Réseau de points de passage pour les bots (rues, portes, escaliers).
+  buildNav() {
+    const N = this.map.nav; if (!N || !N.pts.length) return null;
+    const P = N.pts, adj = P.map(() => []);
+    const link = (i, j) => { const d = Math.hypot(P[i][0] - P[j][0], P[i][1] - P[j][1], P[i][2] - P[j][2]); adj[i].push([j, d]); adj[j].push([i, d]); };
+    for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+      const a = P[i], b = P[j];
+      if (a[3] || b[3] || Math.abs(a[1] - b[1]) > 0.6 || Math.hypot(a[0] - b[0], a[2] - b[2]) > 34) continue;
+      if (this.sees([a[0], a[1] + 0.45, a[2]], [b[0], b[1] + 0.45, b[2]]) && this.sees([a[0], a[1] + 1.5, a[2]], [b[0], b[1] + 1.5, b[2]])) link(i, j);
+    }
+    for (const [i, j] of N.links || []) link(i, j);
+    return this.nav = { P, adj };
+  }
+  // Point du réseau le plus proche et visible depuis p
+  navNear(p) {
+    const nv = this.nav || this.buildNav(); if (!nv) return -1;
+    const order = nv.P.map((q, i) => [Math.hypot(q[0] - p[0], q[2] - p[2]) + Math.abs(q[1] - p[1]) * 3, i]).sort((a, b) => a[0] - b[0]);
+    for (let k = 0; k < Math.min(8, order.length); k++) { const q = nv.P[order[k][1]]; if (this.sees([p[0], p[1] + 0.6, p[2]], [q[0], q[1] + 0.6, q[2]])) return order[k][1]; }
+    return order[0][1];
+  }
+  // Chemin (liste de points) de a vers b, ou null sans réseau.
+  path(a, b) {
+    const nv = this.nav || this.buildNav(); if (!nv) return null;
+    const s = this.navNear(a), e = this.navNear(b); if (s < 0 || e < 0) return null;
+    const n = nv.P.length, dist = new Float64Array(n).fill(Infinity), prev = new Int32Array(n).fill(-1), done = new Uint8Array(n);
+    dist[s] = 0;
+    for (;;) {
+      let u = -1, bd = Infinity; for (let i = 0; i < n; i++) if (!done[i] && dist[i] < bd) { bd = dist[i]; u = i; }
+      if (u < 0 || u === e) break; done[u] = 1;
+      for (const [v, w] of nv.adj[u]) if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; }
+    }
+    if (!isFinite(dist[e])) return null;
+    const out = []; for (let u = e; u >= 0; u = prev[u]) out.unshift(nv.P[u]);
+    out.push(b); return out;
   }
 }
 
