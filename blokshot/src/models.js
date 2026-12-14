@@ -1,6 +1,6 @@
 // Personnages et armes en blocs.
 import * as THREE from 'three';
-import { PSCALE } from './data.js';
+import { PSCALE, WEAPONS, kindOf } from './data.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
@@ -25,9 +25,30 @@ const mark = (n, x, y, z) => { const o = new THREE.Object3D(); o.name = n; o.pos
 // Pontet et détente sous la carcasse (y = bas de la carcasse, z = position de la détente)
 const trigger = (g, M, y, z) => g.add(box(0.012, 0.006, 0.07, M.metal, 0, y - 0.04, z), box(0.012, 0.04, 0.006, M.metal, 0, y - 0.02, z - 0.035), box(0.007, 0.028, 0.007, M.metal, 0, y - 0.018, z + 0.005));
 export function gunMesh(id, camo = 0x23262b) {
+  const W = WEAPONS[id], L = (W && W.look) || {};
+  const g = baseGun(kindOf(id), camo, L);
+  if (!W || !W.base) return g;
+  // Variante : on agrandit ou raccourcit le corps, puis on ajoute les accessoires.
+  const sc = L.s || [1, 1, 1], marks = g.children.filter(o => !o.isMesh && !o.isGroup), b = new THREE.Group();
+  for (const o of g.children.slice()) if (!marks.includes(o)) b.add(o);
+  b.scale.set(...sc); g.add(b);
+  for (const m of marks) m.position.multiply(new THREE.Vector3(...sc));
+  const mk = n => g.getObjectByName(n), tip = mk('tip'), sight = mk('sight'), mag = b.getObjectByName('mag');
+  const dark = lam(L.poly || 0x1d1f23), metal = phong(0x2c3036, 50), steel = phong(0x7c838c, 80);
+  if (L.sup && tip) { g.add(cyl(0.024, 0.16, dark, tip.position.x, tip.position.y, tip.position.z - 0.07, 12), cyl(0.026, 0.015, metal, tip.position.x, tip.position.y, tip.position.z + 0.005, 12)); tip.position.z -= 0.16; }
+  if (L.scope && sight) {
+    const y = sight.position.y, z = sight.position.z;
+    g.add(cyl(0.03, 0.13, dark, 0, y, z - 0.02, 14), cyl(0.034, 0.03, dark, 0, y, z - 0.09, 14), box(0.03, 0.03, 0.05, metal, 0, y - 0.035, z - 0.02));
+    const lens = new THREE.Mesh(new THREE.CircleGeometry(0.03, 14), phong(0x3a6ea0, 100)); lens.rotation.y = Math.PI; lens.position.set(0, y, z - 0.106); g.add(lens);
+  }
+  if (mag && L.ext) mag.scale.y = 1.45;
+  if (mag && L.drum) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.06, 18), dark); d.rotation.z = Math.PI / 2; d.position.set(0, -0.08, 0); mag.add(d, box(0.064, 0.012, 0.03, steel, 0, -0.08, 0)); }
+  return g;
+}
+function baseGun(id, camo, L) {
   const g = new THREE.Group();
   const M = {
-    body: phong(camo, 30), poly: lam(0x1d1f23), metal: phong(0x2c3036, 50), steel: phong(0x7c838c, 80), wood: lam(0x6e4426),
+    body: phong(camo, 30), poly: lam(L.poly || 0x1d1f23), metal: phong(0x2c3036, 50), steel: phong(0x7c838c, 80), wood: lam(0x6e4426),
     brass: phong(0xc9a24a, 70), lens: phong(0x1f4e7a, 100), red: new THREE.MeshBasicMaterial({ color: 0xff2a2a }),
     glass: new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.22, depthWrite: false })
   };
@@ -381,7 +402,7 @@ export class Character {
     if (!GUN3_MAT) GUN3_MAT = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 50, specular: 0x333333 });
     const G = gun3(id, this.camo);
     this.gun = new THREE.Mesh(G.geo, GUN3_MAT); this.gun.castShadow = this.shadowOn; this.gunMarks = G.marks;
-    const hp = HOLD[id] || HOLD.def; this.gun.position.set(...hp); this.gun.scale.setScalar(1.2); this.gunHolder.add(this.gun);
+    const hp = HOLD[kindOf(id)] || HOLD.def; this.gun.position.set(...hp); this.gun.scale.setScalar(1.2); this.gunHolder.add(this.gun);
     if (!this.muz) this.muz = new THREE.Sprite(new THREE.SpriteMaterial({ map: flashTex(), color: 0xffe0a0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     this.muz.scale.setScalar(0.35); this.muz.visible = false;
     const tip = G.marks.tip; if (tip) { this.muz.position.copy(tip).add(new THREE.Vector3(0, 0, -0.05)); this.gun.add(this.muz); }
@@ -500,6 +521,7 @@ const _fw = new THREE.Vector3(0, 0, -1), _pl = new THREE.Vector3(), _pa = new TH
 export function viewModel(id, camo, sleeveColor = 0x2b2f3a) {
   const g = new THREE.Group(), gloveM = phong(0x24262a, 25), knuckM = lam(0x3b3e44), sleeve = lam(sleeveColor), cuffM = lam(new THREE.Color(sleeveColor).multiplyScalar(0.7).getHex()), skinM = lam(0xd9a882);
   const gun = gunMesh(id, camo); g.add(gun);
+  id = kindOf(id);
   // Main en mitaine (doigts repliés qui dépassent, phalanges, pouce) et manche arrondie avec revers
   const RB = (w, h, d, r, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), m); o.position.set(x, y, z); return o; };
   const CAP = (r, len, m, x = 0, y = 0, z = 0, rx = Math.PI / 2, rz = 0) => { const o = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 3, 10), m); o.position.set(x, y, z); o.rotation.set(rx, 0, rz); return o; };
@@ -547,6 +569,7 @@ export function viewModel(id, camo, sleeveColor = 0x2b2f3a) {
 // Chargeur : on penche l'arme, l'ancien chargeur tombe, la main en remet un, on le claque, on arme.
 // Fusil à pompe : cartouches une à une puis coup de pompe. Revolver : barillet sorti, rechargé, refermé.
 export function poseReload(g, id, p) {
+  id = kindOf(id);
   const u = g.userData, R = { x: 0, y: 0, z: 0, rx: 0, rz: 0 };
   if (u.mag) { u.mag.position.copy(u.magRest); u.mag.rotation.set(u.magRot, 0, 0); u.mag.visible = true; }
   if (u.pump) u.pump.position.copy(u.pumpRest);
@@ -588,6 +611,7 @@ export function poseReload(g, id, p) {
 
 // Après un tir : la culasse du sniper recule, la pompe du fusil à pompe fait l'aller-retour (c de 0 à 1).
 export function poseCycle(g, id, c) {
+  id = kindOf(id);
   const u = g.userData, R = { x: 0, y: 0, z: 0, rx: 0, rz: 0 };
   if (u.bolt) { u.bolt.position.copy(u.boltRest); u.bolt.rotation.set(0, 0, 0); }
   if (!(c > 0 && c < 1)) return R;

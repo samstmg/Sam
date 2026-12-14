@@ -1,6 +1,6 @@
 // Blokshot : boucle de jeu, joueurs, bots, modes, réseau et interface.
 import * as THREE from 'three';
-import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, NADE, STREAKS, XP, levelOf, SKINS, CAMOS, skinOf, camoOf } from './data.js';
+import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, kindOf, PRIM_CATS, wLvl, NADE, STREAKS, XP, levelOf, SKINS, CAMOS, skinOf, camoOf } from './data.js';
 import { World, rayPlayer, matColor } from './world.js';
 import { FX } from './fx.js';
 import { Character, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
@@ -10,7 +10,7 @@ import { SET, saveSet, Q, QUALITY, TOUCH, ld, sv, isDown, actionOf, ACTIONS, bin
 import { Sky } from './sky.js';
 import ICON, { buildIcons, planCanvas, mapThumb } from './icons.js';
 
-const VERSION = 4;
+const VERSION = 5;
 const $ = id => document.getElementById(id);
 const now = () => performance.now() / 1000;
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -246,7 +246,7 @@ const brassMat = new THREE.MeshPhongMaterial({ color: 0xd4aa4f, shininess: 80, s
 function ejectShell(wid) {
   const vm = ME.vm, port = vm && vm.userData.port; if (!port) return;
   vm.updateMatrixWorld(true);
-  const m = new THREE.Mesh(wid === 'shotgun' ? shellBig : shellGeo, wid === 'shotgun' ? redMat : brassMat);
+  const sg = kindOf(wid) === 'shotgun', m = new THREE.Mesh(sg ? shellBig : shellGeo, sg ? redMat : brassMat);
   port.getWorldPosition(m.position); m.rotation.set(Math.random() * 3, Math.random() * 3, Math.PI / 2);
   vmScene.add(m);
   shells.push({ m, v: [1.1 + Math.random() * 0.7, 0.9 + Math.random() * 0.6, 0.25 + Math.random() * 0.3], s: [8 + Math.random() * 14, 6 + Math.random() * 10], t: 0.55 });
@@ -309,8 +309,9 @@ function fire() {
   SFX.shot(W); ME.kick = 1;
   if (ME.vm && ME.vm.userData.flash && !W.melee) { const fl = ME.vm.userData.flash; fl.visible = true; fl.rotation.z = Math.random() * 3; fl.scale.setScalar(0.8 + Math.random() * 0.45); ME.flashT = 0.045; }
   if (!W.melee) { const mz = muzzle(); muzLight.position.set(mz[0], mz[1], mz[2]); muzLight.intensity = 14; ME.lightT = 0.05; }
-  if (wid === 'sniper' || wid === 'shotgun') ME.cyc = { t, d: W.rate * (wid === 'sniper' ? 0.85 : 0.7), w: wid, ej: false };
-  else if (!W.melee && wid !== 'revolver') ejectShell(wid);
+  const kd = kindOf(wid);
+  if ((kd === 'sniper' || kd === 'shotgun') && !W.semi && !W.auto) ME.cyc = { t, d: W.rate * (kd === 'sniper' ? 0.85 : 0.7), w: wid, ej: false };
+  else if (!W.melee && kd !== 'revolver') ejectShell(wid);
   if (end) { tracer(muzzle(), end); sendShot(eye, end, wid); }
   let any = false, head = false;
   if (!W.melee) ME.st.shots++;
@@ -460,7 +461,7 @@ function startGame() {
   const nb = Math.min(G.room.bots, 10 - humans.length);
   for (let i = 0; i < nb; i++) {
     const b = mkPlayer('b' + i, 'BOT ' + BOT_NAMES[i % BOT_NAMES.length], assignTeam(), true);
-    b.prim = PRIMARIES[Math.floor(Math.random() * PRIMARIES.length)];
+    b.prim = PRIMARIES[Math.floor(Math.random() * PRIMARIES.length)]; b.sec = SECONDARIES[Math.floor(Math.random() * SECONDARIES.length)];
     b.lv = 1 + Math.floor(Math.random() * 18); { const ok = SKINS.filter(k => k.lvl <= b.lv), oc = CAMOS.filter(k => k.lvl <= b.lv); b.sk = ok[Math.floor(Math.random() * ok.length)].id; b.cm = oc[Math.floor(Math.random() * oc.length)].id; }
     b.ai = { next: 0, target: null, seen: 0, strafe: 1, strafeT: 0, goal: null, goalT: 0, prev: [0, 0, 0], stuckT: 0, last: null };
     G.players.set(b.id, b);
@@ -560,10 +561,10 @@ function botTick(b, dt) {
     const dx = T.rp[0] - b.p[0], dz = T.rp[2] - b.p[2], dy = T.rp[1] + (1.2 - 0.5 * (T.cr || 0)) * PSCALE - (b.p[1] + EYE), hd = Math.hypot(dx, dz);
     const wy = Math.atan2(-dx, -dz), wp = Math.atan2(dy, hd);
     b.yaw += clamp(angDiff(b.yaw, wy), -D.turn * dt, D.turn * dt); b.pitch += clamp(wp - b.pitch, -D.turn * dt, D.turn * dt);
-    const pref = W.melee ? 1 : b.w === 'shotgun' ? 6 : b.w === 'sniper' ? 28 : b.w === 'smg' ? 10 : 16;
+    const bk = kindOf(b.w), pref = W.melee ? 1 : bk === 'shotgun' ? 6 : bk === 'sniper' ? 28 : bk === 'smg' ? 10 : 16;
     fz = hd > pref + 3 ? -1 : hd < pref - 3 ? 0.6 : 0;
     if (t > ai.strafeT) { ai.strafe = Math.random() < 0.5 ? -1 : 1; ai.strafeT = t + 0.5 + Math.random() * 1.2; }
-    fx = ai.strafe * (b.w === 'sniper' ? 0.3 : 0.8);
+    fx = ai.strafe * (bk === 'sniper' ? 0.3 : 0.8);
     const err = Math.abs(angDiff(b.yaw, wy)) + Math.abs(wp - b.pitch);
     if (t - ai.seen > D.react && err < 0.15 && hd < W.range && t >= b.nextShot) botFire(b, D, T);
     // Grenade de temps en temps, sur une cible à moyenne distance
@@ -931,7 +932,7 @@ function deathCam(P, dt) {
 const RL_SND = { shotgun: [[0.3, 'shell'], [0.46, 'shell'], [0.62, 'shell'], [0.78, 'shell'], [0.85, 'rack']], revolver: [[0.2, 'magOut'], [0.55, 'shell'], [0.8, 'magIn']], def: [[0.16, 'magOut'], [0.66, 'magIn'], [0.82, 'rack']] };
 let rlPrev = 0;
 function reloadSounds(wid, p) {
-  if (p > 0 && p >= rlPrev) for (const [at, s] of RL_SND[wid] || RL_SND.def) if (rlPrev < at && p >= at) SFX[s]();
+  if (p > 0 && p >= rlPrev) for (const [at, s] of RL_SND[kindOf(wid)] || RL_SND.def) if (rlPrev < at && p >= at) SFX[s]();
   rlPrev = p;
 }
 
@@ -1104,16 +1105,22 @@ function showDead(on, starting) {
 }
 // Cartes d'armes : image, nom, type, barres (dégâts, cadence, portée)
 function wCard(w, attr, on, key) {
-  const W = WEAPONS[w], d = W.dmg * (W.pellets || 1);
-  const bars = [['Dégâts', Math.min(1, d / 110)], ['Cadence', Math.min(1, 0.07 / W.rate)], ['Portée', Math.min(1, W.range / 320)]];
-  return `<button class="wc" ${attr} aria-pressed="${on}" title="${esc(W.type)}${key ? ' · touche ' + key : ''}"><img src="${ICON.c[w] || ''}" alt=""><b>${esc(W.name)}</b><small>${esc(W.type)}</small><span class="bars">${bars.map(([n, v]) => `<i title="${n}" style="--v:${Math.round(v * 100)}%"></i>`).join('')}</span></button>`;
+  const W = WEAPONS[w], d = W.dmg * (W.pellets || 1), lk = wLvl(w) > myLvl();
+  const bars = [['Dégâts', Math.min(1, d / 130)], ['Cadence', Math.min(1, 0.055 / W.rate)], ['Portée', Math.min(1, W.range / 360)]];
+  return `<button class="wc${lk ? ' lk' : ''}" ${attr} aria-pressed="${on}" ${lk ? 'aria-disabled="true"' : ''} title="${esc(W.type)}${lk ? ' · se débloque au niveau ' + wLvl(w) : key ? ' · touche ' + key : ''}"><img src="${ICON.c[w] || ''}" alt=""><b>${lk ? '🔒 ' : ''}${esc(W.name)}</b><small>${lk ? 'Niveau ' + wLvl(w) : esc(W.type)}</small><span class="bars">${bars.map(([n, v]) => `<i title="${n}" style="--v:${Math.round(v * 100)}%"></i>`).join('')}</span></button>`;
 }
+// Choix des armes : catégorie d'arme principale, puis les armes de cette catégorie et les pistolets.
+let primCat = kindOf(ME.prim);
+const shownPrim = () => PRIMARIES.filter(p => kindOf(p) === primCat);
 function drawPrim(el) {
-  el.innerHTML = `<span class="wsep">Principale</span>` + PRIMARIES.map((p, i) => wCard(p, `data-p="${p}"`, p === ME.prim, i + 4)).join('') +
+  const n = PRIMARIES.length + SECONDARIES.length + 1;
+  el.innerHTML = `<span class="wsep">Principale · ${n} armes en tout</span><div class="wcats">${PRIM_CATS.map(([k, t]) => `<button data-c="${k}" aria-pressed="${k === primCat}">${esc(t)}${kindOf(ME.prim) === k ? ' •' : ''}</button>`).join('')}</div>` +
+    shownPrim().map((p, i) => wCard(p, `data-p="${p}"`, p === ME.prim, i < 5 ? i + 4 : 0)).join('') +
     `<span class="wsep">Secondaire</span>` + SECONDARIES.map(p => wCard(p, `data-s="${p}"`, p === ME.sec)).join('');
 }
+function redrawPrim() { for (const el of [$('dPrim'), $('sPrim')]) if (el) drawPrim(el); }
 function setSec(p) {
-  if (!SECONDARIES.includes(p)) return; ME.sec = p; sv('sec', p);
+  if (!SECONDARIES.includes(p) || wLvl(p) > myLvl()) return; ME.sec = p; sv('sec', p);
   const P = me(); if (P) P.sec = p;
   if (G.online && !G.host) G.net.send({ t: 'prim', p: ME.prim, s: p });
   for (const el of [$('dPrim'), $('sPrim')]) if (el) drawPrim(el);
@@ -1130,19 +1137,19 @@ function awardXp(m) {
   PROF.deaths = (PROF.deaths || 0) + ME.st.deaths; PROF.heads = (PROF.heads || 0) + ME.st.heads; PROF.best = Math.max(PROF.best || 0, ME.st.best);
   saveProf();
   lbSend();
-  const after = myLvl(), un = [...SKINS, ...CAMOS].filter(x => x.lvl > before && x.lvl <= after);
+  const after = myLvl(), un = [...SKINS, ...CAMOS, ...Object.values(WEAPONS).filter(w => w.lvl)].filter(x => x.lvl > before && x.lvl <= after);
   if (P) P.lv = after;
   if (after > before) setTimeout(() => SFX.level(), 300);
   return { gain, won, before, after, un };
 }
 function setPrim(p) {
-  if (!PRIMARIES.includes(p)) return; ME.prim = p; sv('prim', p);
+  if (!PRIMARIES.includes(p) || wLvl(p) > myLvl()) return; ME.prim = p; sv('prim', p);
   const P = me(); if (P) P.prim = p;
   if (G.online && !G.host) G.net.send({ t: 'prim', p });
   for (const el of [$('dPrim'), $('sPrim')]) if (el) drawPrim(el);
   resetAmmo(); SFX.ui();
 }
-$('dPrim').addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.dataset.s ? setSec(b.dataset.s) : setPrim(b.dataset.p); });
+$('dPrim').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { primCat = b.dataset.c; redrawPrim(); SFX.ui(); } else b.dataset.s ? setSec(b.dataset.s) : setPrim(b.dataset.p); });
 
 function showLobby() {
   show('lobby');
@@ -1169,7 +1176,7 @@ $('sMode').addEventListener('click', e => { const b = e.target.closest('button')
 $('sMap').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('map', b.dataset.v); });
 $('sBots').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('bots', +b.dataset.v); });
 $('sDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('diff', +b.dataset.v); });
-$('sPrim').addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.dataset.s ? setSec(b.dataset.s) : setPrim(b.dataset.p); });
+$('sPrim').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { primCat = b.dataset.c; redrawPrim(); SFX.ui(); } else b.dataset.s ? setSec(b.dataset.s) : setPrim(b.dataset.p); });
 
 function showEnd(m) {
   show('end');
@@ -1190,7 +1197,7 @@ function showEnd(m) {
   if (X) {
     const L = levelOf(PROF.xp);
     $('eXp').innerHTML = `<div class="xprow"><b>+${X.gain} XP</b><span>${X.after > X.before ? `Niveau ${X.before} → <b>${X.after}</b> !` : `Niveau ${X.after}`}</span></div><div class="xpbar"><i style="width:${Math.round(L.into / L.need * 100)}%"></i></div><small class="small">${L.into} / ${L.need} XP pour le niveau ${X.after + 1}</small>` +
-      (X.un.length ? `<p class="unl">Débloqué : ${X.un.map(u => esc((u.color != null ? 'camo ' : 'tenue ') + u.name)).join(', ')}. Va dans Profil pour l'équiper.</p>` : '');
+      (X.un.length ? `<p class="unl">Débloqué : ${X.un.map(u => esc((u.slot ? 'arme ' : u.color != null ? 'camo ' : 'tenue ') + u.name)).join(', ')}. Équipe-le dans Profil ou dans le choix des armes.</p>` : '');
   }
   $('eAgain').hidden = !G.host; $('eLobby').hidden = !G.host; $('eWait').hidden = G.host;
   $('eLobby').textContent = G.online ? 'Retour au salon' : 'Changer de carte';
@@ -1384,7 +1391,7 @@ addEventListener('keydown', e => {
   if (act === 'melee') selectSlot(3);
   const P = me();
   if (/^Digit[1-3]$/.test(e.code)) selectSlot(+e.code.slice(5));
-  if (/^Digit[4-8]$/.test(e.code) && P && !P.alive && !$('dPrimBox').hidden) setPrim(PRIMARIES[+e.code.slice(5) - 4]);
+  if (/^Digit[4-8]$/.test(e.code) && P && !P.alive && !$('dPrimBox').hidden) setPrim(shownPrim()[+e.code.slice(5) - 4]);
 });
 addEventListener('keyup', e => { keys[e.code] = false; if (actionOf(e.code) === 'board') $('board').hidden = true; });
 addEventListener('blur', () => { for (const k in keys) keys[k] = false; ME.firing = false; });
