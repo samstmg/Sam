@@ -1139,12 +1139,18 @@ function drawPrim(el) {
     shownPrim().map((p, i) => wCard(p, `data-p="${p}"`, p === ME.prim, i < 5 ? i + 4 : 0)).join('') +
     `<span class="wsep">Secondaire</span>` + SECONDARIES.map(p => wCard(p, `data-s="${p}"`, p === ME.sec)).join('');
 }
-function redrawPrim() { for (const el of [$('dPrim'), $('sPrim')]) if (el) drawPrim(el); }
+// Résumé de mon équipement (salon)
+function attNames(w) { const a = PROF.att[w] || {}; const n = attSlots(w).map(sl => a[sl] ? attOf(sl, a[sl]).name : '').filter(Boolean); return n.length ? n.join(' · ') : 'Sans accessoire'; }
+function drawLoadout() {
+  const el = $('sLoad'); if (!el) return;
+  el.innerHTML = `<div class="ld">${[ME.prim, ME.sec].map(w => `<div><img src="${ICON.c[w] || ''}" alt=""><b>${esc(WEAPONS[w].name)}</b><small>${esc(WEAPONS[w].type)}<br>${esc(attNames(w))}</small></div>`).join('')}</div>`;
+}
+function redrawPrim() { for (const el of [$('dPrim'), $('prWpn')]) if (el) drawPrim(el); }
 function setSec(p) {
   if (!SECONDARIES.includes(p) || wLvl(p) > myLvl()) return; ME.sec = p; sv('sec', p);
   const P = me(); if (P) P.sec = p;
   if (G.online && !G.host) G.net.send({ t: 'prim', p: ME.prim, s: p });
-  for (const el of [$('dPrim'), $('sPrim')]) if (el) drawPrim(el);
+  redrawPrim(); if (!$('prof').hidden && prTab === 'ar') drawProfile(); drawLoadout();
   resetAmmo(); SFX.ui();
 }
 function myLook(P) { P.prim = ME.prim; P.sec = ME.sec; P.sk = PROF.skin; P.cm = PROF.camo; P.ht = PROF.hat; P.pt = PROF.pet; P.lv = myLvl(); }
@@ -1167,7 +1173,7 @@ function setPrim(p) {
   if (!PRIMARIES.includes(p) || wLvl(p) > myLvl()) return; ME.prim = p; sv('prim', p);
   const P = me(); if (P) P.prim = p;
   if (G.online && !G.host) G.net.send({ t: 'prim', p });
-  for (const el of [$('dPrim'), $('sPrim')]) if (el) drawPrim(el);
+  redrawPrim(); if (!$('prof').hidden && prTab === 'ar') drawProfile(); drawLoadout();
   resetAmmo(); SFX.ui();
 }
 $('dPrim').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { primCat = b.dataset.c; redrawPrim(); SFX.ui(); } else b.dataset.s ? setSec(b.dataset.s) : setPrim(b.dataset.p); });
@@ -1186,7 +1192,7 @@ function showLobby() {
   $('sBots').innerHTML = [0, 1, 3, 5, 7].map(n => `<button data-v="${n}" aria-pressed="${G.room.bots === n}" ${dis ? 'disabled' : ''}>${n}</button>`).join('');
   $('sTod').innerHTML = TODS.map(([v, n]) => `<button data-v="${v}" aria-pressed="${(G.room.tod || 'auto') === v}" ${dis ? 'disabled' : ''}>${n}</button>`).join('');
   $('sDiff').innerHTML = ['Facile', 'Normal', 'Difficile'].map((n, i) => `<button data-v="${i}" aria-pressed="${G.room.diff === i}" ${dis ? 'disabled' : ''}>${n}</button>`).join('');
-  drawPrim($('sPrim'));
+  drawLoadout();
   $('lStart').hidden = !G.host; $('lWait').hidden = G.host;
   $('lErr').textContent = '';
   lobbyWorld();
@@ -1199,7 +1205,7 @@ $('sMap').addEventListener('click', e => { const b = e.target.closest('button');
 $('sBots').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('bots', +b.dataset.v); });
 $('sTod').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { setRoom('tod', b.dataset.v); lobbyWorld(); } });
 $('sDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('diff', +b.dataset.v); });
-$('sPrim').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.c) { primCat = b.dataset.c; redrawPrim(); SFX.ui(); } else b.dataset.s ? setSec(b.dataset.s) : setPrim(b.dataset.p); });
+$('lProf').onclick = () => openProfile('ar');
 
 function showEnd(m) {
   show('end');
@@ -1493,19 +1499,19 @@ function drawProfile() {
   for (const k in box) $(box[k]).hidden = k !== tab;
   for (const b of $('prTabs').children) b.setAttribute('aria-selected', b.dataset.t === tab);
 }
-// Armurerie : accessoires de chaque arme, avec l'effet sur ses caractéristiques.
+// Onglet Armes : choix des armes (principale et secondaire), puis accessoires de l'arme choisie.
 let arW = null;
 function drawArmory(lvl) {
-  if (!arW || !WEAPONS[arW] || !attSlots(arW).length) arW = ME.prim;
-  const groups = [...PRIM_CATS, ['pistol', 'Pistolets']];
-  const sel = `<select id="arSel" aria-label="Arme">${groups.map(([k, t]) => `<optgroup label="${esc(t)}">${Object.values(WEAPONS).filter(w => attSlots(w.id).length && (k === 'pistol' ? w.slot === 2 : w.slot === 1 && kindOf(w.id) === k)).map(w => `<option value="${w.id}" ${w.id === arW ? 'selected' : ''}>${esc(w.name)} · ${esc(w.type)}${wLvl(w.id) > lvl ? ' 🔒' : ''}</option>`).join('')}</optgroup>`).join('')}</select>`;
+  if (arW !== ME.prim && arW !== ME.sec) arW = ME.prim;
   const cur = PROF.att[arW] || {}, B = WEAPONS[arW], A = withAtts(arW, cur);
   const rows = attSlots(arW).map(sl => `<div class="arow"><span>${esc(ATTS[sl].name)}</span><div class="aopts">${ATTS[sl].list.map(a => `<button data-sl="${sl}" data-a="${a.id}" aria-pressed="${(cur[sl] || '') === a.id}" ${a.lvl > lvl ? 'disabled' : ''}>${esc(a.name)}<small>${a.lvl > lvl ? '🔒 niveau ' + a.lvl : esc(a.desc || 'De base')}</small></button>`).join('')}</div></div>`).join('');
   const cmp = (name, b, a, fmt, lowGood) => { const d = a - b, cls = Math.abs(d) < 1e-9 ? '' : (d < 0) === !!lowGood ? 'up' : 'dn'; return `<div>${name}<b class="${cls}">${fmt(a)}${cls ? ` <small>(avant ${fmt(b)})</small>` : ''}</b></div>`; };
   const pc = v => Math.round(v * 1000) / 10 + '', sec = v => v.toFixed(2).replace('.', ',') + ' s';
   const stats = `<div class="astats">${cmp('Recul', B.recoil, A.recoil, v => pc(v), true)}${cmp('Dispersion en mouvement', B.move, A.move, v => pc(v), true)}${cmp('Dispersion sans viser', B.zoom ? B.hip : B.spread, A.zoom ? A.hip : A.spread, v => pc(v), true)}${cmp('Chargeur', B.mag, A.mag, v => v + ' balles')}${cmp('Recharge', B.reload, A.reload, sec, true)}${cmp('Grossissement', B.ads, A.ads, v => '×' + v.toFixed(1).replace('.', ','))}<div>Son<b class="${A.quiet ? 'up' : ''}">${A.quiet ? 'Discret' : 'Normal'}</b></div></div>`;
-  $('prArm').innerHTML = sel + `<img class="apic" src="${gunPic(arW, camoOf(PROF.camo), cur)}" alt="">` + (wLvl(arW) > lvl ? `<p class="small">🔒 Cette arme se débloque au niveau ${wLvl(arW)}. Tu peux déjà préparer ses accessoires.</p>` : '') + rows + stats;
-  $('arSel').onchange = e => { arW = e.target.value; SFX.ui(); drawProfile(); };
+  $('prArm').innerHTML = `<div class="wpns" id="prWpn"></div>
+    <div class="edhead"><span>Modifier</span>${[ME.prim, ME.sec].map(w => `<button data-ed="${w}" aria-pressed="${w === arW}">${esc(WEAPONS[w].name)}</button>`).join('')}</div>
+    <img class="apic" src="${gunPic(arW, camoOf(PROF.camo), cur)}" alt="">${rows}${stats}`;
+  drawPrim($('prWpn'));
 }
 // Paliers : ce que chaque niveau débloque, du niveau 1 au niveau 50.
 function rewardsAt(l) {
@@ -1527,10 +1533,15 @@ function drawTiers(lvl) {
   $('prTiers').innerHTML = h;
   const c = $('trCur') || [...$('prTiers').querySelectorAll('.tier.lock')][0]; if (c) setTimeout(() => c.scrollIntoView({ block: 'center' }), 30);
 }
-$('bProf').onclick = () => { initAudio(); drawProfile(); $('menu').hidden = true; $('prof').hidden = false; };
-$('prClose').onclick = () => { $('prof').hidden = true; updateMenuLvl(); show('menu'); };
+let prFrom = 'menu';
+function openProfile(tab) { initAudio(); prFrom = G.phase === 'lobby' ? 'lobby' : 'menu'; if (tab) prTab = tab; arW = null; drawProfile(); $(prFrom).hidden = true; $('prof').hidden = false; }
+$('bProf').onclick = () => openProfile();
+$('prClose').onclick = () => { $('prof').hidden = true; updateMenuLvl(); if (prFrom === 'lobby' && G.phase === 'lobby') { show('lobby'); drawLoadout(); } else show('menu'); };
 $('prTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prTab = b.dataset.t; SFX.ui(); drawProfile(); });
 $('prof').addEventListener('click', e => {
+  const wb = e.target.closest('#prWpn button');
+  if (wb) { if (wb.dataset.c) { primCat = wb.dataset.c; SFX.ui(); drawProfile(); } else if (!wb.classList.contains('lk')) { if (wb.dataset.s) { setSec(wb.dataset.s); arW = wb.dataset.s; } else { setPrim(wb.dataset.p); arW = wb.dataset.p; } drawProfile(); } return; }
+  const eb = e.target.closest('button[data-ed]'); if (eb) { arW = eb.dataset.ed; SFX.ui(); drawProfile(); return; }
   const ab = e.target.closest('button[data-sl]');
   if (ab && !ab.disabled) { const c = PROF.att[arW] = Object.assign({}, PROF.att[arW]); c[ab.dataset.sl] = ab.dataset.a; if (!c[ab.dataset.sl]) delete c[ab.dataset.sl]; saveProf(); resetAmmo(); SFX.ui(); drawProfile(); return; }
   const b = e.target.closest('button.sk'); if (!b || b.disabled) return;
