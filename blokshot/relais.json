@@ -1,4 +1,4 @@
 {
-  "firebase": "",
+  "firebase": "https://blokshot-b0824-default-rtdb.europe-west1.firebasedatabase.app",
   "metered": { "app": "", "apiKey": "" }
 }
