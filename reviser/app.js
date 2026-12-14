@@ -20,6 +20,7 @@ function home(){
   document.title='Réviser '+NOM+' STMG : cours, fiches et QCM gratuits';
   const best=get('best',{}),errs=myErrs(),nq=IDX.reduce((s,c)=>s+c.questions,0),st=streak();
   top.innerHTML=`<h1>Réviser ${NOM} STMG</h1><p>Des cours clairs, des fiches, des flashcards et des QCM corrigés, chapitre par chapitre, pour ${NOM}. Gratuit, sans inscription.</p>
+  <a class="sfake" href="#recherche"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Rechercher une notion, une définition, un mot-clé…</a>
   <div class="stats"><div class="stat"><b>${IDX.length}</b><span>chapitres</span></div><div class="stat"><b>${nq}</b><span>questions corrigées</span></div><div class="stat"><b>${st}</b><span>${st>1?'jours de révision d’affilée':'jour de révision d’affilée'}</span></div></div>`;
   const lv=IDX,mats=[...new Set(lv.map(c=>c.matiere))];
   if(filt&&!mats.includes(filt))filt='';
@@ -32,6 +33,8 @@ function home(){
   <p class="soon">De nouveaux chapitres arrivent régulièrement. Les contenus sont rédigés avec l'aide de Claude à partir du programme officiel : compare-les avec le cours de ton prof.</p>`;
 }
 app.addEventListener('click',e=>{
+  const hit=e.target.closest('a.hit');if(hit){try{sessionStorage.setItem('sam-hl',JSON.stringify({id:hit.dataset.id,tab:hit.dataset.tab,card:hit.dataset.card,q:SQ.trim()}))}catch(x){}return}
+  const sm=e.target.closest('.smore');if(sm){sm.parentNode.classList.add('all');sm.remove();return}
   const fmo=e.target.closest('.fmode');if(fmo){ft=fmo.dataset.m;fi=0;flip=false;buildOrder();drawFlash();return}
   if(e.target.closest('#fok')){know(true);return}
   if(e.target.closest('#fko')){know(false);return}
@@ -60,11 +63,13 @@ async function open(id){
   try{cur=await chap(id)}catch(e){location.hash='';return}
   if(tab!=='cours'&&tab!=='fiche'&&tab!=='flash'&&tab!=='qcm'&&!(tab==='exos'&&cur.exos&&cur.exos.length)&&!(tab==='carte'&&cur.carte))tab='cours';
   deckL=deck(cur);ft='all';buildOrder();fi=0;flip=false;
-  render();scrollTo({top:0});
+  if(HL&&HL.card&&tab==='flash'){const j=order.indexOf(deckL.findIndex(d=>d.k===HL.card));if(j>=0)fi=j}
+  if(HL&&tab==='qcm')HL=null;
+  render();scrollTo({top:0});applyHL();
 }
 function render(){
   const c=cur;document.title=c.titre+' · '+c.matiere+' '+(c.niveau||'Terminale').toLowerCase()+' STMG';
-  top.innerHTML=`<a class="back" href="#">← Tous les chapitres</a><div style="color:${col(c.matiere)};font-weight:700;filter:brightness(1.5)">${esc(c.niveau||'Terminale')} · ${esc(c.matiere)}</div><h1>${esc(c.titre)}</h1>`;
+  top.innerHTML=`${fromQ?`<a class="back" href="#recherche/${encodeURIComponent(fromQ)}">← Retour à la recherche</a> `:''}<a class="back" href="#">← Tous les chapitres</a><div style="color:${col(c.matiere)};font-weight:700;filter:brightness(1.5)">${esc(c.niveau||'Terminale')} · ${esc(c.matiere)}</div><h1>${esc(c.titre)}</h1>`;
   const T=[['cours','Cours'],['fiche','Fiche'],['flash','Flashcards']];if(c.carte)T.push(['carte','Carte mentale']);if(c.exos&&c.exos.length)T.push(['exos','Exercices']);T.push(['qcm','QCM']);
   let h=`<div class="tabs" role="tablist">${T.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${tab===t[0]}">${t[1]}</button>`).join('')}</div><div id="pane"></div>`;
   app.innerHTML=h;const p=$('pane');
@@ -196,11 +201,120 @@ function confetti(){
   box.innerHTML=Array.from({length:44},(_,i)=>`<span style="left:${Math.random()*100}%;background:${cs[i%6]};animation-delay:${Math.random()*.6}s;animation-duration:${1.8+Math.random()*1.4}s"></span>`).join('');
   document.body.appendChild(box);setTimeout(()=>box.remove(),3800);
 }
+// ---------- Recherche ----------
+const STOP=new Set('le la les l de des du d un une et en a au aux ou par pour sur dans que qu qui est ce se sa son ses il elle on y ne pas plus avec'.split(' '));
+const fold=s=>{let o='';for(const ch of s){const d=ch.normalize('NFD')[0];o+=(d.length===1?d:ch).toLowerCase()}return o};
+const stem=w=>{while(w.length>4&&/[sxet]$/.test(w))w=w.slice(0,-1);return w};
+function toks(t){const f=fold(t),r=[],re=/[a-z0-9œæ]+/g;let m;while((m=re.exec(f)))r.push({s:stem(m[0]),a:m.index,b:m.index+m[0].length});return r}
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];let lo=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<lo)lo=c[j]}if(lo>max)return max+1;p=c}return p[b.length]}
+function wm(q,w,last,fz){
+  if(w===q)return 2;
+  if(!fz)return 0;
+  if(/^\d/.test(q))return 0;
+  if(last&&q.length>=3&&w.startsWith(q)&&w.length-q.length<=5)return 1;
+  if(q.length>=5&&lev(q,w,q.length>=8?2:1)<=(q.length>=8?2:1))return 1;
+  return 0;
+}
+function parseQ(q){let w=toks(q).map(t=>t.s);const k=w.filter(x=>!STOP.has(x));return k.length?k:w}
+function matchU(u,Q,fz){
+  if(!u.tk)u.tk=toks(u.txt);
+  const pos=Q.map(()=>[]),rg=[];let sc=0;
+  u.tk.forEach((t,i)=>{Q.forEach((q,k)=>{const m=wm(q,t.s,k===Q.length-1,fz);if(m){pos[k].push(i);rg.push(t);sc+=m}})});
+  if(pos.some(p=>!p.length))return null;
+  sc=Q.length*3+Math.min(sc,Q.length*4);
+  if(Q.length>1&&pos[0].some(i=>Q.every((_,k)=>pos[k].includes(i+k)||pos[k].includes(i+k+1))))sc+=6;
+  return {sc:sc*(u.w||1),rg};
+}
+function hl(txt,rg,max){
+  rg=rg.slice().sort((x,y)=>x.a-y.a);
+  let from=0,to=txt.length;
+  if(max&&txt.length>max){const a=rg.length?rg[0].a:0;from=Math.max(0,a-70);if(from>0){const sp=txt.indexOf(' ',from);if(sp>0&&sp<a)from=sp+1}to=Math.min(txt.length,from+max);if(to<txt.length){const sp=txt.lastIndexOf(' ',to);if(sp>from+40)to=sp}}
+  let o=from>0?'…':'',k=from;
+  for(const r of rg){if(r.a<k||r.b>to)continue;o+=esc(txt.slice(k,r.a))+'<mark>'+esc(txt.slice(r.a,r.b))+'</mark>';k=r.b}
+  return o+esc(txt.slice(k,to))+(to<txt.length?'…':'');
+}
+const KIND={def:'Définition',cours:'Cours',fiche:'Fiche',flash:'Flashcard',exo:'Exercice',qcm:'QCM',carte:'Carte mentale',titre:'Chapitre'};
+function units(c){
+  if(c._u)return c._u;const U=[],f=c.fiche||{};
+  U.push({k:'titre',h:c.matiere,txt:c.titre,tab:'cours',w:1.6});
+  (f.notions||[]).forEach((n,i)=>U.push({k:'def',h:n.t,txt:n.t+' : '+n.d,t:n.t,tab:'fiche',card:'n'+i,w:1.5}));
+  (c.cours||[]).forEach(s=>{U.push({k:'cours',h:s.h,txt:s.h,tab:'cours',w:1.2});s.p.forEach(p=>U.push({k:'cours',h:s.h,txt:p,tab:'cours'}))});
+  (f.essentiel||[]).forEach(x=>U.push({k:'fiche',h:"L'essentiel",txt:x,tab:'fiche'}));
+  (f.pieges||[]).forEach(x=>U.push({k:'fiche',h:'Piège à éviter',txt:x,tab:'fiche'}));
+  if(f.exemple)U.push({k:'fiche',h:'Exemple',txt:f.exemple,tab:'fiche'});
+  (c.flash||[]).forEach((x,i)=>U.push({k:'flash',h:'Flashcard',txt:x[0]+' → '+x[1],tab:'flash',card:'f'+i}));
+  (c.exos||[]).forEach((x,i)=>U.push({k:'exo',h:'Exercice '+(i+1)+' · '+NV[x.n]+' · '+x.t,txt:x.t+'. '+x.e.join(' ')+' '+x.q.join(' ')+' Correction : '+x.c.join(' '),tab:'exos',w:.8}));
+  (c.qcm||[]).forEach(q=>U.push({k:'qcm',h:'Question de QCM',txt:q.q+' Réponse : '+q.o[q.a]+'. '+q.e,tab:'qcm',w:.8}));
+  if(c.carte)c.carte.b.forEach(b=>U.push({k:'carte',h:'Carte mentale',txt:b[0]+' : '+b[1].join(', '),tab:'carte',w:.9}));
+  return c._u=U;
+}
+let SQ='',sAll=null,sT=0;
+async function openSearch(q){
+  SQ=q;document.title='Rechercher une notion · '+NOM+' STMG';
+  top.innerHTML=`<a class="back" href="#">← Tous les chapitres</a><h1>Rechercher</h1><p>Une définition, un mot-clé, une notion : on cherche dans tous les cours, fiches, flashcards, exercices et QCM de première et de terminale.</p>
+  <form class="sbox" role="search" id="sform"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="sq" type="search" autocomplete="off" spellcheck="false" placeholder="Ex. : parties prenantes, contrat, seuil de rentabilité…" aria-label="Rechercher" value="${esc(q)}"></form>`;
+  const inp=$('sq');if(!matchMedia('(pointer:coarse)').matches)inp.focus();inp.setSelectionRange(q.length,q.length);
+  inp.addEventListener('input',()=>{clearTimeout(sT);sT=setTimeout(()=>{SQ=inp.value;history.replaceState(null,'','#recherche/'+encodeURIComponent(SQ.trim()));drawSearch()},140)});
+  $('sform').addEventListener('submit',e=>{e.preventDefault();inp.blur()});
+  if(!sAll){app.innerHTML='<p class="note">Chargement de tous les chapitres…</p>';sAll=(await Promise.all(ALL.map(c=>chap(c.id).catch(()=>null)))).filter(Boolean)}
+  drawSearch();scrollTo({top:0});
+}
+function hitHTML(c,u,rg,extra){
+  const same=(c.niveau||'Terminale')===NIV;
+  return `<a class="hit${extra?' more':''}" href="${same?'':OTHER}#${esc(c.id)}" data-id="${esc(c.id)}" data-tab="${u.tab}" data-card="${u.card||''}"><span class="hk k-${u.k}">${KIND[u.k]}</span>${u.k!=='def'&&u.k!=='titre'&&u.h!==u.txt?`<span class="hh">${esc(u.h)}</span>`:''}<span class="hs">${hl(u.txt,rg,u.k==='def'?400:230)}</span></a>`;
+}
+function drawSearch(){
+  if(!$('sq')||!sAll)return;
+  const raw=SQ.trim(),Q=raw.length>=2?parseQ(raw):[];
+  const sugg=()=>{const n=shuf(sAll.filter(c=>(c.niveau||'Terminale')===NIV).flatMap(c=>(c.fiche.notions||[]).map(x=>x.t))).slice(0,14);return `<h2>Idées de recherche</h2><div class="chips">${n.map(t=>`<a class="chip" href="#recherche/${encodeURIComponent(t)}">${esc(t)}</a>`).join('')}</div>`};
+  if(!Q.length){app.innerHTML=sugg();return}
+  let res=[],fz=0;
+  for(;fz<2&&!res.length;fz++)for(const c of sAll){const hits=[];let best=0;for(const u of units(c)){const m=matchU(u,Q,fz);if(m){hits.push({u,...m});best=Math.max(best,m.sc)}}
+    if(hits.length){hits.sort((a,b)=>b.sc-a.sc);res.push({c,hits,sc:best*2+Math.min(hits.length,15)})}}
+  res.sort((a,b)=>b.sc-a.sc);
+  const defs=[];for(const r of res)for(const h of r.hits)if(h.u.k==='def'){const tm=matchU({txt:h.u.t},Q,fz-1);if(tm)defs.push({c:r.c,u:h.u,rg:h.rg,sc:tm.sc+(toks(h.u.t).filter(t=>!STOP.has(t.s)).length===Q.length?20:0)-toks(h.u.t).length})}
+  defs.sort((a,b)=>b.sc-a.sc);
+  const n=res.reduce((s,r)=>s+r.hits.length,0);
+  if(!res.length){app.innerHTML=`<div class="card"><h3>Aucun résultat pour « ${esc(raw)} »</h3><p class="note">Vérifie l'orthographe, ou essaie un seul mot, plus court.</p></div>`+sugg();return}
+  const grp=(list)=>list.map(r=>{const c=r.c;return `<section class="sres" style="--c:${col(c.matiere)}"><div class="srh"><span class="m">${esc(c.niveau||'Terminale')} · ${esc(c.matiere)}</span><a class="hit" href="${(c.niveau||'Terminale')===NIV?'':OTHER}#${esc(c.id)}" data-id="${esc(c.id)}" data-tab="cours" data-card=""><h3>${esc(c.titre)}</h3></a></div>
+    ${r.hits.map((h,i)=>hitHTML(c,h.u,h.rg,i>=5)).join('')}${r.hits.length>5?`<button class="btn smore">Voir les ${r.hits.length-5} autres passages</button>`:''}</section>`}).join('');
+  const mine=res.filter(r=>(r.c.niveau||'Terminale')===NIV),oth=res.filter(r=>(r.c.niveau||'Terminale')!==NIV);
+  app.innerHTML=`<p class="note" style="margin-top:0">${fz>1?'Pas de résultat exact. Résultats approchants : ':''}${n} passage${n>1?'s':''} dans ${res.length} chapitre${res.length>1?'s':''}</p>`+
+  (defs.length?`<div class="dfn">${defs.slice(0,3).map(d=>`<a class="hit" href="${(d.c.niveau||'Terminale')===NIV?'':OTHER}#${esc(d.c.id)}" data-id="${esc(d.c.id)}" data-tab="fiche" data-card="${d.u.card}"><span class="hk k-def">Définition</span><b>${hl(d.u.t,toks(d.u.t).filter(t=>Q.some(q=>wm(q,t.s,true,fz-1))))}</b><span>${esc(d.u.txt.slice(d.u.t.length+3))}</span><small>${esc(d.c.niveau||'Terminale')} · ${esc(d.c.titre)} → voir la fiche</small></a>`).join('')}</div>`:'')+
+  grp(mine)+(oth.length?`<h2 style="margin-top:30px">Aussi en ${NIV==='Première'?'terminale':'première'}</h2>`+grp(oth):'');
+}
+// Surligne le mot cherché dans la page du chapitre et descend jusqu'au passage.
+function markIn(root,Q,fz){
+  if(!root||!Q.length)return null;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('mark,button.opt,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}),nodes=[];
+  while(w.nextNode())nodes.push(w.currentNode);
+  const blocks=new Map();
+  for(const n of nodes){
+    const t=n.nodeValue,rg=[],seen=new Set();
+    for(const k of toks(t))Q.forEach((q,i)=>{if(wm(q,k.s,i===Q.length-1,fz)){if(!rg.includes(k))rg.push(k);seen.add(i)}});
+    if(!rg.length)continue;
+    const f=document.createDocumentFragment();let p=0;
+    for(const r of rg.sort((a,b)=>a.a-b.a)){f.append(t.slice(p,r.a));const m=document.createElement('mark');m.textContent=t.slice(r.a,r.b);f.append(m);p=r.b}
+    f.append(t.slice(p));const par=n.parentNode;par.replaceChild(f,n);
+    const b=par.closest('p,li,.defs>div,.exo,.mmb,.flash,.card,h3')||par;const s=blocks.get(b)||new Set();seen.forEach(x=>s.add(x));blocks.set(b,s);
+  }
+  let best=null,bn=0;for(const [b,s] of blocks)if(s.size>bn){bn=s.size;best=b}
+  root.querySelectorAll('mark').forEach(m=>{const d=m.closest('details');if(d)d.open=true;const mb=m.closest('.mmb');if(mb)mb.classList.add('open')});
+  return best;
+}
+let HL=null,fromQ='';
+function takeHL(id){let h=null;try{h=JSON.parse(sessionStorage.getItem('sam-hl'))}catch(e){}sessionStorage.removeItem('sam-hl');return h&&h.id===id?h:null}
+function applyHL(){
+  const h=HL;HL=null;if(!h)return;const Q=parseQ(h.q);
+  let b=markIn($('pane'),Q,0);if(!$('pane').querySelector('mark'))b=markIn($('pane'),Q,1);if(cur.carte&&tab==='carte')mmLines();
+  if(b){b.classList.add('hlb');setTimeout(()=>{const r=b.getBoundingClientRect();scrollTo({top:scrollY+r.top-Math.max(90,innerHeight/2-r.height/2),behavior:'smooth'})},60)}
+}
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h==='erreurs')return startErrors();
+  if(h==='recherche'||h.startsWith('recherche/'))return openSearch(h.slice(10));
   if(h.startsWith('carte-'))return openOverview(h.slice(6));
-  if(h&&IDX.some(c=>c.id===h)){tab=nextTab||'cours';nextTab='';return open(h)}
+  if(h&&IDX.some(c=>c.id===h)){HL=takeHL(h);fromQ=HL?HL.q:'';tab=HL?HL.tab:(nextTab||'cours');nextTab='';return open(h)}
   if(h&&ALL.some(c=>c.id===h)){location.replace(OTHER+'#'+encodeURIComponent(h));return}
   home();scrollTo({top:0});
 }
