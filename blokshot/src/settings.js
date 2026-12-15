@@ -16,7 +16,7 @@ export const QUALITY = {
 export const ACTIONS = [
   ['fwd', 'Avancer', 'KeyW'], ['back', 'Reculer', 'KeyS'], ['left', 'Aller à gauche', 'KeyA'], ['right', 'Aller à droite', 'KeyD'],
   ['jump', 'Sauter', 'Space'], ['crouch', 'S\'accroupir / glisser', 'KeyC'], ['reload', 'Recharger', 'KeyR'],
-  ['nade', 'Lancer une grenade', 'KeyG'], ['board', 'Classement', 'Tab'], ['melee', 'Couteau', 'KeyV']
+  ['nade', 'Lancer une grenade', 'KeyG'], ['board', 'Classement', 'Tab'], ['melee', 'Couteau', 'KeyV'], ['emote', 'Émotes', 'KeyB']
 ];
 
 export const DEFAULTS = {

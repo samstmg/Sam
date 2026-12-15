@@ -608,13 +608,28 @@ export class Character {
     const lx = this.vel.x * cy - this.vel.z * sy, lz = this.vel.x * sy + this.vel.z * cy, sp = Math.hypot(lx, lz);
     this.air = alive && Math.abs(this.vel.y) > 1.2 ? Math.min(1, this.air + dt * 8) : Math.max(0, this.air - dt * 8);
     const run = Math.min(1, (alive ? speed : 0) / 6);
+    // Émote : seulement debout, sans courir
+    const emo = alive && this.emote && sp < 1.2 && this.air < 0.3 ? this.emote : null;
+    if (emo !== this.emoOn) { this.emoOn = emo; this.emoT = 0; }
+    this.emoT = emo ? (this.emoT || 0) + dt : 0;
+    const et = this.emoT;
+    if (this.gun) this.gun.visible = !emo;
     // Bassin et buste
     const hipY = 0.78 - 0.48 * c - 0.03 * run * Math.abs(Math.sin(this.phase * 2)) + 0.012 * Math.sin(this.t * 2) * (1 - run);
-    this.pelvis.position.y = hipY;
-    this.torso.rotation.set(-0.08 * run * (lz < 0 ? 1 : -0.5) - 0.15 * c, 0, -0.04 * (sp > 0.5 ? lx / sp : 0) * run);
+    let hop = 0, twist = 0, lean = 0, side = 0;
+    if (emo === 'danse') { hop = Math.abs(Math.sin(et * 5.5)) * 0.07; twist = Math.sin(et * 2.75) * 0.45; side = Math.sin(et * 5.5) * 0.08; }
+    if (emo === 'victoire') { hop = Math.max(0, Math.sin(et * 6)) * 0.22; lean = -0.12; }
+    if (emo === 'bravo') { hop = Math.abs(Math.sin(et * 7)) * 0.02; lean = 0.08; }
+    if (emo === 'dab') { lean = 0.25; side = -0.18; }
+    if (emo === 'salut') { side = 0.05 * Math.sin(et * 3); }
+    this.pelvis.position.y = hipY + hop;
+    this.torso.rotation.set(-0.08 * run * (lz < 0 ? 1 : -0.5) - 0.15 * c + lean, twist, -0.04 * (sp > 0.5 ? lx / sp : 0) * run + side);
     const pc = Math.max(-1.3, Math.min(1.3, pitch));
     this.aim.rotation.x = pc * 0.9 - this.torso.rotation.x + 0.06 * this.kick;
     this.head.rotation.x = Math.max(-0.6, Math.min(0.6, pc * 0.5)) - this.torso.rotation.x * 0.5;
+    this.head.rotation.y = emo === 'dab' ? 0.5 : emo === 'danse' ? -twist * 0.6 : 0;
+    if (emo === 'dab') this.head.rotation.x = 0.5;
+    if (emo === 'victoire') this.head.rotation.x = -0.3;
     this.gunHolder.position.z = 0.03 * this.kick;
     // Jambes : pas de marche dans le sens du mouvement, un genou à terre accroupi, jambes repliées en l'air
     this.phase += dt * Math.min(speed, 9) * 1.55;
@@ -640,6 +655,7 @@ export class Character {
     for (const A of this.arms) {
       const m = A.s > 0 ? mk.hR : mk.hL;
       if (!alive) A.tgt.set(A.sh.x + A.s * 0.1, A.sh.y - 0.62, A.sh.z - 0.1);
+      else if (emo) emoteArm(emo, et, A);
       else if (m && !(A.s < 0 && rk > 0)) { A.tgt.copy(m); this.gun.localToWorld(A.tgt); this.torso.worldToLocal(A.tgt); }
       else if (A.s < 0 && rk > 0) {
         const k = 0.5 + 0.5 * Math.cos(this.rlT * 5);
@@ -664,6 +680,17 @@ export class Character {
     this.mat.dispose(); if (this.muz) this.muz.material.dispose();
   }
 }
+// Position des mains pendant une émote (repère du buste). s = 1 main droite, -1 main gauche.
+function emoteArm(e, t, A) {
+  const s = A.s, T = A.tgt, sh = A.sh;
+  if (e === 'salut') { if (s > 0) T.set(0.5 + 0.12 * Math.sin(t * 9), 1.12, -0.06); else T.set(sh.x - 0.04, sh.y - 0.6, -0.06); }
+  else if (e === 'danse') { const u = Math.sin(t * 5.5 + (s > 0 ? 0 : Math.PI)); T.set(s * (0.42 + 0.08 * u), 0.62 + 0.42 * u, -0.22); }
+  else if (e === 'bravo') { const k = Math.abs(Math.sin(t * 9)); T.set(s * (0.035 + 0.12 * k), 0.5, -0.42); }
+  else if (e === 'victoire') { const k = Math.max(0, Math.sin(t * 6)); T.set(s * (0.34 + 0.06 * k), 1.12 + 0.06 * k, -0.08); }
+  else if (e === 'dab') { if (s > 0) T.set(0.85, 0.95, -0.18); else T.set(0.12, 0.82, -0.32); }
+  else T.set(sh.x + s * 0.06, sh.y - 0.6, sh.z - 0.08);
+}
+export const EMOTES = [['salut', '👋', 'Salut'], ['danse', '💃', 'Danse'], ['bravo', '👏', 'Bravo'], ['victoire', '🙌', 'Victoire'], ['dab', '😎', 'Dab']];
 const _fw = new THREE.Vector3(0, 0, -1), _pl = new THREE.Vector3(), _pa = new THREE.Vector3(), _sh = new THREE.Vector3();
 
 // Arme à la première personne, avec des mains.

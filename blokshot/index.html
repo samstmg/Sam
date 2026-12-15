@@ -281,6 +281,54 @@ body.touch #hpbox{transform:scale(calc(var(--hs) * .75));bottom:12px;left:12px}
 body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--acc);color:var(--ink);font-weight:800;padding:10px 18px;border-radius:12px;z-index:30;opacity:0;transition:opacity .2s}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4;transition:opacity .35s}
+
+/* Cartes de visite */
+.cname{display:inline-block;padding:0 6px;border-radius:7px;border:2px solid transparent;line-height:1.35;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+.cf-aucun{border-color:transparent;padding:0}
+.cf-bronze{border-color:#b0703a;background:rgba(176,112,58,.15)}
+.cf-argent{border-color:#c8ced8;background:rgba(200,206,216,.12)}
+.cf-or{border-color:#f2c94a;background:rgba(242,201,74,.15);box-shadow:0 0 6px rgba(242,201,74,.4)}
+.cf-diamant{border-color:#7fe3ff;background:rgba(127,227,255,.13);box-shadow:0 0 8px rgba(127,227,255,.5)}
+.cf-neon{border-color:#ff4fd8;background:rgba(255,79,216,.12);box-shadow:0 0 10px #ff4fd8,inset 0 0 6px rgba(255,79,216,.5)}
+.cf-emeraude{border-color:#3ddc84;background:rgba(61,220,132,.13)}
+.cf-royal{border-color:#9b5cff;background:linear-gradient(90deg,rgba(155,92,255,.25),rgba(242,201,74,.2))}
+.cf-flammes{border-color:#ff6a1a;background:linear-gradient(90deg,rgba(255,60,0,.3),rgba(255,190,0,.25));box-shadow:0 0 10px rgba(255,90,0,.6)}
+.cf-arcenciel{border-image:linear-gradient(90deg,#ff4f4f,#ffb84f,#f2f24f,#4fff8a,#4fc8ff,#a04fff) 1;border-radius:0}
+.ctitle{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:#2a2f3c;color:#ffd84a;font-size:.72em;font-weight:800;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+.cprev{text-align:center;font-size:22px;font-weight:900;padding:14px;border-radius:14px;background:#12151c}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:7px}
+.tgrid button{display:grid;gap:3px;justify-items:center;padding:9px 6px;border-radius:12px;background:var(--card);border:2px solid transparent;font-weight:800;font-size:13px}
+.tgrid button small{font-size:10.5px;color:var(--mut);font-weight:600}
+.tgrid button[aria-pressed=true]{border-color:var(--acc);background:#262118}.tgrid button:disabled{opacity:.45}
+/* Défis et succès */
+.dchip{display:flex;align-items:center;gap:6px;width:100%;margin:8px 0 0;padding:9px 12px;border-radius:12px;background:#1d2130;border:1px solid #2e3446;font-weight:700;font-size:13px;color:#e8ebf2;text-align:left}
+.dchip span{flex:1}
+.dly{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;padding:10px 12px;margin:6px 0;border-radius:12px;background:var(--card)}
+.dly>div:first-child{display:flex;flex-direction:column}.dly b{font-size:14px}.dly small{font-size:11.5px;color:var(--mut)}
+.dly .xpbar{grid-column:1/2;margin:0}.dly .rew{grid-column:2;grid-row:1/3;font-size:12px;font-weight:800;color:var(--acc);text-align:right;max-width:170px}
+.dly.ok{background:#1f2a1f}.dly.ach .rew{color:#c9ccd6;font-weight:700}
+.login7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.login7 div{display:grid;justify-items:center;padding:7px 2px;border-radius:10px;background:var(--card);opacity:.6}
+.login7 div small{font-size:10px;color:var(--mut)}.login7 div b{font-size:12.5px}
+.login7 .got{opacity:1;background:#2a2618}.login7 .cur{outline:2px solid var(--acc)}
+#loginBox{z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}#loginBox[hidden]{display:none}#loginBox .panel{width:min(440px,100%)}
+#progNote{position:fixed;top:14px;left:50%;z-index:55;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;background:rgba(17,19,26,.95);border:1px solid var(--acc);box-shadow:0 10px 40px rgba(0,0,0,.5);transform:translate(-50%,-140%);transition:transform .35s;pointer-events:none;max-width:calc(100% - 20px)}
+#progNote.on{transform:translate(-50%,0)}#progNote i{font-style:normal;font-size:28px}#progNote span{display:flex;flex-direction:column}#progNote small{font-size:11px;color:var(--mut)}#progNote b{font-size:15px}#progNote em{font-style:normal;font-weight:900;color:var(--acc)}
+.wkrank{display:grid;gap:4px}.wkrank div{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#12151c}.wkrank div.me{background:#262118}.wkrank em{font-style:normal;width:26px;text-align:center}.wkrank b{margin-left:auto}
+/* Émotes */
+#emoBar{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:25;display:flex;gap:8px;padding:8px;border-radius:18px;background:rgba(17,19,26,.88)}
+#emoBar[hidden]{display:none}
+#emoBar button{display:grid;justify-items:center;width:68px;padding:6px 2px;border-radius:12px;background:#232836;color:#fff;font-weight:700;font-size:11.5px}
+#emoBar i{font-style:normal;font-size:26px}#emoBar small{font-size:10px;color:var(--mut)}
+#tEmo{left:116px;top:10px;width:44px;height:44px;border-radius:12px;font-size:20px}
+/* Fin de partie */
+#ePodC{display:block;width:min(520px,100%);height:190px;margin:0 auto -6px}
+.pod .p1 .st{height:56px}.pod .p2 .st{height:40px}.pod .p3 .st{height:30px}
+.eemo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:-6px 0 10px}.eemo .btn.sm{margin:0;width:auto;padding:0 12px;min-height:36px}
+.esum{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0 0 14px}.esum:empty{display:none}
+.sumc{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#2a2618,#1b1e28)}
+.sumc span{font-size:12px;font-weight:800;color:var(--acc);letter-spacing:.04em;text-transform:uppercase}.sumc b{font-size:17px}.sumc small{color:var(--mut);font-size:12.5px}
+@media (max-height:760px){#ePodC{height:140px}}
 </style>
 </head>
 <body>
@@ -295,6 +343,7 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
       <h1 class="logo">Blok<span>shot</span></h1>
       <p class="sub">Le FPS en ligne entre amis. Gratuit, compte facultatif.</p>
       <button class="pchip" id="bProf"><img id="mPic" alt=""><span class="pi"><b id="mLvl"></b><span class="xpbar"><i id="mXp"></i></span><small class="small" id="mXpT"></small></span><span class="small">Profil ›</span></button>
+      <button class="dchip" id="bDaily">🎯 <span id="bDailyT"></span> ›</button>
       <label class="lab" for="name">Ton pseudo</label>
       <input id="name" maxlength="14" autocomplete="off" spellcheck="false">
       <button class="btn" id="bCreate">Créer un salon privé</button>
@@ -388,7 +437,10 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
     <button class="back" id="eBack">← Menu</button>
     <h2 class="logo" style="font-size:44px;text-align:center" id="eTitle"></h2>
     <p class="sub" id="eSub" style="text-align:center"></p>
+    <canvas id="ePodC"></canvas>
     <div class="pod" id="ePod"></div>
+    <div class="eemo" id="eEmo" hidden></div>
+    <div class="esum" id="eSum"></div>
     <div class="grid2">
       <div><span class="lab" style="margin-top:0">Classement</span><div id="eTable"></div></div>
       <div><span class="lab" style="margin-top:0">Ta partie</span><div class="stats" id="eStats"></div><div id="eXp" hidden></div><button class="btn alt sm" id="eLb" hidden style="width:100%;margin-top:10px"></button></div>
@@ -416,7 +468,7 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
       <div id="prHead"></div>
       <div class="tabs" id="prTabs"><button data-g="ap">🙂 Apparence</button><button data-g="tn">👕 Tenue</button><button data-g="wp">🔫 Armes</button><button data-g="pt">🐾 Animal</button><button data-g="tr">⭐ Progression</button></div>
       <div class="subtabs" id="prSub"></div>
-      <div class="skgrid apgrid" id="prAp" hidden></div><div class="skgrid" id="prSkins"></div><div class="skgrid" id="prHats" hidden></div><div class="skgrid" id="prPets" hidden></div><div class="skgrid" id="prCamos" hidden></div>
+      <div class="skgrid apgrid" id="prAp" hidden></div><div class="skgrid apgrid" id="prCard" hidden></div><div class="skgrid apgrid" id="prDaily" hidden></div><div class="skgrid apgrid" id="prAch" hidden></div><div class="skgrid" id="prSkins"></div><div class="skgrid" id="prHats" hidden></div><div class="skgrid" id="prPets" hidden></div><div class="skgrid" id="prCamos" hidden></div>
       <div class="skgrid arm" id="prArm" hidden></div><div class="skgrid tiers" id="prTiers" hidden></div>
       <button class="btn" id="prClose">OK</button>
     </div>
@@ -435,12 +487,15 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
 
 <div id="touch" hidden>
   <div id="joy"><i></i></div>
-  <button class="tb" id="tPause">II</button><button class="tb" id="tBoard">☰</button>
+  <button class="tb" id="tPause">II</button><button class="tb" id="tBoard">☰</button><button class="tb" id="tEmo">😀</button>
   <button class="tb" id="tZoom">VISER</button><button class="tb" id="tSwitch">ARME</button>
   <button class="tb" id="tNade">GREN.</button><button class="tb" id="tCrouch">ACCR.</button>
   <button class="tb" id="tFire">TIR</button><button class="tb" id="tJump">SAUT</button><button class="tb" id="tReload">RECH.</button>
 </div>
 <div class="toast" id="toast"></div>
-<script src="game.js?v=16"></script>
+<div id="emoBar" hidden></div>
+<div id="progNote"></div>
+<div class="scr dim" id="loginBox" hidden></div>
+<script src="game.js?v=18"></script>
 </body>
 </html>

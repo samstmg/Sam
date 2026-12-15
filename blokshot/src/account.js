@@ -7,7 +7,9 @@ const KEY = 'AIzaSyC1hT4pmTUDPE8aauZ_90VzGQvxbatFFLQ', PID = 'jeux-sam', MAIL = 
 const AUTH = 'https://identitytoolkit.googleapis.com/v1', TOK = 'https://securetoken.googleapis.com/v1';
 const DOC = `projects/${PID}/databases/(default)/documents`, FS = 'https://firestore.googleapis.com/v1/' + DOC;
 const SAVE_KEYS = ['prof', 'prim', 'sec']; // ce qui forme la progression (clés blokshot-…)
-const ONLINE = 150e3; // vu il y a moins de 2 min 30 : en ligne
+const ONLINE = 150e3;
+// Semaine en cours (lundi → dimanche), comme dans progress.js
+function weekNow(d = new Date()) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + '-W' + String(Math.ceil(((t - y0) / 864e5 + 1) / 7)).padStart(2, '0'); } // vu il y a moins de 2 min 30 : en ligne
 
 const lget = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
 const lset = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };
@@ -15,7 +17,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const $ = id => document.getElementById(id);
 
 let acct = lget('blokshot-acct'); // { uid, n } si connecté
-let invited = new Set(), invCode = '', seenInv = new Set(lget('blokshot-inv-seen') || []), synced = false, dirty = false, adoptNow = false;
+let invited = new Set(), invCode = '', seenInv = new Set(lget('blokshot-inv-seen') || []), synced = false, dirty = false, adoptNow = false, extraOk = true;
 const xpOf = o => (o && o.prof && +o.prof.xp) || 0;
 let api = null, friends = [], beatT = 0, lastState = '', saveT = 0, listT = 0, busy = false, tab = 'signup';
 
@@ -91,9 +93,12 @@ async function beat(on = true, keepalive = false) {
   if (st.code !== invCode) { invCode = st.code; invited.clear(); }
   const fields = { n: S(acct.n), k: S(acct.n.toLowerCase()), lv: I(st.lv), on: B(on), c: S(on && st.code ? st.code : ''), w: S(on ? st.where : '') };
   if (on && st.code && invited.size) fields.i = S([...invited].slice(-20).join(','));
-  const body = { writes: [{ update: { name: `${DOC}/bs_users/${a.uid}`, fields }, updateTransforms: [{ fieldPath: 'seen', setToServerValue: 'REQUEST_TIME' }] }] };
-  await fetch(`${FS}:commit?key=${KEY}`, { method: 'POST', keepalive, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify(body) });
-  lastState = JSON.stringify([st.code, st.where, st.lv]);
+  // Classement de la semaine et carte de visite (si les règles du serveur le permettent déjà)
+  if (extraOk) { fields.wk = I(st.wk || 0); fields.wi = S(st.wi || ''); fields.cd = S(String(st.cd || '').slice(0, 40)); }
+  const send = f => fetch(`${FS}:commit?key=${KEY}`, { method: 'POST', keepalive, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify({ writes: [{ update: { name: `${DOC}/bs_users/${a.uid}`, fields: f }, updateTransforms: [{ fieldPath: 'seen', setToServerValue: 'REQUEST_TIME' }] }] }) });
+  const r = await send(fields);
+  if (r.status === 403 && extraOk && !keepalive) { extraOk = false; delete fields.wk; delete fields.wi; delete fields.cd; await send(fields); }
+  lastState = JSON.stringify([st.code, st.where, st.lv, st.cd]);
 }
 addEventListener('pagehide', () => { if (acct) { clearTimeout(saveT); if (dirty) upload(true).catch(() => { }); beat(false, true).catch(() => { }); } });
 document.addEventListener('visibilitychange', () => { if (acct && !document.hidden) { beat().catch(() => { }); refresh(); } });
@@ -110,7 +115,7 @@ async function refresh() {
       const r = await fs(':batchGet', { documents: ids.map(id => `${DOC}/bs_users/${id}`) });
       for (const x of r) if (x.found) { const u = flat(x.found); users[u.id] = u; }
     }
-    friends = links.map(l => { const o = l.a === me ? l.b : l.a, u = users[o] || { n: '?', lv: 1 }; return { id: l.id, uid: o, ok: l.ok, mine: l.f === me, n: u.n, lv: u.lv || 1, on: !!u.on && Date.now() - (u.seen || 0) < ONLINE, seen: u.seen || 0, c: u.c || '', w: u.w || '', inv: !!u.on && !!u.c && (u.i || '').split(',').includes(me) }; });
+    friends = links.map(l => { const o = l.a === me ? l.b : l.a, u = users[o] || { n: '?', lv: 1 }; return { id: l.id, uid: o, ok: l.ok, mine: l.f === me, n: u.n, lv: u.lv || 1, on: !!u.on && Date.now() - (u.seen || 0) < ONLINE, seen: u.seen || 0, c: u.c || '', w: u.w || '', wk: u.wi === weekNow() ? u.wk || 0 : 0, cd: u.cd || '', inv: !!u.on && !!u.c && (u.i || '').split(',').includes(me) }; });
     friends.sort((x, y) => (y.on - x.on) || (x.n || '').localeCompare(y.n || ''));
   } catch (e) { if (e.message === 'TOKEN_EXPIRED') { draw(); return; } }
   draw(); badge(); drawInvite(); checkInvites();
@@ -210,12 +215,13 @@ function draw() {
   }
   const keepIn = $('acAdd'), keepV = keepIn ? keepIn.value : '', keepF = keepIn && document.activeElement === keepIn, keepE = $('acErr') ? $('acErr').textContent : '';
   const inc = friends.filter(f => !f.ok && !f.mine), out = friends.filter(f => !f.ok && f.mine), ok = friends.filter(f => f.ok);
-  const row = (f, btns) => `<div class="frow"><span class="fdot ${f.ok ? f.on ? 'on' : 'off' : 'wait'}"></span><span class="fn"><b>${esc(f.n)}</b><small>niveau ${f.lv | 0}${f.ok ? ' · ' + (f.on ? (f.w === 'play' ? 'en ligne · en partie' : f.w === 'lobby' ? 'en ligne · dans un salon' : 'en ligne') : 'hors ligne · ' + ago(f.seen)) : ''}</small></span>${btns}</div>`;
+  const row = (f, btns) => `<div class="frow"><span class="fdot ${f.ok ? f.on ? 'on' : 'off' : 'wait'}"></span><span class="fn"><b>${api.card(f.n, f.cd)}</b><small>niveau ${f.lv | 0}${f.ok ? ' · ' + (f.on ? (f.w === 'play' ? 'en ligne · en partie' : f.w === 'lobby' ? 'en ligne · dans un salon' : 'en ligne') : 'hors ligne · ' + ago(f.seen)) : ''}</small></span>${btns}</div>`;
   box.innerHTML = `<div class="frow me"><span class="fdot on"></span><span class="fn"><b>${esc(acct.n)}</b><small id="acSaved"></small></span><button class="btn alt sm" id="acOut">Déconnexion</button></div>
     <label class="lab" for="acAdd">Ajouter un ami</label>
     <div class="row"><input id="acAdd" maxlength="14" placeholder="Pseudo de ton ami" autocomplete="off" spellcheck="false" autocapitalize="off"><button class="btn alt" id="acAddB" style="margin:0;min-height:50px">Envoyer</button></div>
     <p class="err" id="acErr"></p>
     ${inc.length ? '<span class="lab">Demandes reçues</span>' + inc.map(f => row(f, `<button class="btn sm" data-a="ok" data-id="${f.id}">Accepter</button><button class="btn alt sm" data-a="no" data-id="${f.id}">Refuser</button>`)).join('') : ''}
+    ${ok.length ? `<span class="lab">🏆 Classement de la semaine (éliminations)</span><div class="wkrank">${[{ n: acct.n, wk: api.state().wk || 0, cd: api.state().cd, me: 1 }, ...ok].sort((x, y) => y.wk - x.wk).map((f, i) => `<div class="${f.me ? 'me' : ''}"><em>${['🥇', '🥈', '🥉'][i] || i + 1}</em>${api.card(f.n, f.cd)}<b>${f.wk | 0}</b></div>`).join('')}</div>` : ''}
     <span class="lab">Amis (${ok.filter(f => f.on).length} en ligne sur ${ok.length})</span>
     ${ok.length ? ok.map(f => row(f, `${f.on && f.c && f.c !== api.state().code ? `<button class="btn sm" data-a="join" data-c="${esc(f.c)}">Rejoindre</button>` : ''}<button class="btn alt sm" data-a="del" data-id="${f.id}" data-n="${esc(f.n)}" title="Retirer">✕</button>`)).join('') : '<p class="small">Pas encore d\'amis. Ajoute-les avec leur pseudo Blokshot.</p>'}
     ${out.length ? '<span class="lab">Demandes envoyées</span>' + out.map(f => row(f, `<span class="small">en attente</span><button class="btn alt sm" data-a="no" data-id="${f.id}" title="Annuler">✕</button>`)).join('') : ''}`;

@@ -3,7 +3,9 @@ import * as THREE from 'three';
 import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, TODS, timed, kindOf, PRIM_CATS, wLvl, NADE, STREAKS, XP, xpNeed, levelOf, SKINS, CAMOS, skinOf, camoOf, HATS, PETS, ATTS, attSlots, attOf, withAtts, hatOf, petOf } from './data.js';
 import { World, rayPlayer, matColor } from './world.js';
 import { FX } from './fx.js';
-import { Character, Pet, AP_SKIN, AP_HAIR, AP_STYLE, parseAp, apStr, randomAp, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
+import { initProgress, weekId, dailies, onKill, onStreak, onDeath, onGameEnd, loginReward, LOGIN_XP, ACH, TITLES, FRAMES, parseCard, cardStr, cardHtml, titleOk, frameOk, achProgress, weekKills } from './progress.js';
+import { podiumShow, podiumEmote } from './podium.js';
+import { Character, Pet, EMOTES, AP_SKIN, AP_HAIR, AP_STYLE, parseAp, apStr, randomAp, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
 import { initAudio, setVolume, SFX } from './audio.js';
 import * as NET from './net.js';
 import { SET, saveSet, Q, QUALITY, TOUCH, ld, sv, isDown, actionOf, ACTIONS, bindOf, keyName, DEFAULTS } from './settings.js';
@@ -45,6 +47,8 @@ if (hatOf(PROF.hat).lvl > myLvl()) PROF.hat = 'auto'; if (petOf(PROF.pet).lvl > 
 const lookOf = (sk, ht, ap) => { const k = skinOf(sk); return Object.assign({}, k, ht && ht !== 'auto' && hatOf(ht).id === ht ? { hat: ht } : {}, ap ? { ap } : {}); };
 const safeAp = a => { const o = parseAp(a); return o ? apStr(o) : ''; };
 const saveProf = () => sv('prof', PROF);
+initProgress(PROF, { save: saveProf, lvl: () => myLvl(), notify: x => progNote(x) });
+const safeCard = c => cardStr(parseCard(c));
 setVolume(SET.vol);
 
 /* ---------- Rendu ---------- */
@@ -411,7 +415,7 @@ function killP(v, k, wid, head) {
   let st = 0;
   if (k && k !== v) {
     k.kills++; if (teamsOn()) G.scores[k.team]++;
-    st = ++k.streak; const R = STREAKS[st];
+    st = ++k.streak; k.gb = Math.max(k.gb || 0, st); if (head) k.gh = (k.gh || 0) + 1; k.gl = Math.max(k.gl || 0, dist(k.p, v.p)); const R = STREAKS[st];
     if (R && k.alive) { if (NADE.modes.includes(G.room.mode)) k.nades += R.nade; if (R.heal) k.hp = 100; }
     if (G.room.mode === 'gun') {
       if (wid === 'knife' && v.lvl > 0) { v.lvl--; v.gk = 0; }
@@ -438,7 +442,7 @@ function ranking() {
 function endGame(win) {
   if (G.phase !== 'play') return;
   if (!win) { if (teamsOn()) win = G.scores.r === G.scores.b ? 'draw' : G.scores.r > G.scores.b ? 'r' : 'b'; else { const r = ranking(); win = r.length ? r[0].id : 'draw'; } }
-  const rank = ranking().map(p => [p.id, p.name, p.team, p.kills, p.deaths, p.lvl, p.bot ? 1 : 0, p.sk]);
+  const rank = ranking().map(p => [p.id, p.name, p.team, p.kills, p.deaths, p.lvl, p.bot ? 1 : 0, p.sk, p.cd || '', p.gh || 0, p.gb || 0, Math.round(p.gl || 0), p.ht || 'auto', p.ap || '', p.cm || 'acier']);
   emit({ t: 'end', win, rank, s: G.scores, mode: G.room.mode });
 }
 function spawnP(P) {
@@ -465,13 +469,13 @@ function startGame() {
   if (!G.host) return;
   for (const [id, p] of G.players) if (p.bot) { if (p.char) p.char.dispose(scene); G.players.delete(id); }
   const humans = [...G.players.values()];
-  humans.forEach(p => { p.kills = p.deaths = p.lvl = p.gk = 0; p.alive = false; p.team = 'n'; });
+  humans.forEach(p => { p.kills = p.deaths = p.lvl = p.gk = p.gb = p.gh = p.gl = 0; p.alive = false; p.team = 'n'; });
   if (teamsOn()) humans.forEach((p, i) => p.team = i % 2 ? 'b' : 'r');
   const nb = Math.min(G.room.bots, 10 - humans.length);
   for (let i = 0; i < nb; i++) {
     const b = mkPlayer('b' + i, 'BOT ' + BOT_NAMES[i % BOT_NAMES.length], assignTeam(), true);
     b.prim = PRIMARIES[Math.floor(Math.random() * PRIMARIES.length)]; b.sec = SECONDARIES[Math.floor(Math.random() * SECONDARIES.length)];
-    b.lv = 1 + Math.floor(Math.random() * 18); { const ok = SKINS.filter(k => k.lvl <= b.lv), oc = CAMOS.filter(k => k.lvl <= b.lv); b.sk = ok[Math.floor(Math.random() * ok.length)].id; b.ht = Math.random() < 0.4 ? HATS[2 + Math.floor(Math.random() * (HATS.length - 2))].id : 'auto'; b.pt = Math.random() < 0.3 ? PETS[1 + Math.floor(Math.random() * (PETS.length - 1))].id : 'none'; b.cm = oc[Math.floor(Math.random() * oc.length)].id; b.ap = randomAp(); }
+    b.lv = 1 + Math.floor(Math.random() * 18); { const ok = SKINS.filter(k => k.lvl <= b.lv), oc = CAMOS.filter(k => k.lvl <= b.lv); b.sk = ok[Math.floor(Math.random() * ok.length)].id; b.ht = Math.random() < 0.4 ? HATS[2 + Math.floor(Math.random() * (HATS.length - 2))].id : 'auto'; b.pt = Math.random() < 0.3 ? PETS[1 + Math.floor(Math.random() * (PETS.length - 1))].id : 'none'; b.cm = oc[Math.floor(Math.random() * oc.length)].id; b.ap = randomAp(); { const ts = TITLES.filter(t => t.lvl && t.lvl <= b.lv), fs = FRAMES.filter(f => f.lvl && f.lvl <= b.lv); b.cd = fs[Math.floor(Math.random() * fs.length)].id + '|' + ts[Math.floor(Math.random() * ts.length)].id; } }
     b.ai = { next: 0, target: null, seen: 0, strafe: 1, strafeT: 0, goal: null, goalT: 0, prev: [0, 0, 0], stuckT: 0, last: null };
     G.players.set(b.id, b);
   }
@@ -545,7 +549,7 @@ function throwNade() {
 }
 
 function snapList() {
-  return [...G.players.values()].map(P => [P.id, P.name, P.team, P.bot ? 1 : 0, r2(P.p[0]), r2(P.p[1]), r2(P.p[2]), r2(P.yaw), r2(P.pitch), Math.round(P.hp), P.alive ? 1 : 0, P.w, P.kills, P.deaths, P.lvl, r2(P.an), P.sk, P.cm, P.lv, P.cr ? 1 : 0, P.rl ? 1 : 0, P.ht || 'auto', P.pt || 'none', P.ap || '']);
+  return [...G.players.values()].map(P => [P.id, P.name, P.team, P.bot ? 1 : 0, r2(P.p[0]), r2(P.p[1]), r2(P.p[2]), r2(P.yaw), r2(P.pitch), Math.round(P.hp), P.alive ? 1 : 0, P.w, P.kills, P.deaths, P.lvl, r2(P.an), P.sk, P.cm, P.lv, P.cr ? 1 : 0, P.rl ? 1 : 0, P.ht || 'auto', P.pt || 'none', P.ap || '', P.cd || '']);
 }
 
 /* ---------- Bots ---------- */
@@ -633,10 +637,10 @@ function onMsg(m, local) {
   if (m.t === 'snap' && !G.host) {
     const seen = new Set();
     for (const a of m.pl) {
-      const [id, name, team, bot, x, y, z, yaw, pitch, hp, alive, w, kills, deaths, lvl, an, sk, cm, lv, cr, rl, ht, pt, ap] = a;
+      const [id, name, team, bot, x, y, z, yaw, pitch, hp, alive, w, kills, deaths, lvl, an, sk, cm, lv, cr, rl, ht, pt, ap, cd] = a;
       seen.add(id);
       let P = G.players.get(id); if (!P) { P = mkPlayer(id, name, team, bot); G.players.set(id, P); }
-      P.name = name; P.team = team; P.bot = !!bot; P.hp = hp; P.kills = kills; P.deaths = deaths; P.sk = sk; P.cm = cm; P.lv = lv; P.ht = ht; P.pt = pt; P.ap = safeAp(ap);
+      P.name = name; P.team = team; P.bot = !!bot; P.hp = hp; P.kills = kills; P.deaths = deaths; P.sk = sk; P.cm = cm; P.lv = lv; P.ht = ht; P.pt = pt; P.ap = safeAp(ap); P.cd = safeCard(cd);
       if (id === G.myId) { const before = P.lvl; P.lvl = lvl; if (before !== lvl && G.room.mode === 'gun') { ME.slot = 1; resetAmmo(); } continue; }
       P.alive = !!alive; P.w = w; P.lvl = lvl; P.an = an; P.cr = cr; P.rl = rl;
       P.buf.push({ t, p: [x, y, z], yaw, pitch }); if (P.buf.length > 12) P.buf.shift();
@@ -658,6 +662,12 @@ function onMsg(m, local) {
       if (k && k !== me()) { const P = me(), a = Math.atan2(k.rp[0] - P.p[0], k.rp[2] - P.p[2]) - P.yaw + Math.PI; $('ddir').style.transform = `rotate(${-a}rad)`; flash('ddir', 1); }
     }
   }
+  if (m.t === 'emo') {
+    if (m.id === G.myId) return;
+    const P = G.players.get(m.id); if (P) { P.emo = m.e || ''; P.emoT = now(); }
+    if (G.phase === 'end' && G.lastEnd && m.e) { const i = G.lastEnd.rank.slice(0, 3).findIndex(r => r[0] === m.id); if (i >= 0) podiumEmote(i, m.e); }
+    return;
+  }
   if (m.t === 'kill') {
     const k = G.players.get(m.k), v = G.players.get(m.v);
     const told = v && v.pk; // déjà annoncée (prédiction)
@@ -667,6 +677,7 @@ function onMsg(m, local) {
       if (!told) hitMarker(!!m.h, true);
       ME.xpGain += XP.kill + (m.h ? XP.head : 0); ME.mk++;
       ME.st.kills++; ME.st.cur++; ME.st.best = Math.max(ME.st.best, ME.st.cur);
+      { const mp = me(), kd = v && mp ? Math.hypot(v.rp[0] - mp.p[0], v.rp[2] - mp.p[2]) : 0; onKill({ kind: kindOf(m.w), head: !!m.h, dist: kd, gameKills: ME.st.kills }); if (m.st) onStreak(m.st); }
       const L = [['Élimination · ' + (v ? v.name : ''), XP.kill, true]]; if (m.h) L.push(['Tir à la tête', XP.head]);
       if (STREAKS[m.st]) L.push([STREAKS[m.st].name, XP.streak * m.st]); kpop(L);
     }
@@ -676,7 +687,7 @@ function onMsg(m, local) {
       if (m.k === G.myId) { showMsg(R.name + ' ' + m.st + ' éliminations d\'affilée' + (R.nade && NADE.modes.includes(G.room.mode) ? ' · +' + R.nade + ' grenade' + (R.nade > 1 ? 's' : '') : '') + (R.heal ? ' · soigné' : ''), 2.2); ME.xpGain += XP.streak * m.st; if (NADE.modes.includes(G.room.mode)) ME.nades += R.nade; }
     }
     if (m.v === G.myId) {
-      const P = me(); ME.killer = k ? k.name : ''; ME.killerId = m.k; ME.killerW = m.w; ME.zoom = false; ME.firing = false; ME.st.deaths++; ME.st.cur = 0;
+      const P = me(); ME.killer = k ? k.name : ''; ME.killerId = m.k; ME.killerW = m.w; ME.zoom = false; ME.firing = false; ME.st.deaths++; ME.st.cur = 0; onDeath(); stopEmote(true);
       if (P) { ME.deathPos = P.p.slice(); ME.deathYaw = P.yaw; ME.deathT = now(); ME.dc = null; dropBody(P); }
       showDead(true);
     }
@@ -688,7 +699,7 @@ function onMsg(m, local) {
   }
   if (m.t === 'start') {
     G.room = m.room; loadWorld(); G.phase = 'play';
-    if (!G.host) { G.endsAt = 0; for (const a of m.pl) { let P = G.players.get(a[0]); if (!P) G.players.set(a[0], P = mkPlayer(a[0], a[1], a[2], a[3])); P.team = a[2]; P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; P.ap = safeAp(a[23]); P.alive = false; } }
+    if (!G.host) { G.endsAt = 0; for (const a of m.pl) { let P = G.players.get(a[0]); if (!P) G.players.set(a[0], P = mkPlayer(a[0], a[1], a[2], a[3])); P.team = a[2]; P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; P.ap = safeAp(a[23]); P.cd = safeCard(a[24]); P.alive = false; } }
     ME.xpGain = 0; ME.mk = 0; ME.played = true; ME.st = { shots: 0, hitShots: 0, heads: 0, dmg: 0, kills: 0, deaths: 0, best: 0, cur: 0 }; ME.killerId = null; ME.deathPos = null; dropBody(null); clearDmgNums(); mmBuild();
     $('mmInfo').textContent = MODES[G.room.mode].name + ' · ' + G.world.map.name;
     $('feed').innerHTML = ''; show('hud'); ME.killer = ''; showDead(true, true);
@@ -722,7 +733,7 @@ function hostOnMsg(peer, m) {
     if (humans >= 8) { G.net.send(peer, { t: 'err', m: 'Le salon est plein (8 joueurs).' }); return; }
     const id = 'p' + (G.nextId++), P = mkPlayer(id, cleanName(m.name) || 'Joueur', 'n', false);
     if (PRIMARIES.includes(m.prim)) P.prim = m.prim; if (SECONDARIES.includes(m.se)) P.sec = m.se;
-    P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.lv = clamp(m.lv | 0, 1, 999); P.ht = hatOf(m.ht).id; P.pt = petOf(m.pt).id; P.ap = safeAp(m.ap);
+    P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.lv = clamp(m.lv | 0, 1, 999); P.ht = hatOf(m.ht).id; P.pt = petOf(m.pt).id; P.ap = safeAp(m.ap); P.cd = safeCard(m.cd);
     G.peers.set(peer, id); G.players.set(id, P);
     if (G.phase === 'play') {
       // Retire un bot si la partie est pleine
@@ -744,7 +755,8 @@ function hostOnMsg(peer, m) {
   }
   if (m.t === 'shot' && P.alive && WEAPONS[m.w]) { const o = { t: 'shot', k: id, o: m.o, e: m.e, w: m.w }; G.net.all(o, peer); onMsg(o, true); }
   if (m.t === 'hit' && G.phase === 'play') hostHit(P, m.id, m.n, m.hh, m.w);
-  if (m.t === 'look') { P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.ht = hatOf(m.ht).id; P.pt = petOf(m.pt).id; P.ap = safeAp(m.ap); return; }
+  if (m.t === 'look') { P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.ht = hatOf(m.ht).id; P.pt = petOf(m.pt).id; P.ap = safeAp(m.ap); P.cd = safeCard(m.cd); if (G.phase === 'lobby') sendLobby(); return; }
+  if (m.t === 'emo') { const o = { t: 'emo', id, e: EMOTES.some(x => x[0] === m.e) ? m.e : '' }; G.net.all(o, peer); onMsg(o, true); return; }
   if (m.t === 'prim') { if (PRIMARIES.includes(m.p)) P.prim = m.p; if (SECONDARIES.includes(m.s)) P.sec = m.s; }
   if (m.t === 'nade') hostNade(P, m.o, m.v);
 }
@@ -756,7 +768,7 @@ function hostOnLeave(peer) {
   if (G.phase === 'lobby') sendLobby(); else feedText(P.name + ' a quitté la partie');
 }
 function sendLobby() {
-  const pl = [...G.players.values()].filter(p => !p.bot).map(p => [p.id, p.name, p.lv, p.sk]);
+  const pl = [...G.players.values()].filter(p => !p.bot).map(p => [p.id, p.name, p.lv, p.sk, p.cd || '']);
   G.lobbyPl = pl;
   if (G.online) G.net.all({ t: 'lobby', room: G.room, pl });
   showLobby();
@@ -767,9 +779,9 @@ function clientOnMsg(m) {
   if (!m || typeof m !== 'object') return;
   if (m.t === 'welcome') {
     G.myId = m.id; G.room = m.room; G.code = m.code;
-    for (const a of m.pl) { const P = mkPlayer(a[0], a[1], a[2], a[3]); P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; P.ap = safeAp(a[23]); G.players.set(a[0], P); }
+    for (const a of m.pl) { const P = mkPlayer(a[0], a[1], a[2], a[3]); P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; P.ap = safeAp(a[23]); P.cd = safeCard(a[24]); G.players.set(a[0], P); }
     if (!G.players.has(G.myId)) G.players.set(G.myId, mkPlayer(G.myId, myName(), 'n', false));
-    if (m.phase === 'play') onMsg({ t: 'start', room: m.room, pl: m.pl }); else { G.phase = 'lobby'; G.lobbyPl = m.pl.filter(a => !a[3]).map(a => [a[0], a[1], a[18], a[16]]); showLobby(); }
+    if (m.phase === 'play') onMsg({ t: 'start', room: m.room, pl: m.pl }); else { G.phase = 'lobby'; G.lobbyPl = m.pl.filter(a => !a[3]).map(a => [a[0], a[1], a[18], a[16], safeCard(a[24])]); showLobby(); }
     return;
   }
   if (m.t === 'err') { leave(m.m); return; }
@@ -874,6 +886,7 @@ function updateOthers(dt) {
       P.stepAcc = (P.stepAcc || 0) - dt * P.an;
       if (P.stepAcc <= 0) { P.stepAcc = 2.8; const M = me(); if (M) SFX.stepAt(dist(M.p, P.rp), panOf(P.rp)); }
     }
+    P.char.emote = P.emo && now() - (P.emoT || 0) < EMO_DUR ? P.emo : null;
     P.char.update(P.rp, P.ryaw || 0, P.rpitch || 0, P.an || 0, dt, P.alive && !P.pk, P.cr, P.alive && now() < (P.prot || 0), P.rl);
     P.char.setHp(P.pk ? 0 : P.hp, dt);
   }
@@ -889,7 +902,10 @@ function updateCamera(dt) {
   ME.land = Math.max(0, (ME.land || 0) - dt);
   ME.eyeH += (eyeOf(P) - ME.eyeH) * Math.min(1, dt * 14);
   ME.shake = Math.max(0, ME.shake - dt * 2.2); ME.throwT = Math.max(0, ME.throwT - dt);
-  if (P.alive) {
+  if (emoting() && (P.an > 0.6 || ME.firing || ME.zoom || !P.ground)) stopEmote();
+  if (P.alive && emoting()) emoteCam(P, dt);
+  else if (P.alive) {
+    if (ME.emoChar) { ME.emoChar.dispose(scene); ME.emoChar = null; }
     const sl = P.slideT > 0;
     ME.bob += dt * (P.ground && !sl ? P.an : 0) * 1.25;
     const sh = ME.shake * ME.shake * 0.25;
@@ -934,7 +950,7 @@ function updateCamera(dt) {
     hy + (ay - hy) * A - sw * 0.35 + RL.y - Math.sin(ME.throwT / 0.35 * Math.PI) * 0.25 + Math.abs(Math.cos(ME.bob)) * 0.015 * bob + ME.swY * 0.3 * sway + Math.sin(t * 1.6) * 0.004 * idle - (ME.land || 0) * 0.25,
     hz + (az - hz) * A + ME.kick * (0.08 - A * 0.04) + RL.z);
   vm.rotation.set(ME.kick * (0.08 + Wn.recoil * 2.2) * (1 - A * 0.6) + RL.rx + (Wn.melee ? -ME.kick * 0.9 : 0) + ME.swY * sway, (Wn.melee ? ME.kick * 0.6 : 0) + ME.swX * sway, RL.rz + ME.tilt * sway + ME.swX * 0.5 * sway);
-  vm.visible = P.alive && !(ME.zoom && WEAPONS[wid].zoom);
+  vm.visible = P.alive && !(ME.zoom && WEAPONS[wid].zoom) && !emoting();
   if (ME.flashT !== undefined) { ME.flashT -= dt; if (ME.flashT <= 0 && vm.userData.flash) vm.userData.flash.visible = false; }
 }
 
@@ -947,6 +963,27 @@ function dropBody(P) {
   b.update(P.p, P.yaw, 0, 0, 0, true, P.cr); ME.body = b;
 }
 const _dcL = new THREE.Vector3();
+// Émotes : 3 secondes, vues de face (caméra à la troisième personne). Bouger ou tirer les arrête.
+const EMO_DUR = 3.2;
+const emoting = () => { const P = me(); return !!(P && P.alive && P.emo && now() - (P.emoT || 0) < EMO_DUR); };
+function sendEmo(e) { if (!G.online || !G.net) return; if (G.host) G.net.all({ t: 'emo', id: G.myId, e }); else G.net.send({ t: 'emo', e }); }
+function doEmote(e) {
+  $('emoBar').hidden = true;
+  if (G.phase === 'end') { const i = G.lastEnd ? G.lastEnd.rank.slice(0, 3).findIndex(r => r[0] === G.myId) : -1; if (i >= 0) podiumEmote(i, e); sendEmo(e); SFX.ui(); return; }
+  const P = me(); if (!P || !P.alive || G.phase !== 'play') return;
+  P.emo = e; P.emoT = now(); ME.firing = false; ME.zoom = false; sendEmo(e); SFX.ui();
+}
+function stopEmote(quiet) { const P = me(); if (!P || !P.emo) return; P.emo = ''; if (!quiet) sendEmo(''); }
+const _emL = new THREE.Vector3();
+function emoteCam(P, dt) {
+  if (!ME.emoChar) { const c = ME.emoChar = new Character(scene, myName(), P.team, lookOf(PROF.skin, PROF.hat, PROF.ap), camoOf(PROF.camo).color, { preview: true }); c.setWeapon(curW()); c.setShadow(Q().dyn && Q().shadow > 0); c.groundY = groundAt(P.p); ME.emoCam = null; }
+  ME.emoChar.emote = P.emo; ME.emoChar.update(P.p, P.yaw, 0, 0, dt, true, 0);
+  const a = P.yaw + 0.55, dir = [-Math.sin(a) * 0.93, 0.36, -Math.cos(a) * 0.93], from = [P.p[0], P.p[1] + 1.15, P.p[2]];
+  const hit = G.world ? G.world.ray(from, dir, 4) : 99, L = clamp(hit - 0.35, 0.8, 3.4);
+  const want = _emL.set(from[0] + dir[0] * L, from[1] + dir[1] * L, from[2] + dir[2] * L);
+  if (!ME.emoCam) ME.emoCam = camera.position.clone();
+  ME.emoCam.lerp(want, Math.min(1, dt * 6)); camera.position.copy(ME.emoCam); camera.lookAt(P.p[0], P.p[1] + 1.05, P.p[2]);
+}
 function deathCam(P, dt) {
   const d = ME.deathPos || P.p, k = G.players.get(ME.killerId), age = now() - (ME.deathT || 0);
   if (ME.body) ME.body.update(d, ME.deathYaw || 0, 0, 0, dt, false, 0);
@@ -1099,7 +1136,7 @@ function updateHud(dt) {
   // Viseur : écart selon la précision, caché quand on vise
   const sp = mySpread(P, W, t), A = ME.ads || 0;
   $('xh').style.setProperty('--g', (4 + sp * 260) + 'px');
-  $('xh').style.opacity = (ME.zoom && W.zoom) || !P.alive ? 0 : 1 - A * 0.9; $('xh').classList.toggle('on', !!ME.onT); $('autoTag').hidden = !SET.auto || A > 0.5;
+  $('xh').style.opacity = (ME.zoom && W.zoom) || !P.alive || emoting() ? 0 : 1 - A * 0.9; $('xh').classList.toggle('on', !!ME.onT); $('autoTag').hidden = !SET.auto || A > 0.5 || emoting();
   $('scope').style.opacity = ME.zoom && W.zoom && P.alive && camera.fov < 40 ? 1 : 0;
   $('prot').hidden = !(P.alive && t < (P.prot || 0));
   // Aide : recharger
@@ -1120,7 +1157,7 @@ function updateHud(dt) {
 }
 function renderBoard() {
   const gun = G.room.mode === 'gun', M = MODES[G.room.mode];
-  const rows = ranking().map((p, i) => `<tr class="${p.id === G.myId ? 'me' : ''}${p.alive ? '' : ' dead'}"><td>${i + 1}</td><td class="n"><img src="${pic(p.sk)}" alt=""><span class="lv">${p.lv || 1}</span><span class="${nameCls(p)}">${esc(p.name)}</span></td>${gun ? `<td>${Math.min(p.lvl + 1, GUN_LADDER.length)}</td>` : ''}<td>${p.kills}</td><td>${p.deaths}</td><td>${(p.kills / Math.max(1, p.deaths)).toFixed(1)}</td></tr>`).join('');
+  const rows = ranking().map((p, i) => `<tr class="${p.id === G.myId ? 'me' : ''}${p.alive ? '' : ' dead'}"><td>${i + 1}</td><td class="n"><img src="${pic(p.sk)}" alt=""><span class="lv">${p.lv || 1}</span>${cardHtml(p.name, p.cd, nameCls(p))}</td>${gun ? `<td>${Math.min(p.lvl + 1, GUN_LADDER.length)}</td>` : ''}<td>${p.kills}</td><td>${p.deaths}</td><td>${(p.kills / Math.max(1, p.deaths)).toFixed(1)}</td></tr>`).join('');
   $('board').innerHTML = `<div class="bt"><div class="bh"><span>${esc(M.name)} · ${esc(G.world ? G.world.map.name : '')}</span><span>${fmtT(G.tl)}</span></div><table><tr><th>#</th><th>Joueur</th>${gun ? '<th>Arme</th>' : ''}<th>Élim.</th><th>Morts</th><th>Ratio</th></tr>${rows}</table></div>`;
 }
 function showDead(on, starting) {
@@ -1168,10 +1205,10 @@ function setSec(p) {
 // Tenue, chapeau, animal, camo ou apparence changés : les autres joueurs le voient aussi
 function sendLook() {
   if (!G.online) return;
-  if (G.host) { const P = G.players.get('h'); if (P) { const keep = [P.prim, P.sec, P.lv]; myLook(P); [P.prim, P.sec] = keep; } }
-  else if (G.net) G.net.send({ t: 'look', sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, ap: PROF.ap });
+  if (G.host) { const P = G.players.get('h'); if (P) { const keep = [P.prim, P.sec, P.lv]; myLook(P); [P.prim, P.sec] = keep; } if (G.phase === 'lobby') sendLobby(); }
+  else if (G.net) G.net.send({ t: 'look', sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, ap: PROF.ap, cd: PROF.card });
 }
-function myLook(P) { P.prim = ME.prim; P.sec = ME.sec; P.sk = PROF.skin; P.cm = PROF.camo; P.ht = PROF.hat; P.pt = PROF.pet; P.ap = PROF.ap; P.lv = myLvl(); }
+function myLook(P) { P.prim = ME.prim; P.sec = ME.sec; P.sk = PROF.skin; P.cm = PROF.camo; P.ht = PROF.hat; P.pt = PROF.pet; P.ap = PROF.ap; P.cd = PROF.card; P.lv = myLvl(); }
 // XP de fin de partie : renvoie le détail pour l'écran de fin.
 function awardXp(m) {
   if (!ME.played) return null;
@@ -1180,6 +1217,7 @@ function awardXp(m) {
   const gain = ME.xpGain + XP.game + (won ? XP.win : 0), before = myLvl();
   PROF.xp += gain; PROF.games++; PROF.kills += ME.mk; if (won) PROF.wins++;
   PROF.deaths = (PROF.deaths || 0) + ME.st.deaths; PROF.heads = (PROF.heads || 0) + ME.st.heads; PROF.best = Math.max(PROF.best || 0, ME.st.best);
+  onGameEnd({ won, kills: ME.st.kills, deaths: ME.st.deaths, mode: G.room.mode });
   saveProf();
   lbSend();
   const after = myLvl(), un = []; for (let l = before + 1; l <= after; l++) un.push(...rewardsAt(l));
@@ -1201,8 +1239,8 @@ function showLobby() {
   $('lOnline').hidden = !G.online;
   $('lCode').textContent = G.code;
   $('lTitle').textContent = G.online ? 'Salon privé' : 'Partie solo';
-  const pl = G.lobbyPl || [[G.myId, myName(), myLvl(), PROF.skin]];
-  $('lPlayers').innerHTML = pl.map(([id, n, lv, sk]) => `<li><img src="${pic(sk)}" alt=""><span class="lv">${lv || 1}</span>${esc(n)}${id === 'h' && G.online ? '<small>hôte</small>' : ''}${id === G.myId ? '<small>toi</small>' : ''}</li>`).join('') + (G.room.bots ? `<li style="opacity:.75"><span class="lv" style="background:#8a8fa0">+${G.room.bots}</span>bot${G.room.bots > 1 ? 's' : ''} · ${['facile', 'normal', 'difficile'][G.room.diff] || ''}</li>` : '');
+  const pl = G.lobbyPl || [[G.myId, myName(), myLvl(), PROF.skin, PROF.card]];
+  $('lPlayers').innerHTML = pl.map(([id, n, lv, sk, cd]) => `<li><img src="${pic(sk)}" alt=""><span class="lv">${lv || 1}</span>${cardHtml(n, cd)}${id === 'h' && G.online ? '<small>hôte</small>' : ''}${id === G.myId ? '<small>toi</small>' : ''}</li>`).join('') + (G.room.bots ? `<li style="opacity:.75"><span class="lv" style="background:#8a8fa0">+${G.room.bots}</span>bot${G.room.bots > 1 ? 's' : ''} · ${['facile', 'normal', 'difficile'][G.room.diff] || ''}</li>` : '');
   $('lPlTitle').textContent = G.online ? `Joueurs (${pl.length}/8)` : 'Joueurs';
   const dis = !G.host;
   $('sMode').innerHTML = Object.values(MODES).map(m => `<button class="opt" data-v="${m.id}" aria-pressed="${G.room.mode === m.id}" ${dis ? 'disabled' : ''}><b>${esc(m.name)}</b><span>${esc(m.desc)}</span></button>`).join('');
@@ -1225,6 +1263,23 @@ $('sTod').addEventListener('click', e => { const b = e.target.closest('button');
 $('sDiff').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) setRoom('diff', +b.dataset.v); });
 $('lProf').onclick = () => openProfile('ar');
 
+// Joueur du match et action du match
+function matchSummary(rank, gun) {
+  if (!rank || !rank.length) return '';
+  const sc = r => (gun ? r[5] * 150 : 0) + r[3] * 100 + (r[9] || 0) * 50 + (r[10] || 0) * 30 - r[4] * 25;
+  const mvp = rank.slice().sort((a, b) => sc(b) - sc(a))[0];
+  const acts = [];
+  for (const r of rank) {
+    if ((r[10] || 0) >= 3) acts.push([r[10] * 40, r, `Série de ${r[10]} éliminations sans mourir`]);
+    if ((r[11] || 0) >= 25) acts.push([r[11] * 2.2, r, `Élimination de loin : ${r[11]} m`]);
+    if ((r[9] || 0) >= 3) acts.push([r[9] * 32, r, `${r[9]} tirs à la tête mortels`]);
+  }
+  acts.sort((a, b) => b[0] - a[0]);
+  const act = acts[0];
+  const ratio = (mvp[3] / Math.max(1, mvp[4])).toFixed(1);
+  return `<div class="sumc"><span>🏅 Joueur du match</span><b>${cardHtml(mvp[1], mvp[8])}</b><small>${mvp[3]} élim. · ${mvp[4]} morts · ratio ${ratio}${mvp[9] ? ' · ' + mvp[9] + ' à la tête' : ''}</small></div>` +
+    (act ? `<div class="sumc"><span>⚡ Action du match</span><b>${cardHtml(act[1][1], act[1][8])}</b><small>${esc(act[2])}</small></div>` : '');
+}
 function showEnd(m) {
   show('end');
   const mine = m.win === G.myId, P = me(), gun = m.mode === 'gun';
@@ -1235,8 +1290,12 @@ function showEnd(m) {
   $('eTitle').innerHTML = title.replace(/^(\S+)/, '<span>$1</span>'); $('eSub').textContent = sub;
   const cls = r => r[2] === 'r' ? 'rr' : r[2] === 'b' ? 'bb' : '';
   const top3 = m.rank.slice(0, 3);
-  $('ePod').innerHTML = [1, 0, 2].filter(i => top3[i]).map(i => { const r = top3[i]; return `<div class="p${i + 1}"><img src="${pic(r[7])}" alt=""><b class="${cls(r)}">${esc(r[1])}</b><small>${gun ? 'arme ' + Math.min(r[5] + 1, GUN_LADDER.length) + ' · ' : ''}${r[3]} élim.</small><div class="st">${i + 1}</div></div>`; }).join('');
-  $('eTable').innerHTML = `<table class="rk">${m.rank.map((r, i) => `<tr class="${r[0] === G.myId ? 'me' : ''}"><td style="width:28px;color:#8a8fa0">${i + 1}</td><td class="${cls(r)}" style="font-weight:700">${esc(r[1])}</td><td>${gun ? 'arme ' + Math.min(r[5] + 1, GUN_LADDER.length) + ' · ' : ''}${r[3]} / ${r[4]}</td></tr>`).join('')}</table>`;
+  podiumShow($('ePodC'), top3.map(r => ({ name: r[1], look: lookOf(r[7], r[12], r[13]), camo: camoOf(r[14]).color })));
+  const onPod = top3.findIndex(r => r[0] === G.myId);
+  $('eEmo').hidden = onPod < 0;
+  $('eSum').innerHTML = matchSummary(m.rank, gun);
+  $('ePod').innerHTML = [1, 0, 2].filter(i => top3[i]).map(i => { const r = top3[i]; return `<div class="p${i + 1}"><b class="${cls(r)}">${cardHtml(r[1], r[8])}</b><small>${gun ? 'arme ' + Math.min(r[5] + 1, GUN_LADDER.length) + ' · ' : ''}${r[3]} élim.</small><div class="st">${i + 1}</div></div>`; }).join('');
+  $('eTable').innerHTML = `<table class="rk">${m.rank.map((r, i) => `<tr class="${r[0] === G.myId ? 'me' : ''}"><td style="width:28px;color:#8a8fa0">${i + 1}</td><td class="${cls(r)}" style="font-weight:700">${cardHtml(r[1], r[8])}</td><td>${gun ? 'arme ' + Math.min(r[5] + 1, GUN_LADDER.length) + ' · ' : ''}${r[3]} / ${r[4]}</td></tr>`).join('')}</table>`;
   const S = ME.st, acc = S.shots ? Math.round(S.hitShots / S.shots * 100) : 0;
   $('eStats').innerHTML = [[S.kills, 'éliminations'], [S.deaths, 'morts'], [(S.kills / Math.max(1, S.deaths)).toFixed(1), 'ratio'], [acc + '%', 'précision'], [S.heads, 'tirs à la tête'], [S.best, 'meilleure série']].map(([v, n]) => `<div><b>${v}</b><span>${n}</span></div>`).join('');
   const X = m.xp;
@@ -1284,7 +1343,7 @@ async function joinRoom() {
     resetPlayers(); G.online = true; G.host = false; G.code = code; G.myId = '?';
     history.replaceState(null, '', '?salon=' + code + keepPeer());
     if (G.net.relay) toast('Connexion directe bloquée : tu passes par le relais');
-    G.net.send({ t: 'hello', v: VERSION, name: myName(), prim: ME.prim, se: ME.sec, sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, ap: PROF.ap, lv: myLvl() });
+    G.net.send({ t: 'hello', v: VERSION, name: myName(), prim: ME.prim, se: ME.sec, sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, ap: PROF.ap, cd: PROF.card, lv: myLvl() });
     setBusy(false);
   } catch (e) { if (tok !== connTok) return; setBusy(false); $('mErr').textContent = NET.errText(e); }
 }
@@ -1439,6 +1498,8 @@ addEventListener('keydown', e => {
   const act = actionOf(e.code);
   if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code) || act === 'board') e.preventDefault();
   if (e.repeat) return;
+  if (act === 'emote') { $('emoBar').hidden = !$('emoBar').hidden; return; }
+  if (!$('emoBar').hidden && /^Digit[1-5]$/.test(e.code)) { doEmote(EMOTES[+e.code.slice(5) - 1][0]); return; }
   if (act === 'board') { renderBoard(); $('board').hidden = false; }
   if (act === 'reload') reload();
   if (act === 'nade') throwNade();
@@ -1457,6 +1518,7 @@ if (TOUCH) {
   const btn = (id, down, up) => { const b = $(id); b.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); initAudio(); down(e); }, { passive: false }); b.addEventListener('touchend', e => { e.preventDefault(); e.stopPropagation(); up && up(e); }, { passive: false }); };
   btn('tFire', () => { ME.firing = true; ME.buf = now() + 0.2; fire(); }, () => { ME.firing = false; });
   btn('tJump', () => { touch.jump = true; }, () => { touch.jump = false; });
+  btn('tEmo', () => { $('emoBar').hidden = !$('emoBar').hidden; });
   btn('tReload', reload); btn('tSwitch', () => cycleSlot(1)); btn('tNade', throwNade);
   btn('tCrouch', () => { touch.crouch = !touch.crouch; $('tCrouch').classList.toggle('on', touch.crouch); });
   btn('tZoom', () => { ME.zoom = !ME.zoom; });
@@ -1503,11 +1565,12 @@ function updateMenuLvl() {
   $('mPic').src = bustPic('me|' + PROF.skin + '|' + PROF.hat + '|' + PROF.ap, lookOf(PROF.skin, PROF.hat, PROF.ap));
   $('mLvl').innerHTML = `<span class="lv">${L.lvl}</span>Niveau ${L.lvl} · ${esc(skinOf(PROF.skin).name)}`;
   $('mXp').style.width = Math.round(L.into / L.need * 100) + '%'; $('mXpT').textContent = `${L.into} / ${L.need} XP`;
-  $('scName').textContent = myName(); $('scSkin').textContent = `Niveau ${L.lvl} · tenue ${skinOf(PROF.skin).name} · camo ${camoOf(PROF.camo).name}`;
+  $('scName').innerHTML = cardHtml(myName(), PROF.card);
+  { const D = dailies(); $('bDailyT').textContent = `Défis du jour ${D.filter(d => d.done).length}/${D.length} · Succès ${ACH.filter(a => PROF.ach[a.id]).length}/${ACH.length}`; } $('scSkin').textContent = `Niveau ${L.lvl} · tenue ${skinOf(PROF.skin).name} · camo ${camoOf(PROF.camo).name}`;
 }
 let prTab = 'ap';
-const PR_GROUPS = { ap: ['ap'], tn: ['sk', 'ht'], wp: ['ar', 'cm'], pt: ['pt'], tr: ['tr'] }, PR_SUB = { sk: 'Tenues', ht: 'Chapeaux', ar: 'Armes et accessoires', cm: 'Revêtements' };
-const prLast = { tn: 'sk', wp: 'ar' };
+const PR_GROUPS = { ap: ['ap', 'cd'], tn: ['sk', 'ht'], wp: ['ar', 'cm'], pt: ['pt'], tr: ['dl', 'ac', 'tr'] }, PR_SUB = { ap: 'Personnage', cd: 'Carte de visite', sk: 'Tenues', ht: 'Chapeaux', ar: 'Armes et accessoires', cm: 'Revêtements', dl: 'Défis du jour', ac: 'Succès', tr: 'Niveaux et stats' };
+const prLast = { ap: 'ap', tn: 'sk', wp: 'ar', tr: 'dl' };
 const groupOf = t => Object.keys(PR_GROUPS).find(g => PR_GROUPS[g].includes(t)) || 'ap';
 function drawProfile() {
   const L = levelOf(PROF.xp);
@@ -1523,8 +1586,11 @@ function drawProfile() {
   if (tab === 'ar') drawArmory(L.lvl);
   if (tab === 'tr') drawTiers(L.lvl, statsHtml);
   if (tab === 'ap') drawAppearance();
+  if (tab === 'cd') drawCardTab();
+  if (tab === 'dl') drawDaily();
+  if (tab === 'ac') drawAch();
   iconsDone();
-  const box = { ap: 'prAp', sk: 'prSkins', ht: 'prHats', pt: 'prPets', cm: 'prCamos', ar: 'prArm', tr: 'prTiers' };
+  const box = { cd: 'prCard', dl: 'prDaily', ac: 'prAch', ap: 'prAp', sk: 'prSkins', ht: 'prHats', pt: 'prPets', cm: 'prCamos', ar: 'prArm', tr: 'prTiers' };
   for (const k in box) $(box[k]).hidden = k !== tab;
   const g = groupOf(tab);
   for (const b of $('prTabs').children) b.setAttribute('aria-selected', b.dataset.g === g);
@@ -1567,9 +1633,68 @@ function drawTiers(lvl, stats) {
 let prFrom = 'menu';
 function openProfile(tab) { initAudio(); prFrom = G.phase === 'lobby' ? 'lobby' : 'menu'; if (tab) prTab = tab; arW = null; drawProfile(); $(prFrom).hidden = true; $('prof').hidden = false; }
 $('bProf').onclick = () => openProfile();
+$('bDaily').onclick = () => openProfile('dl');
+// Barre d'émotes (touches 1 à 5 quand elle est ouverte, ou toucher) et émotes de l'écran de fin
+$('emoBar').innerHTML = EMOTES.map(([id, ic, n], i) => `<button data-emo="${id}"><i>${ic}</i><span>${n}</span><small>${i + 1}</small></button>`).join('');
+$('eEmo').innerHTML = '<span class="small">Fais une émote :</span>' + EMOTES.map(([id, ic, n]) => `<button class="btn alt sm" data-emo="${id}">${ic} ${n}</button>`).join('');
+for (const id of ['emoBar', 'eEmo']) {
+  $(id).addEventListener('click', e => { const b = e.target.closest('button[data-emo]'); if (b) doEmote(b.dataset.emo); });
+  $(id).addEventListener('touchstart', e => { const b = e.target.closest('button[data-emo]'); if (b) { e.preventDefault(); e.stopPropagation(); doEmote(b.dataset.emo); } }, { passive: false });
+}
+// Récompense de connexion (une fois par jour)
+setTimeout(() => {
+  const r = loginReward(); if (!r) return;
+  const day = (r.day - 1) % 7;
+  $('loginBox').innerHTML = `<div class="panel"><h2 class="t">🎁 Récompense du jour</h2><p class="small" style="margin:0 0 12px">${r.day > 1 ? `${r.day} jours de suite, bravo !` : 'Reviens demain pour une récompense plus grosse.'}</p>
+    <div class="login7">${LOGIN_XP.map((x, i) => `<div class="${i < day ? 'got' : i === day ? 'got cur' : ''}"><small>Jour ${i + 1}</small><b>+${x}</b></div>`).join('')}</div>
+    <p style="text-align:center;font-size:28px;font-weight:900;margin:14px 0 4px">+${r.xp} XP</p><button class="btn" id="loginOk">Super !</button></div>`;
+  $('loginBox').hidden = false; SFX.level && SFX.level();
+  $('loginOk').onclick = () => { $('loginBox').hidden = true; updateMenuLvl(); SFX.ui(); };
+}, 1400);
 $('prClose').onclick = () => { $('prof').hidden = true; updateMenuLvl(); if (prFrom === 'lobby' && G.phase === 'lobby') { show('lobby'); drawLoadout(); } else show('menu'); };
 $('prTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = b.dataset.g; prTab = prLast[g] || PR_GROUPS[g][0]; SFX.ui(); drawProfile(); });
 $('prSub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prTab = b.dataset.t; prLast[groupOf(prTab)] = prTab; SFX.ui(); drawProfile(); });
+// Carte de visite : cadre autour du pseudo et titre à côté
+function drawCardTab() {
+  const c = parseCard(PROF.card), lock = x => x.lvl ? '🔒 niveau ' + x.lvl : '🔒 succès « ' + (ACH.find(a => a.id === x.ach) || {}).name + ' »';
+  $('prCard').innerHTML = `<div class="cprev">${cardHtml(myName(), PROF.card)}</div><p class="small" style="text-align:center;margin:6px 0 0">Elle s'affiche à côté de ton pseudo : salon, classement, fin de partie.</p>
+    <span class="lab">Titre</span><div class="tgrid">${[{ id: '', name: 'Aucun titre', lvl: 1 }, ...TITLES].map(t => { const ok = titleOk(t); return `<button data-ct="${t.id}" aria-pressed="${c.t === t.id}" ${ok ? '' : 'disabled'}><b>${esc(t.name)}</b><small>${ok ? (c.t === t.id ? 'choisi' : 'disponible') : esc(lock(t))}</small></button>`; }).join('')}</div>
+    <span class="lab">Cadre</span><div class="tgrid">${FRAMES.map(f => { const ok = frameOk(f); return `<button data-cf="${f.id}" aria-pressed="${c.f === f.id}" ${ok ? '' : 'disabled'}><span class="cname cf-${f.id}">${esc(f.name)}</span><small>${ok ? (c.f === f.id ? 'choisi' : 'disponible') : esc(lock(f))}</small></button>`; }).join('')}</div>`;
+}
+$('prCard').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return;
+  const c = parseCard(PROF.card);
+  if (b.dataset.ct != null) c.t = b.dataset.ct; else if (b.dataset.cf) c.f = b.dataset.cf; else return;
+  PROF.card = cardStr(c); saveProf(); sendLook(); SFX.ui(); drawProfile(); updateMenuLvl();
+});
+// Défis du jour, récompense de connexion, éliminations de la semaine
+function untilMidnight() { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); const s = Math.max(0, (m - d) / 1000); return Math.floor(s / 3600) + ' h ' + pad2(Math.floor(s / 60) % 60); }
+const pad2 = n => String(n).padStart(2, '0');
+function drawDaily() {
+  const D = dailies(), lg = PROF.lg || { s: 0 }, day = ((lg.s || 1) - 1) % 7;
+  $('prDaily').innerHTML = `<p class="small" style="margin:2px 0 10px">3 nouveaux défis chaque jour. Nouveaux défis dans <b>${untilMidnight()}</b>.</p>` +
+    D.map(d => `<div class="dly ${d.done ? 'ok' : ''}"><div><b>${d.done ? '✅ ' : '🎯 '}${esc(d.text)}</b><small>${d.prog} / ${d.n}</small></div><div class="xpbar"><i style="width:${Math.round(d.prog / d.n * 100)}%"></i></div><span class="rew">+${d.xp} XP</span></div>`).join('') +
+    `<span class="lab">Récompense de connexion · ${lg.s || 0} jour${(lg.s || 0) > 1 ? 's' : ''} de suite</span><div class="login7">${LOGIN_XP.map((x, i) => `<div class="${i < day ? 'got' : i === day ? 'got cur' : ''}"><small>Jour ${i + 1}</small><b>+${x}</b></div>`).join('')}</div>
+    <p class="small" style="margin:8px 0 0">Reviens chaque jour : la récompense grandit. Si tu sautes un jour, la série recommence.</p>
+    <span class="lab">Cette semaine</span><p class="small" style="margin:0"><b style="color:var(--txt);font-size:18px">${weekKills()}</b> éliminations depuis lundi. Compare-toi à tes amis dans « Compte et amis ».</p>`;
+}
+function drawAch() {
+  const got = ACH.filter(a => PROF.ach[a.id]).length;
+  $('prAch').innerHTML = `<p class="small" style="margin:2px 0 10px"><b>${got} / ${ACH.length}</b> succès débloqués. Certains donnent un titre ou un cadre pour ta carte de visite.</p>` +
+    ACH.map(a => { const v = achProgress(a), ok = !!PROF.ach[a.id], T = a.ti && TITLES.find(t => t.id === a.ti), F = a.fr && FRAMES.find(f => f.id === a.fr);
+      return `<div class="dly ach ${ok ? 'ok' : ''}"><div><b>${ok ? '🏆' : '🔒'} ${esc(a.name)}</b><small>${esc(a.d)}</small></div><div class="xpbar"><i style="width:${Math.round(v / a.n * 100)}%"></i></div><span class="rew">${ok ? 'débloqué' : v + ' / ' + a.n} · +${a.xp} XP${T ? ' · titre « ' + esc(T.name) + ' »' : ''}${F ? ' · cadre ' + esc(F.name) : ''}</span></div>`; }).join('');
+}
+// Notifications : défi réussi, succès débloqué
+const noteQ = []; let noteOn = false;
+function progNote(x) { noteQ.push(x); if (!noteOn) nextNote(); }
+function nextNote() {
+  const x = noteQ.shift(), e = $('progNote'); if (!x) { noteOn = false; e.classList.remove('on'); return; }
+  noteOn = true;
+  e.innerHTML = x.type === 'daily' ? `<i>🎯</i><span><small>Défi du jour réussi</small><b>${esc(x.name)}</b></span><em>+${x.xp} XP</em>`
+    : `<i>🏆</i><span><small>Succès débloqué</small><b>${esc(x.name)}</b>${x.ti ? `<small>Nouveau titre : ${esc(x.ti)}</small>` : ''}${x.fr ? `<small>Nouveau cadre : ${esc(x.fr)}</small>` : ''}</span><em>+${x.xp} XP</em>`;
+  e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); SFX.level ? SFX.level() : SFX.ui();
+  setTimeout(nextNote, 3400); updateMenuLvl();
+}
 // Onglet Apparence : homme ou femme, peau, coupe et couleur des cheveux
 function drawAppearance() {
   const a = parseAp(PROF.ap), hex = c => '#' + c.toString(16).padStart(6, '0');
@@ -1637,10 +1762,11 @@ $('prBack').onclick = () => $('prClose').onclick();
 $('bAcct').onclick = () => { SFX.ui(); show('acct'); openAccount(); };
 $('acBack').onclick = () => { SFX.ui(); show('menu'); updateMenuLvl(); };
 initAccount({
-  state: () => ({ lv: myLvl(), code: G.online && G.code ? G.code : '', where: G.phase === 'play' || G.phase === 'end' ? 'play' : G.phase === 'lobby' ? 'lobby' : 'menu' }),
+  state: () => ({ wk: weekKills(), wi: weekId(), cd: PROF.card, lv: myLvl(), code: G.online && G.code ? G.code : '', where: G.phase === 'play' || G.phase === 'end' ? 'play' : G.phase === 'lobby' ? 'lobby' : 'menu' }),
   name: () => $('name').value,
   setName: n => { $('name').value = n; $('bAcctT').textContent = n + ' · amis'; saveName(); try { localStorage.setItem('samlb-name', JSON.stringify(n)); } catch (e) { } updateMenuLvl(); },
   toast,
+  card: (n, cd) => cardHtml(n, cd),
   sound: () => SFX.ui(),
   join: code => {
     if (G.phase === 'play' && !confirm('Quitter ta partie pour rejoindre ton ami ?')) return;
@@ -1749,4 +1875,4 @@ menuWorld();
 buildXh(); applyAllSettings(); updateMenuLvl();
 show('menu');
 frame();
-window.__bs = { ICON, gunPic, SFX, killP, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, show, bustPic, lookOf, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
+window.__bs = { ICON, gunPic, SFX, killP, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, show, bustPic, lookOf, endGame, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
