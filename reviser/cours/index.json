@@ -210,6 +210,16 @@
   "cartes": 22
  },
  {
+  "id": "eco-politiques-sociales",
+  "niveau": "Terminale",
+  "matiere": "Économie",
+  "titre": "Les politiques sociales et la protection sociale",
+  "questions": 8,
+  "exos": 6,
+  "cartes": 24,
+  "maj": "2026-12-15"
+ },
+ {
   "id": "eco-emploi-chomage",
   "matiere": "Économie",
   "titre": "L'État, l'emploi et le chômage",
