@@ -326,7 +326,7 @@ export class Match {
     const a = Math.atan2(dz, dx) + gauss() * errA, t = d / spd;
     const vy = clamp((aimY + gauss() * errY - b.y) / t + 0.5 * G * t, -3, 13);
     this.kick(p, Math.cos(a) * spd, vy, Math.sin(a) * spd, gauss() * 2 + (lat || 0) * -s * 3, head ? A.HEAD : A.KICK, pw);
-    p.s.sh++;
+    p.s.sh++; if (this.training && p.human) this.train.shots++;
     this.ev('shot', p.i);
   }
   trick(p, k, dx, dz) {
@@ -338,7 +338,7 @@ export class Match {
     const dri = p.st.dri, beat = o => Math.random() < clamp(0.42 + (dri - o.st.def) / 110, 0.12, 0.9);
     const side = (dx * -fz + dz * fx) >= 0 ? 1 : -1; // à gauche ou à droite du joueur
     p.anim = A.TRICK; p.animT = 0; p.animV = k;
-    this.ev('trick', p.i, k);
+    this.ev('trick', p.i, k); if (this.training) this.train.tricks++;
     if (T.id === 'passement') { p.act = { k: 'trick', id: T.id, t: 0, dur: 0.55, side }; if (q && hyp(q.x - p.x, q.z - p.z) < 3.2 && beat(q)) { q.fooled = 0.55; q.vx += fz * side * 3; q.vz += -fx * side * 3; } }
     else if (T.id === 'crochet') { p.act = { k: 'trick', id: T.id, t: 0, dur: 0.35 }; p.face += side * 1.75; p.vx *= 0.4; p.vz *= 0.4; if (q && beat(q)) q.fooled = 0.4; }
     else if (T.id === 'roulette') { p.act = { k: 'trick', id: T.id, t: 0, dur: 0.7, side }; p.protect = 0.7; if (q && beat(q)) q.fooled = 0.5; }

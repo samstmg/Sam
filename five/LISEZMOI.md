@@ -7,9 +7,9 @@ Foot à 5 entre amis dans le navigateur (three.js). Pas de lien depuis le site, 
 ## Source (`five/src/`)
 - `sim.js` : le match (physique du ballon, joueurs, règles du five, bots). Sans three.js ; tourne chez l'hôte ou en solo.
 - `models.js` : personnages (corps articulé, apparence, animations), maillots, logos.
-- `pitch.js` : terrain, palissades, buts, éclairage, tribune.
+- `pitch.js` : les trois terrains (city stade de nuit, salle couverte, toit-terrasse au coucher du soleil) : gazon, palissades, buts et filet qui se déforme, éclairage, tribune.
 - `audio.js` : sons de synthèse et supporters.
-- `main.js` : menus, créateur de joueur et d'équipe, salon, match (rendu, commandes, caméra, interface).
+- `main.js` : menus, créateur de joueur et d'équipe, salon, entraînement, match (rendu, commandes, caméra, présentation des équipes, ralenti des buts, effets, aides à la visée, homme du match).
 - `profile.js` : profil et réglages (localStorage `five-*`).
 - `data.js` : constantes (terrain, caractéristiques, apparence, gestes, célébrations, progression).
 - `net.js`, `account.js` : repris de Blokshot (salon PeerJS + relais Firebase ; comptes et amis).
