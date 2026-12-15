@@ -87,6 +87,8 @@
     if (auth && auth.rt) {
       const r = await fetch(`${TOKEN}/token?key=${CFG.apiKey}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(auth.rt) });
       if (r.ok) { const j = await r.json(); auth = { uid: j.user_id, rt: j.refresh_token, id: j.id_token, exp: Date.now() + (+j.expires_in) * 1000 }; sv("auth", auth); return auth; }
+      // Panne passagère, ou joueur connecté à son compte Blokshot : on ne remplace surtout pas son identifiant
+      if (r.status !== 400 || localStorage.getItem("blokshot-acct")) throw new Error("auth " + r.status);
     }
     const r = await fetch(`${AUTH}/accounts:signUp?key=${CFG.apiKey}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ returnSecureToken: true }) });
     if (!r.ok) throw new Error("auth " + r.status);

@@ -15,7 +15,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const $ = id => document.getElementById(id);
 
 let acct = lget('blokshot-acct'); // { uid, n } si connecté
-let invited = new Set(), invCode = '', seenInv = new Set();
+let invited = new Set(), invCode = '', seenInv = new Set(lget('blokshot-inv-seen') || []), synced = false, dirty = false, adoptNow = false;
+const xpOf = o => (o && o.prof && +o.prof.xp) || 0;
 let api = null, friends = [], beatT = 0, lastState = '', saveT = 0, listT = 0, busy = false, tab = 'signup';
 
 /* ---------- Connexion ---------- */
@@ -38,7 +39,7 @@ async function token() {
   if (a && a.rt) {
     const r = await fetch(`${TOK}/token?key=${KEY}`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.rt) });
     if (r.ok) return keep(await r.json());
-    if (r.status === 400 && acct) { logoutLocal(); throw new Error('TOKEN_EXPIRED'); }
+    if (r.status === 400 && acct) { acct = null; lset('blokshot-acct', null); lset('samlb-auth', null); friends = []; draw(); throw new Error('TOKEN_EXPIRED'); }
   }
   return null;
 }
@@ -63,10 +64,17 @@ const query = (col, field, value) => fs(':runQuery', { structuredQuery: { from: 
 /* ---------- Progression ---------- */
 function localSave() { const o = {}; for (const k of SAVE_KEYS) { const v = lget('blokshot-' + k); if (v != null) o[k] = v; } return o; }
 async function upload(keepalive) {
-  if (!acct) return;
+  if (!acct || !synced) return;
+  if (!keepalive) {
+    // Le compte a peut-être avancé sur un autre appareil : on ne recule jamais
+    const cloud = await download();
+    if (xpOf(cloud) > xpOf(localSave())) { adopt(cloud); return; }
+  }
   const a = await myTok(), p = JSON.stringify(localSave());
   const body = { writes: [{ update: { name: `${DOC}/bs_saves/${a.uid}`, fields: { p: S(p) } }, updateTransforms: [{ fieldPath: 't', setToServerValue: 'REQUEST_TIME' }] }] };
-  await fetch(`${FS}:commit?key=${KEY}`, { method: 'POST', keepalive: !!keepalive, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify(body) });
+  const r = await fetch(`${FS}:commit?key=${KEY}`, { method: 'POST', keepalive: !!keepalive && p.length < 60000, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify(body) });
+  if (!r.ok) throw new Error('SAVE ' + r.status);
+  dirty = false;
   lset('blokshot-acct-saved', Date.now()); drawSaved();
 }
 async function download() {
@@ -74,7 +82,7 @@ async function download() {
   catch (e) { if (e.code === 404) return null; throw e; }
 }
 // Une partie, un niveau, un équipement changé : on sauvegarde quelques secondes plus tard
-addEventListener('blokshot-save', () => { if (!acct) return; clearTimeout(saveT); saveT = setTimeout(() => upload().catch(() => { }), 4000); });
+addEventListener('blokshot-save', () => { if (!acct) return; dirty = true; clearTimeout(saveT); saveT = setTimeout(() => upload().catch(() => { }), 4000); });
 
 /* ---------- Présence ---------- */
 async function beat(on = true, keepalive = false) {
@@ -87,7 +95,7 @@ async function beat(on = true, keepalive = false) {
   await fetch(`${FS}:commit?key=${KEY}`, { method: 'POST', keepalive, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify(body) });
   lastState = JSON.stringify([st.code, st.where, st.lv]);
 }
-addEventListener('pagehide', () => { if (acct) { clearTimeout(saveT); upload(true).catch(() => { }); beat(false, true).catch(() => { }); } });
+addEventListener('pagehide', () => { if (acct) { clearTimeout(saveT); if (dirty) upload(true).catch(() => { }); beat(false, true).catch(() => { }); } });
 document.addEventListener('visibilitychange', () => { if (acct && !document.hidden) { beat().catch(() => { }); refresh(); } });
 
 /* ---------- Amis ---------- */
@@ -137,7 +145,7 @@ async function signup(n, pw) {
   // On garde le même identifiant que le classement mondial : le compte anonyme reçoit un pseudo et un mot de passe
   if (anon) { try { j = await idp('accounts:update', { idToken: anon.id, email, password: pw, returnSecureToken: true }); } catch (e) { if (e.message !== 'EMAIL_EXISTS') j = null; else throw e; } }
   if (!j) j = await idp('accounts:signUp', { email, password: pw, returnSecureToken: true });
-  keep(j); acct = { uid: j.localId, n }; lset('blokshot-acct', acct);
+  keep(j); acct = { uid: j.localId, n }; lset('blokshot-acct', acct); synced = true;
   await Promise.all([upload(), beat()]);
   api.setName(n);
 }
@@ -148,7 +156,8 @@ async function login(n, pw) {
   // Le pseudo exact (majuscules) est celui du profil public
   try { const u = await fs(`/bs_users/${acct.uid}`, null, true, 'GET'); const nn = val(u.fields && u.fields.n); if (nn) { acct.n = nn; lset('blokshot-acct', acct); } } catch (e) { }
   const cloud = await download();
-  if (cloud && cloud.prof) {
+  synced = true;
+  if (cloud && cloud.prof && xpOf(cloud) >= xpOf(localSave())) {
     // On reprend la progression du compte, puis on recharge le jeu pour l'appliquer partout
     for (const k of SAVE_KEYS) lset('blokshot-' + k, cloud[k] != null ? cloud[k] : null);
     lset('blokshot-name', acct.n); lset('samlb-name', acct.n);
@@ -165,7 +174,8 @@ function logoutLocal() {
 }
 async function logout() {
   clearTimeout(saveT);
-  try { await upload(); await beat(false); } catch (e) { }
+  try { await upload(); } catch (e) { if (!confirm('La sauvegarde en ligne a échoué (connexion ?). Te déconnecter quand même ? Tes derniers progrès sur cet appareil seront perdus.')) return; }
+  try { await beat(false); } catch (e) { }
   logoutLocal(); location.reload();
 }
 
@@ -198,6 +208,7 @@ function draw() {
     $('acGo').onclick = go; for (const id of ['acName', 'acPw', 'acPw2']) if ($(id)) $(id).onkeydown = e => { if (e.key === 'Enter') go(); };
     return;
   }
+  const keepIn = $('acAdd'), keepV = keepIn ? keepIn.value : '', keepF = keepIn && document.activeElement === keepIn, keepE = $('acErr') ? $('acErr').textContent : '';
   const inc = friends.filter(f => !f.ok && !f.mine), out = friends.filter(f => !f.ok && f.mine), ok = friends.filter(f => f.ok);
   const row = (f, btns) => `<div class="frow"><span class="fdot ${f.ok ? f.on ? 'on' : 'off' : 'wait'}"></span><span class="fn"><b>${esc(f.n)}</b><small>niveau ${f.lv | 0}${f.ok ? ' · ' + (f.on ? (f.w === 'play' ? 'en ligne · en partie' : f.w === 'lobby' ? 'en ligne · dans un salon' : 'en ligne') : 'hors ligne · ' + ago(f.seen)) : ''}</small></span>${btns}</div>`;
   box.innerHTML = `<div class="frow me"><span class="fdot on"></span><span class="fn"><b>${esc(acct.n)}</b><small id="acSaved"></small></span><button class="btn alt sm" id="acOut">Déconnexion</button></div>
@@ -209,6 +220,7 @@ function draw() {
     ${ok.length ? ok.map(f => row(f, `${f.on && f.c && f.c !== api.state().code ? `<button class="btn sm" data-a="join" data-c="${esc(f.c)}">Rejoindre</button>` : ''}<button class="btn alt sm" data-a="del" data-id="${f.id}" data-n="${esc(f.n)}" title="Retirer">✕</button>`)).join('') : '<p class="small">Pas encore d\'amis. Ajoute-les avec leur pseudo Blokshot.</p>'}
     ${out.length ? '<span class="lab">Demandes envoyées</span>' + out.map(f => row(f, `<span class="small">en attente</span><button class="btn alt sm" data-a="no" data-id="${f.id}" title="Annuler">✕</button>`)).join('') : ''}`;
   drawSaved();
+  $('acAdd').value = keepV; $('acErr').textContent = keepE; if (keepF) $('acAdd').focus();
   $('acOut').onclick = () => { if (confirm('Te déconnecter ? Ta progression reste sauvegardée dans ton compte.')) logout(); };
   const add = async () => {
     if (busy) return; busy = true; $('acErr').textContent = '';
@@ -234,7 +246,7 @@ function draw() {
 export function initAccount(a) {
   api = a;
   draw(); drawSaved();
-  if (acct) { beat().catch(() => { }); refresh(); }
+  if (acct) { beat().catch(() => { }); refresh(); syncStart(); }
   document.body.insertAdjacentHTML('beforeend', '<div id="invBar" hidden></div><div class="invPop" id="invPop" hidden><div class="panel"><button class="back" id="invClose">← Retour</button><h2 class="t">Inviter un ami</h2><div id="invList"></div></div></div>');
   $('invClose').onclick = () => $('invPop').hidden = true;
   $('invPop').onclick = e => { if (e.target.id === 'invPop') $('invPop').hidden = true; };
@@ -243,10 +255,29 @@ export function initAccount(a) {
     if (!acct || document.hidden) return;
     const st = api.state(), s = JSON.stringify([st.code, st.where, st.lv]);
     beatT++;
+    if (adoptNow && st.where === 'menu') { adoptNow = false; api.toast('Progression de ton compte récupérée'); setTimeout(() => location.reload(), 900); }
     if (s !== lastState || beatT % 12 === 0) beat().catch(() => { });
+    if (synced && !adoptNow && beatT % 24 === 0) download().then(c => { if (xpOf(c) > xpOf(localSave())) adopt(c); }).catch(() => { });
     const open = $('acct') && !$('acct').hidden;
     if (open || !$('invPop').hidden ? beatT % 3 === 0 : beatT % 4 === 0) refresh();
   }, 5000);
+}
+// Reprendre la progression du compte (plus avancée) : tout de suite au menu, sinon à la fin de la partie
+function adopt(cloud) {
+  for (const s of SAVE_KEYS) lset('blokshot-' + s, cloud[s] != null ? cloud[s] : null);
+  dirty = false; adoptNow = true;
+  if (api.state().where === 'menu') { api.toast('Progression de ton compte récupérée'); setTimeout(() => location.reload(), 900); }
+}
+async function syncStart() {
+  for (let k = 0; k < 5 && acct && !synced; k++) {
+    try {
+      const cloud = await download(), local = localSave();
+      if (cloud && cloud.prof && xpOf(cloud) > xpOf(local)) {
+        synced = true; adopt(cloud); return;
+      }
+      synced = true; if (!cloud || xpOf(local) > xpOf(cloud)) upload().catch(() => { });
+    } catch (e) { if (e.message === 'TOKEN_EXPIRED') return; await new Promise(r => setTimeout(r, 4000 * (k + 1))); }
+  }
 }
 export function openAccount() { draw(); if (acct) refresh(); }
 export const account = () => acct;
@@ -297,6 +328,7 @@ function checkInvites() {
   bar.dataset.k = k; bar.hidden = false;
   bar.innerHTML = `<span>📨 <b>${esc(f.n)}</b> t'invite dans son salon</span><button class="btn sm" id="invJoin">Rejoindre</button><button class="btn alt sm" id="invNo" title="Ignorer">✕</button>`;
   api.sound && api.sound();
-  $('invNo').onclick = () => { seenInv.add(k); bar.hidden = true; };
-  $('invJoin').onclick = () => { seenInv.add(k); bar.hidden = true; api.join(f.c); };
+  const seen = () => { seenInv.add(k); lset('blokshot-inv-seen', [...seenInv].slice(-30)); bar.hidden = true; };
+  $('invNo').onclick = seen;
+  $('invJoin').onclick = () => { seen(); api.join(f.c); };
 }
