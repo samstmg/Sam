@@ -6,6 +6,7 @@ import {
   LOGO_SHAPES, LOGO_SYMBOLS, TRICKS, CELEBS, RIVALS, FIRST, DIFFS, DURATIONS, randomAp, botStats, levelOf
 } from './data.js';
 import { Player, ballMesh, logoURL, drawLogo } from './models.js';
+import { setDetail } from './body.js';
 import { buildStadium, VENUES } from './pitch.js';
 import { initAudio, SFX, setVolume } from './audio.js';
 import * as NET from './net.js';
@@ -19,6 +20,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const lerpA = (a, b, t) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a + d * t; };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const Q = QUALITY[SET.quality];
+setDetail(SET.quality);
 
 /* ---------- Rendu ---------- */
 const canvas = $('c');
@@ -29,7 +31,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 900);
 let stadium = buildStadium(scene, Q, SET.venue);
-function setVenue(v) { if (stadium.venue === v) return; stadium.dispose(); stadium = buildStadium(scene, Q, v); }
+function setVenue(v) { if (stadium.venue === v) return; stadium.dispose(); stadium = buildStadium(scene, Q, v); studioOn = null; }
 function resize() { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.pr)); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 const ball = ballMesh(); scene.add(ball);
@@ -87,8 +89,22 @@ function rebuildShow() {
 canvas.addEventListener('pointerdown', e => { if (!M) dragX = e.clientX; });
 addEventListener('pointermove', e => { if (dragX != null && !M) { orbit -= (e.clientX - dragX) * 0.01; dragX = e.clientX; } });
 addEventListener('pointerup', () => dragX = null);
+let dbgCam = 0;
+// Éclairage de studio pour le vestiaire : lumière principale douce, contre-jour pour détacher la silhouette
+const keyL = new THREE.DirectionalLight(0xfff1e2, 0), rimL = new THREE.DirectionalLight(0xbfd4ff, 0);
+scene.add(keyL, keyL.target, rimL, rimL.target);
+let studioOn = null;
+function studio(on) {
+  keyL.intensity = on ? 1.5 : 0; rimL.intensity = on ? 1.6 : 0;
+  if (studioOn === on) return; studioOn = on;
+  // Ombres fines autour du joueur dans le vestiaire, sur tout le terrain en match
+  const sun = stadium.sun; if (!sun || !sun.castShadow) return;
+  const c = sun.shadow.camera;
+  if (on) { c.left = -1.6; c.right = 1.6; c.top = 2.2; c.bottom = -1.4; } else { c.left = -HL - 6; c.right = HL + 6; c.top = HW + 8; c.bottom = -HW - 8; }
+  c.updateProjectionMatrix(); sun.shadow.needsUpdate = true;
+}
 function showroom(dt) {
-  if (!showP) return;
+  if (!showP) { studio(false); return; }
   const id = stack[stack.length - 1], mob = innerWidth < 760, cr = id === 'creator' || id === 'teamEd';
   if (dragX == null) orbit += dt * (cr ? 0.08 : 0.15);
   const d = cr ? (mob ? 4.6 : 3.4) : 6.5, a = orbit;
@@ -96,8 +112,15 @@ function showroom(dt) {
   const right = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a));
   const look = new THREE.Vector3(0, cr ? (mob ? 0.55 : 1.05) : 1.05, 0).addScaledVector(right, mob ? 0 : cr ? 0.75 : -1.8);
   camera.lookAt(look);
+  // Vues de contrôle (tests automatiques) : 1 visage, 2 corps de trois quarts, 3 course
+  if (dbgCam === 1) { camera.position.set(0.35, 1.68, 0.95); camera.lookAt(0, 1.62, 0); }
+  else if (dbgCam >= 2) { camera.position.set(2.1, 1.2, 2.4); camera.lookAt(0, 0.95, 0); }
   showP.root.position.set(0, 0, 0); showP.root.rotation.y = 0;
-  let v = { anim: A.RUN, animT: 0, spd: 0 };
+  studio(true);
+  const cp = camera.position;
+  keyL.position.set(cp.x * 0.8 - cp.z * 0.45, 2.0, cp.z * 0.8 + cp.x * 0.45); keyL.target.position.set(0, 1.2, 0);
+  rimL.position.set(-cp.x * 1.2 + cp.z * 0.3, 2.4, -cp.z * 1.2 - cp.x * 0.3); rimL.target.position.set(0, 1.2, 0);
+  let v = { anim: A.RUN, animT: 0, spd: dbgCam === 3 ? 6.5 : 0 };
   if (showAnim) { showAnim.t += dt; if (showAnim.t > (showAnim.dur || 1.2) + 0.6) showAnim.t = 0; v = { anim: showAnim.anim, animT: showAnim.t, animV: showAnim.v, spd: showAnim.anim === A.CELEB && showAnim.t < 1.6 ? 0 : 0 }; }
   showP.pose(v, dt);
   ball.position.set(0.25, 0.11, 0.45); ballBlob.position.set(0.25, 0.011, 0.45);
@@ -605,6 +628,7 @@ function frame(now) {
       if (now - M.lastSend > 33 && R && R.net) { M.lastSend = now; R.net.send({ t: 'in', mx: +inp.mx.toFixed(2), mz: +inp.mz.toFixed(2), b: M.rp ? 0 : inp.b, tk: inp.tk }); }
       M.view = snapView(now) || M.view;
     }
+    studio(false);
     if (M && M.view) {
       const v = M.view;
       // Historique des images pour le ralenti
@@ -688,7 +712,8 @@ function applyView(v, dt, isReplay) {
     const cf = Math.cos(q.face), sf = Math.sin(q.face);
     let turn = q.face - m.prevFace; while (turn > Math.PI) turn -= 2 * Math.PI; while (turn < -Math.PI) turn += 2 * Math.PI; m.prevFace = q.face;
     m.turnS = lerp(m.turnS || 0, dt > 0 ? turn / dt : 0, Math.min(1, dt * 8));
-    m.pose({ anim: q.anim, animT: q.animT, animV: q.animV, spd: q.anim === A.RUN || q.anim === A.CELEB ? sp : sp * 0.5, lf: q.vx * cf + q.vz * sf, ls: -q.vx * sf + q.vz * cf, turn: m.turnS, side: Math.sign(side), h: q.h }, dt);
+    m.pose({ anim: q.anim, animT: q.animT, animV: q.animV, spd: q.anim === A.RUN || q.anim === A.CELEB ? sp : sp * 0.5, lf: q.vx * cf + q.vz * sf, ls: -q.vx * sf + q.vz * cf, turn: m.turnS, side: Math.sign(side), h: q.h,
+      ball: v.owner === i, stam: q.stam, ready: Math.hypot(b.x - q.x, b.z - q.z) < 20 && v.ph !== 'goal' && v.ph !== 'intro' }, dt);
     const tag = M.tags[i]; tag.position.set(q.x, 2.25 * (M.roster[i].ap.h || 1), q.z);
   });
   ball.position.set(b.x, b.y, b.z);
@@ -944,4 +969,4 @@ const salon = new URLSearchParams(location.search).get('salon');
 if (salon) { $('code').value = NET.cleanCode(salon); $('menuErr').textContent = 'Invitation au salon ' + NET.cleanCode(salon) + ' : appuie sur « Rejoindre ».'; }
 requestAnimationFrame(frame);
 // Pour les tests automatiques
-window.__five = { get M() { return M; }, startSolo, PROF, fx: () => FX.state(), venue: () => stadium.venue };
+window.__five = { get M() { return M; }, startSolo, PROF, fx: () => FX.state(), venue: () => stadium.venue, closeup: n => { dbgCam = n; }, showP: () => showP, renderer, rebuildShow };

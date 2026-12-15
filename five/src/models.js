@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { SKINS, HAIR_COLORS, SHOE_COLORS, KIT_COLORS, CELEBS } from './data.js';
 import { A } from './sim.js';
+import { tube, headGeo, headPoint, hairGeo, beardGeo, handGeo, shoeGeo, fabricBump } from './body.js';
 
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const S = (r, ...a) => new THREE.SphereGeometry(r, ...a);
@@ -71,21 +72,30 @@ export function drawLogo(g, kit, size) {
 export function logoURL(kit, size = 96) { const c = document.createElement('canvas'); c.width = c.height = size; drawLogo(c.getContext('2d'), kit, size); return c.toDataURL(); }
 
 const geo = {}; const G = (k, f) => geo[k] || (geo[k] = f());
-// Volume de révolution : points [rayon, hauteur], aplati en x / z (forme du corps). open : tube sans fond (manches, short).
-function lathe(pts, sx = 1, sz = 1, seg = 16, open = false) {
-  if (pts[0][1] > pts[pts.length - 1][1]) pts = pts.slice().reverse(); // de bas en haut : faces vers l'extérieur
-  const g = new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(Math.max(r, open ? r : 0.0001), y)), seg);
-  g.scale(sx, 1, sz); g.computeVertexNormals(); return g;
-}
-// Chaussure : profil de côté (talon → pointe) extrudé dans la largeur, bords arrondis
-function shoeGeo(kind) {
-  const sh = new THREE.Shape(), hi = kind === 'montante' ? 0.11 : 0.05, toe = kind === 'vitesse' ? 0.2 : 0.185;
-  sh.moveTo(-0.07, -0.056); sh.lineTo(toe - 0.02, -0.056); sh.quadraticCurveTo(toe + 0.012, -0.05, toe, -0.022);
-  sh.quadraticCurveTo(toe - 0.02, 0.0, 0.1, 0.006); sh.quadraticCurveTo(0.04, 0.02, 0.03, hi); sh.lineTo(-0.045, hi);
-  sh.quadraticCurveTo(-0.085, hi * 0.4, -0.075, -0.03); sh.quadraticCurveTo(-0.074, -0.056, -0.07, -0.056);
-  const g = new THREE.ExtrudeGeometry(sh, { depth: 0.062, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 3, curveSegments: 8 });
-  g.translate(0, 0, -0.031); g.rotateY(-Math.PI / 2); g.scale(0.92, 0.95, 0.92); g.computeVertexNormals(); return g;
-}
+const sym = (o, k = 1) => Object.assign({}, o, { w: o.w * k, d: (o.d ?? o.w) * k });
+
+// Profils des volumes (y vers le haut ; w demi-largeur, d demi-profondeur, n forme de la section)
+const TORSO = {
+  m: [[-0.15, 0.158, 0.108, 2.3], [-0.06, 0.152, 0.103, 2.3], [0.04, 0.146, 0.098, 2.3], [0.14, 0.155, 0.106, 2.4], [0.24, 0.168, 0.114, 2.5], [0.32, 0.178, 0.116, 2.6],
+    [0.39, 0.172, 0.106, 2.8], [0.44, 0.152, 0.09, 2.8], [0.485, 0.118, 0.078, 2.5], [0.52, 0.084, 0.07, 2.2], [0.545, 0.07, 0.066, 2]],
+  f: [[-0.15, 0.152, 0.104, 2.3], [-0.06, 0.142, 0.096, 2.3], [0.04, 0.128, 0.09, 2.3], [0.14, 0.138, 0.1, 2.4], [0.24, 0.15, 0.118, 2.4, 0.01], [0.31, 0.156, 0.12, 2.5, 0.012],
+    [0.38, 0.152, 0.1, 2.7], [0.43, 0.136, 0.085, 2.7], [0.475, 0.1, 0.068, 2.4], [0.51, 0.07, 0.06, 2.2], [0.53, 0.058, 0.056, 2]]
+};
+const torsoGeo = f => G('torso' + f, () => tube(TORSO[f ? 'f' : 'm'].map(([y, w, d, n, z]) => ({ y, w, d, n, z: z || 0 })), { seg: 32, sub: 5 }));
+const shortsGeo = f => G('pelvis' + f, () => tube([{ y: -0.14, w: 0.002, d: 0.002 }, { y: -0.135, w: 0.14, d: 0.098, n: 2.4 }, { y: -0.08, w: f ? 0.176 : 0.165, d: 0.112, n: 2.5 }, { y: 0, w: f ? 0.17 : 0.162, d: 0.108, n: 2.4 }, { y: 0.08, w: f ? 0.152 : 0.152, d: 0.102, n: 2.3 }, { y: 0.13, w: 0.148, d: 0.1 }], { seg: 28 }));
+const legShortGeo = f => G('legshort' + f, () => tube([{ y: 0.07, w: 0.095, d: 0.092 }, { y: -0.05, w: f ? 0.1 : 0.097, d: 0.094 }, { y: -0.18, w: 0.094, d: 0.091 }, { y: -0.215, w: 0.096, d: 0.093 }], { seg: 24 }));
+const thighGeo = f => G('thigh' + f, () => tube([{ y: 0.04, w: 0.002 }, { y: 0.03, w: 0.07 }, { y: -0.02, w: 0.082 }, { y: -0.12, w: 0.08, d: 0.083 }, { y: -0.25, w: 0.069, d: 0.072 }, { y: -0.36, w: 0.055, d: 0.058 }, { y: -0.43, w: 0.05, d: 0.052 }, { y: -0.47, w: 0.002 }].map(o => sym(o, f ? 0.95 : 1)), { seg: 22 }));
+const CALF = [{ y: 0.04, w: 0.002 }, { y: 0.03, w: 0.047, d: 0.049 }, { y: -0.02, w: 0.05, d: 0.053 }, { y: -0.1, w: 0.055, d: 0.061, z: -0.008 }, { y: -0.17, w: 0.053, d: 0.057, z: -0.008 }, { y: -0.28, w: 0.04, d: 0.042 }, { y: -0.37, w: 0.032, d: 0.033 }, { y: -0.42, w: 0.03, d: 0.032 }, { y: -0.44, w: 0.002 }];
+const calfGeo = f => G('calf' + f, () => tube(CALF.map(o => sym(o, f ? 0.93 : 1)), { seg: 22 }));
+const sockGeo = (f, high) => G('sock' + f + high, () => tube((high
+  ? [{ y: -0.035, w: 0.053, d: 0.056, z: -0.003 }, { y: -0.1, w: 0.06, d: 0.066, z: -0.008 }, { y: -0.17, w: 0.058, d: 0.062, z: -0.008 }, { y: -0.28, w: 0.045, d: 0.047 }, { y: -0.37, w: 0.037, d: 0.038 }, { y: -0.43, w: 0.035, d: 0.037 }]
+  : [{ y: -0.3, w: 0.044, d: 0.046 }, { y: -0.37, w: 0.037, d: 0.038 }, { y: -0.43, w: 0.035, d: 0.037 }]).map(o => sym(o, f ? 0.93 : 1)), { seg: 22 }));
+const uarmGeo = f => G('uarm' + f, () => tube([{ y: 0.025, w: 0.002 }, { y: 0.018, w: 0.036 }, { y: -0.02, w: 0.055, d: 0.057 }, { y: -0.08, w: 0.053, d: 0.056 }, { y: -0.18, w: 0.046, d: 0.048 }, { y: -0.27, w: 0.038, d: 0.039 }, { y: -0.31, w: 0.036, d: 0.037 }, { y: -0.325, w: 0.002 }].map(o => sym(o, f ? 0.86 : 1)), { seg: 18 }));
+// Manche d'une seule pièce : le haut arrondi forme l'épaule (deltoïde)
+const sleeveGeo = f => G('sleeve' + f, () => tube([{ y: 0.07, w: 0.002 }, { y: 0.062, w: 0.03, d: 0.032 }, { y: 0.042, w: 0.05, d: 0.053 }, { y: 0.0, w: 0.061, d: 0.064 }, { y: -0.06, w: 0.063, d: 0.065 }, { y: -0.13, w: 0.06, d: 0.062 }, { y: -0.165, w: 0.062, d: 0.064 }].map(o => sym(o, f ? 0.88 : 1)), { seg: 22 }));
+const farmGeo = (f, cloth) => G('farm' + f + cloth, () => tube([{ y: 0.03, w: 0.002 }, { y: 0.025, w: 0.036, d: 0.037 }, { y: -0.01, w: 0.041, d: 0.04 }, { y: -0.07, w: 0.043, d: 0.041 }, { y: -0.17, w: 0.031, d: 0.031 }, { y: -0.24, w: 0.022, d: 0.027 }, { y: -0.255, w: 0.022, d: 0.026 }, { y: -0.265, w: 0.002 }].map(o => sym(o, (f ? 0.86 : 1) * (cloth ? 1.12 : 1))), { seg: 18 }));
+const neckGeo = f => G('neck' + f, () => tube([{ y: -0.07, w: 0.07, d: 0.068 }, { y: 0, w: 0.062, d: 0.062 }, { y: 0.05, w: 0.056, d: 0.059, z: 0.004 }, { y: 0.1, w: 0.052, d: 0.054, z: 0.006 }].map(o => sym(o, f ? 0.86 : 1)), { seg: 20 }));
+const HEAD_C = 0.1; // centre de la tête au-dessus de l'articulation du cou
 
 export class Player {
   // ap : apparence du joueur ; kit : tenue de l'équipe { pat, c1, c2, shorts, socks } ; gk : gardien (gants, maillot à part)
@@ -96,101 +106,108 @@ export class Player {
     this.build();
   }
   build() {
-    const ap = this.ap, kit = this.kit, f = ap.sex === 'f', h = ap.h || 1;
-    const skin = std(SKINS[ap.skin] || SKINS[2], 0.55), hair = std(HAIR_COLORS[ap.hc] || '#222', 0.85);
+    const ap = this.ap, kit = this.kit, f = ap.sex === 'f', h = ap.h || 1, acc = ap.acc || [];
+    const skinHex = SKINS[ap.skin] || SKINS[2], hairHex = HAIR_COLORS[ap.hc] || '#222';
+    const skin = std(skinHex, 0.6), face = std('#fff', 0.55, { vertexColors: true }); face.color.set(skinHex);
+    const hair = std('#fff', 0.55, { vertexColors: true }); this.skinHex = skinHex; this.hairHex = hairHex;
     const shirtKit = this.gk ? { pat: 'uni', c1: kit.gk != null ? kit.gk : 4, c2: 3 } : kit;
-    const shirt = std('#fff', 0.78, { map: shirtTexture(shirtKit, this.num) });
-    const shirtPlain = std(kitHex(shirtKit.c1), 0.78), shorts = std(kitHex(this.gk ? 3 : kit.shorts), 0.75), socks = std(kitHex(this.gk ? 3 : kit.socks), 0.85);
-    const shoeM = std(SHOE_COLORS[ap.sc] || '#fff', 0.4), sole = std(ap.shoe === 'retro' ? '#e9e2cf' : '#16171a', 0.7);
+    const bump = fabricBump();
+    const shirt = std('#fff', 0.82, { map: shirtTexture(shirtKit, this.num), bumpMap: bump, bumpScale: 0.5 });
+    const shirtPlain = std(kitHex(shirtKit.c1), 0.82, { bumpMap: bump, bumpScale: 0.5 }), trim = std(kitHex(shirtKit.c2), 0.75);
+    const shorts = std(kitHex(this.gk ? 3 : kit.shorts), 0.78, { bumpMap: bump, bumpScale: 0.3 }), socks = std(kitHex(this.gk ? 3 : kit.socks), 0.88, { bumpMap: bump, bumpScale: 0.6 });
+    const shoeM = std('#fff', 0.45, { vertexColors: true });
     this.mats = { skin, hair, shirt, shorts, socks, shoeM };
     const R = this.root; R.scale.setScalar(h);
-    const W = f ? 0.92 : 1; // carrure
+    const W = f ? 0.9 : 1;
     // Hanches (pivot du corps) à 0.95 m
     const hips = this.hips = joint(0, 0.95, 0); R.add(hips);
-    hips.add(mesh(G('pelvis' + f, () => lathe([[0, -0.13], [0.13, -0.12], [f ? 0.165 : 0.155, -0.06], [f ? 0.165 : 0.155, 0.02], [0.15, 0.09], [0, 0.1]], 1.05, 0.72)), shorts));
-    // Buste : taille fine, poitrine, épaules (le maillot recouvre le haut du short)
+    hips.add(mesh(shortsGeo(f), shorts));
+    // Buste d'une seule pièce (épaules, poitrine, dos) ; col de la couleur secondaire
     const spine = this.spine = joint(0, 0.06, 0); hips.add(spine);
-    const torso = mesh(G('torso' + f, () => lathe(f
-      ? [[0.15, -0.12], [0.14, 0.0], [0.13, 0.1], [0.15, 0.22], [0.16, 0.3], [0.155, 0.38], [0.14, 0.44], [0.09, 0.5], [0.055, 0.52]]
-      : [[0.155, -0.12], [0.15, 0.0], [0.15, 0.1], [0.165, 0.22], [0.18, 0.32], [0.18, 0.4], [0.16, 0.46], [0.1, 0.51], [0.058, 0.53]], f ? 1.05 : 1.16, f ? 0.68 : 0.66, 20)), shirt);
-    spine.add(torso);
-    for (const s of [-1, 1]) spine.add(mesh(G('delt' + f, () => { const g = S(0.068 * W, 14, 10); g.scale(1, 0.9, 1); return g; }), shirtPlain, s * (f ? 0.165 : 0.195), 0.445, 0));
+    spine.add(mesh(torsoGeo(f), shirt));
+    const top = TORSO[f ? 'f' : 'm'].at(-1);
+    const collar = mesh(G('collar' + f, () => { const g = new THREE.TorusGeometry(1, 0.13, 8, 28); g.rotateX(Math.PI / 2); g.scale(top[1] * 0.95, top[1] * 0.95, top[2] * 0.97); return g; }), trim, 0, top[0] - 0.004, 0);
+    spine.add(collar);
     // Cou, tête
-    const neck = joint(0, 0.52, 0); spine.add(neck);
-    neck.add(mesh(G('neck' + f, () => new THREE.CylinderGeometry(f ? 0.042 : 0.05, f ? 0.05 : 0.06, 0.12, 12)), skin, 0, 0.04, 0));
-    const head = this.head = joint(0, 0.1, 0); neck.add(head);
-    head.add(mesh(G('skull' + f, () => { const g = S(0.102, 24, 18); g.scale(f ? 0.88 : 0.92, 1.08, 1.02); return g; }), skin, 0, 0.085, -0.008));
-    head.add(mesh(G('face' + f, () => lathe([[0, -0.07], [0.03, -0.065], [f ? 0.055 : 0.064, -0.035], [f ? 0.072 : 0.08, 0.0], [0.085, 0.04], [0.082, 0.07], [0, 0.075]], f ? 0.95 : 1.0, 0.95, 18)), skin, 0, 0.045, 0.018));
-    head.add(mesh(G('nose', () => { const g = S(0.016, 8, 6); g.scale(0.9, 1.6, 1.1); return g; }), skin, 0, 0.06, 0.107));
-    head.add(mesh(G('mouth', () => { const g = new THREE.CapsuleGeometry(0.004, 0.026, 2, 6); g.rotateZ(Math.PI / 2); return g; }), std('#6b2b2b', 0.6), 0, 0.024, 0.091)).children.at(-1).castShadow = false;
-    const white = std('#f4f1ea', 0.3), iris = std(['#3a2414', '#1d1410', '#3c5a7a', '#3e6b3a'][(ap.skin + ap.hc) % 4], 0.25);
-    for (const s of [-1, 1]) {
-      head.add(mesh(G('ear', () => { const g = S(0.024, 10, 8); g.scale(0.45, 1, 0.75); return g; }), skin, s * 0.092, 0.07, -0.005));
-      const e = mesh(G('eyeW', () => { const g = S(0.015, 12, 8); g.scale(1.2, 0.85, 0.6); return g; }), white, s * 0.034, 0.083, 0.095); e.castShadow = false; head.add(e);
-      const ir = mesh(G('iris', () => S(0.0085, 10, 8)), iris, s * 0.034, 0.083, 0.1035); ir.castShadow = false; head.add(ir);
-      const brow = mesh(G('brow', () => { const g = new THREE.CapsuleGeometry(0.004, 0.028, 2, 6); g.rotateZ(Math.PI / 2); return g; }), hair, s * 0.035, 0.104, 0.102); brow.rotation.z = -s * 0.12; brow.castShadow = false; head.add(brow);
+    const neck = joint(0, f ? 0.51 : 0.525, 0); spine.add(neck);
+    neck.add(mesh(neckGeo(f), skin));
+    const head = this.head = joint(0, f ? 0.05 : 0.055, 0); neck.add(head);
+    const hc = joint(0, HEAD_C, 0); head.add(hc);
+    hc.add(mesh(G(['head', f, ap.skin, ap.hc, ap.beard].join(), () => headGeo({ f, skin: skinHex, hair: hairHex, beard: f ? 'non' : ap.beard })), face));
+    this.buildFace(hc, skin, f);
+    this.buildHair(hc, hair, f, std(hairHex, 0.55));
+    if (!f && ap.beard === 'pleine') hc.add(mesh(G('beardF' + ap.hc, () => beardGeo(hairHex)), hair));
+    if (acc.includes('bandeau')) hc.add(mesh(G('band', () => { const g = tube([{ y: 0.03, w: 0.086, d: 0.112 }, { y: 0.058, w: 0.084, d: 0.11 }], { seg: 32 }); g.rotateX(-0.22); return g; }), trim));
+    if (acc.includes('lunettes')) {
+      const ey = headPoint(0, 0.06, 1, f)[1];
+      hc.add(mesh(G('gl' + f, () => { const g = new THREE.CylinderGeometry(1, 1, 0.03, 28, 1, true, -1.0, 2.0); g.scale(f ? 0.079 : 0.083, 1, f ? 0.104 : 0.108); return g; }), std('#2ad1ff', 0.08, { metalness: 0.7, transparent: true, opacity: 0.8, side: THREE.DoubleSide }), 0, ey, 0));
     }
-    this.buildHair(head, hair, f);
-    if (ap.beard && ap.beard !== 'non' && !f) {
-      const bm = ap.beard === 'pleine' ? G('beardF', () => { const g = S(0.084, 16, 10, 0, Math.PI * 2, Math.PI * 0.46, Math.PI * 0.54); g.scale(1.06, 0.95, 1.12); return g; })
-        : ap.beard === 'bouc' ? G('beardG', () => { const g = S(0.028, 10, 8); g.scale(1, 1.25, 0.8); return g; }) : G('beardL', () => { const g = S(0.081, 16, 10, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5); g.scale(1.04, 0.92, 1.1); return g; });
-      head.add(mesh(bm, std(HAIR_COLORS[ap.hc] || '#222', 0.95, { transparent: ap.beard === 'legere', opacity: 0.7 }), 0, ap.beard === 'bouc' ? 0.0 : 0.035, ap.beard === 'bouc' ? 0.085 : 0.012));
-    }
-    const acc = ap.acc || [];
-    if (acc.includes('bandeau')) head.add(mesh(G('band', () => new THREE.TorusGeometry(0.098, 0.013, 6, 24)), std(kitHex(shirtKit.c2), 0.8), 0, 0.13, -0.005)).children.at(-1).rotation.x = Math.PI / 2 - 0.25;
-    if (acc.includes('lunettes')) { head.add(mesh(G('gl', () => { const g = new THREE.CapsuleGeometry(0.02, 0.12, 4, 8); g.rotateZ(Math.PI / 2); g.scale(1, 1, 0.5); return g; }), std('#2ad1ff', 0.1, { metalness: 0.6, transparent: true, opacity: 0.85 }), 0, 0.085, 0.1)); head.add(mesh(G('glb', () => new THREE.TorusGeometry(0.1, 0.005, 4, 20, Math.PI)), std('#111', 0.3), 0, 0.09, 0.0)).children.at(-1).rotation.x = Math.PI / 2; }
-    // Bras : épaule, coude, main (pouce)
+    // Bras : épaule (deltoïde), manche, avant-bras, main
     this.arm = [];
+    const longSleeve = acc.includes('manches') || this.gk;
     for (const s of [-1, 1]) {
-      const sh = joint(s * (f ? 0.175 : 0.205), 0.43, 0); spine.add(sh);
-      const sleeve = acc.includes('manches') || this.gk;
-      sh.add(mesh(G('sleeve' + f, () => lathe([[0.07 * W, 0.04], [0.068 * W, -0.06], [0.062 * W, -0.17], [0.058 * W, -0.18]], 1, 1, 14, true)), shirtPlain));
-      sh.add(mesh(G('uarm' + f, () => lathe([[0, 0.03], [0.05 * W, 0.0], [0.055 * W, -0.1], [0.048 * W, -0.22], [0.042 * W, -0.29], [0, -0.32]], 1, 1, 12)), skin));
+      const sh = joint(s * (f ? 0.148 : 0.166), f ? 0.405 : 0.42, 0); spine.add(sh);
+      sh.add(mesh(sleeveGeo(f), shirtPlain));
+      sh.add(mesh(uarmGeo(f), longSleeve ? shirtPlain : skin));
       const el = joint(0, -0.29, 0); sh.add(el);
-      el.add(mesh(G('farm' + f, () => lathe([[0, 0.025], [0.042 * W, 0.0], [0.048 * W, -0.06], [0.04 * W, -0.17], [0.032 * W, -0.25], [0, -0.26]], 1, 1, 12)), sleeve ? shirtPlain : skin));
-      const hand = joint(0, -0.25, 0); el.add(hand);
-      const hm = this.gk ? std('#f2f2f2', 0.6) : skin;
-      hand.add(mesh(G(this.gk ? 'glove' : 'palm', () => { const g = S(this.gk ? 0.055 : 0.042, 10, 8); g.scale(0.55, 1.35, 1); g.translate(0, -0.045, 0.005); return g; }), hm));
-      hand.add(mesh(G(this.gk ? 'gthumb' : 'thumb', () => { const g = new THREE.CapsuleGeometry(this.gk ? 0.016 : 0.012, 0.03, 2, 6); g.rotateX(-0.5); g.translate(0, -0.03, 0.04); return g; }), hm));
-      if (acc.includes('poignets') && !this.gk) el.add(mesh(G('wrist', () => new THREE.CylinderGeometry(0.042, 0.042, 0.05, 12)), std(kitHex(shirtKit.c2), 0.8), 0, -0.2, 0));
-      if (acc.includes('brassard') && s < 0) sh.add(mesh(G('armb', () => new THREE.CylinderGeometry(0.069, 0.067, 0.05, 14)), std('#ffd21f', 0.6), 0, -0.13, 0));
+      el.add(mesh(farmGeo(f, longSleeve), longSleeve ? shirtPlain : skin));
+      if (longSleeve) el.add(mesh(G('cuff' + f, () => tube([{ y: -0.215, w: 0.03, d: 0.034 }, { y: -0.245, w: 0.028, d: 0.032 }], { seg: 16 })), trim));
+      const hand = joint(0, -0.245, 0); el.add(hand);
+      const hm = mesh(G(this.gk ? 'glove' : 'hand', () => handGeo(this.gk)), this.gk ? std('#f4f4f4', 0.7) : skin);
+      hm.rotation.y = -s * Math.PI / 2; if (s < 0) hm.scale.x = -1; hand.add(hm);
+      if (acc.includes('poignets') && !this.gk) el.add(mesh(G('wrist', () => tube([{ y: -0.19, w: 0.033, d: 0.036 }, { y: -0.235, w: 0.031, d: 0.034 }], { seg: 16 })), trim));
+      if (acc.includes('brassard') && s < 0) sh.add(mesh(G('armb' + f, () => tube([{ y: -0.08, w: 0.067 * W, d: 0.069 * W }, { y: -0.13, w: 0.064 * W, d: 0.066 * W }], { seg: 20 })), std('#ffd21f', 0.6)));
       this.arm.push({ sh, el, hand });
     }
     // Jambes : short, cuisse, mollet, chaussette, chaussure
     this.leg = [];
     const high = acc.includes('chaussettes') || this.gk;
+    const shoeKey = ['shoe', ap.shoe, ap.sc].join();
+    const sc = SHOE_COLORS[ap.sc] || '#fff', light = new THREE.Color(sc).getHSL({}).l > 0.6;
     for (const s of [-1, 1]) {
       const hp = joint(s * (f ? 0.092 : 0.088), -0.03, 0); hips.add(hp);
-      hp.add(mesh(G('short' + f, () => lathe([[0.092, 0.06], [0.094, -0.06], [0.09, -0.2], [0.087, -0.22]], 1, 1, 14, true)), shorts));
-      hp.add(mesh(G('thigh' + f, () => lathe([[0, 0.03], [0.08, 0.0], [0.082, -0.1], [0.074, -0.25], [0.06, -0.38], [0.052, -0.44], [0, -0.47]], 1, 0.95, 14)), skin));
+      hp.add(mesh(legShortGeo(f), shorts));
+      hp.add(mesh(thighGeo(f), skin));
       const kn = joint(0, -0.43, 0); hp.add(kn);
-      kn.add(mesh(G('calf' + f, () => lathe([[0, 0.03], [0.052, 0.0], [0.06, -0.1], [0.055, -0.18], [0.042, -0.3], [0.034, -0.4], [0, -0.43]], 1, 1, 14)), skin));
-      kn.add(mesh(G(high ? 'sockH' : 'sockL', () => lathe(high ? [[0.062, -0.06], [0.064, -0.1], [0.059, -0.18], [0.046, -0.3], [0.039, -0.43]] : [[0.046, -0.3], [0.039, -0.43]], 1, 1, 14, true)), socks));
+      kn.add(mesh(calfGeo(f), skin));
+      kn.add(mesh(sockGeo(f, high), socks));
       const an = joint(0, -0.41, 0); kn.add(an);
-      an.add(mesh(G('shoe' + ap.shoe, () => shoeGeo(ap.shoe)), shoeM));
-      an.add(mesh(G('sole' + ap.shoe, () => { const g = new THREE.BoxGeometry(0.085, 0.016, 0.255); g.translate(0, -0.064, 0.055); return g; }), sole));
+      an.add(mesh(G(shoeKey, () => shoeGeo(ap.shoe, sc, light ? '#1b1b1f' : '#f4f4f4', ap.shoe === 'retro' ? '#d9c9a0' : light ? '#2a2a2e' : '#f2f2f2')), shoeM));
       this.leg.push({ hp, kn, an });
     }
     // Ombre douce sous les pieds
-    const sh = new THREE.Mesh(G('blob', () => { const g = new THREE.CircleGeometry(0.42, 20); g.rotateX(-Math.PI / 2); return g; }), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false }));
-    sh.position.y = 0.012; sh.renderOrder = 1; this.blob = sh; R.add(sh);
+    const bl = new THREE.Mesh(G('blob', () => { const g = new THREE.CircleGeometry(0.42, 20); g.rotateX(-Math.PI / 2); return g; }), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.28, depthWrite: false }));
+    bl.position.y = 0.012; bl.renderOrder = 1; this.blob = bl; R.add(bl);
   }
-  buildHair(head, hair, f) {
-    const id = this.ap.hair, add = (g, x = 0, y = 0, z = 0) => { const m = mesh(g, hair, x, y, z); head.add(m); return m; };
-    const cap = (k, sc = 1.06, phi = 0.62) => G('cap' + k, () => { const g = S(0.107, 20, 14, 0, Math.PI * 2, 0, Math.PI * phi); g.scale(0.95 * sc, 1.12 * sc, 1.02 * sc); g.rotateX(-0.38); return g; });
-    if (id === 'chauve') return;
-    if (id === 'rase') { const m = add(cap('r', 1.01, 0.5), 0, 0.085, -0.005); m.material = std(HAIR_COLORS[this.ap.hc], 0.95, { transparent: true, opacity: 0.55 }); return; }
-    if (id === 'court' || id === 'degrade') { add(cap('c', id === 'degrade' ? 1.03 : 1.07, id === 'degrade' ? 0.4 : 0.47), 0, 0.09, -0.008); if (id === 'degrade') add(cap('d2', 1.01, 0.5), 0, 0.085, -0.004).material = std(HAIR_COLORS[this.ap.hc], 0.95, { transparent: true, opacity: 0.6 }); return; }
-    if (id === 'boucles') { add(cap('b', 1.12, 0.47), 0, 0.1, -0.01); for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; add(G('curl', () => S(0.03, 8, 6)), Math.cos(a) * 0.09, 0.16 + Math.sin(i * 2.1) * 0.02, Math.sin(a) * 0.09 - 0.01); } return; }
-    if (id === 'afro') { add(G('afro', () => { const g = S(0.17, 18, 14); g.scale(1, 0.85, 1); return g; }), 0, 0.15, -0.02); return; }
-    if (id === 'crete') { add(cap('r2', 1.01, 0.5), 0, 0.085, -0.005).material = std(HAIR_COLORS[this.ap.hc], 0.95, { transparent: true, opacity: 0.4 }); add(G('crest', () => { const g = new THREE.BoxGeometry(0.035, 0.07, 0.22); g.translate(0, 0.02, 0); return g; }), 0, 0.19, -0.01); return; }
-    if (id === 'meches') { add(cap('m', 1.08, 0.48), 0, 0.09, -0.008); for (let i = 0; i < 5; i++) add(G('spike', () => new THREE.ConeGeometry(0.03, 0.09, 6)), (i - 2) * 0.035, 0.2, 0.03 - Math.abs(i - 2) * 0.01).rotation.x = 0.5; return; }
-    // Coiffures longues
-    add(cap('l', 1.08, 0.52), 0, 0.09, -0.008);
-    if (id === 'long') { add(G('longback', () => { const g = capsule(0.1, 0.16); g.scale(1.05, 1, 0.55); return g; }), 0, -0.02, -0.06); }
-    if (id === 'queue') { const t = add(G('tail', () => { const g = capsule(0.035, 0.2); return g; }), 0, 0.03, -0.14); t.rotation.x = 0.35; this.tail = t; }
-    if (id === 'tresses') for (let i = 0; i < 6; i++) { const t = add(G('braid', () => capsule(0.016, 0.24, 3)), (i - 2.5) * 0.03, -0.02, -0.085); t.rotation.x = 0.15; }
-    if (id === 'chignon') add(G('bun', () => S(0.055, 12, 10)), 0, 0.17, -0.08);
+  // Yeux (globe, iris, pupille, paupière), oreilles
+  buildFace(hc, skin, f) {
+    const lidM = std(new THREE.Color(this.skinHex).multiplyScalar(f ? 0.55 : 0.75), 0.6), white = std('#f3efe8', 0.25), iris = std(['#4a2a14', '#24170f', '#3d6a8e', '#46703f'][(this.ap.skin * 3 + this.ap.hc) % 4], 0.2), pupil = std('#050505', 0.1);
+    for (const s of [-1, 1]) {
+      const d = new THREE.Vector3(s * 0.35, 0.06, 0).setZ(Math.sqrt(1 - 0.35 * 0.35 - 0.06 * 0.06)), p = headPoint(d.x, d.y, d.z, f);
+      const eye = joint(p[0] - s * 0.001, p[1], p[2] - 0.0072); hc.add(eye);
+      const r = f ? 0.0118 : 0.0115;
+      const m = mesh(G('eyeW', () => S(0.0118, 12, 8)), white); m.castShadow = false; eye.add(m);
+      const ir = mesh(G('iris', () => { const g = S(0.0062, 10, 6); g.scale(1, 1, 0.45); return g; }), iris, 0, 0, r - 0.0012); ir.castShadow = false; eye.add(ir);
+      const pu = mesh(G('pupil', () => { const g = S(0.003, 6, 4); g.scale(1, 1, 0.4); return g; }), pupil, 0, 0, r + 0.0006); pu.castShadow = false; eye.add(pu);
+      const lid = mesh(G('lid' + f, () => { const g = S(0.0127, 12, 5, 0, Math.PI * 2, 0, Math.PI * (f ? 0.36 : 0.39)); return g; }), lidM); lid.rotation.x = 0.12; lid.castShadow = false; eye.add(lid);
+      const ep = headPoint(s * 0.99, 0.02, -0.1, f);
+      const ear = mesh(G('ear', () => { const g = S(0.03, 10, 8); g.scale(0.3, 1, 0.62); return g; }), skin, ep[0] + s * 0.002, ep[1] - 0.004, ep[2]); ear.rotation.y = s * 0.3; ear.rotation.z = -s * 0.08; hc.add(ear);
+    }
+    this.eyes = hc;
+  }
+  buildHair(hc, hairV, f, hair) {
+    const id = this.ap.hair, add = (g, x = 0, y = 0, z = 0) => { const m = mesh(g, hair, x, y, z); hc.add(m); return m; };
+    const shellG = G(['hair', id, f, this.hairHex, this.skinHex].join(), () => hairGeo(id, f, this.hairHex, this.skinHex));
+    if (shellG) hc.add(mesh(shellG, hairV));
+    if (id === 'long') add(G('drape' + f, () => tube([{ y: 0.05, w: 0.084, d: 0.072, z: -0.035 }, { y: -0.05, w: 0.088, d: 0.072, z: -0.045 }, { y: -0.15, w: 0.088, d: 0.058, z: -0.06 }, { y: -0.2, w: 0.08, d: 0.045, z: -0.068 }, { y: -0.215, w: 0.012, d: 0.01, z: -0.07 }], { seg: 28 })));
+    if (id === 'queue') {
+      const t = joint(0, 0.035, -0.112); hc.add(t);
+      t.add(mesh(G('tail', () => tube([{ y: 0.02, w: 0.002 }, { y: 0.012, w: 0.028 }, { y: -0.05, w: 0.034, d: 0.031 }, { y: -0.15, w: 0.026, d: 0.024 }, { y: -0.21, w: 0.01, d: 0.009 }, { y: -0.225, w: 0.002 }], { seg: 16 })), hair));
+      t.add(mesh(G('tailband', () => new THREE.TorusGeometry(0.022, 0.006, 6, 16).rotateX(Math.PI / 2)), std('#e8312a', 0.6), 0, 0.005, 0));
+      this.tail = t;
+    }
+    if (id === 'tresses') for (let i = 0; i < 6; i++) { const b = add(G('braid', () => tube([{ y: 0, w: 0.002 }, { y: -0.01, w: 0.013 }, { y: -0.12, w: 0.012 }, { y: -0.2, w: 0.009 }, { y: -0.21, w: 0.002 }], { seg: 10 })), (i - 2.5) * 0.026, -0.03, -0.098 + Math.abs(i - 2.5) * 0.006); b.rotation.x = 0.18; }
+    if (id === 'chignon') add(G('bun', () => S(0.043, 18, 14)), 0, 0.09, -0.085);
   }
   dispose() { this.root.traverse(o => { if (o.isMesh && o.material && o.material.map == null && !Object.values(geo).includes(o.geometry)) { } }); }
 
@@ -202,7 +219,9 @@ export class Player {
     this.phase += dt * (sp < 0.3 ? 0 : (2.4 + sp * 0.92) * (back ? -0.85 : 1));
     const ph = this.phase, run = clamp(sp / 7.5, 0, 1), walk = clamp(sp / 2, 0, 1), sprint = clamp((sp - 5.5) / 2.5, 0, 1);
     const sw = Math.sin(ph), cw = Math.cos(ph);
-    const st = 0.3 + run * 0.7; // amplitude de la foulée
+    // Ballon au pied : foulée plus courte, plus bas, bras écartés ; fatigue : foulée lourde, tête basse
+    const dr = v.ball && an === A.RUN ? 1 : 0, tired = clamp((0.42 - (v.stam ?? 1)) / 0.3, 0, 1);
+    const st = (0.3 + run * 0.7) * (1 - 0.22 * dr) * (1 - 0.12 * tired); // amplitude de la foulée
     let hipsY = 0.95 - run * 0.05 + Math.abs(cw) * 0.035 * walk, lean = run * 0.2 + sprint * 0.1, lx = [0, 0], kn = [0, 0], an_ = [0, 0], shx = [0, 0], shz = [0.1, 0.1], el = [0, 0], spineY = 0, spineZ = 0, rootRx = 0, rootRz = 0, rootY = 0, rootRy = 0, headX = 0, hipYaw = 0, abd = [0, 0];
     if (walk > 0.02 && !side) {
       lx = [sw * 0.8 * st * walk, -sw * 0.8 * st * walk];
@@ -217,10 +236,20 @@ export class Player {
       const k = Math.sign(ls), w = Math.sin(ph * 0.9);
       abd = [0.18 + w * 0.22 * k, 0.18 - w * 0.22 * k]; kn = [0.35 + Math.max(0, w) * 0.3, 0.35 + Math.max(0, -w) * 0.3]; lx = [0.15, 0.15]; an_ = [-0.1, -0.1];
       hipsY = 0.9 + Math.abs(w) * 0.02; lean = 0.18; el = [-0.6, -0.6]; shz = [0.35, 0.35]; shx = [-0.2, -0.2];
-    } else { // attente : prêt à jouer, appuis qui bougent légèrement
-      const br = Math.sin(performance.now() / 650 + this.root.id) * 0.012;
-      hipsY = 0.925 + br; kn = [0.22, 0.2]; lx = [0.12, 0.08]; an_ = [-0.1, -0.08]; el = [-0.45, -0.4]; shz = [0.17, 0.17]; lean = 0.1; abd = [0.06, 0.06];
+    } else if (this.gk && v.ready && an === A.RUN) { // gardien sur ses appuis, mains prêtes
+      const br = Math.sin(performance.now() / 300 + this.root.id) * 0.01;
+      hipsY = 0.85 + br; kn = [0.62, 0.62]; lx = [0.36, 0.36]; an_ = [-0.32, -0.32]; lean = 0.24; abd = [0.13, 0.13];
+      shx = [-0.55, -0.55]; shz = [0.42, 0.42]; el = [-0.75, -0.75];
+    } else if (tired > 0.75 && an === A.RUN && !this.gk) { // à bout de souffle : mains sur les genoux
+      const br = Math.sin(performance.now() / 260 + this.root.id) * 0.02;
+      hipsY = 0.86; kn = [0.5, 0.48]; lx = [0.32, 0.3]; an_ = [-0.2, -0.2]; lean = 0.62 + br; abd = [0.08, 0.08];
+      shx = [-0.5, -0.5]; shz = [0.14, 0.14]; el = [-0.25, -0.25]; headX = -0.35;
+    } else { // attente : prêt à jouer, appuis qui bougent légèrement, respiration
+      const T = performance.now() / 1000 + this.root.id, br = Math.sin(T * (1.4 + tired * 2.2)) * (0.01 + tired * 0.02);
+      hipsY = 0.925 + Math.sin(T * 1.5) * 0.006; kn = [0.22, 0.2]; lx = [0.12, 0.08]; an_ = [-0.1, -0.08]; el = [-0.45, -0.4]; shz = [0.17, 0.17]; lean = 0.1 + br; abd = [0.06, 0.06];
     }
+    if (dr) { hipsY -= 0.035; lean += 0.12; shz = [shz[0] + 0.2, shz[1] + 0.2]; el = [el[0] - 0.15, el[1] - 0.15]; headX += 0.12; }
+    if (tired && walk > 0.02 && !side) { headX += 0.18 * tired; lean += 0.06 * tired; shx = [shx[0] * (1 - 0.3 * tired), shx[1] * (1 - 0.3 * tired)]; }
     // On penche le corps dans les virages
     rootRz = clamp(-(v.turn || 0) * sp * 0.025, -0.3, 0.3);
     const k = (a, b) => clamp((t - a) / (b - a), 0, 1), bell = (a, m, b) => t < m ? k(a, m) : 1 - k(m, b);
