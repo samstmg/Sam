@@ -1,0 +1,433 @@
+{
+ "id": "eco-politiques-sociales",
+ "niveau": "Terminale",
+ "matiere": "Économie",
+ "titre": "Les politiques sociales et la protection sociale",
+ "maj": "2026-12-15",
+ "cours": [
+  {
+   "h": "Les inégalités socio-économiques",
+   "p": [
+    "Les inégalités socio-économiques sont des différences d'accès à des ressources qui comptent dans la société : revenus, patrimoine, emploi, santé, éducation, logement. Elles ont tendance à se cumuler : un faible revenu va souvent avec un logement plus précaire, une moins bonne santé et moins d'études.",
+    "Pour les mesurer, on utilise par exemple le rapport interdécile D9/D1, qui compare le revenu au-dessus duquel se trouvent les 10 % les plus aisés au revenu en dessous duquel se trouvent les 10 % les plus modestes, ou le coefficient de Gini, compris entre 0 (égalité parfaite) et 1 (inégalité maximale). Les inégalités de patrimoine sont plus fortes que les inégalités de revenus.",
+    "Rappel de Première : les revenus primaires viennent de la production (salaires, revenus de la propriété). L'État les corrige : revenu disponible = revenus primaires − impôts directs et cotisations sociales + prestations sociales."
+   ]
+  },
+  {
+   "h": "La protection sociale et ses objectifs",
+   "p": [
+    "La protection sociale regroupe les mécanismes collectifs qui aident les personnes à faire face financièrement aux risques sociaux, c'est-à-dire aux événements qui font baisser leurs revenus ou augmenter leurs dépenses. Elle verse des prestations sociales, en argent (allocations, pensions) ou en nature (remboursement de soins, services).",
+    "Les principaux risques couverts sont : la santé (maladie, invalidité, accidents du travail et maladies professionnelles), la vieillesse, la famille (maternité, enfants), l'emploi (chômage), le logement, la pauvreté et l'exclusion. Depuis 2021, la Sécurité sociale a aussi une branche autonomie pour les personnes âgées et handicapées.",
+    "Les politiques sociales ont plusieurs objectifs : protéger contre les risques de la vie, réduire les inégalités et lutter contre la pauvreté, renforcer la cohésion sociale, aider l'insertion professionnelle. En versant des revenus même en période de crise, elles soutiennent aussi la consommation. En France, les dépenses de protection sociale représentent environ un tiers du PIB."
+   ]
+  },
+  {
+   "h": "Les acteurs de la protection sociale en France",
+   "p": [
+    "La Sécurité sociale, créée en 1945, est l'acteur principal. Le régime général est organisé en branches : maladie (Assurance maladie, CPAM), accidents du travail et maladies professionnelles, vieillesse (Assurance retraite), famille (CAF), autonomie, et recouvrement : l'URSSAF collecte les cotisations.",
+    "L'assurance chômage est gérée par l'Unédic, pilotée par les syndicats et le patronat. France Travail, qui a remplacé Pôle emploi le 1er janvier 2024, inscrit et accompagne les demandeurs d'emploi, verse les allocations chômage et aide les entreprises à recruter.",
+    "D'autres acteurs interviennent : l'État et les départements (le RSA est financé par les départements), les retraites complémentaires (Agirc-Arrco pour les salariés du privé), les mutuelles et complémentaires santé, et les associations."
+   ]
+  },
+  {
+   "h": "Assurance, assistance et protection universelle",
+   "p": [
+    "Logique d'assurance : on reçoit des prestations parce qu'on a cotisé. Les prestations sont liées aux revenus d'activité passés. Exemples : la pension de retraite, l'allocation chômage, les indemnités journalières maladie. Cette logique vient du modèle créé en Allemagne par Bismarck.",
+    "Logique d'assistance : la solidarité nationale aide les personnes dans le besoin, sans cotisation préalable, sous condition de ressources. C'est financé par l'impôt. Exemples : le revenu de solidarité active (RSA), le minimum vieillesse (ASPA).",
+    "Logique de protection universelle : tout le monde est couvert, sans condition de cotisation, souvent financé par l'impôt. Cette logique s'inspire du rapport Beveridge (Royaume-Uni, 1942). Exemples : la prise en charge des frais de santé (protection universelle maladie), les allocations familiales, versées dès deux enfants (leur montant dépend des revenus depuis 2015). Le système français mélange ces trois logiques."
+   ]
+  },
+  {
+   "h": "Redistribution horizontale et verticale",
+   "p": [
+    "La redistribution horizontale va des personnes qui ne subissent pas un risque vers celles qui le subissent, quel que soit leur revenu : des bien-portants vers les malades, des actifs vers les retraités, des ménages sans enfant vers les familles. Elle correspond surtout à la logique d'assurance.",
+    "La redistribution verticale va des ménages aisés vers les ménages modestes. Elle réduit les inégalités de revenus. Elle passe par les impôts progressifs et les prestations sous condition de ressources (RSA, prime d'activité, aides au logement)."
+   ]
+  },
+  {
+   "h": "Le financement et la progressivité des prélèvements",
+   "p": [
+    "Les prélèvements obligatoires regroupent les impôts et les cotisations sociales. Les cotisations sociales sont payées par les salariés (cotisations salariales) et les employeurs (cotisations patronales). Elles sont calculées sur les salaires et ouvrent des droits. Les impôts n'ouvrent pas de droit particulier. La protection sociale est aussi financée par des impôts affectés comme la CSG (contribution sociale généralisée, créée en 1991), prélevée sur presque tous les revenus et pas seulement sur les salaires.",
+    "Un prélèvement est progressif quand la part du revenu prélevée augmente avec le revenu : c'est le cas de l'impôt sur le revenu, calculé par tranches. Il est proportionnel quand cette part est la même pour tous : la CSG et l'essentiel des cotisations. Il est dégressif (régressif) quand cette part baisse quand le revenu augmente : c'est le cas de la TVA rapportée au revenu, car les ménages modestes consomment une plus grande part de leur revenu.",
+    "Le système a des limites : son coût est élevé, la Sécurité sociale est souvent en déficit, et le vieillissement de la population augmente les dépenses de retraite et de santé. Une partie des personnes qui ont droit à une aide ne la demande pas (non-recours)."
+   ]
+  }
+ ],
+ "fiche": {
+  "essentiel": [
+   "Protection sociale : mécanismes collectifs pour faire face aux risques sociaux.",
+   "Risques : santé, vieillesse, famille, emploi, logement, pauvreté-exclusion.",
+   "Assurance : on cotise, on reçoit (retraite, chômage).",
+   "Assistance : sans cotisation, sous condition de ressources, financée par l'impôt (RSA).",
+   "Horizontale : face à un risque, quel que soit le revenu. Verticale : des aisés vers les modestes.",
+   "Prélèvements obligatoires = impôts + cotisations sociales.",
+   "Progressif (impôt sur le revenu), proportionnel (CSG), dégressif (TVA rapportée au revenu)."
+  ],
+  "notions": [
+   {
+    "t": "Inégalités socio-économiques",
+    "d": "Différences d'accès aux ressources valorisées (revenu, patrimoine, santé, éducation, logement) qui ont tendance à se cumuler."
+   },
+   {
+    "t": "Protection sociale",
+    "d": "Ensemble des mécanismes collectifs qui permettent de faire face financièrement aux risques sociaux."
+   },
+   {
+    "t": "Risque social",
+    "d": "Événement qui fait baisser les revenus ou augmenter les dépenses : maladie, vieillesse, chômage, charges de famille…"
+   },
+   {
+    "t": "Logique d'assurance",
+    "d": "Prestations versées en contrepartie de cotisations et liées aux revenus d'activité."
+   },
+   {
+    "t": "Logique d'assistance",
+    "d": "Aide aux personnes dans le besoin, sans cotisation, sous condition de ressources, financée par l'impôt."
+   },
+   {
+    "t": "Redistribution horizontale",
+    "d": "Transfert des personnes qui ne subissent pas un risque vers celles qui le subissent, quel que soit le revenu."
+   },
+   {
+    "t": "Redistribution verticale",
+    "d": "Transfert des ménages aisés vers les ménages modestes, qui réduit les inégalités de revenus."
+   },
+   {
+    "t": "Prélèvement progressif",
+    "d": "Prélèvement dont la part dans le revenu augmente quand le revenu augmente."
+   }
+  ],
+  "pieges": [
+   "Croire que la redistribution horizontale réduit forcément les inégalités de revenus : c'est le rôle de la verticale.",
+   "Classer la retraite ou l'allocation chômage dans l'assistance : elles relèvent de l'assurance.",
+   "Dire que la TVA est progressive : son taux est le même, mais elle pèse plus lourd dans le revenu des ménages modestes.",
+   "Confondre impôts (sans contrepartie directe) et cotisations (qui ouvrent des droits).",
+   "Oublier que le système français mélange assurance, assistance et protection universelle."
+  ],
+  "exemple": "Léa, salariée, tombe malade : ses soins sont remboursés et elle touche des indemnités journalières grâce aux cotisations de tous (redistribution horizontale, logique d'assurance). Son voisin sans ressources touche le RSA, financé par l'impôt (redistribution verticale, logique d'assistance)."
+ },
+ "qcm": [
+  {
+   "q": "Le RSA relève de la logique…",
+   "o": [
+    "d'assurance",
+    "d'assistance",
+    "de capitalisation",
+    "d'épargne"
+   ],
+   "a": 1,
+   "e": "Le RSA est versé sans cotisation préalable, sous condition de ressources, et financé par l'impôt : c'est de l'assistance."
+  },
+  {
+   "q": "Une pension de retraite du régime général relève de la logique…",
+   "o": [
+    "d'assistance",
+    "d'assurance",
+    "de protection universelle",
+    "de charité"
+   ],
+   "a": 1,
+   "e": "On touche une retraite parce qu'on a cotisé pendant sa vie active, et son montant dépend des salaires passés."
+  },
+  {
+   "q": "Les cotisations des bien-portants remboursent les soins des malades. C'est une redistribution…",
+   "o": [
+    "verticale",
+    "horizontale",
+    "primaire",
+    "fiscale"
+   ],
+   "a": 1,
+   "e": "Elle va de ceux qui ne subissent pas le risque vers ceux qui le subissent, quel que soit leur revenu."
+  },
+  {
+   "q": "Quelle redistribution réduit le plus les inégalités de revenus ?",
+   "o": [
+    "L'horizontale",
+    "La verticale",
+    "La primaire",
+    "Aucune"
+   ],
+   "a": 1,
+   "e": "La redistribution verticale va des ménages aisés vers les ménages modestes."
+  },
+  {
+   "q": "Un impôt dont la part dans le revenu augmente avec le revenu est…",
+   "o": [
+    "proportionnel",
+    "dégressif",
+    "progressif",
+    "forfaitaire"
+   ],
+   "a": 2,
+   "e": "C'est le cas de l'impôt sur le revenu, calculé par tranches."
+  },
+  {
+   "q": "Rapportée au revenu, la TVA est plutôt…",
+   "o": [
+    "progressive",
+    "dégressive",
+    "nulle pour les modestes",
+    "proportionnelle au patrimoine"
+   ],
+   "a": 1,
+   "e": "Les ménages modestes consomment une plus grande part de leur revenu : la TVA pèse donc plus lourd pour eux."
+  },
+  {
+   "q": "Quel organisme collecte les cotisations sociales ?",
+   "o": [
+    "La CAF",
+    "L'URSSAF",
+    "France Travail",
+    "La CPAM"
+   ],
+   "a": 1,
+   "e": "L'URSSAF recouvre les cotisations. La CAF verse les prestations familiales, la CPAM rembourse les soins."
+  },
+  {
+   "q": "Quel est le rôle de France Travail ?",
+   "o": [
+    "Rembourser les soins",
+    "Accompagner les demandeurs d'emploi et verser les allocations chômage",
+    "Verser les allocations familiales",
+    "Fixer le taux de TVA"
+   ],
+   "a": 1,
+   "e": "France Travail, qui a remplacé Pôle emploi en 2024, inscrit, accompagne et indemnise les demandeurs d'emploi et aide les entreprises à recruter."
+  }
+ ],
+ "exos": [
+  {
+   "n": 1,
+   "t": "Assurance, assistance ou protection universelle ?",
+   "e": [
+    "Classe chaque prestation selon sa logique principale.",
+    "a) La pension de retraite d'une ancienne salariée. b) Le RSA. c) L'allocation chômage après un CDD. d) Le minimum vieillesse (ASPA). e) Les indemnités journalières versées pendant un arrêt maladie. f) La prise en charge des frais de santé d'une personne qui n'a jamais travaillé."
+   ],
+   "q": [
+    "Rappelle ce qui distingue la logique d'assurance de la logique d'assistance.",
+    "Classe les six prestations."
+   ],
+   "c": [
+    "Assurance : les prestations sont versées en contrepartie de cotisations et dépendent des revenus d'activité. Assistance : les prestations sont versées sans cotisation, sous condition de ressources, et financées par l'impôt.",
+    "Assurance : a, c et e (il faut avoir cotisé, le montant dépend du salaire). Assistance : b et d (sous condition de ressources, sans cotisation). Protection universelle : f (la protection universelle maladie couvre toute personne qui réside en France de façon stable et régulière)."
+   ]
+  },
+  {
+   "n": 1,
+   "t": "Quel risque social ?",
+   "e": [
+    "Pour chaque situation, indique le risque social concerné.",
+    "1. Nina attend un enfant. 2. Hugo est licencié. 3. Mme Martin part à la retraite. 4. Paul se blesse sur un chantier pendant son travail. 5. Sarah, étudiante, a du mal à payer son loyer. 6. Yanis a la grippe et doit arrêter de travailler."
+   ],
+   "q": [
+    "Qu'est-ce qu'un risque social ?",
+    "Associe chaque situation à un risque."
+   ],
+   "c": [
+    "Un événement qui fait baisser les revenus ou augmenter les dépenses d'une personne, et que la protection sociale aide à supporter.",
+    "1. Famille (maternité). 2. Emploi (chômage). 3. Vieillesse. 4. Accident du travail. 5. Logement (aides au logement). 6. Maladie (santé)."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Progressif, proportionnel ou dégressif ?",
+   "e": [
+    "Trois ménages (données fictives) ont un revenu annuel de 15 000 €, 30 000 € et 60 000 €.",
+    "Ils paient un impôt sur le revenu de 0 €, 1 500 € et 7 200 €.",
+    "Ils dépensent en consommation 15 000 €, 24 000 € et 36 000 € TTC. La TVA est de 20 %, elle représente donc 1/6 du prix TTC."
+   ],
+   "q": [
+    "Calcule le taux moyen d'impôt sur le revenu de chaque ménage. Cet impôt est-il progressif ?",
+    "Calcule la TVA payée par chaque ménage et sa part dans le revenu.",
+    "Que peux-tu conclure sur la TVA ?"
+   ],
+   "c": [
+    "0 ÷ 15 000 = 0 % ; 1 500 ÷ 30 000 = 5 % ; 7 200 ÷ 60 000 = 12 %. La part prélevée augmente avec le revenu : l'impôt est progressif.",
+    "TVA = consommation TTC ÷ 6 : 15 000 ÷ 6 = 2 500 € ; 24 000 ÷ 6 = 4 000 € ; 36 000 ÷ 6 = 6 000 €. Part dans le revenu : 2 500 ÷ 15 000 ≈ 16,7 % ; 4 000 ÷ 30 000 ≈ 13,3 % ; 6 000 ÷ 60 000 = 10 %.",
+    "Le taux de TVA est le même pour tous, mais la part du revenu prélevée baisse quand le revenu augmente, car les ménages aisés épargnent une plus grande part de leur revenu. Rapportée au revenu, la TVA est dégressive."
+   ]
+  },
+  {
+   "n": 2,
+   "t": "Horizontale ou verticale ?",
+   "e": [
+    "a) Les cotisations de tous les salariés financent les remboursements de soins des malades. b) Le RSA est financé par l'impôt. c) Les allocations familiales sont versées aux familles d'au moins deux enfants. d) Les pensions des retraités sont payées par les cotisations des actifs. e) La prime d'activité complète les revenus des travailleurs modestes."
+   ],
+   "q": [
+    "Définis les deux formes de redistribution.",
+    "Classe chaque situation.",
+    "Laquelle des deux réduit le plus les inégalités de revenus ? Pourquoi ?"
+   ],
+   "c": [
+    "Horizontale : des personnes qui ne subissent pas un risque vers celles qui le subissent, quel que soit le revenu. Verticale : des ménages aisés vers les ménages modestes.",
+    "Horizontale : a (bien-portants vers malades), c (ménages sans enfant vers familles), d (actifs vers retraités). Verticale : b et e (aides sous condition de ressources).",
+    "La verticale, car elle prend davantage aux ménages aisés (impôts progressifs) et donne davantage aux ménages modestes (prestations sous condition de ressources). L'horizontale couvre des risques sans tenir compte du revenu."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Mesurer l'effet de la redistribution",
+   "e": [
+    "Données fictives sur deux ménages :",
+    "Ménage A : revenus primaires 12 000 €, impôts et cotisations 1 000 €, prestations sociales 6 000 €.",
+    "Ménage B : revenus primaires 96 000 €, impôts et cotisations 26 000 €, prestations sociales 1 000 €."
+   ],
+   "q": [
+    "Calcule le revenu disponible de chaque ménage.",
+    "Calcule combien de fois le revenu de B est plus élevé que celui de A, avant et après redistribution.",
+    "Conclus sur l'effet de la redistribution et nomme la forme de redistribution en jeu."
+   ],
+   "c": [
+    "Revenu disponible = revenus primaires − prélèvements + prestations. A : 12 000 − 1 000 + 6 000 = 17 000 €. B : 96 000 − 26 000 + 1 000 = 71 000 €.",
+    "Avant : 96 000 ÷ 12 000 = 8. Après : 71 000 ÷ 17 000 ≈ 4,2.",
+    "L'écart de revenus est presque divisé par deux : la redistribution réduit les inégalités. C'est surtout une redistribution verticale : B paie beaucoup plus de prélèvements, A reçoit beaucoup plus de prestations."
+   ]
+  },
+  {
+   "n": 3,
+   "t": "Étude de cas : Inès et la protection sociale",
+   "e": [
+    "Inès, 26 ans, a travaillé 14 mois en CDD dans un magasin. Son contrat vient de se terminer et elle n'a pas encore retrouvé d'emploi. Elle vit seule.",
+    "Quelques mois plus tard, elle se casse le bras et doit se faire soigner."
+   ],
+   "q": [
+    "À quel organisme Inès doit-elle s'adresser après la fin de son CDD ? Quel est son rôle ?",
+    "Quelle prestation peut-elle toucher ? Selon quelle logique ? Qui la finance ?",
+    "Qui prend en charge ses frais de soins ? De quelle redistribution s'agit-il ?",
+    "Si Inès arrive en fin de droits sans avoir retrouvé d'emploi, quelle prestation pourrait-elle demander ? Selon quelle logique ?",
+    "Montre, à partir de ce cas, que le système français combine plusieurs logiques, et cite une limite de ce système."
+   ],
+   "c": [
+    "France Travail : il l'inscrit comme demandeuse d'emploi, l'accompagne dans sa recherche (offres, formation) et lui verse son allocation chômage.",
+    "L'allocation chômage (aide au retour à l'emploi), car la fin d'un CDD est une perte d'emploi involontaire et elle a assez travaillé (au moins 6 mois sur les 24 derniers mois). C'est une logique d'assurance : elle a cotisé et le montant dépend de ses anciens salaires. Elle est financée surtout par les cotisations sur les salaires, et gérée par l'Unédic.",
+    "L'Assurance maladie (CPAM) rembourse une grande partie des soins, et une complémentaire santé peut payer le reste. C'est une redistribution horizontale : des bien-portants vers les malades.",
+    "Le RSA (elle a plus de 25 ans), versé sous condition de ressources par la CAF et financé par le département : c'est une logique d'assistance.",
+    "Le cas mélange l'assurance (allocation chômage), la protection universelle (prise en charge des soins) et l'assistance (RSA). Limites possibles : un coût élevé et des déficits, le vieillissement de la population qui augmente les dépenses, ou le non-recours (des personnes ne demandent pas les aides auxquelles elles ont droit)."
+   ]
+  }
+ ],
+ "flash": [
+  [
+   "Quels sont les grands risques sociaux ?",
+   "Santé, vieillesse, famille, emploi (chômage), logement, pauvreté-exclusion (et autonomie)."
+  ],
+  [
+   "Qu'est-ce qu'une prestation sociale ?",
+   "Un revenu ou un service versé par la protection sociale pour faire face à un risque : allocation, pension, remboursement de soins."
+  ],
+  [
+   "Quand la Sécurité sociale a-t-elle été créée ?",
+   "En 1945."
+  ],
+  [
+   "Que fait l'URSSAF ?",
+   "Elle collecte les cotisations sociales."
+  ],
+  [
+   "Que fait la CAF ?",
+   "Elle verse les prestations familiales, les aides au logement et le RSA."
+  ],
+  [
+   "Quel est le rôle de France Travail ?",
+   "Inscrire, accompagner et indemniser les demandeurs d'emploi, et aider les entreprises à recruter. Il a remplacé Pôle emploi en 2024."
+  ],
+  [
+   "Qui gère l'assurance chômage ?",
+   "L'Unédic, pilotée par les syndicats et le patronat."
+  ],
+  [
+   "Donne deux exemples de prestations d'assurance.",
+   "La pension de retraite, l'allocation chômage (ou les indemnités journalières maladie)."
+  ],
+  [
+   "Donne deux exemples de prestations d'assistance.",
+   "Le RSA, le minimum vieillesse (ASPA)."
+  ],
+  [
+   "D'où viennent les modèles bismarckien et beveridgien ?",
+   "Bismarckien : Allemagne, logique d'assurance. Beveridgien : Royaume-Uni (1942), protection universelle financée par l'impôt."
+  ],
+  [
+   "Que regroupent les prélèvements obligatoires ?",
+   "Les impôts et les cotisations sociales."
+  ],
+  [
+   "Quelle différence entre impôt et cotisation sociale ?",
+   "La cotisation ouvre des droits à des prestations ; l'impôt n'a pas de contrepartie directe."
+  ],
+  [
+   "Qu'est-ce que la CSG ?",
+   "La contribution sociale généralisée, un impôt créé en 1991 qui finance la protection sociale, prélevé sur presque tous les revenus."
+  ],
+  [
+   "Pourquoi la TVA est-elle dégressive par rapport au revenu ?",
+   "Les ménages modestes consomment une plus grande part de leur revenu, donc la TVA en prend une part plus grande."
+  ],
+  [
+   "Comment passe-t-on du revenu primaire au revenu disponible ?",
+   "Revenu disponible = revenus primaires − impôts directs et cotisations + prestations sociales."
+  ],
+  [
+   "Qu'est-ce que le rapport interdécile D9/D1 ?",
+   "Le rapport entre le revenu plancher des 10 % les plus aisés et le revenu plafond des 10 % les plus modestes."
+  ]
+ ],
+ "carte": {
+  "c": "Les politiques sociales",
+  "b": [
+   [
+    "Les inégalités",
+    [
+     "Revenus et patrimoine",
+     "Santé, éducation, logement",
+     "Cumulatives",
+     "D9/D1, Gini"
+    ]
+   ],
+   [
+    "Les risques sociaux",
+    [
+     "Santé",
+     "Vieillesse",
+     "Famille",
+     "Emploi",
+     "Logement",
+     "Pauvreté"
+    ]
+   ],
+   [
+    "Les acteurs",
+    [
+     "Sécurité sociale (1945)",
+     "URSSAF, CAF, CPAM",
+     "Unédic, France Travail",
+     "Complémentaires"
+    ]
+   ],
+   [
+    "Les logiques",
+    [
+     "Assurance : cotiser",
+     "Assistance : sous conditions",
+     "Universelle : pour tous"
+    ]
+   ],
+   [
+    "La redistribution",
+    [
+     "Horizontale : face aux risques",
+     "Verticale : aisés → modestes"
+    ]
+   ],
+   [
+    "Le financement",
+    [
+     "Cotisations sociales",
+     "Impôts (CSG)",
+     "Progressif / proportionnel / dégressif"
+    ]
+   ]
+  ]
+ }
+}
