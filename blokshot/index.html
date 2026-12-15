@@ -42,6 +42,8 @@ h2.t{font:900 26px/1.1 system-ui,sans-serif;font-style:italic;text-transform:upp
 .frow{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border-radius:12px;background:#12151c}
 .frow.me{background:#1a1e29}.frow .btn.sm{margin:0;min-height:36px;padding:0 12px;flex:0 0 auto;width:auto}
 .fn{flex:1;min-width:0;display:flex;flex-direction:column}.fn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fn small{font-size:12px;color:var(--mut)}
+.invPop{position:fixed;inset:0;z-index:40;background:rgba(5,7,12,.7);display:flex;align-items:center;justify-content:center;padding:20px}.invPop[hidden]{display:none}.invPop .panel{max-height:calc(100dvh - 40px);overflow-y:auto}
+#invBar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(17,19,26,.95);border:1px solid var(--acc);box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:calc(100% - 20px)}#invBar[hidden]{display:none}#invBar .btn.sm{margin:0;min-height:38px;width:auto;padding:0 14px}
 .fdot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;background:#666}.fdot.on{background:#3ddc84;box-shadow:0 0 8px #3ddc84}.fdot.wait{background:#ffb300}
 
 .home{position:fixed;left:14px;top:12px;z-index:11;color:#a9adbb;text-decoration:none;font-size:14px}
@@ -311,6 +313,7 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
         <div id="lOnline">
           <span class="lab" style="margin-top:0">Code du salon</span>
           <div class="row" style="align-items:center"><div class="code" id="lCode">-----</div><button class="btn alt sm" id="lCopy" style="margin:0;flex:0 0 auto;padding:0 14px">Copier le lien</button></div>
+          <button class="btn sm" id="lInv" style="width:100%;margin-top:8px">📨 Inviter un ami</button>
         </div>
         <span class="lab" id="lPlTitle">Joueurs</span>
         <ul class="plist" id="lPlayers"></ul>

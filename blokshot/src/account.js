@@ -15,6 +15,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;'
 const $ = id => document.getElementById(id);
 
 let acct = lget('blokshot-acct'); // { uid, n } si connecté
+let invited = new Set(), invCode = '', seenInv = new Set();
 let api = null, friends = [], beatT = 0, lastState = '', saveT = 0, listT = 0, busy = false, tab = 'signup';
 
 /* ---------- Connexion ---------- */
@@ -79,7 +80,9 @@ addEventListener('blokshot-save', () => { if (!acct) return; clearTimeout(saveT)
 async function beat(on = true, keepalive = false) {
   if (!acct) return;
   const a = await myTok(), st = api.state();
+  if (st.code !== invCode) { invCode = st.code; invited.clear(); }
   const fields = { n: S(acct.n), k: S(acct.n.toLowerCase()), lv: I(st.lv), on: B(on), c: S(on && st.code ? st.code : ''), w: S(on ? st.where : '') };
+  if (on && st.code && invited.size) fields.i = S([...invited].slice(-20).join(','));
   const body = { writes: [{ update: { name: `${DOC}/bs_users/${a.uid}`, fields }, updateTransforms: [{ fieldPath: 'seen', setToServerValue: 'REQUEST_TIME' }] }] };
   await fetch(`${FS}:commit?key=${KEY}`, { method: 'POST', keepalive, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.id }, body: JSON.stringify(body) });
   lastState = JSON.stringify([st.code, st.where, st.lv]);
@@ -99,10 +102,10 @@ async function refresh() {
       const r = await fs(':batchGet', { documents: ids.map(id => `${DOC}/bs_users/${id}`) });
       for (const x of r) if (x.found) { const u = flat(x.found); users[u.id] = u; }
     }
-    friends = links.map(l => { const o = l.a === me ? l.b : l.a, u = users[o] || { n: '?', lv: 1 }; return { id: l.id, uid: o, ok: l.ok, mine: l.f === me, n: u.n, lv: u.lv || 1, on: !!u.on && Date.now() - (u.seen || 0) < ONLINE, seen: u.seen || 0, c: u.c || '', w: u.w || '' }; });
+    friends = links.map(l => { const o = l.a === me ? l.b : l.a, u = users[o] || { n: '?', lv: 1 }; return { id: l.id, uid: o, ok: l.ok, mine: l.f === me, n: u.n, lv: u.lv || 1, on: !!u.on && Date.now() - (u.seen || 0) < ONLINE, seen: u.seen || 0, c: u.c || '', w: u.w || '', inv: !!u.on && !!u.c && (u.i || '').split(',').includes(me) }; });
     friends.sort((x, y) => (y.on - x.on) || (x.n || '').localeCompare(y.n || ''));
   } catch (e) { if (e.message === 'TOKEN_EXPIRED') { draw(); return; } }
-  draw(); badge();
+  draw(); badge(); drawInvite(); checkInvites();
 }
 async function addFriend(name) {
   const k = String(name || '').trim().toLowerCase();
@@ -232,6 +235,9 @@ export function initAccount(a) {
   api = a;
   draw(); drawSaved();
   if (acct) { beat().catch(() => { }); refresh(); }
+  document.body.insertAdjacentHTML('beforeend', '<div id="invBar" hidden></div><div class="invPop" id="invPop" hidden><div class="panel"><button class="back" id="invClose">← Retour</button><h2 class="t">Inviter un ami</h2><div id="invList"></div></div></div>');
+  $('invClose').onclick = () => $('invPop').hidden = true;
+  $('invPop').onclick = e => { if (e.target.id === 'invPop') $('invPop').hidden = true; };
   // Présence toutes les minutes (et dès que le salon ou la partie change), amis toutes les 30 s quand l'écran est ouvert
   setInterval(() => {
     if (!acct || document.hidden) return;
@@ -239,8 +245,58 @@ export function initAccount(a) {
     beatT++;
     if (s !== lastState || beatT % 12 === 0) beat().catch(() => { });
     const open = $('acct') && !$('acct').hidden;
-    if (open ? beatT % 6 === 0 : beatT % 24 === 0) refresh();
+    if (open || !$('invPop').hidden ? beatT % 3 === 0 : beatT % 4 === 0) refresh();
   }, 5000);
 }
 export function openAccount() { draw(); if (acct) refresh(); }
 export const account = () => acct;
+
+/* ---------- Invitations dans un salon ---------- */
+// Inviter : le code de mon salon et la liste des amis invités sont dans mon profil public ; l'ami le voit à son prochain rafraîchissement.
+export async function inviteFriend(uid) {
+  const st = api.state(); if (!acct || !st.code) return;
+  if (st.code !== invCode) { invCode = st.code; invited.clear(); }
+  invited.delete(uid); invited.add(uid);
+  await beat();
+}
+export function openInvite() {
+  $('invPop').hidden = false; drawInvite();
+  if (acct) refresh();
+}
+function drawInvite() {
+  const box = $('invList'); if (!box || $('invPop').hidden) return;
+  const st = api.state();
+  if (!acct) {
+    box.innerHTML = '<p class="small">Pour inviter tes amis directement, crée un compte Blokshot (menu, bouton « Compte et amis ») et ajoute-les avec leur pseudo.</p><p class="small">Sinon, envoie-leur le lien du salon avec « Copier le lien ».</p>';
+    return;
+  }
+  if (!st.code) { box.innerHTML = '<p class="small">Crée d\'abord un salon en ligne.</p>'; return; }
+  const ok = friends.filter(f => f.ok);
+  if (!ok.length) { box.innerHTML = '<p class="small">Pas encore d\'amis. Ajoute-les depuis le menu, bouton « Compte et amis ».</p>'; return; }
+  box.innerHTML = ok.map(f => {
+    const here = f.c === st.code, sent = invited.has(f.uid) && st.code === invCode;
+    const b = here ? '<span class="small">dans ton salon</span>' : !f.on ? '<span class="small">hors ligne</span>'
+      : `<button class="btn ${sent ? 'alt ' : ''}sm" data-inv="${f.uid}">${sent ? 'Invité ✓' : 'Inviter'}</button>`;
+    return `<div class="frow"><span class="fdot ${f.on ? 'on' : 'off'}"></span><span class="fn"><b>${esc(f.n)}</b><small>niveau ${f.lv | 0} · ${f.on ? (f.w === 'play' ? 'en partie' : f.w === 'lobby' ? 'dans un salon' : 'en ligne') : ago(f.seen)}</small></span>${b}</div>`;
+  }).join('') + '<p class="small" style="margin-top:10px">Ton ami reçoit l\'invitation dans les secondes qui suivent, avec un bouton pour te rejoindre.</p>';
+  box.onclick = async e => {
+    const b = e.target.closest('button[data-inv]'); if (!b) return;
+    b.disabled = true; b.textContent = 'Envoi…';
+    try { await inviteFriend(b.dataset.inv); api.toast('Invitation envoyée !'); } catch (er) { api.toast('Impossible pour l\'instant. Réessaie.'); }
+    drawInvite();
+  };
+}
+// Réception : une bannière avec « Rejoindre »
+function checkInvites() {
+  const bar = $('invBar'); if (!bar) return;
+  const st = api.state();
+  const f = friends.find(x => x.ok && x.on && x.inv && x.c !== st.code && !seenInv.has(x.uid + ':' + x.c));
+  if (!f) { if (!bar.dataset.k || !friends.some(x => x.inv && x.uid + ':' + x.c === bar.dataset.k)) bar.hidden = true; return; }
+  const k = f.uid + ':' + f.c;
+  if (bar.dataset.k === k && !bar.hidden) return;
+  bar.dataset.k = k; bar.hidden = false;
+  bar.innerHTML = `<span>📨 <b>${esc(f.n)}</b> t'invite dans son salon</span><button class="btn sm" id="invJoin">Rejoindre</button><button class="btn alt sm" id="invNo" title="Ignorer">✕</button>`;
+  api.sound && api.sound();
+  $('invNo').onclick = () => { seenInv.add(k); bar.hidden = true; };
+  $('invJoin').onclick = () => { seenInv.add(k); bar.hidden = true; api.join(f.c); };
+}

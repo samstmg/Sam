@@ -8,7 +8,7 @@ import { initAudio, setVolume, SFX } from './audio.js';
 import * as NET from './net.js';
 import { SET, saveSet, Q, QUALITY, TOUCH, ld, sv, isDown, actionOf, ACTIONS, bindOf, keyName, DEFAULTS } from './settings.js';
 import { Sky } from './sky.js';
-import { initAccount, openAccount, account } from './account.js';
+import { initAccount, openAccount, account, openInvite } from './account.js';
 import ICON, { buildIcons, planCanvas, mapThumb, bustPic, petPic, gunPic, iconsDone } from './icons.js';
 
 const VERSION = 8;
@@ -1596,11 +1596,17 @@ initAccount({
   name: () => $('name').value,
   setName: n => { $('name').value = n; $('bAcctT').textContent = n + ' · amis'; saveName(); try { localStorage.setItem('samlb-name', JSON.stringify(n)); } catch (e) { } updateMenuLvl(); },
   toast,
-  join: code => { if (G.online) leave(); show('menu'); $('jcode').value = code; joinRoom(); }
+  sound: () => SFX.ui(),
+  join: code => {
+    if (G.phase === 'play' && !confirm('Quitter ta partie pour rejoindre ton ami ?')) return;
+    if (document.pointerLockElement) document.exitPointerLock();
+    if (G.online || G.phase !== 'menu') leave(); show('menu'); $('jcode').value = code; joinRoom();
+  }
 });
 { const a = account(); if (a) $('bAcctT').textContent = a.n + ' · amis'; }
 $('pBack').onclick = () => $('pResume').onclick();
 $('iBack').onclick = () => $('iClose').onclick();
+$('lInv').onclick = () => { SFX.ui(); openInvite(); };
 $('lCopy').onclick = () => {
   const url = location.origin + location.pathname + '?salon=' + G.code;
   (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => toast('Lien copié : envoie-le à tes amis'), () => toast('Code : ' + G.code));
@@ -1698,4 +1704,4 @@ menuWorld();
 buildXh(); applyAllSettings(); updateMenuLvl();
 show('menu');
 frame();
-window.__bs = { ICON, gunPic, SFX, killP, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
+window.__bs = { ICON, gunPic, SFX, killP, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, show, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
