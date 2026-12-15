@@ -1,0 +1,741 @@
+// Five : menus, créateur de joueur et d'équipe, salon en ligne, match (rendu, commandes, caméra, interface).
+import * as THREE from 'three';
+import { Match, DT, A, BTN, ROLES, ROLE_N } from './sim.js';
+import {
+  HL, HW, GW, ZR, STATS, STAT_BASE, SKINS, HAIR_COLORS, HAIRS, BEARDS, SHOES, SHOE_COLORS, ACCS, PATTERNS, KIT_COLORS,
+  LOGO_SHAPES, LOGO_SYMBOLS, TRICKS, CELEBS, RIVALS, FIRST, DIFFS, DURATIONS, randomAp, botStats, levelOf
+} from './data.js';
+import { Player, ballMesh, logoURL, drawLogo } from './models.js';
+import { buildStadium } from './pitch.js';
+import { initAudio, SFX, setVolume } from './audio.js';
+import * as NET from './net.js';
+import { initAccount, openAccount, openInvite } from './account.js';
+import { PROF, SET, saveProf, saveSet, level, freePoints, ovr, unlockedTricks, celebOk, TOUCH, QUALITY, STAT_MAX } from './profile.js';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const lerpA = (a, b, t) => { let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return a + d * t; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const Q = QUALITY[SET.quality];
+
+/* ---------- Rendu ---------- */
+const canvas = $('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.shadowMap.enabled = !!Q.shadow; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 900);
+const stadium = buildStadium(scene, Q);
+function resize() { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.pr)); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+addEventListener('resize', resize); resize();
+const ball = ballMesh(); scene.add(ball);
+const ballBlob = new THREE.Mesh(new THREE.CircleGeometry(0.13, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.35, depthWrite: false }));
+ballBlob.position.y = 0.011; scene.add(ballBlob);
+setVolume(SET.vol);
+
+/* ---------- Écrans ---------- */
+const SCREENS = ['menu', 'solo', 'creator', 'teamEd', 'lobby', 'acct', 'settings', 'help', 'pause', 'end'];
+let stack = ['menu'];
+function show(id) { for (const s of SCREENS) $(s).hidden = s !== id; stack = [id]; onScreen(id); }
+function open(id) { for (const s of SCREENS) $(s).hidden = s !== id; stack.push(id); onScreen(id); }
+function back() { stack.pop(); const id = stack[stack.length - 1] || (M ? null : 'menu'); for (const s of SCREENS) $(s).hidden = s !== id; if (!id && M) stack = []; onScreen(id); }
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { SFX.click(); back(); });
+let toastT = 0;
+function toast(s) { const t = $('toast'); t.textContent = s; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); }
+function onScreen(id) {
+  if (id === 'menu') drawMenu();
+  if (id === 'creator' || id === 'menu' || id === 'teamEd') rebuildShow();
+  $('hud').hidden = !M || (id && id !== 'pause');
+  document.body.classList.toggle('inmatch', !!M);
+}
+
+/* ---------- Équipes, tenues ---------- */
+const hex = i => new THREE.Color(KIT_COLORS[i] || '#fff');
+const clash = (a, b) => { const x = hex(a), y = hex(b); return Math.hypot(x.r - y.r, x.g - y.g, x.b - y.b) < 0.45; };
+function gkColor(...used) { for (const c of [4, 9, 5, 8, 6, 13]) if (!used.some(u => clash(u, c))) return c; return 12; }
+function rivalTeam(not) {
+  const name = pick(RIVALS), tag = name.replace(/^(AS|FC|US|Les|Real|Inter|Stade|Union|Racing|Sporting|Atlético|Dynamo|Olympique) /, '').slice(0, 3).toUpperCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  let c1; do { c1 = Math.floor(Math.random() * KIT_COLORS.length); } while (not && (clash(c1, not.c1) || clash(c1, not.c2)));
+  let c2; do { c2 = Math.floor(Math.random() * KIT_COLORS.length); } while (c2 === c1 || clash(c2, c1));
+  return { name, tag, shape: pick(LOGO_SHAPES).id, sym: pick(LOGO_SYMBOLS).id, c1, c2, pat: pick(PATTERNS).id, shorts: Math.random() < 0.5 ? c1 : c2, socks: c1 };
+}
+// Deux équipes qui se ressemblent : la deuxième joue avec ses couleurs inversées, ou un maillot de secours
+function matchKits(a, b) {
+  a = Object.assign({}, a); b = Object.assign({}, b);
+  const near = (x, y) => clash(x.c1, y.c1) || (x.pat !== 'uni' && clash(x.c2, y.c1)) || (y.pat !== 'uni' && clash(x.c1, y.c2));
+  if (near(a, b)) {
+    // Maillot de secours : la couleur secondaire en uni si elle se distingue, sinon d'autres couleurs
+    if (!clash(b.c2, a.c1) && !(a.pat !== 'uni' && clash(b.c2, a.c2))) Object.assign(b, { c1: b.c2, c2: b.c1, shorts: b.c1, socks: b.c2, pat: 'uni' });
+    else { const r = rivalTeam(a); Object.assign(b, { c1: r.c1, c2: r.c2, shorts: r.shorts, socks: r.socks, pat: 'uni' }); }
+  }
+  a.gk = gkColor(a.c1, a.c2, b.c1, b.c2); b.gk = gkColor(a.c1, a.c2, b.c1, b.c2, a.gk);
+  return [a, b];
+}
+
+/* ---------- Vitrine (menu, créateur) ---------- */
+let showP = null, showAnim = null, orbit = 0.4, dragX = null;
+function rebuildShow() {
+  if (showP) scene.remove(showP.root);
+  const [k] = matchKits(PROF.team, rivalTeam(PROF.team));
+  showP = new Player(PROF.ap, k, PROF.ap.num, PROF.role === 'gk');
+  scene.add(showP.root);
+}
+canvas.addEventListener('pointerdown', e => { if (!M) dragX = e.clientX; });
+addEventListener('pointermove', e => { if (dragX != null && !M) { orbit -= (e.clientX - dragX) * 0.01; dragX = e.clientX; } });
+addEventListener('pointerup', () => dragX = null);
+function showroom(dt) {
+  if (!showP) return;
+  const id = stack[stack.length - 1], mob = innerWidth < 760, cr = id === 'creator' || id === 'teamEd';
+  if (dragX == null) orbit += dt * (cr ? 0.08 : 0.15);
+  const d = cr ? (mob ? 4.6 : 3.4) : 6.5, a = orbit;
+  camera.position.set(Math.sin(a) * d, cr ? 1.35 : 1.9, Math.cos(a) * d);
+  const right = new THREE.Vector3(Math.cos(a), 0, -Math.sin(a));
+  const look = new THREE.Vector3(0, cr ? (mob ? 0.55 : 1.05) : 1.05, 0).addScaledVector(right, mob ? 0 : cr ? 0.75 : -1.8);
+  camera.lookAt(look);
+  showP.root.position.set(0, 0, 0); showP.root.rotation.y = 0;
+  let v = { anim: A.RUN, animT: 0, spd: 0 };
+  if (showAnim) { showAnim.t += dt; if (showAnim.t > (showAnim.dur || 1.2) + 0.6) showAnim.t = 0; v = { anim: showAnim.anim, animT: showAnim.t, animV: showAnim.v, spd: showAnim.anim === A.CELEB && showAnim.t < 1.6 ? 0 : 0 }; }
+  showP.pose(v, dt);
+  ball.position.set(0.25, 0.11, 0.45); ballBlob.position.set(0.25, 0.011, 0.45);
+}
+
+/* ---------- Menu ---------- */
+function drawMenu() {
+  const L = level();
+  $('pcard').innerHTML = `<img src="${logoURL(PROF.team)}" alt=""><div style="flex:1;min-width:0"><b>${esc(PROF.name)}</b><span class="small">Niveau ${L.lv} · ${esc(PROF.team.name)} · ${PROF.m} match${PROF.m > 1 ? 's' : ''}, ${PROF.g} but${PROF.g > 1 ? 's' : ''}</span><div class="xpb"><i style="width:${(L.cur / L.need * 100).toFixed(0)}%"></i></div></div><div class="ovr">${ovr(PROF.st)}<small>NOTE</small></div>`;
+  const fp = freePoints(); if (fp > 0) $('pcard').querySelector('.small').insertAdjacentHTML('afterend', `<span class="small" style="color:var(--yel);display:block">${fp} point${fp > 1 ? 's' : ''} à répartir</span>`);
+}
+$('pcard').onclick = () => { SFX.click(); openCreator('stats'); };
+$('bSolo').onclick = () => { initAudio(); SFX.click(); openSolo(); };
+$('bHost').onclick = () => { initAudio(); SFX.click(); hostRoom(); };
+$('bJoin').onclick = () => { initAudio(); SFX.click(); joinRoom($('code').value); };
+$('code').onkeydown = e => { if (e.key === 'Enter') $('bJoin').click(); };
+$('bPlayer').onclick = () => { initAudio(); SFX.click(); openCreator('look'); };
+$('bTeam').onclick = () => { initAudio(); SFX.click(); openTeam(); };
+$('bAcct').onclick = () => { initAudio(); SFX.click(); open('acct'); openAccount(); };
+$('bSet').onclick = () => { initAudio(); SFX.click(); openSettings(); };
+$('bHelp').onclick = () => { SFX.click(); open('help'); };
+
+function seg(el, items, cur, onPick) {
+  el.innerHTML = items.map(([v, label, dis]) => `<button data-v="${v}" aria-pressed="${String(v) === String(cur)}" ${dis ? 'disabled' : ''}>${label}</button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; SFX.click(); onPick(b.dataset.v); el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+}
+function swatches(el, list, cur, onPick) {
+  el.innerHTML = list.map((c, i) => `<button data-v="${i}" style="background:${c}" aria-pressed="${i === cur}" title=""></button>`).join('');
+  el.onclick = e => { const b = e.target.closest('button'); if (!b) return; SFX.click(); onPick(+b.dataset.v); el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+}
+
+/* ---------- Solo ---------- */
+function openSolo() {
+  open('solo');
+  seg($('soDiff'), DIFFS.map((d, i) => [i, d.n]), SET.diff, v => { SET.diff = +v; saveSet(); });
+  seg($('soDur'), DURATIONS.map((d, i) => [i, d.n]), SET.dur, v => { SET.dur = +v; saveSet(); });
+  seg($('soCtl'), [[0, 'Mon joueur<small>comme avec des amis</small>'], [1, 'Toute l\'équipe<small>changer de joueur (E)</small>']], PROF.ctrlTeam ? 1 : 0, v => { PROF.ctrlTeam = v === '1'; saveProf(); });
+  seg($('soRole'), ROLES.map(r => [r, ROLE_N[r]]), PROF.role, v => { PROF.role = v; saveProf(); });
+}
+$('soGo').onclick = () => { SFX.click(); startSolo(); };
+function botName(used) { let n; do { n = pick(FIRST); } while (used.has(n)); used.add(n); return n; }
+const ROLE_NUM = { gk: 1, dc: 4, ag: 7, ad: 11, pt: 9 };
+function makeRoster(slots, diff) {
+  // slots : [{ team, role, human, card }] pour les humains ; le reste est complété par des bots
+  const roster = [], used = new Set(slots.map(s => s.card.name));
+  for (let t = 0; t < 2; t++) {
+    const humans = slots.filter(s => s.team === t);
+    const roles = ROLES.slice(), byRole = {};
+    for (const h of humans.filter(h => h.gk)) { if (!byRole.gk) byRole.gk = h; }
+    for (const h of humans) if (!Object.values(byRole).includes(h)) { const r = (h.role && !byRole[h.role] && h.role !== 'gk') ? h.role : ['pt', 'ag', 'ad', 'dc'].find(r => !byRole[r]); if (r) byRole[r] = h; }
+    const nums = new Set();
+    for (const r of roles) { const h = byRole[r]; if (h) nums.add(+h.card.ap.num); }
+    for (const r of roles) {
+      const h = byRole[r];
+      if (h) roster.push({ team: t, role: r, human: h.human, name: h.card.name, ap: h.card.ap, num: +h.card.ap.num || 10, st: h.card.st, lv: h.card.lv, tricks: h.card.tricks, celeb: h.card.celeb });
+      else {
+        let num = ROLE_NUM[r]; while (nums.has(num)) num = 2 + Math.floor(Math.random() * 30); nums.add(num);
+        const ap = randomAp(); ap.num = num;
+        roster.push({ team: t, role: r, human: null, name: botName(used), ap, num, st: botStats(DIFFS[diff].base, r) });
+      }
+    }
+  }
+  return roster;
+}
+const myCard = () => ({ name: PROF.name, lv: level().lv, ap: PROF.ap, st: PROF.st, tricks: unlockedTricks(), celeb: celebOk(PROF.celeb) ? PROF.celeb : 'bras', team: PROF.team, role: PROF.role });
+function startSolo() {
+  const card = myCard(), diff = SET.diff;
+  const roster = makeRoster([{ team: 0, role: PROF.role, gk: PROF.role === 'gk', human: 'me', card }], diff);
+  const [ka, kb] = matchKits(PROF.team, rivalTeam(PROF.team));
+  const sim = new Match({ roster, halfLen: DURATIONS[SET.dur].s, diff, teams: [ka, kb] });
+  if (PROF.ctrlTeam && PROF.role !== 'gk') sim.teamCtl.me = true;
+  startMatch({ roster, teams: [ka, kb], halfLen: sim.halfLen, me: 'me', sim, solo: true, diff });
+}
+
+/* ---------- Créateur de joueur ---------- */
+let crTab = 'look';
+function openCreator(tab) { crTab = tab || crTab; open('creator'); drawCreator(); }
+$('crTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; SFX.click(); crTab = b.dataset.t; showAnim = null; drawCreator(); };
+function apChanged() { saveProf(); rebuildShow(); }
+function drawCreator() {
+  $('crTabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.t === crTab));
+  const box = $('crBody'), ap = PROF.ap, lv = level().lv;
+  const lock = l => l > lv ? `<span class="lock">🔒 niv. ${l}</span>` : '';
+  if (crTab === 'look') {
+    box.innerHTML = `<span class="lab">Pseudo</span><input id="crName" maxlength="14" value="${esc(PROF.name)}">
+      <span class="lab">Numéro</span><input id="crNum" type="number" min="1" max="99" value="${ap.num}">
+      <span class="lab">Silhouette</span><div class="seg" id="crSex"></div>
+      <span class="lab">Taille</span><div class="seg" id="crH"></div>
+      <span class="lab">Peau</span><div class="sw" id="crSkin"></div>
+      <span class="lab">Barbe</span><div class="seg" id="crBeard"></div>`;
+    $('crName').oninput = e => { const v = e.target.value.replace(/[^A-Za-z0-9À-ÿ_.\- ]/g, '').slice(0, 14); if (v.trim().length >= 2) { PROF.name = v.trim(); saveProf(); } };
+    $('crNum').onchange = e => { ap.num = clamp(Math.round(+e.target.value || 10), 1, 99); e.target.value = ap.num; apChanged(); };
+    seg($('crSex'), [['m', 'Homme'], ['f', 'Femme']], ap.sex, v => { ap.sex = v; if (v === 'f') ap.beard = 'non'; apChanged(); drawCreator(); });
+    seg($('crH'), [[0.95, 'Petit'], [1, 'Moyen'], [1.05, 'Grand']], ap.h, v => { ap.h = +v; apChanged(); });
+    swatches($('crSkin'), SKINS, ap.skin, v => { ap.skin = v; apChanged(); });
+    seg($('crBeard'), BEARDS.map(b => [b.id, b.n, ap.sex === 'f' && b.id !== 'non']), ap.beard, v => { ap.beard = v; apChanged(); });
+  } else if (crTab === 'hair') {
+    box.innerHTML = `<span class="lab">Coupe</span><div class="lst" id="crHair"></div><span class="lab">Couleur</span><div class="sw" id="crHc"></div>`;
+    $('crHair').innerHTML = HAIRS.map(h => `<button data-v="${h.id}" aria-pressed="${ap.hair === h.id}" ${h.lv > lv ? 'disabled' : ''}>${h.n}${lock(h.lv)}</button>`).join('');
+    $('crHair').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; SFX.click(); ap.hair = b.dataset.v; apChanged(); drawCreator(); };
+    swatches($('crHc'), HAIR_COLORS, ap.hc, v => { ap.hc = v; apChanged(); });
+  } else if (crTab === 'kit') {
+    box.innerHTML = `<p class="small">Le maillot, le short et les chaussettes sont ceux de ton équipe. <a href="#" id="crToTeam" style="color:var(--acc)">Modifier mon équipe →</a></p>
+      <span class="lab">Chaussures</span><div class="lst" id="crShoe"></div><span class="lab">Couleur des chaussures</span><div class="sw" id="crSc"></div>
+      <span class="lab">Accessoires</span><div class="lst" id="crAcc"></div>`;
+    $('crToTeam').onclick = e => { e.preventDefault(); openTeam(); };
+    $('crShoe').innerHTML = SHOES.map(h => `<button data-v="${h.id}" aria-pressed="${ap.shoe === h.id}" ${h.lv > lv ? 'disabled' : ''}>${h.n}${lock(h.lv)}</button>`).join('');
+    $('crShoe').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; SFX.click(); ap.shoe = b.dataset.v; apChanged(); drawCreator(); };
+    swatches($('crSc'), SHOE_COLORS, ap.sc, v => { ap.sc = v; apChanged(); });
+    $('crAcc').innerHTML = ACCS.map(h => `<button data-v="${h.id}" aria-pressed="${ap.acc.includes(h.id)}" ${h.lv > lv ? 'disabled' : ''}>${h.n}${lock(h.lv)}</button>`).join('');
+    $('crAcc').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; SFX.click(); const id = b.dataset.v; ap.acc = ap.acc.includes(id) ? ap.acc.filter(x => x !== id) : [...ap.acc, id]; apChanged(); drawCreator(); };
+  } else if (crTab === 'stats') {
+    const fp = freePoints();
+    box.innerHTML = `<div class="row" style="align-items:center"><div><span class="small">Note générale</span><div style="font:900 36px/1 'Arial Black',Impact,sans-serif;color:var(--acc)">${ovr(PROF.st)}</div></div><div style="text-align:right"><span class="small">Points à répartir</span><div style="font:900 36px/1 'Arial Black',Impact,sans-serif;color:${fp ? 'var(--yel)' : 'var(--mut)'}">${fp}</div></div></div>
+      ${STATS.map(([k, n, d]) => `<div class="stat" title="${esc(d)}"><em>${n}</em><div class="bar"><i style="width:${PROF.st[k]}%"></i></div><b>${PROF.st[k]}</b><button data-k="${k}" data-d="-1" ${PROF.st[k] <= STAT_BASE ? 'disabled' : ''}>−</button><button data-k="${k}" data-d="1" ${!fp || PROF.st[k] >= STAT_MAX ? 'disabled' : ''}>+</button></div>`).join('')}
+      <p class="small">Chaque niveau donne 3 points. Gagne de l'expérience en match : victoire, buts, passes décisives, tacles, arrêts.</p>
+      <span class="lab">Poste préféré</span><div class="seg" id="crRole"></div>`;
+    box.querySelectorAll('.stat button').forEach(b => b.onclick = () => { SFX.click(); const k = b.dataset.k, d = +b.dataset.d; PROF.st[k] = clamp(PROF.st[k] + d, STAT_BASE, STAT_MAX); saveProf(); drawCreator(); });
+    seg($('crRole'), ROLES.map(r => [r, ROLE_N[r]]), PROF.role, v => { PROF.role = v; saveProf(); rebuildShow(); });
+  } else if (crTab === 'moves') {
+    box.innerHTML = `<span class="lab">Gestes techniques</span><div class="lst" id="crTricks"></div><span class="lab">Célébration après un but</span><div class="lst" id="crCeleb"></div><p class="small">Touche un geste ou une célébration pour la voir.</p>`;
+    $('crTricks').innerHTML = TRICKS.map((t, i) => `<button data-i="${i}" ${t.lv > lv ? 'disabled' : ''}>${t.n} <small>touche ${t.k} · ${esc(t.d)}</small>${lock(t.lv)}</button>`).join('');
+    $('crTricks').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; SFX.click(); showAnim = { anim: A.TRICK, v: +b.dataset.i, t: 0, dur: 0.8 }; };
+    $('crCeleb').innerHTML = CELEBS.map((c, i) => `<button data-i="${i}" aria-pressed="${PROF.celeb === c.id}" ${c.lv > lv ? 'disabled' : ''}>${c.n}${lock(c.lv)}</button>`).join('');
+    $('crCeleb').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; SFX.click(); PROF.celeb = CELEBS[+b.dataset.i].id; saveProf(); showAnim = { anim: A.CELEB, v: +b.dataset.i, t: 1.6, dur: 4 }; drawCreator(); };
+  }
+}
+
+/* ---------- Mon équipe ---------- */
+function openTeam() { open('teamEd'); drawTeam(); }
+function drawTeam() {
+  const T = PROF.team, box = $('teBody');
+  box.innerHTML = `<div class="logoPrev"><canvas id="teLogo" width="192" height="192"></canvas><div style="flex:1"><span class="lab" style="margin-top:0">Nom</span><input id="teName" maxlength="20" value="${esc(T.name)}"><span class="lab">Initiales (3 lettres)</span><input id="teTag" maxlength="3" value="${esc(T.tag)}" style="text-transform:uppercase"></div></div>
+    <span class="lab">Forme du logo</span><div class="seg" id="teShape"></div>
+    <span class="lab">Symbole</span><div class="seg" id="teSym"></div>
+    <span class="lab">Couleur principale</span><div class="sw" id="teC1"></div>
+    <span class="lab">Couleur secondaire</span><div class="sw" id="teC2"></div>
+    <span class="lab">Motif du maillot</span><div class="seg" id="tePat"></div>
+    <span class="lab">Short</span><div class="sw" id="teSh"></div>
+    <span class="lab">Chaussettes</span><div class="sw" id="teSo"></div>`;
+  const redraw = () => { drawLogo($('teLogo').getContext('2d'), T, 192); };
+  const ch = () => { saveProf(); redraw(); rebuildShow(); };
+  redraw();
+  $('teName').oninput = e => { const v = e.target.value.trim(); if (v.length >= 2) { T.name = v.slice(0, 20); saveProf(); } };
+  $('teTag').oninput = e => { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3); if (v.length >= 2) { T.tag = v; ch(); } };
+  seg($('teShape'), LOGO_SHAPES.map(s => [s.id, s.n]), T.shape, v => { T.shape = v; ch(); });
+  seg($('teSym'), LOGO_SYMBOLS.map(s => [s.id, s.n]), T.sym, v => { T.sym = v; ch(); });
+  swatches($('teC1'), KIT_COLORS, T.c1, v => { T.c1 = v; ch(); });
+  swatches($('teC2'), KIT_COLORS, T.c2, v => { T.c2 = v; ch(); });
+  seg($('tePat'), PATTERNS.map(s => [s.id, s.n]), T.pat, v => { T.pat = v; ch(); });
+  swatches($('teSh'), KIT_COLORS, T.shorts, v => { T.shorts = v; ch(); });
+  swatches($('teSo'), KIT_COLORS, T.socks, v => { T.socks = v; ch(); });
+}
+
+/* ---------- Réglages ---------- */
+function openSettings() {
+  open('settings');
+  seg($('seCam'), [['tv', 'Télé (de côté)'], ['joueur', 'Derrière le joueur']], SET.cam, v => { SET.cam = v; saveSet(); });
+  seg($('seQ'), Object.entries(QUALITY).map(([k, q]) => [k, q.n]), SET.quality, v => { SET.quality = v; saveSet(); toast('Appliqué au prochain chargement de la page'); });
+  seg($('seHint'), [[1, 'Afficher les touches'], [0, 'Masquer']], SET.hints ? 1 : 0, v => { SET.hints = v === '1'; saveSet(); drawHint(); });
+  $('seVol').value = SET.vol; $('seVol').oninput = e => { SET.vol = +e.target.value; setVolume(SET.vol); saveSet(); };
+}
+
+/* ---------- Salon en ligne ---------- */
+let R = null; // { host, code, net, members, me, opts, inMatch }
+const lobbyCard = c => ({ name: c.name, lv: c.lv, ap: c.ap, st: c.st, tricks: c.tricks, celeb: c.celeb, team: c.team, role: c.role });
+async function hostRoom() {
+  if (R) return;
+  $('menuErr').textContent = 'Création du salon…';
+  const code = NET.newCode();
+  R = { host: true, code, members: [{ id: 'host', card: myCard(), team: 0, gk: PROF.role === 'gk' }], me: 'host', opts: { dur: SET.dur, diff: SET.diff }, inMatch: false };
+  try {
+    R.net = await NET.host(code, {
+      join() { },
+      leave(id) { const m = R && R.members.find(x => x.id === id); if (!m) return; R.members = R.members.filter(x => x.id !== id); toast(m.card.name + ' a quitté le salon'); if (M && M.sim) { const i = M.sim.ctl[id]; if (i != null) { M.sim.P[i].human = null; delete M.sim.ctl[id]; } } lobbyAll(); },
+      msg: hostMsg, error() { }
+    });
+  } catch (e) { R = null; $('menuErr').textContent = NET.errText(e); return; }
+  $('menuErr').textContent = '';
+  history.replaceState(null, '', '?salon=' + code);
+  show('lobby'); lobbyAll();
+}
+function hostMsg(id, m) {
+  if (!R || !m) return;
+  if (m.t === 'hello') {
+    if (R.members.length >= 10) { R.net.send(id, { t: 'full' }); return; }
+    const n0 = R.members.filter(x => x.team === 0).length, n1 = R.members.length - n0;
+    const mem = { id, card: lobbyCard(m.card || {}), team: n0 <= n1 ? 0 : 1, gk: false };
+    if (!mem.card.name || !mem.card.ap) return;
+    R.members.push(mem); toast(mem.card.name + ' a rejoint le salon'); SFX.click();
+    R.net.send(id, { t: 'you', id });
+    lobbyAll();
+    if (M && M.sim && !M.sim.ended) joinInProgress(mem);
+  } else if (m.t === 'team') { const mem = R.members.find(x => x.id === id); if (mem) swapTeam(mem); }
+  else if (m.t === 'gk') { const mem = R.members.find(x => x.id === id); if (mem) toggleGk(mem); }
+  else if (m.t === 'in') { if (M && M.sim) { const i = M.sim.ctl[id]; if (i != null) M.sim.P[i].inp = { mx: clamp(+m.mx || 0, -1, 1), mz: clamp(+m.mz || 0, -1, 1), b: m.b | 0, tk: m.tk | 0 }; } }
+}
+function swapTeam(mem) { const t = 1 - mem.team; if (R.members.filter(x => x.team === t).length >= 5) return; mem.team = t; mem.gk = false; lobbyAll(); }
+function toggleGk(mem) { if (!mem.gk && R.members.some(x => x.team === mem.team && x.gk)) return; mem.gk = !mem.gk; lobbyAll(); }
+function teamsOf(members) {
+  const a = (members.find(x => x.team === 0) || {}).card, b = (members.find(x => x.team === 1) || {}).card;
+  const ta = a ? a.team : rivalTeam();
+  let tb = b ? b.team : rivalTeam(ta);
+  if (tb.name === ta.name) { const r = rivalTeam(ta); tb = Object.assign({}, tb, { name: r.name, tag: r.tag, shape: r.shape, sym: r.sym }); }
+  return matchKits(ta, tb);
+}
+function lobbyAll() {
+  if (!R || !R.host) return;
+  if (!R.kits || R.kitsKey !== JSON.stringify(R.members.map(m => [m.id, m.team]))) { R.kits = teamsOf(R.members); R.kitsKey = JSON.stringify(R.members.map(m => [m.id, m.team])); }
+  R.net.all({ t: 'lobby', code: R.code, members: R.members.map(m => ({ id: m.id, name: m.card.name, lv: m.card.lv, team: m.team, gk: m.gk })), opts: R.opts, inMatch: !!M, kits: R.kits });
+  drawLobby();
+}
+function drawLobby() {
+  if (!R) return;
+  $('lbCode').textContent = R.code;
+  $('lbNet').textContent = R.host ? (R.net && R.net.relay ? 'Connexion directe + relais' : 'Connexion directe') : (R.net && R.net.relay ? 'Connecté par le relais' : 'Connecté');
+  const members = R.members || [], kits = R.kits || teamsOf([]);
+  $('lbTeams').innerHTML = [0, 1].map(t => {
+    const ms = members.filter(m => m.team === t).sort((a, b) => b.gk - a.gk), k = kits[t];
+    let rows = ms.map(m => `<div class="slot ${m.id === R.me ? 'me' : ''}">${m.gk ? '🧤' : '⚽'} <b>${esc(m.name || m.card.name)}</b><small>niv. ${m.lv || m.card.lv}${m.id === 'host' ? ' · hôte' : ''}</small></div>`);
+    for (let i = ms.length; i < 5; i++) rows.push(`<div class="slot bot">🤖 Bot<small>${!ms.some(m => m.gk) && i === 4 ? 'gardien' : 'place libre'}</small></div>`);
+    return `<div><h3><img src="${logoURL(k, 56)}" alt="">${esc(k.name)}</h3>${rows.join('')}</div>`;
+  }).join('');
+  $('lbHost').hidden = !R.host; $('lbStart').hidden = !R.host;
+  if (!R.host) $('lbErr').textContent = R.inMatch ? 'Match en cours : tu entres à la place d\'un bot.' : 'En attente du lancement par l\'hôte…';
+  else $('lbErr').textContent = '';
+  if (R.host) {
+    seg($('lbDur'), DURATIONS.map((d, i) => [i, d.n]), R.opts.dur, v => { R.opts.dur = +v; SET.dur = +v; saveSet(); lobbyAll(); });
+    seg($('lbDiff'), DIFFS.map((d, i) => [i, 'Bots : ' + d.n]), R.opts.diff, v => { R.opts.diff = +v; SET.diff = +v; saveSet(); lobbyAll(); });
+  }
+  const me = members.find(m => m.id === R.me);
+  $('lbGk').textContent = me && me.gk ? '⚽ Joueur de champ' : '🧤 Être gardien';
+}
+$('lbSwap').onclick = () => { SFX.click(); if (!R) return; if (R.host) swapTeam(R.members[0]); else R.net.send({ t: 'team' }); };
+$('lbGk').onclick = () => { SFX.click(); if (!R) return; if (R.host) toggleGk(R.members[0]); else R.net.send({ t: 'gk' }); };
+$('lbCopy').onclick = async () => { const url = location.origin + location.pathname + '?salon=' + R.code; try { await navigator.clipboard.writeText(url); toast('Lien copié : envoie-le à tes amis'); } catch (e) { prompt('Lien du salon :', url); } };
+$('lbInv').onclick = () => { SFX.click(); openInvite(); };
+$('lbLeave').onclick = () => { SFX.click(); leaveRoom(); };
+$('lbStart').onclick = () => { SFX.click(); if (R && R.host) hostStart(); };
+function leaveRoom(msg) {
+  if (R && R.net) try { R.net.close(); } catch (e) { }
+  R = null; if (M) quitMatch(true);
+  history.replaceState(null, '', location.pathname);
+  show('menu'); if (msg) toast(msg);
+}
+async function joinRoom(raw) {
+  const code = NET.cleanCode(raw);
+  if (code.length !== 5) { $('menuErr').textContent = 'Le code du salon a 5 caractères.'; return; }
+  if (R) return;
+  $('menuErr').textContent = 'Connexion au salon ' + code + '…';
+  R = { host: false, code, members: [], me: null, opts: {}, inMatch: false };
+  try {
+    R.net = await NET.join(code, { msg: clientMsg, close() { if (R) leaveRoom('Le salon a été fermé par l\'hôte.'); }, error() { } });
+  } catch (e) { R = null; $('menuErr').textContent = NET.errText(e); return; }
+  $('menuErr').textContent = '';
+  history.replaceState(null, '', '?salon=' + code);
+  R.net.send({ t: 'hello', card: lobbyCard(myCard()) });
+  show('lobby'); drawLobby();
+}
+function clientMsg(m) {
+  if (!R || !m) return;
+  if (m.t === 'lobby') {
+    R.members = m.members; R.opts = m.opts; R.kits = m.kits; R.inMatch = m.inMatch;
+    if (!M && stack[0] === 'lobby') drawLobby(); else if (!M && stack[0] !== 'lobby' && stack[0] !== 'end') { show('lobby'); }
+  } else if (m.t === 'you') { R.me = m.id; drawLobby(); }
+  else if (m.t === 'full') leaveRoom('Le salon est complet (10 joueurs).');
+  else if (m.t === 'start') { R.me = m.you; startMatch({ roster: m.roster, teams: m.teams, halfLen: m.halfLen, me: m.you, sim: null }); }
+  else if (m.t === 'snap') { if (M && !M.sim) M.snaps.push({ at: performance.now(), s: m }); }
+  else if (m.t === 'end') { if (M && !M.sim) endMatch(m.r); }
+  else if (m.t === 'back') { if (M) quitMatch(true); show('lobby'); drawLobby(); }
+}
+function hostStart() {
+  const slots = R.members.map(m => ({ team: m.team, gk: m.gk, role: m.gk ? 'gk' : m.card.role, human: m.id, card: m.card }));
+  const roster = makeRoster(slots, R.opts.diff), teams = R.kits || teamsOf(R.members);
+  const sim = new Match({ roster, halfLen: DURATIONS[R.opts.dur].s, diff: R.opts.diff, teams });
+  for (const m of R.members) if (m.id !== 'host') R.net.send(m.id, { t: 'start', roster: lite(roster), teams, halfLen: sim.halfLen, you: m.id });
+  R.inMatch = true;
+  startMatch({ roster, teams, halfLen: sim.halfLen, me: 'host', sim, solo: false, diff: R.opts.diff });
+  lobbyAll();
+}
+const lite = roster => roster.map(r => ({ team: r.team, role: r.role, human: r.human, name: r.name, ap: r.ap, num: r.num }));
+function joinInProgress(mem) {
+  // L'ami prend la place d'un bot de l'équipe qui a le moins d'humains
+  const sim = M.sim, cnt = t => sim.P.filter(p => p.team === t && p.human).length;
+  const t = cnt(0) <= cnt(1) ? 0 : 1;
+  const p = sim.P.find(q => q.team === t && !q.human && !q.gk) || sim.P.find(q => !q.human && !q.gk);
+  if (!p) return;
+  mem.team = p.team;
+  p.human = mem.id; sim.ctl[mem.id] = p.i; p.name = mem.card.name; p.st = mem.card.st || p.st; p.tricks = mem.card.tricks || p.tricks; p.celeb = mem.card.celeb || p.celeb;
+  M.roster[p.i] = Object.assign({}, M.roster[p.i], { human: mem.id, name: mem.card.name, ap: mem.card.ap, num: +mem.card.ap.num || p.num });
+  // Les apparences changent : on prévient tout le monde
+  for (const m of R.members) if (m.id !== 'host') R.net.send(m.id, { t: 'start', roster: lite(M.roster), teams: M.teams, halfLen: M.halfLen, you: m.id });
+  rebuildModels();
+}
+
+/* ---------- Match ---------- */
+let M = null;
+const keys = new Set(), pressedAt = {};
+let trickKey = 0, trickUntil = 0, trickSel = 0;
+function startMatch(o) {
+  if (M) disposeMatch();
+  initAudio();
+  M = { ...o, models: [], tags: [], snaps: [], acc: 0, prev: null, hype: 0.2, lastSend: 0, lastSnap: 0, view: null, msgT: 0, ended: false, paused: false, camPos: new THREE.Vector3(0, 14, HW + 16), camLook: new THREE.Vector3(), mySlot: o.roster.findIndex(r => r.human === o.me), pending: [] };
+  if (showP) { scene.remove(showP.root); showP = null; }
+  rebuildModels();
+  $('hLogoA').src = logoURL(o.teams[0], 52); $('hLogoB').src = logoURL(o.teams[1], 52);
+  $('hTagA').textContent = o.teams[0].tag; $('hTagB').textContent = o.teams[1].tag;
+  stack = []; for (const s of SCREENS) $(s).hidden = true;
+  $('hud').hidden = false; document.body.classList.add('inmatch'); drawHint(); buildTouch();
+  if (o.sim) { M.prev = new Float32Array(o.sim.P.length * 2 + 3); savePrev(); }
+}
+function rebuildModels() {
+  for (const m of M.models) scene.remove(m.root);
+  for (const t of M.tags) scene.remove(t);
+  M.models = M.roster.map(r => { const p = new Player(r.ap, M.teams[r.team], r.num, r.role === 'gk', r.name); scene.add(p.root); return p; });
+  M.tags = M.roster.map(r => { const s = nameTag(r.human ? r.name : String(r.num), r.human === M.me, !!r.human); scene.add(s); return s; });
+  if (!M.ring) {
+    M.ring = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.64, 32).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffd21f, transparent: true, opacity: 0.9, depthWrite: false }));
+    M.ring.position.y = 0.02; scene.add(M.ring);
+    M.arrow = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.28, 12).rotateX(Math.PI), new THREE.MeshBasicMaterial({ color: 0xffd21f })); scene.add(M.arrow);
+  }
+}
+function nameTag(txt, me, human) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
+  g.font = `800 ${human ? 30 : 26}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const w = Math.min(250, g.measureText(txt).width + 22);
+  g.fillStyle = me ? 'rgba(255,210,31,.92)' : human ? 'rgba(10,13,19,.75)' : 'rgba(10,13,19,.45)'; g.beginPath(); g.roundRect(128 - w / 2, 12, w, 40, 12); g.fill();
+  g.fillStyle = me ? '#111' : '#fff'; g.fillText(txt, 128, 33);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.scale.set(human ? 1.6 : 1.0, human ? 0.4 : 0.25, 1); s.renderOrder = 5;
+  return s;
+}
+function disposeMatch() {
+  for (const m of M.models) scene.remove(m.root);
+  for (const t of M.tags) scene.remove(t);
+  if (M.ring) { scene.remove(M.ring); scene.remove(M.arrow); }
+  $('touch').hidden = true;
+  M = null;
+}
+function quitMatch(silent) {
+  if (!M) return;
+  if (R && R.host && !silent) { R.inMatch = false; R.net.all({ t: 'back' }); }
+  disposeMatch();
+  if (R) { R.inMatch = false; show('lobby'); drawLobby(); if (R.host) lobbyAll(); }
+  else show('menu');
+}
+
+/* Entrées */
+const GAME_KEYS = ['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Tab'];
+addEventListener('keydown', e => {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  if (M && !M.ended && stack.length === 0 && GAME_KEYS.includes(e.code)) e.preventDefault();
+  if (!keys.has(e.code)) pressedAt[e.code] = performance.now();
+  keys.add(e.code);
+  if (!M || M.ended) return;
+  if (e.code === 'Escape' || e.code === 'KeyP') { if (stack.length) { if (stack[stack.length - 1] === 'pause') resume(); } else pause(); }
+  const d = /^Digit([1-5])$/.exec(e.code) || /^Numpad([1-5])$/.exec(e.code);
+  if (d) { trickKey = +d[1] - 1; trickUntil = performance.now() + 140; }
+});
+addEventListener('keyup', e => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+const held = (...codes) => { const now = performance.now(); return codes.some(c => keys.has(c) || now - (pressedAt[c] || -1e9) < 90); };
+let padPrev = [];
+const touchIn = { x: 0, y: 0, b: 0 };
+function readInput() {
+  let x = 0, y = 0, b = 0, tk = trickKey;
+  if (held('KeyD', 'ArrowRight')) x++; if (held('KeyA', 'ArrowLeft')) x--;
+  if (held('KeyW', 'ArrowUp')) y++; if (held('KeyS', 'ArrowDown')) y--;
+  if (held('KeyJ')) b |= BTN.PASS; if (held('KeyK', 'Space')) b |= BTN.SHOOT; if (held('KeyL')) b |= BTN.LOB; if (held('KeyI')) b |= BTN.ONE2;
+  if (keys.has('ShiftLeft') || keys.has('ShiftRight')) b |= BTN.SPRINT; if (held('KeyE', 'Tab')) b |= BTN.SWITCH;
+  if (performance.now() < trickUntil) b |= BTN.TRICK;
+  // Manette
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  for (const p of pads) {
+    if (!p) continue;
+    const ax = p.axes[0] || 0, ay = p.axes[1] || 0; if (Math.hypot(ax, ay) > 0.18) { x += ax; y -= ay; }
+    const B = i => p.buttons[i] && p.buttons[i].pressed;
+    if (B(0)) b |= BTN.PASS; if (B(1)) b |= BTN.SHOOT; if (B(2)) b |= BTN.LOB; if (B(3)) b |= BTN.ONE2; if (B(7) || B(10)) b |= BTN.SPRINT; if (B(4)) b |= BTN.SWITCH;
+    if (B(5)) { b |= BTN.TRICK; tk = trickSel; }
+    if (B(15) && !padPrev[15]) trickSel = (trickSel + 1) % TRICKS.length; if (B(14) && !padPrev[14]) trickSel = (trickSel + TRICKS.length - 1) % TRICKS.length;
+    if (B(9) && !padPrev[9]) { if (stack.length) resume(); else pause(); }
+    padPrev = p.buttons.map(x => x.pressed); break;
+  }
+  // Tactile
+  x += touchIn.x; y += touchIn.y; b |= touchIn.b; if (touchIn.b & BTN.TRICK) tk = trickSel;
+  // Écran → terrain (selon la caméra)
+  const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize();
+  const rx = -f.z, rz = f.x;
+  let mx = rx * x + f.x * y, mz = rz * x + f.z * y; const m = Math.hypot(mx, mz); if (m > 1) { mx /= m; mz /= m; }
+  return { mx, mz, b, tk };
+}
+
+/* Boucle */
+let last = performance.now();
+function savePrev() { const s = M.sim, p = M.prev; s.P.forEach((q, i) => { p[i * 2] = q.x; p[i * 2 + 1] = q.z; }); const n = s.P.length * 2; p[n] = s.b.x; p[n + 1] = s.b.y; p[n + 2] = s.b.z; }
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (M) {
+    const inp = readInput();
+    if (M.sim) {
+      const s = M.sim, me = s.ctl[M.me];
+      if (me != null && !(stack.length && stack[stack.length - 1] === 'end')) s.P[me].inp = inp;
+      if (!(M.paused && M.solo) && !M.ended) {
+        M.acc += dt;
+        while (M.acc >= DT) {
+          savePrev(); s.step(DT); M.acc -= DT;
+          const ev = s.events; s.events = [];
+          for (const e of ev) { onEv(e); M.pending.push(e); }
+        }
+      }
+      // Diffusion aux invités : 30 images par seconde
+      if (R && R.host && R.net && now - M.lastSnap > 33) { M.lastSnap = now; const ev = M.pending; M.pending = []; R.net.all(s.snap(ev)); }
+      else if (!R) M.pending.length = 0;
+      M.view = simView(M.acc / DT);
+    } else {
+      if (now - M.lastSend > 33 && R && R.net) { M.lastSend = now; R.net.send({ t: 'in', mx: +inp.mx.toFixed(2), mz: +inp.mz.toFixed(2), b: inp.b, tk: inp.tk }); }
+      M.view = snapView(now) || M.view;
+    }
+    if (M && M.view) { applyView(M.view, dt); camMatch(M.view, dt); hud(M.view, inp); }
+  } else showroom(dt);
+  if (M) M.hype = Math.max(0.15, M.hype - dt * 0.12);
+  stadium.update(dt, M ? M.hype : 0.1);
+  SFX.ambience(dt, M ? M.hype : 0.08);
+  renderer.render(scene, camera);
+}
+function simView(a) {
+  const s = M.sim, p = M.prev, n = s.P.length * 2, b = s.b;
+  a = clamp(a, 0, 1);
+  return {
+    ph: s.phase, pt: s.pt, c: s.clock, h: s.half, s: s.score, ctl: s.ctl, owner: b.owner, hands: b.hands,
+    ball: { x: lerp(p[n], b.x, a), y: lerp(p[n + 1], b.y, a), z: lerp(p[n + 2], b.z, a), vx: b.vx, vy: b.vy, vz: b.vz },
+    P: s.P.map((q, i) => ({ x: lerp(p[i * 2], q.x, a), z: lerp(p[i * 2 + 1], q.z, a), face: q.face, vx: q.vx, vz: q.vz, anim: q.anim, animT: q.animT, animV: q.animV, stam: q.stam, h: q.act && q.act.h || 1 })),
+    charge: me => { const q = s.P[s.ctl[me]]; return q && q.charge >= 0 ? clamp((s.t - q.charge) / 0.9, 0, 1) : 0; }
+  };
+}
+function unpack(m) {
+  const P = [];
+  for (let i = 0; i < m.p.length; i += 10) P.push({ x: m.p[i], z: m.p[i + 1], face: m.p[i + 2], vx: m.p[i + 3], vz: m.p[i + 4], anim: m.p[i + 5], animT: m.p[i + 6], animV: m.p[i + 7], stam: m.p[i + 8] / 100, h: m.p[i + 9] || 1 });
+  const b = m.b;
+  return { ph: m.ph, pt: m.pt, c: m.c, h: m.h, s: m.s, ctl: m.ctl, owner: b[6], hands: b[7], ball: { x: b[0], y: b[1], z: b[2], vx: b[3], vy: b[4], vz: b[5] }, P };
+}
+function snapView(now) {
+  const S = M.snaps; if (!S.length) return null;
+  // Évènements de chaque image reçue, une seule fois
+  for (const sn of S) if (!sn.done) { sn.done = true; sn.v = unpack(sn.s); for (const e of sn.s.ev || []) onEv(e); }
+  const delay = R && R.net && R.net.relay ? 170 : 90, rt = now - delay;
+  while (S.length > 2 && S[1].at <= rt) S.shift();
+  const a = S[0], b = S[1];
+  if (!b || rt <= a.at) return a.v;
+  const t = clamp((rt - a.at) / (b.at - a.at || 1), 0, 1), A_ = a.v, B_ = b.v;
+  return Object.assign({}, B_, {
+    ball: { x: lerp(A_.ball.x, B_.ball.x, t), y: lerp(A_.ball.y, B_.ball.y, t), z: lerp(A_.ball.z, B_.ball.z, t), vx: B_.ball.vx, vy: B_.ball.vy, vz: B_.ball.vz },
+    P: B_.P.map((q, i) => { const o = A_.P[i]; return Object.assign({}, q, { x: lerp(o.x, q.x, t), z: lerp(o.z, q.z, t), face: lerpA(o.face, q.face, t), animT: q.anim === o.anim ? lerp(o.animT, q.animT, t) : q.animT }); })
+  });
+}
+const tmpQ = new THREE.Quaternion(), tmpV = new THREE.Vector3();
+function applyView(v, dt) {
+  const b = v.ball;
+  v.P.forEach((q, i) => {
+    const m = M.models[i]; if (!m) return;
+    m.root.position.set(q.x, 0, q.z); m.root.rotation.y = Math.PI / 2 - q.face;
+    const sp = Math.hypot(q.vx, q.vz);
+    const look = Math.atan2(b.z - q.z, b.x - q.x); let d = look - q.face; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
+    m.lookY += (clamp(-d, -0.9, 0.9) * (Math.abs(d) < 2.2 ? 1 : 0) - m.lookY) * Math.min(1, dt * 6);
+    const side = q.anim === A.DIVE ? -Math.cos(q.face) * (q.animV || 0) : 0;
+    m.pose({ anim: q.anim, animT: q.animT, animV: q.animV, spd: q.anim === A.RUN || q.anim === A.CELEB ? sp : sp * 0.5, side: Math.sign(side), h: q.h }, dt);
+    const tag = M.tags[i]; tag.position.set(q.x, 2.25 * (M.roster[i].ap.h || 1), q.z);
+  });
+  ball.position.set(b.x, b.y, b.z);
+  const sp = Math.hypot(b.vx, b.vz);
+  if (sp > 0.05) { tmpV.set(b.vz, 0, -b.vx).normalize(); tmpQ.setFromAxisAngle(tmpV, sp * dt / 0.11); ball.quaternion.premultiply(tmpQ); }
+  ballBlob.position.set(b.x, 0.011, b.z); ballBlob.scale.setScalar(1 + b.y * 0.3); ballBlob.material.opacity = 0.35 / (1 + b.y);
+  // Joueur contrôlé
+  const mi = v.ctl ? v.ctl[M.me] : null;
+  if (mi != null && v.P[mi]) {
+    const q = v.P[mi]; M.ring.visible = M.arrow.visible = true;
+    M.ring.position.set(q.x, 0.02, q.z); M.arrow.position.set(q.x, 2.65 + Math.sin(performance.now() / 200) * 0.06, q.z);
+    M.tags.forEach((t, i) => t.visible = i !== mi && (!!M.roster[i].human || i === mi || SET.cam === 'tv'));
+  } else { M.ring.visible = M.arrow.visible = false; }
+}
+function camMatch(v, dt) {
+  const b = v.ball, mi = v.ctl ? v.ctl[M.me] : null, me = mi != null ? v.P[mi] : null;
+  const portrait = innerWidth < innerHeight;
+  let pos, look;
+  if (v.ph === 'goal' && v.pt > 0.6 && v.pt < 4) {
+    // Gros plan sur la célébration
+    const sc = M.sim ? M.sim.scorer : -1, q = sc >= 0 ? v.P[sc] : null;
+    const tx = q ? q.x : b.x, tz = q ? q.z : b.z;
+    pos = new THREE.Vector3(tx + 0.0, 3.2, tz + 7.5); look = new THREE.Vector3(tx, 1.1, tz);
+  } else if (SET.cam === 'joueur' && me) {
+    const team = M.roster[mi].team, s = (team === 0 ? 1 : -1) * (v.h === 2 ? -1 : 1);
+    pos = new THREE.Vector3(me.x - s * 10, 7.5, me.z * 0.7); look = new THREE.Vector3(me.x + s * 5, 0, me.z * 0.85 + (b.z - me.z) * 0.2);
+  } else {
+    const fx = me ? b.x * 0.75 + me.x * 0.25 : b.x;
+    const tx = clamp(fx, -HL + (portrait ? 5 : 9), HL - (portrait ? 5 : 9)), tz = b.z * 0.35;
+    const back = portrait ? 25 : 16.5, up = portrait ? 22 : 13.5;
+    pos = new THREE.Vector3(tx, up, tz + back); look = new THREE.Vector3(tx, 0, tz - (portrait ? 1 : 1.5));
+  }
+  const k = 1 - Math.exp(-dt * 3.2);
+  M.camPos.lerp(pos, k); M.camLook.lerp(look, k);
+  camera.position.copy(M.camPos); camera.lookAt(M.camLook);
+}
+
+/* Interface du match */
+let msgT = 0;
+function showMsg(t, sub = '', dur = 2, cls = '') {
+  const m = $('msg'); m.className = 'on ' + cls; m.innerHTML = esc(t) + (sub ? `<small>${esc(sub)}</small>` : '');
+  clearTimeout(msgT); msgT = setTimeout(() => m.className = '', dur * 1000);
+}
+const nameOf = i => i >= 0 && M.roster[i] ? M.roster[i].name : '';
+function onEv(e) {
+  if (!M) return;
+  switch (e[0]) {
+    case 'kick': SFX.kick(e[1]); break;
+    case 'bounce': SFX.bounce(e[1]); break;
+    case 'wall': SFX.wall(e[1]); break;
+    case 'netw': SFX.netw(e[1]); break;
+    case 'net': SFX.net(e[1]); break;
+    case 'post': SFX.post(e[1]); SFX.ooh(); M.hype = Math.min(1, M.hype + 0.4); break;
+    case 'whistle': SFX.whistle(e[1]); break;
+    case 'goal': {
+      const [, team, sc, as, own] = e; SFX.goal(); M.hype = 1;
+      showMsg('BUT !', (own ? 'Contre son camp de ' + nameOf(sc) : nameOf(sc)) + (as >= 0 ? ' · passe décisive de ' + nameOf(as) : ''), 3.4, 'goal');
+      break;
+    }
+    case 'save': if (e[1]) showMsg('Arrêt !', '', 1, ''); M.hype = Math.min(1, M.hype + 0.25); break;
+    case 'shot': M.hype = Math.min(1, M.hype + 0.25); break;
+    case 'crowd': SFX.ooh(); break;
+    case 'tackle': SFX.tackle(e[1]); break;
+    case 'msg': showMsg(e[1], '', e[2] || 1.6); break;
+    case 'trick': if (M.view && M.view.ctl && M.view.ctl[M.me] === e[1]) showMsg(TRICKS[e[2]].n, '', 0.9); SFX.cheer(0.12); break;
+    case 'end': if (M.sim) { const r = M.sim.result(); if (R && R.host) R.net.all({ t: 'end', r }); setTimeout(() => endMatch(r), 2500); } break;
+  }
+}
+const mmss = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+let shootStart = -1;
+function hud(v, inp) {
+  $('hSc').textContent = v.s[0] + ' - ' + v.s[1];
+  $('hClk').textContent = mmss(M.halfLen - v.c);
+  $('hHalf').textContent = v.ph === 'half' ? 'MI-TEMPS' : v.ph === 'end' ? 'TERMINÉ' : v.h === 1 ? '1re MT' : '2e MT';
+  const mi = v.ctl ? v.ctl[M.me] : null, q = mi != null ? v.P[mi] : null;
+  if (q) {
+    const r = M.roster[mi];
+    $('meName').textContent = r.name + ' · ' + r.num;
+    $('meRole').textContent = ROLE_N[r.role];
+    $('meSta').style.width = (q.stam * 100).toFixed(0) + '%'; $('meSta').style.background = q.stam < 0.3 ? 'var(--red)' : 'var(--acc)';
+  }
+  // Jauge de frappe (calculée ici, aussi chez les invités)
+  if (inp.b & BTN.SHOOT) { if (shootStart < 0) shootStart = performance.now(); } else shootStart = -1;
+  const near = q && (v.owner === mi || Math.hypot(v.ball.x - q.x, v.ball.z - q.z) < 1.2);
+  $('mePow').style.width = shootStart >= 0 && near ? (clamp((performance.now() - shootStart) / 900, 0, 1) * 100).toFixed(0) + '%' : '0';
+  drawMap(v, mi);
+}
+function drawMap(v, mi) {
+  const c = $('map'), g = c.getContext('2d'), W = c.width, H = c.height, sx = W / (HL * 2 + 2), sz = H / (HW * 2 + 2);
+  const X = x => (x + HL + 1) * sx, Y = z => (z + HW + 1) * sz;
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 2; g.strokeRect(X(-HL), Y(-HW), HL * 2 * sx, HW * 2 * sz);
+  g.beginPath(); g.moveTo(X(0), Y(-HW)); g.lineTo(X(0), Y(HW)); g.stroke();
+  for (const s of [-1, 1]) { g.beginPath(); g.arc(X(s * HL), Y(0), ZR * sx, s > 0 ? Math.PI / 2 : -Math.PI / 2, s > 0 ? Math.PI * 1.5 : Math.PI / 2); g.stroke(); g.fillStyle = '#fff'; g.fillRect(X(s * HL) - (s > 0 ? 0 : 4), Y(-GW), 4, GW * 2 * sz); }
+  v.P.forEach((q, i) => { const k = M.teams[M.roster[i].team]; g.fillStyle = KIT_COLORS[k.c1]; g.beginPath(); g.arc(X(q.x), Y(q.z), i === mi ? 7 : 5, 0, Math.PI * 2); g.fill(); g.lineWidth = i === mi ? 3 : 1.5; g.strokeStyle = i === mi ? '#ffd21f' : 'rgba(0,0,0,.6)'; g.stroke(); });
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(X(v.ball.x), Y(v.ball.z), 3.5, 0, Math.PI * 2); g.fill();
+}
+function drawHint() {
+  const h = $('hint'); h.hidden = !SET.hints || TOUCH;
+  h.innerHTML = '<kbd>ZQSD</kbd>déplacer <kbd>Maj</kbd>sprint<br><kbd>J</kbd>passe <kbd>K</kbd>frappe (maintenir) <kbd>L</kbd>centre <kbd>I</kbd>une-deux<br><kbd>1</kbd>–<kbd>5</kbd>gestes · défense : <kbd>J</kbd>tacle <kbd>K</kbd>épaule' + (M && M.sim && M.sim.teamCtl[M.me] ? ' <kbd>E</kbd>changer' : '') + '<br><kbd>Échap</kbd>pause';
+}
+function pause() { if (!M || M.ended) return; M.paused = true; $('pauseNote').textContent = M.solo ? '' : 'Le match continue pendant la pause (partie en ligne).'; open('pause'); }
+function resume() { stack = []; for (const s of SCREENS) $(s).hidden = true; if (M) { M.paused = false; $('hud').hidden = false; } }
+$('pauseB').onclick = () => pause();
+$('paResume').onclick = () => { SFX.click(); resume(); };
+$('paHelp').onclick = () => { SFX.click(); open('help'); };
+$('paQuit').onclick = () => { SFX.click(); if (R && !R.host) { leaveRoom(); return; } quitMatch(); };
+
+/* Commandes tactiles */
+function buildTouch() {
+  const T = $('touch'); T.hidden = !TOUCH; if (!TOUCH) return;
+  const team = M.sim && M.sim.teamCtl[M.me];
+  const btns = [['TIR', BTN.SHOOT, 20, 26, 92], ['PASSE', BTN.PASS, 124, 18, 74], ['CENTRE', BTN.LOB, 120, 104, 62], ['UNE<br>DEUX', BTN.ONE2, 34, 132, 58], ['SPRINT', BTN.SPRINT, 206, 16, 64], ['GESTE', BTN.TRICK, 196, 92, 58]];
+  if (team) btns.push(['CHANGER', BTN.SWITCH, 22, 204, 54]);
+  T.innerHTML = '<div class="stick" id="tStick"><div class="knob" id="tKnob" hidden><i></i></div></div>' + btns.map(([l, b, r, bo, s]) => `<button class="tb" data-b="${b}" style="right:${r}px;bottom:${bo}px;width:${s}px;height:${s}px">${l}</button>`).join('') + `<button class="tb" id="tSel" style="right:258px;bottom:96px;width:44px;height:44px;font-size:10px">${TRICKS[trickSel].n.split(' ')[0]}</button>`;
+  T.querySelectorAll('.tb[data-b]').forEach(el => {
+    const b = +el.dataset.b;
+    el.addEventListener('touchstart', e => { e.preventDefault(); touchIn.b |= b; el.classList.add('on'); initAudio(); }, { passive: false });
+    const up = e => { e.preventDefault(); touchIn.b &= ~b; el.classList.remove('on'); };
+    el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
+  });
+  $('tSel').ontouchstart = e => { e.preventDefault(); const ok = unlockedTricks(); do { trickSel = (trickSel + 1) % TRICKS.length; } while (!ok.includes(TRICKS[trickSel].id)); $('tSel').textContent = TRICKS[trickSel].n.split(' ')[0]; };
+  const st = $('tStick'), kn = $('tKnob'); let id = null, ox = 0, oy = 0;
+  st.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; id = t.identifier; ox = t.clientX; oy = t.clientY; kn.hidden = false; kn.style.left = ox + 'px'; kn.style.top = oy + 'px'; kn.firstChild.style.transform = ''; }, { passive: false });
+  st.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === id) { let dx = t.clientX - ox, dy = t.clientY - oy; const d = Math.hypot(dx, dy), m = 50; if (d > m) { dx *= m / d; dy *= m / d; } touchIn.x = dx / m; touchIn.y = -dy / m; kn.firstChild.style.transform = `translate(${dx}px,${dy}px)`; } }, { passive: false });
+  const end = e => { for (const t of e.changedTouches) if (t.identifier === id) { id = null; touchIn.x = touchIn.y = 0; kn.hidden = true; } };
+  st.addEventListener('touchend', end); st.addEventListener('touchcancel', end);
+}
+
+/* Fin de match : résultats et expérience */
+function endMatch(r) {
+  if (!M || M.ended) return;
+  M.ended = true;
+  const myI = M.mySlot, mine = r.players[myI] || { team: 0, s: { g: 0, a: 0, pok: 0, tk: 0, sv: 0 } }, t = mine.team, my = r.score[t], op = r.score[1 - t];
+  const res = my > op ? 'w' : my === op ? 'd' : 'l';
+  const xp = [[res === 'w' ? 'Victoire' : res === 'd' ? 'Match nul' : 'Défaite', res === 'w' ? 120 : res === 'd' ? 70 : 40]];
+  if (mine.s.g) xp.push([mine.s.g + ' but' + (mine.s.g > 1 ? 's' : ''), 40 * mine.s.g]);
+  if (mine.s.a) xp.push([mine.s.a + ' passe' + (mine.s.a > 1 ? 's' : '') + ' décisive' + (mine.s.a > 1 ? 's' : ''), 25 * mine.s.a]);
+  if (mine.s.pok) xp.push([mine.s.pok + ' passes réussies', Math.min(60, mine.s.pok * 3)]);
+  if (mine.s.tk) xp.push([mine.s.tk + ' ballons récupérés', Math.min(50, mine.s.tk * 8)]);
+  if (mine.role === 'gk' && mine.s.sv) xp.push([mine.s.sv + ' arrêts', Math.min(80, mine.s.sv * 10)]);
+  if (mine.role === 'gk' && op === 0) xp.push(['Clean sheet', 40]);
+  const gain = xp.reduce((a, x) => a + x[1], 0), before = level().lv;
+  PROF.xp += gain; PROF.m++; PROF[res]++; PROF.g += mine.s.g; PROF.a += mine.s.a; saveProf();
+  const after = level().lv;
+  const un = [...TRICKS.map(x => ['Geste', x]), ...CELEBS.map(x => ['Célébration', x]), ...HAIRS.map(x => ['Coiffure', x]), ...SHOES.map(x => ['Chaussures', x]), ...ACCS.map(x => ['Accessoire', x])].filter(([, x]) => x.lv > before && x.lv <= after);
+  $('enTitle').textContent = res === 'w' ? 'Victoire !' : res === 'd' ? 'Match nul' : 'Défaite';
+  $('enLogoA').src = logoURL(M.teams[0], 112); $('enLogoB').src = logoURL(M.teams[1], 112);
+  $('enSc').textContent = r.score[0] + ' - ' + r.score[1];
+  const tp = r.poss[0] + r.poss[1] || 1;
+  $('enPoss').textContent = `${M.teams[0].name} ${Math.round(r.poss[0] / tp * 100)} % de possession · ${M.teams[1].name} ${Math.round(r.poss[1] / tp * 100)} %`;
+  $('enXp').innerHTML = `<span class="lab">Expérience gagnée</span>${xp.map(([n, x]) => `<div class="xpl"><span>${esc(n)}</span><b>+${x}</b></div>`).join('')}<div class="xpl" style="border-top:1px solid var(--line);margin-top:4px;padding-top:6px"><b>Total</b><b style="color:var(--acc)">+${gain} XP</b></div>`
+    + (after > before ? `<p style="color:var(--yel);font-weight:800;margin:10px 0 0">⬆ Niveau ${after} ! +${(after - before) * 3} points de caractéristiques à répartir (Mon joueur → Stats).</p>` : '')
+    + (un.length ? `<p class="small" style="margin:6px 0 0">Débloqué : ${un.map(([k, x]) => esc(k + ' « ' + x.n + ' »')).join(', ')}</p>` : '');
+  const rows = r.players.map((p, i) => ({ p, i })).filter(x => x.p.human || x.p.s.g || x.p.s.a || x.i === myI).sort((a, b) => (b.p.s.g * 3 + b.p.s.a * 2) - (a.p.s.g * 3 + a.p.s.a * 2));
+  $('enTable').innerHTML = '<tr><th>Joueur</th><th>Équipe</th><th>Buts</th><th>Passes D.</th><th>Tirs</th><th>Passes</th><th>Récup.</th><th>Arrêts</th></tr>' + rows.map(({ p, i }) => `<tr class="${i === myI ? 'me' : ''}"><td>${esc(p.name)}${p.human ? '' : ' 🤖'}</td><td>${esc(M.teams[p.team].tag)}</td><td>${p.s.g}</td><td>${p.s.a}</td><td>${p.s.sh}</td><td>${p.s.pok}/${p.s.pa}</td><td>${p.s.tk}</td><td>${p.s.sv}</td></tr>`).join('');
+  $('enAgain').textContent = R ? (R.host ? 'Retour au salon' : 'Retour au salon') : 'Rejouer';
+  $('enAgain').onclick = () => { SFX.click(); if (R) quitMatch(); else { disposeMatch(); startSolo(); } };
+  $('enMenu').onclick = () => { SFX.click(); if (R) leaveRoom(); else { disposeMatch(); show('menu'); } };
+  open('end'); $('hud').hidden = true;
+}
+
+/* ---------- Démarrage ---------- */
+initAccount({
+  state: () => ({ lv: level().lv, code: R ? R.code : '', where: M ? 'play' : R ? 'lobby' : 'menu' }),
+  name: () => PROF.name, setName: n => { PROF.name = n; saveProf(); drawMenu(); },
+  toast, join: c => { if (M || R) { toast('Quitte d\'abord ta partie en cours.'); return; } $('acct').hidden = true; joinRoom(c); }, sound: () => SFX.click()
+});
+show('menu');
+$('load').hidden = true;
+const salon = new URLSearchParams(location.search).get('salon');
+if (salon) { $('code').value = NET.cleanCode(salon); $('menuErr').textContent = 'Invitation au salon ' + NET.cleanCode(salon) + ' : appuie sur « Rejoindre ».'; }
+requestAnimationFrame(frame);
+// Pour les tests automatiques
+window.__five = { get M() { return M; }, startSolo, PROF };

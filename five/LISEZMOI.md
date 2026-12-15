@@ -1,0 +1,55 @@
+# Five : prototype (pas encore publié)
+
+Foot à 5 entre amis dans le navigateur (three.js). Pas de lien depuis le site, page en `noindex`.
+
+`five/index.html` est généré : ne pas le modifier à la main.
+
+## Source (`five/src/`)
+- `sim.js` : le match (physique du ballon, joueurs, règles du five, bots). Sans three.js ; tourne chez l'hôte ou en solo.
+- `models.js` : personnages (corps articulé, apparence, animations), maillots, logos.
+- `pitch.js` : terrain, palissades, buts, éclairage, tribune.
+- `audio.js` : sons de synthèse et supporters.
+- `main.js` : menus, créateur de joueur et d'équipe, salon, match (rendu, commandes, caméra, interface).
+- `profile.js` : profil et réglages (localStorage `five-*`).
+- `data.js` : constantes (terrain, caractéristiques, apparence, gestes, célébrations, progression).
+- `net.js`, `account.js` : repris de Blokshot (salon PeerJS + relais Firebase ; comptes et amis).
+- `shell.html` : la page ; `/*GAME*/` est remplacé par le jeu compilé.
+
+## Construire (dans un dossier de travail hors du dépôt)
+```
+npm i three@0.170.0 esbuild@0.24.0 peerjs firebase
+NODE_PATH=./node_modules npx esbuild <dépôt>/five/src/main.js --bundle --minify --format=iife --target=es2020 --outfile=game.min.js
+python3 -c "s=open('<dépôt>/five/src/shell.html').read();g=open('game.min.js').read().replace('</script','<\\/script');open('<dépôt>/five/index.html','w').write(s.replace('/*GAME*/',g))"
+```
+Tester : `python3 -m http.server` à la racine puis `http://localhost:8000/five/`. Test du salon sans internet : serveur PeerJS local et `?peer=127.0.0.1:9000`.
+
+## Avant de publier
+Les comptes sont ceux de Blokshot (même pseudo, même mot de passe) mais le profil, la progression et les amis de Five sont à part.
+Il faudra ajouter ces règles :
+
+Firestore (dans `lb/firestore.rules`, avant la dernière accolade du bloc `match /databases/...`) :
+```
+    match /fv_users/{uid} {
+      allow read: if request.auth != null;
+      allow write: if moi() && request.auth.uid == uid
+        && request.auth.token.email == request.resource.data.k + '@blokshot.invalid'
+        && request.resource.data.keys().hasOnly(['n', 'k', 'lv', 'on', 'c', 'w', 'i', 'seen'])
+        && request.resource.data.n is string && request.resource.data.n.lower() == request.resource.data.k
+        && request.resource.data.lv is int && request.resource.data.on is bool
+        && request.resource.data.c is string && request.resource.data.c.size() <= 8
+        && request.resource.data.w is string && request.resource.data.w.size() <= 8
+        && (!('i' in request.resource.data) || (request.resource.data.i is string && request.resource.data.i.size() <= 700))
+        && request.resource.data.seen == request.time;
+    }
+    match /fv_saves/{uid} {
+      allow read: if moi() && request.auth.uid == uid;
+      allow write: if moi() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['p', 't'])
+        && request.resource.data.p is string && request.resource.data.p.size() < 200000
+        && request.resource.data.t == request.time;
+    }
+    match /fv_links/{id} {   // mêmes règles que bs_links
+      ...
+    }
+```
+Relais (Realtime Database, `blokshot/firebase-regles.json`) : ajouter une entrée `"fv"` identique à `"bs"`, sinon le salon marche seulement en connexion directe.
