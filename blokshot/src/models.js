@@ -269,6 +269,25 @@ function ik2(S, T, l1, l2, pole, mid, end) {
 // Teint de peau, couleur de cheveux : tirés du pseudo (toujours les mêmes pour un joueur).
 const SKIN_TONES = [0xf6d0ac, 0xecbf94, 0xd6a073, 0xb77d55, 0x8f5b3b, 0x66402a];
 const HAIR = [0x2a1c12, 0x4a2e1a, 0x17120f, 0x8a5a2a, 0xd4a650, 0xa8401e, 0x3c3c40];
+// Apparence choisie par le joueur : sexe, couleur de peau, couleur et coupe de cheveux.
+// Gardée sous forme de texte court « m.2.0.court » (envoyé aux autres joueurs).
+export const AP_SKIN = [['Très claire', 0xfbe0c6], ['Claire', 0xf6d0ac], ['Rosée', 0xecbf94], ['Dorée', 0xe0b083], ['Mate', 0xd6a073], ['Caramel', 0xb77d55], ['Brune', 0x8f5b3b], ['Foncée', 0x66402a], ['Ébène', 0x4a2e1f]];
+export const AP_HAIR = [['Brun foncé', 0x2a1c12], ['Châtain', 0x4a2e1a], ['Noir', 0x17120f], ['Châtain clair', 0x8a5a2a], ['Blond', 0xd4a650], ['Blond platine', 0xeee0b0], ['Roux', 0xa8401e], ['Gris', 0x8a8a90], ['Blanc', 0xf2f2f2], ['Bleu', 0x2f6fe0], ['Rose', 0xf06aa8], ['Vert', 0x3ab86a], ['Violet', 0x8a4ad8]];
+export const AP_STYLE = [['court', 'Court'], ['rase', 'Rasé'], ['pics', 'En pics'], ['meche', 'Mèche'], ['afro', 'Afro'], ['long', 'Longs'], ['queue', 'Queue de cheval'], ['chignon', 'Chignon'], ['tresses', 'Tresses'], ['chauve', 'Chauve']];
+export function parseAp(str) {
+  const a = String(str || '').split('.');
+  if (a.length !== 4) return null;
+  const sx = a[0] === 'f' ? 'f' : 'm', sk = Math.min(AP_SKIN.length - 1, Math.max(0, a[1] | 0)), hc = Math.min(AP_HAIR.length - 1, Math.max(0, a[2] | 0));
+  const hs = AP_STYLE.some(x => x[0] === a[3]) ? a[3] : 'court';
+  return { sx, sk, hc, hs };
+}
+export const apStr = o => [o.sx === 'f' ? 'f' : 'm', o.sk | 0, o.hc | 0, o.hs || 'court'].join('.');
+// Apparence au hasard (bots)
+export function randomAp(rand = Math.random) {
+  const sx = rand() < 0.5 ? 'f' : 'm', pool = sx === 'f' ? ['long', 'queue', 'chignon', 'tresses', 'court', 'afro', 'meche'] : ['court', 'rase', 'pics', 'meche', 'afro', 'chauve', 'court', 'tresses'];
+  const hc = rand() < 0.88 ? Math.floor(rand() * 9) : 9 + Math.floor(rand() * 4);
+  return apStr({ sx, sk: Math.floor(rand() * AP_SKIN.length), hc, hs: pool[Math.floor(rand() * pool.length)] });
+}
 function hashName(s) { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; }
 const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
 
@@ -297,7 +316,8 @@ function ball(L, r, col, x = 0, y = 0, z = 0, sx = 1, sy = 1, sz = 1, rx = 0, ry
 }
 
 // Tête : grands yeux, sourcils, nez, oreilles, cheveux et couvre-chef de la tenue. Centre de la tête en (0, 0.22, 0) du cou.
-function headGeo(look, skinC, hairC) {
+function headGeo(look, skinC, hairC, ap) {
+  const hs = ap ? ap.hs : 'court', fem = !!ap && ap.sx === 'f';
   const L = [], hat = look.hat || 'band', band = look.band, Y = 0.22, F = -0.225, skinD = shade(skinC, 0.86);
   cap(L, 0.075, 0.06, skinC, 0, 0.0, 0.01); // cou
   rb(L, 0.46, 0.46, 0.44, 0.15, skinC, 0, Y, 0);
@@ -313,26 +333,24 @@ function headGeo(look, skinC, hairC) {
     ball(L, 0.056, 0xffffff, s * 0.095, Y + 0.035, F - 0.002 + ez, 0.9, 1.15, 0.35);
     ball(L, 0.034, 0x2b2a33, s * 0.09, Y + 0.03, F - 0.018 + ez, 0.9, 1.15, 0.3);
     ball(L, 0.012, 0xffffff, s * 0.09 + 0.012, Y + 0.05, F - 0.028 + ez, 1, 1, 0.5);
-    if (hat !== 'mask') rb(L, 0.11, 0.028, 0.03, 0.012, hairC, s * 0.095, Y + 0.115, F + 0.005, 0, 0, -s * 0.12);
+    if (hat !== 'mask') rb(L, fem ? 0.1 : 0.11, fem ? 0.018 : 0.028, 0.03, 0.01, hs === 'chauve' || hs === 'rase' ? shade(hairC, 0.9) : hairC, s * 0.095, Y + 0.115, F + 0.005, 0, 0, -s * 0.12);
+    // Cils
+    if (fem && hat !== 'mask') for (const k of [0, 1]) rb(L, 0.035, 0.012, 0.012, 0.005, 0x1a1418, s * (0.13 + k * 0.012), Y + 0.075 - k * 0.012, F - 0.006, 0, 0, s * (0.6 + k * 0.4));
   }
   if (hat !== 'mask') {
     ball(L, 0.026, skinD, 0, Y - 0.04, F - 0.004, 1, 0.85, 0.7); // nez
-    rb(L, 0.075, 0.02, 0.02, 0.008, 0x6a2a2a, 0, Y - 0.11, F + 0.006); // bouche (petit sourire)
-    for (const s of [-1, 1]) rb(L, 0.028, 0.018, 0.02, 0.008, 0x6a2a2a, s * 0.045, Y - 0.1, F + 0.007, 0, 0, s * 0.55);
+    const lip = fem ? 0xb8444e : 0x6a2a2a;
+    rb(L, 0.075, fem ? 0.026 : 0.02, 0.02, 0.008, lip, 0, Y - 0.11, F + 0.006); // bouche (petit sourire)
+    for (const s of [-1, 1]) rb(L, 0.028, 0.018, 0.02, 0.008, lip, s * 0.045, Y - 0.1, F + 0.007, 0, 0, s * 0.55);
     for (const s of [-1, 1]) ball(L, 0.035, 0xf08a7a, s * 0.14, Y - 0.06, F + 0.012, 1, 0.6, 0.3); // joues
   }
   DETAIL = false;
   // Cheveux : calotte arrondie, mèche devant, nuque
   const hairOn = hat !== 'helmet' && hat !== 'visor' && hat !== 'mask' && hat !== 'astro';
   const covered = ['cap', 'capBack', 'beanie', 'beret', 'cowboy', 'pirate', 'tophat', 'viking', 'chef'].includes(hat);
-  if (hairOn) {
-    if (!covered) {
-      ball(L, 0.255, hairC, 0, Y + 0.1, 0.02, 1, 0.68, 1);
-      for (const [x, r] of [[-0.12, 0.25], [0.0, -0.1], [0.12, -0.3]]) rb(L, 0.16, 0.08, 0.08, 0.035, hairC, x, Y + 0.19, F + 0.04, 0.4, 0, r);
-    }
-    rb(L, 0.46, covered ? 0.14 : 0.22, 0.1, 0.045, hairC, 0, Y + (covered ? 0.0 : 0.04), 0.185);
-    for (const s of [-1, 1]) rb(L, 0.04, 0.12, 0.12, 0.018, hairC, s * 0.228, Y + 0.06, 0.06);
-  }
+  if (hairOn && hs !== 'chauve') hairGeo(L, hs, hairC, covered, Y, F);
+  // Cheveux longs qui dépassent d'un casque ou d'un masque
+  if (!hairOn && ['long', 'queue', 'tresses'].includes(hs)) hairGeo(L, hs, hairC, true, Y, F, true);
   const dk = shade(band, 0.75);
   if (hat === 'band') { rb(L, 0.48, 0.075, 0.46, 0.035, band, 0, Y + 0.14, 0); rb(L, 0.04, 0.16, 0.08, 0.018, band, 0.05, Y + 0.08, 0.25, 0.4, 0, 0.2); rb(L, 0.04, 0.14, 0.08, 0.018, band, -0.04, Y + 0.07, 0.25, 0.6, 0, -0.2); }
   if (hat === 'cap' || hat === 'capBack') {
@@ -370,6 +388,55 @@ function headGeo(look, skinC, hairC) {
   if (hat === 'antenna') { rb(L, 0.48, 0.07, 0.47, 0.03, 0x6a7686, 0, Y + 0.16, 0); cap(L, 0.015, 0.2, 0x8a96a6, 0, Y + 0.34, 0); ball(L, 0.05, 0xff3a3a, 0, Y + 0.47, 0); for (const sd of [-1, 1]) ball(L, 0.06, 0x46d8ff, sd * 0.25, Y + 0.05, 0, 0.6, 1, 1); }
   if (hat === 'halo') { torus(L, 0.19, 0.028, 0xffd75a, 0, Y + 0.46, 0, Math.PI / 2); }
   return mergedO(L);
+}
+
+// Coupes de cheveux. covered : un chapeau couvre le haut ; backOnly : seulement ce qui dépasse derrière.
+function hairGeo(L, hs, c, covered, Y, F, backOnly) {
+  const top = !covered && !backOnly, dk = shade(c, 0.82);
+  const nape = () => { rb(L, 0.46, covered ? 0.14 : 0.22, 0.1, 0.045, c, 0, Y + (covered ? 0.0 : 0.04), 0.185); for (const s of [-1, 1]) rb(L, 0.04, 0.12, 0.12, 0.018, c, s * 0.228, Y + 0.06, 0.06); };
+  const crown = () => ball(L, 0.255, c, 0, Y + 0.1, 0.02, 1, 0.68, 1);
+  if (hs === 'rase') {
+    if (!backOnly) { if (!covered) ball(L, 0.243, shade(c, 0.95), 0, Y + 0.075, 0.015, 1, 0.66, 1); rb(L, 0.46, 0.18, 0.06, 0.045, shade(c, 0.95), 0, Y + 0.02, 0.2); }
+    return;
+  }
+  if (hs === 'court') {
+    if (backOnly) return;
+    if (top) { crown(); for (const [x, r] of [[-0.12, 0.25], [0.0, -0.1], [0.12, -0.3]]) rb(L, 0.16, 0.08, 0.08, 0.035, c, x, Y + 0.19, F + 0.04, 0.4, 0, r); }
+    nape(); return;
+  }
+  if (hs === 'pics') {
+    if (backOnly) return;
+    if (top) { crown(); for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2, x = Math.sin(a) * 0.13, z = Math.cos(a) * 0.12; cyl3(L, 0.004, 0.06, 0.16, c, x, Y + 0.27, z, z * 2.2, 0, -x * 2.2, 6); } cyl3(L, 0.004, 0.07, 0.2, c, 0, Y + 0.32, 0, 0, 0, 0, 6); for (const x of [-0.1, 0.02, 0.12]) cyl3(L, 0.004, 0.05, 0.13, c, x, Y + 0.2, F + 0.05, -1.1, 0, 0, 6); }
+    nape(); return;
+  }
+  if (hs === 'meche') {
+    if (backOnly) return;
+    if (top) { crown(); ball(L, 0.17, c, -0.08, Y + 0.2, F + 0.08, 1.4, 0.5, 0.9, 0.3, 0, 0.35); rb(L, 0.2, 0.12, 0.08, 0.04, c, -0.12, Y + 0.13, F + 0.03, 0.2, 0, 0.5); }
+    nape(); return;
+  }
+  if (hs === 'afro') {
+    if (backOnly) return;
+    if (top) ball(L, 0.33, c, 0, Y + 0.19, 0.07, 1.02, 0.8, 0.98); else nape();
+    for (const s of [-1, 1]) ball(L, 0.12, c, s * 0.22, Y + 0.03, 0.08, 0.6, 1, 1);
+    return;
+  }
+  // Longs, queue, chignon, tresses : calotte + frange, puis ce qui descend derrière
+  if (!backOnly) {
+    if (top) { crown(); for (const [x, r] of [[-0.13, 0.5], [0.13, -0.5]]) rb(L, 0.2, 0.08, 0.08, 0.035, c, x, Y + 0.17, F + 0.05, 0.35, 0, r); }
+    else rb(L, 0.46, 0.14, 0.1, 0.045, c, 0, Y, 0.185);
+  }
+  if (hs === 'long') {
+    ball(L, 0.25, c, 0, Y - 0.1, 0.16, 0.96, 1.45, 0.5); ball(L, 0.2, dk, 0, Y - 0.3, 0.19, 0.95, 0.5, 0.4);
+    if (!backOnly) for (const s of [-1, 1]) { ball(L, 0.1, c, s * 0.225, Y - 0.07, 0.02, 0.45, 2.1, 1.1); ball(L, 0.06, dk, s * 0.225, Y - 0.27, 0.0, 0.6, 0.8, 1); }
+  } else if (hs === 'queue') {
+    if (!backOnly) for (const s of [-1, 1]) rb(L, 0.04, 0.12, 0.12, 0.018, c, s * 0.228, Y + 0.06, 0.06);
+    ball(L, 0.045, dk, 0, Y + 0.14, 0.245); ball(L, 0.075, c, 0, Y + 0.08, 0.29); cap(L, 0.06, 0.26, c, 0, Y - 0.08, 0.32, -0.3); ball(L, 0.05, dk, 0, Y - 0.25, 0.36);
+  } else if (hs === 'chignon') {
+    if (!backOnly) { for (const s of [-1, 1]) rb(L, 0.04, 0.12, 0.12, 0.018, c, s * 0.228, Y + 0.06, 0.06); ball(L, 0.12, c, 0, Y + (covered ? 0.14 : 0.3), 0.1, 1, 0.9, 1); torus(L, 0.09, 0.02, dk, 0, Y + (covered ? 0.1 : 0.25), 0.1, Math.PI / 2); }
+  } else if (hs === 'tresses') {
+    for (const s of [-1, 1]) { for (let i = 0; i < 5; i++) ball(L, 0.045 - i * 0.003, i % 2 ? dk : c, s * 0.2, Y - 0.04 - i * 0.075, 0.13 + i * 0.012); ball(L, 0.025, 0xd8323a, s * 0.2, Y - 0.42, 0.19); }
+    if (!backOnly) rb(L, 0.46, 0.2, 0.1, 0.045, c, 0, Y + 0.04, 0.185);
+  }
 }
 
 // Torse : buste en V (large aux épaules), tee-shirt, gilet tactique, poches, sangles, ceinture. Origine = bassin.
@@ -431,15 +498,18 @@ export class Character {
   constructor(scene, name, team, look, camo, opts = {}) {
     this.scene = scene; this.camo = camo;
     const Lk = look || { shirt: teamColor('n'), pants: 0x2b2f3a, band: teamColor('n') };
-    const h = hashName(name || 'x'), skinC = SKIN_TONES[h % SKIN_TONES.length], hairC = HAIR[(h >> 5) % HAIR.length];
+    const h = hashName(name || 'x'), ap = parseAp(Lk.ap);
+    const skinC = ap ? AP_SKIN[ap.sk][1] : SKIN_TONES[h % SKIN_TONES.length], hairC = ap ? AP_HAIR[ap.hc][1] : HAIR[(h >> 5) % HAIR.length];
     const shirtC = team === 'r' || team === 'b' ? teamColor(team) : Lk.shirt, vestC = Lk.vest || 0x3b4030, glove = 0x1f2125;
     this.mat = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: toonRamp() });
     const outl = opts.outline !== false;
     const M = g => { const m = new THREE.Mesh(g, this.mat); m.castShadow = false; if (outl) { const o = new THREE.Mesh(g.userData.outline || g, outlineMat()); o.castShadow = false; o.userData.outline = true; m.add(o); } return m; };
     this.root = new THREE.Group(); this.root.rotation.order = 'YXZ';
     this.pelvis = new THREE.Group(); this.root.add(this.pelvis);
-    this.torso = M(torsoGeo(shirtC, vestC, Lk.pants)); this.pelvis.add(this.torso);
-    this.head = M(headGeo(Lk, skinC, hairC)); this.head.position.set(0, 0.62, 0); this.torso.add(this.head);
+    const fem = !!ap && ap.sx === 'f', tg = torsoGeo(shirtC, vestC, Lk.pants);
+    if (fem) { tg.scale(0.9, 1, 0.94); if (tg.userData.outline && tg.userData.outline !== tg) tg.userData.outline.scale(0.9, 1, 0.94); }
+    this.torso = M(tg); this.pelvis.add(this.torso);
+    this.head = M(headGeo(Lk, skinC, hairC, ap)); this.head.position.set(0, 0.62, 0); this.torso.add(this.head);
     this.aim = new THREE.Group(); this.aim.position.set(0, 0.5, 0); this.torso.add(this.aim);
     this.gunHolder = new THREE.Group(); this.aim.add(this.gunHolder);
     // Bras : manche, avant-bras, main gantée avec doigts (bouts nus)
@@ -448,7 +518,7 @@ export class Character {
       const up = M(limbGeo(ARM1, 0.078, shirtC, L => { cap(L, 0.088, 0.05, shirtC, 0, -0.02, 0); rb(L, 0.13, 0.07, 0.13, 0.03, vestC, s * 0.02, -0.12, 0); }));
       const lo = M(limbGeo(ARM2 - 0.04, 0.066, skinC, L => { cap(L, 0.076, 0.03, cuff, 0, -0.03, 0); cap(L, 0.072, 0.03, glove, 0, -ARM2 + 0.05, 0); handParts(L, ARM2, s, glove, skinC); }));
       this.torso.add(up, lo);
-      return { s, up, lo, sh: new THREE.Vector3(s * 0.32, 0.52, 0), el: V(), hand: V(), tgt: V() };
+      return { s, up, lo, sh: new THREE.Vector3(s * (fem ? 0.29 : 0.32), 0.52, 0), el: V(), hand: V(), tgt: V() };
     });
     // Jambes : cuisse, tibia + genouillère, chaussure arrondie
     const pd = shade(Lk.pants, 0.78);

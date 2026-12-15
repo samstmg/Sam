@@ -80,13 +80,13 @@ export function mapThumb(map) {
 }
 
 // Portraits faits à la demande (onglets du profil), puis gardés.
-export function bustPic(key, look) {
+export function bustPic(key, look, head) {
   if (ICON.hat[key]) return ICON.hat[key];
   try {
     const sc = new THREE.Scene(); lights(sc);
     const ch = new Character(sc, 'Recrue', 'n', look, 0x23262b, { preview: true });
     ch.setWeapon('rifle'); ch.blob.visible = false; ch.update([0, 0, 0], Math.PI + 0.45, 0.05, 0, 1 / 30, true);
-    const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 20); cam.position.set(1.0, 2.3, 2.6); cam.lookAt(0.05, 1.9, 0);
+    const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 20); if (head) { const c = Array.isArray(head) ? head : [1.75, 2.35, 0.4]; cam.position.set(c[0], c[1], c[2]); cam.lookAt(0, 2.02, 0.05); } else { cam.position.set(1.0, 2.3, 2.6); cam.lookAt(0.05, 1.9, 0); }
     const r = renderer(128, 128); r.render(sc, cam); ICON.hat[key] = r.domElement.toDataURL('image/png'); ch.dispose(sc);
   } catch (e) { ICON.hat[key] = ''; }
   return ICON.hat[key];

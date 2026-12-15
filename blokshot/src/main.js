@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { PSCALE, WEAPONS, PRIMARIES, SECONDARIES, MODES, MAPS, GUN_LADDER, GUN_KILLS, TODS, timed, kindOf, PRIM_CATS, wLvl, NADE, STREAKS, XP, xpNeed, levelOf, SKINS, CAMOS, skinOf, camoOf, HATS, PETS, ATTS, attSlots, attOf, withAtts, hatOf, petOf } from './data.js';
 import { World, rayPlayer, matColor } from './world.js';
 import { FX } from './fx.js';
-import { Character, Pet, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
+import { Character, Pet, AP_SKIN, AP_HAIR, AP_STYLE, parseAp, apStr, randomAp, viewModel, nadeMesh, teamColor, poseReload, poseCycle } from './models.js';
 import { initAudio, setVolume, SFX } from './audio.js';
 import * as NET from './net.js';
 import { SET, saveSet, Q, QUALITY, TOUCH, ld, sv, isDown, actionOf, ACTIONS, bindOf, keyName, DEFAULTS } from './settings.js';
@@ -33,7 +33,8 @@ const DIFF = [
 
 const PROT = 1.2; // protection après l'apparition (s)
 // Profil du joueur (gardé sur l'appareil) : XP, tenue, camouflage, statistiques.
-const PROF = Object.assign({ xp: 0, skin: 'recrue', camo: 'acier', hat: 'auto', pet: 'none', att: {}, kills: 0, games: 0, wins: 0 }, ld('prof', {}));
+const PROF = Object.assign({ xp: 0, skin: 'recrue', camo: 'acier', hat: 'auto', pet: 'none', att: {}, kills: 0, games: 0, wins: 0, ap: 'm.1.0.court' }, ld('prof', {}));
+if (!parseAp(PROF.ap)) PROF.ap = 'm.1.0.court';
 const myLvl = () => levelOf(PROF.xp).lvl;
 // Caractéristiques de mes armes, avec mes accessoires.
 const WS = id => withAtts(id, PROF.att && PROF.att[id]);
@@ -41,7 +42,8 @@ if (skinOf(PROF.skin).lvl > myLvl()) PROF.skin = 'recrue';
 if (camoOf(PROF.camo).lvl > myLvl()) PROF.camo = 'acier';
 if (hatOf(PROF.hat).lvl > myLvl()) PROF.hat = 'auto'; if (petOf(PROF.pet).lvl > myLvl()) PROF.pet = 'none';
 // Tenue avec le couvre-chef choisi
-const lookOf = (sk, ht) => { const k = skinOf(sk); return ht && ht !== 'auto' && hatOf(ht).id === ht ? Object.assign({}, k, { hat: ht }) : k; };
+const lookOf = (sk, ht, ap) => { const k = skinOf(sk); return Object.assign({}, k, ht && ht !== 'auto' && hatOf(ht).id === ht ? { hat: ht } : {}, ap ? { ap } : {}); };
+const safeAp = a => { const o = parseAp(a); return o ? apStr(o) : ''; };
 const saveProf = () => sv('prof', PROF);
 setVolume(SET.vol);
 
@@ -469,7 +471,7 @@ function startGame() {
   for (let i = 0; i < nb; i++) {
     const b = mkPlayer('b' + i, 'BOT ' + BOT_NAMES[i % BOT_NAMES.length], assignTeam(), true);
     b.prim = PRIMARIES[Math.floor(Math.random() * PRIMARIES.length)]; b.sec = SECONDARIES[Math.floor(Math.random() * SECONDARIES.length)];
-    b.lv = 1 + Math.floor(Math.random() * 18); { const ok = SKINS.filter(k => k.lvl <= b.lv), oc = CAMOS.filter(k => k.lvl <= b.lv); b.sk = ok[Math.floor(Math.random() * ok.length)].id; b.ht = Math.random() < 0.4 ? HATS[2 + Math.floor(Math.random() * (HATS.length - 2))].id : 'auto'; b.pt = Math.random() < 0.3 ? PETS[1 + Math.floor(Math.random() * (PETS.length - 1))].id : 'none'; b.cm = oc[Math.floor(Math.random() * oc.length)].id; }
+    b.lv = 1 + Math.floor(Math.random() * 18); { const ok = SKINS.filter(k => k.lvl <= b.lv), oc = CAMOS.filter(k => k.lvl <= b.lv); b.sk = ok[Math.floor(Math.random() * ok.length)].id; b.ht = Math.random() < 0.4 ? HATS[2 + Math.floor(Math.random() * (HATS.length - 2))].id : 'auto'; b.pt = Math.random() < 0.3 ? PETS[1 + Math.floor(Math.random() * (PETS.length - 1))].id : 'none'; b.cm = oc[Math.floor(Math.random() * oc.length)].id; b.ap = randomAp(); }
     b.ai = { next: 0, target: null, seen: 0, strafe: 1, strafeT: 0, goal: null, goalT: 0, prev: [0, 0, 0], stuckT: 0, last: null };
     G.players.set(b.id, b);
   }
@@ -543,7 +545,7 @@ function throwNade() {
 }
 
 function snapList() {
-  return [...G.players.values()].map(P => [P.id, P.name, P.team, P.bot ? 1 : 0, r2(P.p[0]), r2(P.p[1]), r2(P.p[2]), r2(P.yaw), r2(P.pitch), Math.round(P.hp), P.alive ? 1 : 0, P.w, P.kills, P.deaths, P.lvl, r2(P.an), P.sk, P.cm, P.lv, P.cr ? 1 : 0, P.rl ? 1 : 0, P.ht || 'auto', P.pt || 'none']);
+  return [...G.players.values()].map(P => [P.id, P.name, P.team, P.bot ? 1 : 0, r2(P.p[0]), r2(P.p[1]), r2(P.p[2]), r2(P.yaw), r2(P.pitch), Math.round(P.hp), P.alive ? 1 : 0, P.w, P.kills, P.deaths, P.lvl, r2(P.an), P.sk, P.cm, P.lv, P.cr ? 1 : 0, P.rl ? 1 : 0, P.ht || 'auto', P.pt || 'none', P.ap || '']);
 }
 
 /* ---------- Bots ---------- */
@@ -631,10 +633,10 @@ function onMsg(m, local) {
   if (m.t === 'snap' && !G.host) {
     const seen = new Set();
     for (const a of m.pl) {
-      const [id, name, team, bot, x, y, z, yaw, pitch, hp, alive, w, kills, deaths, lvl, an, sk, cm, lv, cr, rl, ht, pt] = a;
+      const [id, name, team, bot, x, y, z, yaw, pitch, hp, alive, w, kills, deaths, lvl, an, sk, cm, lv, cr, rl, ht, pt, ap] = a;
       seen.add(id);
       let P = G.players.get(id); if (!P) { P = mkPlayer(id, name, team, bot); G.players.set(id, P); }
-      P.name = name; P.team = team; P.bot = !!bot; P.hp = hp; P.kills = kills; P.deaths = deaths; P.sk = sk; P.cm = cm; P.lv = lv; P.ht = ht; P.pt = pt;
+      P.name = name; P.team = team; P.bot = !!bot; P.hp = hp; P.kills = kills; P.deaths = deaths; P.sk = sk; P.cm = cm; P.lv = lv; P.ht = ht; P.pt = pt; P.ap = safeAp(ap);
       if (id === G.myId) { const before = P.lvl; P.lvl = lvl; if (before !== lvl && G.room.mode === 'gun') { ME.slot = 1; resetAmmo(); } continue; }
       P.alive = !!alive; P.w = w; P.lvl = lvl; P.an = an; P.cr = cr; P.rl = rl;
       P.buf.push({ t, p: [x, y, z], yaw, pitch }); if (P.buf.length > 12) P.buf.shift();
@@ -686,7 +688,7 @@ function onMsg(m, local) {
   }
   if (m.t === 'start') {
     G.room = m.room; loadWorld(); G.phase = 'play';
-    if (!G.host) { G.endsAt = 0; for (const a of m.pl) { let P = G.players.get(a[0]); if (!P) G.players.set(a[0], P = mkPlayer(a[0], a[1], a[2], a[3])); P.team = a[2]; P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; P.alive = false; } }
+    if (!G.host) { G.endsAt = 0; for (const a of m.pl) { let P = G.players.get(a[0]); if (!P) G.players.set(a[0], P = mkPlayer(a[0], a[1], a[2], a[3])); P.team = a[2]; P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; P.ap = safeAp(a[23]); P.alive = false; } }
     ME.xpGain = 0; ME.mk = 0; ME.played = true; ME.st = { shots: 0, hitShots: 0, heads: 0, dmg: 0, kills: 0, deaths: 0, best: 0, cur: 0 }; ME.killerId = null; ME.deathPos = null; dropBody(null); clearDmgNums(); mmBuild();
     $('mmInfo').textContent = MODES[G.room.mode].name + ' · ' + G.world.map.name;
     $('feed').innerHTML = ''; show('hud'); ME.killer = ''; showDead(true, true);
@@ -720,7 +722,7 @@ function hostOnMsg(peer, m) {
     if (humans >= 8) { G.net.send(peer, { t: 'err', m: 'Le salon est plein (8 joueurs).' }); return; }
     const id = 'p' + (G.nextId++), P = mkPlayer(id, cleanName(m.name) || 'Joueur', 'n', false);
     if (PRIMARIES.includes(m.prim)) P.prim = m.prim; if (SECONDARIES.includes(m.se)) P.sec = m.se;
-    P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.lv = clamp(m.lv | 0, 1, 999); P.ht = hatOf(m.ht).id; P.pt = petOf(m.pt).id;
+    P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.lv = clamp(m.lv | 0, 1, 999); P.ht = hatOf(m.ht).id; P.pt = petOf(m.pt).id; P.ap = safeAp(m.ap);
     G.peers.set(peer, id); G.players.set(id, P);
     if (G.phase === 'play') {
       // Retire un bot si la partie est pleine
@@ -742,6 +744,7 @@ function hostOnMsg(peer, m) {
   }
   if (m.t === 'shot' && P.alive && WEAPONS[m.w]) { const o = { t: 'shot', k: id, o: m.o, e: m.e, w: m.w }; G.net.all(o, peer); onMsg(o, true); }
   if (m.t === 'hit' && G.phase === 'play') hostHit(P, m.id, m.n, m.hh, m.w);
+  if (m.t === 'look') { P.sk = skinOf(m.sk).id; P.cm = camoOf(m.cm).id; P.ht = hatOf(m.ht).id; P.pt = petOf(m.pt).id; P.ap = safeAp(m.ap); return; }
   if (m.t === 'prim') { if (PRIMARIES.includes(m.p)) P.prim = m.p; if (SECONDARIES.includes(m.s)) P.sec = m.s; }
   if (m.t === 'nade') hostNade(P, m.o, m.v);
 }
@@ -764,7 +767,7 @@ function clientOnMsg(m) {
   if (!m || typeof m !== 'object') return;
   if (m.t === 'welcome') {
     G.myId = m.id; G.room = m.room; G.code = m.code;
-    for (const a of m.pl) { const P = mkPlayer(a[0], a[1], a[2], a[3]); P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; G.players.set(a[0], P); }
+    for (const a of m.pl) { const P = mkPlayer(a[0], a[1], a[2], a[3]); P.kills = a[12]; P.deaths = a[13]; P.lvl = a[14]; P.sk = a[16]; P.cm = a[17]; P.lv = a[18]; P.ht = a[21]; P.pt = a[22]; P.ap = safeAp(a[23]); G.players.set(a[0], P); }
     if (!G.players.has(G.myId)) G.players.set(G.myId, mkPlayer(G.myId, myName(), 'n', false));
     if (m.phase === 'play') onMsg({ t: 'start', room: m.room, pl: m.pl }); else { G.phase = 'lobby'; G.lobbyPl = m.pl.filter(a => !a[3]).map(a => [a[0], a[1], a[18], a[16]]); showLobby(); }
     return;
@@ -861,8 +864,8 @@ function updateOthers(dt) {
         P.ryaw = a.yaw + angDiff(a.yaw, b.yaw) * k; P.rpitch = a.pitch + (b.pitch - a.pitch) * k;
       } else { P.ryaw = P.yaw; P.rpitch = P.pitch; }
     } else { P.ryaw = P.yaw; P.rpitch = P.pitch; }
-    const key = P.name + '|' + P.team + '|' + P.sk + '|' + P.cm + '|' + P.ht;
-    if (!P.char || P.charKey !== key) { if (P.char) P.char.dispose(scene); P.char = new Character(scene, P.name, P.team, lookOf(P.sk, P.ht), camoOf(P.cm).color); P.charKey = key; P.char.setShadow(Q().dyn && Q().shadow > 0); }
+    const key = P.name + '|' + P.team + '|' + P.sk + '|' + P.cm + '|' + P.ht + '|' + P.ap;
+    if (!P.char || P.charKey !== key) { if (P.char) P.char.dispose(scene); P.char = new Character(scene, P.name, P.team, lookOf(P.sk, P.ht, P.ap), camoOf(P.cm).color); P.charKey = key; P.char.setShadow(Q().dyn && Q().shadow > 0); }
     if (!P.gyT || now() > P.gyT) { P.gyT = now() + 0.1; P.char.groundY = groundAt(P.rp); }
     if (P.pk && now() - P.pk > (G.net && G.net.relay ? 2 : 1)) { P.pk = 0; P.hp = Math.max(P.hp, 1); } // l'hôte n'a pas confirmé : on annule
     P.char.setWeapon(P.w);
@@ -939,7 +942,7 @@ function updateCamera(dt) {
 function dropBody(P) {
   if (ME.body) { ME.body.dispose(scene); ME.body = null; }
   if (!P || !G.world) return;
-  const b = new Character(scene, myName(), P.team, skinOf(PROF.skin), camoOf(PROF.camo).color, { preview: true });
+  const b = new Character(scene, myName(), P.team, lookOf(PROF.skin, PROF.hat, PROF.ap), camoOf(PROF.camo).color, { preview: true });
   b.setWeapon(curW()); b.setShadow(Q().dyn && Q().shadow > 0); b.groundY = groundAt(P.p);
   b.update(P.p, P.yaw, 0, 0, 0, true, P.cr); ME.body = b;
 }
@@ -1162,7 +1165,13 @@ function setSec(p) {
   redrawPrim(); if (!$('prof').hidden && prTab === 'ar') drawProfile(); drawLoadout();
   resetAmmo(); SFX.ui();
 }
-function myLook(P) { P.prim = ME.prim; P.sec = ME.sec; P.sk = PROF.skin; P.cm = PROF.camo; P.ht = PROF.hat; P.pt = PROF.pet; P.lv = myLvl(); }
+// Tenue, chapeau, animal, camo ou apparence changés : les autres joueurs le voient aussi
+function sendLook() {
+  if (!G.online) return;
+  if (G.host) { const P = G.players.get('h'); if (P) { const keep = [P.prim, P.sec, P.lv]; myLook(P); [P.prim, P.sec] = keep; } }
+  else if (G.net) G.net.send({ t: 'look', sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, ap: PROF.ap });
+}
+function myLook(P) { P.prim = ME.prim; P.sec = ME.sec; P.sk = PROF.skin; P.cm = PROF.camo; P.ht = PROF.hat; P.pt = PROF.pet; P.ap = PROF.ap; P.lv = myLvl(); }
 // XP de fin de partie : renvoie le détail pour l'écran de fin.
 function awardXp(m) {
   if (!ME.played) return null;
@@ -1275,7 +1284,7 @@ async function joinRoom() {
     resetPlayers(); G.online = true; G.host = false; G.code = code; G.myId = '?';
     history.replaceState(null, '', '?salon=' + code + keepPeer());
     if (G.net.relay) toast('Connexion directe bloquée : tu passes par le relais');
-    G.net.send({ t: 'hello', v: VERSION, name: myName(), prim: ME.prim, se: ME.sec, sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, lv: myLvl() });
+    G.net.send({ t: 'hello', v: VERSION, name: myName(), prim: ME.prim, se: ME.sec, sk: PROF.skin, cm: PROF.camo, ht: PROF.hat, pt: PROF.pet, ap: PROF.ap, lv: myLvl() });
     setBusy(false);
   } catch (e) { if (tok !== connTok) return; setBusy(false); $('mErr').textContent = NET.errText(e); }
 }
@@ -1491,29 +1500,35 @@ if (TOUCH) {
 /* ---------- Profil ---------- */
 function updateMenuLvl() {
   const L = levelOf(PROF.xp);
-  $('mPic').src = pic(PROF.skin);
+  $('mPic').src = bustPic('me|' + PROF.skin + '|' + PROF.hat + '|' + PROF.ap, lookOf(PROF.skin, PROF.hat, PROF.ap));
   $('mLvl').innerHTML = `<span class="lv">${L.lvl}</span>Niveau ${L.lvl} · ${esc(skinOf(PROF.skin).name)}`;
   $('mXp').style.width = Math.round(L.into / L.need * 100) + '%'; $('mXpT').textContent = `${L.into} / ${L.need} XP`;
   $('scName').textContent = myName(); $('scSkin').textContent = `Niveau ${L.lvl} · tenue ${skinOf(PROF.skin).name} · camo ${camoOf(PROF.camo).name}`;
 }
-let prTab = 'sk';
+let prTab = 'ap';
+const PR_GROUPS = { ap: ['ap'], tn: ['sk', 'ht'], wp: ['ar', 'cm'], pt: ['pt'], tr: ['tr'] }, PR_SUB = { sk: 'Tenues', ht: 'Chapeaux', ar: 'Armes et accessoires', cm: 'Revêtements' };
+const prLast = { tn: 'sk', wp: 'ar' };
+const groupOf = t => Object.keys(PR_GROUPS).find(g => PR_GROUPS[g].includes(t)) || 'ap';
 function drawProfile() {
   const L = levelOf(PROF.xp);
-  $('prHead').innerHTML = `<div class="xprow"><b><span class="lv big">${L.lvl}</span>Niveau ${L.lvl}</b><span class="small">${L.into} / ${L.need} XP</span></div><div class="xpbar"><i style="width:${Math.round(L.into / L.need * 100)}%"></i></div>
-    <div class="stats"><div><b>${PROF.games}</b><span>parties</span></div><div><b>${PROF.wins}</b><span>victoires</span></div><div><b>${PROF.kills}</b><span>éliminations</span></div><div><b>${(PROF.kills / Math.max(1, PROF.deaths || 0)).toFixed(1)}</b><span>ratio</span></div><div><b>${PROF.heads || 0}</b><span>tirs à la tête</span></div><div><b>${PROF.best || 0}</b><span>meilleure série</span></div></div>
+  $('prHead').innerHTML = `<div class="xprow"><b><span class="lv big">${L.lvl}</span>Niveau ${L.lvl}</b><span class="small">${L.into} / ${L.need} XP</span></div><div class="xpbar"><i style="width:${Math.round(L.into / L.need * 100)}%"></i></div>`;
+  const statsHtml = `<div class="stats"><div><b>${PROF.games}</b><span>parties</span></div><div><b>${PROF.wins}</b><span>victoires</span></div><div><b>${PROF.kills}</b><span>éliminations</span></div><div><b>${(PROF.kills / Math.max(1, PROF.deaths || 0)).toFixed(1)}</b><span>ratio</span></div><div><b>${PROF.heads || 0}</b><span>tirs à la tête</span></div><div><b>${PROF.best || 0}</b><span>meilleure série</span></div></div>
     <p class="small" style="margin:8px 0 0">XP : ${XP.kill} par élimination, +${XP.head} à la tête, bonus de série, ${XP.game} par partie, ${XP.win} pour une victoire.</p>`;
   const card = (attr, on, lock, img, name, lvl, cls = '') => `<button class="sk" ${attr} aria-pressed="${on}" ${lock ? 'disabled' : ''}>${img ? `<img ${cls} src="${img}" alt="">` : `<span class="noimg">∅</span>`}<b>${esc(name)}</b><small>${lock ? '🔒 niveau ' + lvl : on ? 'équipé' : 'disponible'}</small></button>`;
   const tab = prTab;
   if (tab === 'sk') $('prSkins').innerHTML = SKINS.map(k => card(`data-k="${k.id}"`, PROF.skin === k.id, k.lvl > L.lvl, pic(k.id), k.name, k.lvl)).join('');
-  if (tab === 'ht') $('prHats').innerHTML = HATS.map(h => card(`data-h="${h.id}"`, PROF.hat === h.id, h.lvl > L.lvl, bustPic(PROF.skin + '|' + h.id, lookOf(PROF.skin, h.id)), h.name, h.lvl)).join('');
+  if (tab === 'ht') $('prHats').innerHTML = HATS.map(h => card(`data-h="${h.id}"`, PROF.hat === h.id, h.lvl > L.lvl, bustPic(PROF.skin + '|' + h.id + '|' + PROF.ap, lookOf(PROF.skin, h.id, PROF.ap)), h.name, h.lvl)).join('');
   if (tab === 'pt') $('prPets').innerHTML = PETS.map(h => card(`data-pt="${h.id}"`, PROF.pet === h.id, h.lvl > L.lvl, petPic(h.id), h.name, h.lvl)).join('');
   if (tab === 'cm') $('prCamos').innerHTML = CAMOS.map(k => card(`data-c="${k.id}"`, PROF.camo === k.id, k.lvl > L.lvl, ICON.cm[k.id] || '', k.name, k.lvl, 'class="g"')).join('');
   if (tab === 'ar') drawArmory(L.lvl);
-  if (tab === 'tr') drawTiers(L.lvl);
+  if (tab === 'tr') drawTiers(L.lvl, statsHtml);
+  if (tab === 'ap') drawAppearance();
   iconsDone();
-  const box = { sk: 'prSkins', ht: 'prHats', pt: 'prPets', cm: 'prCamos', ar: 'prArm', tr: 'prTiers' };
+  const box = { ap: 'prAp', sk: 'prSkins', ht: 'prHats', pt: 'prPets', cm: 'prCamos', ar: 'prArm', tr: 'prTiers' };
   for (const k in box) $(box[k]).hidden = k !== tab;
-  for (const b of $('prTabs').children) b.setAttribute('aria-selected', b.dataset.t === tab);
+  const g = groupOf(tab);
+  for (const b of $('prTabs').children) b.setAttribute('aria-selected', b.dataset.g === g);
+  $('prSub').innerHTML = PR_GROUPS[g].length > 1 ? PR_GROUPS[g].map(t => `<button data-t="${t}" aria-pressed="${t === tab}">${PR_SUB[t]}</button>`).join('') : '';
 }
 // Onglet Armes : choix des armes (principale et secondaire), puis accessoires de l'arme choisie.
 let arW = null;
@@ -1533,15 +1548,15 @@ function drawArmory(lvl) {
 function rewardsAt(l) {
   const R = [];
   for (const k of SKINS) if (k.lvl === l) R.push([pic(k.id), k.name, 'Tenue']);
-  for (const h of HATS) if (h.lvl === l && h.id !== 'auto' && h.id !== 'none') R.push([bustPic(PROF.skin + '|' + h.id, lookOf(PROF.skin, h.id)), h.name, 'Chapeau']);
+  for (const h of HATS) if (h.lvl === l && h.id !== 'auto' && h.id !== 'none') R.push([bustPic(PROF.skin + '|' + h.id + '|' + PROF.ap, lookOf(PROF.skin, h.id, PROF.ap)), h.name, 'Chapeau']);
   for (const h of PETS) if (h.lvl === l && h.id !== 'none') R.push([petPic(h.id), h.name, 'Animal']);
   for (const k of CAMOS) if (k.lvl === l) R.push([ICON.cm[k.id] || '', k.name, 'Revêtement']);
   for (const w of Object.values(WEAPONS)) if ((w.lvl || 1) === l && w.slot) R.push([ICON.c[w.id] || '', w.name, w.type]);
   for (const sl in ATTS) for (const a of ATTS[sl].list) if (a.id && a.lvl === l) R.push(['🔧', a.name, 'Accessoire · ' + ATTS[sl].name]);
   return R;
 }
-function drawTiers(lvl) {
-  let h = `<p class="small" style="margin:0 0 8px">Gagne de l'XP en jouant : chaque niveau débloque des récompenses. Tu es au niveau <b>${lvl}</b>.</p>`;
+function drawTiers(lvl, stats) {
+  let h = `<span class="lab" style="margin-top:2px">Tes statistiques</span>${stats || ''}<span class="lab">Récompenses par niveau</span><p class="small" style="margin:0 0 8px">Gagne de l'XP en jouant : chaque niveau débloque des récompenses. Tu es au niveau <b>${lvl}</b>.</p>`;
   for (let l = 1; l <= 50; l++) {
     const R = rewardsAt(l); if (!R.length) continue;
     h += `<div class="tier ${l < lvl ? 'done' : l === lvl ? 'cur' : 'lock'}" ${l === lvl ? 'id="trCur"' : ''}><b><em>${l <= lvl ? '✅' : '🔒'}</em>Niv. ${l}</b><div class="rw">${R.map(([img, n, t]) => `<span>${img.startsWith('data:') ? `<img src="${img}" alt="">` : `<b class="ico">${img || '🎁'}</b>`}<span style="display:block;background:none;padding:0">${esc(n)}<i>${esc(t)}</i></span></span>`).join('')}</div></div>`;
@@ -1553,7 +1568,37 @@ let prFrom = 'menu';
 function openProfile(tab) { initAudio(); prFrom = G.phase === 'lobby' ? 'lobby' : 'menu'; if (tab) prTab = tab; arW = null; drawProfile(); $(prFrom).hidden = true; $('prof').hidden = false; }
 $('bProf').onclick = () => openProfile();
 $('prClose').onclick = () => { $('prof').hidden = true; updateMenuLvl(); if (prFrom === 'lobby' && G.phase === 'lobby') { show('lobby'); drawLoadout(); } else show('menu'); };
-$('prTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prTab = b.dataset.t; SFX.ui(); drawProfile(); });
+$('prTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = b.dataset.g; prTab = prLast[g] || PR_GROUPS[g][0]; SFX.ui(); drawProfile(); });
+$('prSub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prTab = b.dataset.t; prLast[groupOf(prTab)] = prTab; SFX.ui(); drawProfile(); });
+// Onglet Apparence : homme ou femme, peau, coupe et couleur des cheveux
+function drawAppearance() {
+  const a = parseAp(PROF.ap), hex = c => '#' + c.toString(16).padStart(6, '0');
+  const styleCard = ([id, name]) => {
+    const ap = apStr(Object.assign({}, a, { hs: id }));
+    return `<button class="sk" data-ahs="${id}" aria-pressed="${a.hs === id}"><img src="${bustPic('st|' + PROF.skin + '|' + ap, lookOf(PROF.skin, 'none', ap), true)}" alt=""><b>${esc(name)}</b></button>`;
+  };
+  const hatHides = PROF.hat !== 'none' && (PROF.hat !== 'auto' || (skinOf(PROF.skin).hat || 'band') !== 'band');
+  $('prAp').innerHTML = `<span class="lab">Personnage</span>
+    <div class="sexe"><button data-asx="m" aria-pressed="${a.sx === 'm'}">👨 Homme</button><button data-asx="f" aria-pressed="${a.sx === 'f'}">👩 Femme</button></div>
+    <span class="lab">Couleur de peau</span>
+    <div class="swat">${AP_SKIN.map(([n, c], i) => `<button data-ask="${i}" aria-pressed="${a.sk === i}" title="${esc(n)}" aria-label="${esc(n)}" style="background:${hex(c)}"></button>`).join('')}</div>
+    <span class="lab">Couleur des cheveux</span>
+    <div class="swat">${AP_HAIR.map(([n, c], i) => `<button data-ahc="${i}" aria-pressed="${a.hc === i}" title="${esc(n)}" aria-label="${esc(n)}" style="background:${hex(c)}"></button>`).join('')}</div>
+    <span class="lab">Coupe de cheveux</span>
+    <div class="styles">${AP_STYLE.map(styleCard).join('')}</div>
+    <div class="aprow"><small>${hatHides ? 'Ton chapeau cache une partie des cheveux (onglet Tenue › Chapeaux : « Aucun »).' : 'Tout est gratuit et se change quand tu veux.'}</small><button class="btn alt sm" data-arand style="margin:0;width:auto;padding:0 14px;flex:0 0 auto">🎲 Au hasard</button></div>`;
+}
+$('prAp').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const a = parseAp(PROF.ap);
+  if (b.dataset.asx) { a.sx = b.dataset.asx; if (a.sx === 'f' && ['rase', 'chauve', 'pics'].includes(a.hs)) a.hs = 'long'; }
+  else if (b.dataset.ask) a.sk = +b.dataset.ask;
+  else if (b.dataset.ahc) a.hc = +b.dataset.ahc;
+  else if (b.dataset.ahs) a.hs = b.dataset.ahs;
+  else if (b.dataset.arand != null) Object.assign(a, parseAp(randomAp()));
+  else return;
+  PROF.ap = apStr(a); saveProf(); sendLook(); SFX.ui(); drawProfile(); updateMenuLvl();
+});
 $('prof').addEventListener('click', e => {
   const wb = e.target.closest('#prWpn button');
   if (wb) { if (wb.dataset.c) { primCat = wb.dataset.c; SFX.ui(); drawProfile(); } else if (!wb.classList.contains('lk')) { if (wb.dataset.s) { setSec(wb.dataset.s); arW = wb.dataset.s; } else { setPrim(wb.dataset.p); arW = wb.dataset.p; } drawProfile(); } return; }
@@ -1562,7 +1607,7 @@ $('prof').addEventListener('click', e => {
   if (ab && !ab.disabled) { const c = PROF.att[arW] = Object.assign({}, PROF.att[arW]); c[ab.dataset.sl] = ab.dataset.a; if (!c[ab.dataset.sl]) delete c[ab.dataset.sl]; saveProf(); resetAmmo(); SFX.ui(); drawProfile(); return; }
   const b = e.target.closest('button.sk'); if (!b || b.disabled) return;
   if (b.dataset.k) PROF.skin = b.dataset.k; if (b.dataset.c) PROF.camo = b.dataset.c; if (b.dataset.h) PROF.hat = b.dataset.h; if (b.dataset.pt) PROF.pet = b.dataset.pt;
-  saveProf(); SFX.ui(); drawProfile(); updateMenuLvl();
+  saveProf(); sendLook(); SFX.ui(); drawProfile(); updateMenuLvl();
 });
 
 /* ---------- Menu ---------- */
@@ -1644,10 +1689,10 @@ let showPet = null, panR = 0, panT = -1;
 function showcase(dt, t) {
   const on = G.phase === 'menu' && G.world && G.world.map.id === 'warehouse';
   if (!on) { if (showChar) { showChar.dispose(scene); showChar = null; showKey = ''; } if (showPet) { showPet.dispose(); showPet = null; } if (camera.view && camera.view.enabled) camera.clearViewOffset(); return false; }
-  const key = PROF.skin + '|' + PROF.camo + '|' + myName() + '|' + ME.prim + '|' + PROF.hat;
+  const key = PROF.skin + '|' + PROF.camo + '|' + myName() + '|' + ME.prim + '|' + PROF.hat + '|' + PROF.ap;
   if (!showChar || showKey !== key) {
     if (showChar) showChar.dispose(scene);
-    showChar = new Character(scene, myName(), 'n', lookOf(PROF.skin, PROF.hat), camoOf(PROF.camo).color, { preview: true }); showChar.setWeapon(ME.prim); showChar.setShadow(Q().shadow > 0); showKey = key;
+    showChar = new Character(scene, myName(), 'n', lookOf(PROF.skin, PROF.hat, PROF.ap), camoOf(PROF.camo).color, { preview: true }); showChar.setWeapon(ME.prim); showChar.setShadow(Q().shadow > 0); showKey = key;
     renderer.shadowMap.needsUpdate = true;
   }
   const narrow = innerWidth < 760, X = narrow ? 0 : 1;
@@ -1704,4 +1749,4 @@ menuWorld();
 buildXh(); applyAllSettings(); updateMenuLvl();
 show('menu');
 frame();
-window.__bs = { ICON, gunPic, SFX, killP, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, show, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };
+window.__bs = { ICON, gunPic, SFX, killP, scene, Character, SKINS, skinOf, camoOf, THREE, fxs, G, ME, me, startGame, fire, onMsg, throwNade, keys, PROF, camera, WEAPONS, SET, applyQuality, show, bustPic, lookOf, setMap: id => { unloadWorld(); setWorld(MAPS[id]); } };

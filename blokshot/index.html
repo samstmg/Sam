@@ -229,7 +229,22 @@ input[type=range]{padding:0;border:0;accent-color:var(--acc);background:none}
 .sk img{width:76px;height:76px;border-radius:10px;background:#252a36}.sk img.g{width:92px;height:36px;object-fit:contain;background:none;margin:20px 0}
 .sk[aria-pressed=true]{border-color:var(--acc);background:#262118}.sk:disabled{cursor:default}.sk:disabled img{filter:grayscale(1) brightness(.5)}
 .sk b{font-size:13.5px}.sk small{font-size:11px;color:var(--mut)}
-.skgrid.arm,.skgrid.tiers{display:block}
+.skgrid.arm,.skgrid.tiers,.skgrid.apgrid{display:block}
+#prTabs button{font-size:13.5px;padding:9px 8px}
+.subtabs{display:flex;gap:6px;margin:0 0 10px}.subtabs:empty{display:none}
+.subtabs button{padding:6px 14px;border-radius:999px;background:var(--card);font-weight:700;font-size:13px;color:#c9ccd6}
+.subtabs button[aria-pressed=true]{background:var(--acc);color:var(--ink)}
+.apgrid .lab:first-child{margin-top:2px}
+.sexe{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sexe button{padding:12px;border-radius:14px;background:var(--card);border:2px solid transparent;font-weight:800;font-size:15px}
+.sexe button[aria-pressed=true]{border-color:var(--acc);background:#262118}
+.swat{display:flex;flex-wrap:wrap;gap:9px}
+.swat button{width:36px;height:36px;border-radius:50%;border:3px solid #12151c;box-shadow:0 0 0 2px #2a2f3c;cursor:pointer}
+.swat button[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.styles .sk img{width:64px;height:64px}
+.aprow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
+.aprow small{color:var(--mut);font-size:12px}
 .arm .wpns{margin-bottom:6px}.edhead{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 2px;padding-top:12px;border-top:1px solid var(--line)}.edhead>span{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-right:4px}
 .edhead button{padding:6px 12px;border-radius:999px;background:var(--card);color:var(--txt);font-size:13px;font-weight:700}.edhead button[aria-pressed=true]{background:var(--acc);color:#1a1408}
 .ld{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ld div{background:var(--card);border-radius:12px;padding:8px 10px}.ld img{display:block;height:34px;max-width:100%;object-fit:contain;margin-bottom:4px}.ld b{font-size:13.5px}.ld small{display:block;font-size:11px;color:var(--mut);line-height:1.35}
@@ -399,8 +414,9 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
       <button class="back" id="prBack">← Retour</button>
       <h2 class="t">Profil</h2>
       <div id="prHead"></div>
-      <div class="tabs" id="prTabs"><button data-t="tr" aria-selected="false">Paliers</button><button data-t="sk" aria-selected="true">Tenues</button><button data-t="ht" aria-selected="false">Chapeaux</button><button data-t="pt" aria-selected="false">Animaux</button><button data-t="ar" aria-selected="false">Armes</button><button data-t="cm" aria-selected="false">Revêtements</button></div>
-      <div class="skgrid" id="prSkins"></div><div class="skgrid" id="prHats" hidden></div><div class="skgrid" id="prPets" hidden></div><div class="skgrid" id="prCamos" hidden></div>
+      <div class="tabs" id="prTabs"><button data-g="ap">🙂 Apparence</button><button data-g="tn">👕 Tenue</button><button data-g="wp">🔫 Armes</button><button data-g="pt">🐾 Animal</button><button data-g="tr">⭐ Progression</button></div>
+      <div class="subtabs" id="prSub"></div>
+      <div class="skgrid apgrid" id="prAp" hidden></div><div class="skgrid" id="prSkins"></div><div class="skgrid" id="prHats" hidden></div><div class="skgrid" id="prPets" hidden></div><div class="skgrid" id="prCamos" hidden></div>
       <div class="skgrid arm" id="prArm" hidden></div><div class="skgrid tiers" id="prTiers" hidden></div>
       <button class="btn" id="prClose">OK</button>
     </div>
