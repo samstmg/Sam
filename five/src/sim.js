@@ -167,9 +167,11 @@ export class Match {
         if (d >= ZR) continue;
         const own = -this.side(p.team) === sg;
         if (p.human && this.ctl[p.human] === p.i) {
-          if (d > ZR - 0.5) continue; // tolérance : on peut mordre la ligne
-          if (!own) { this.ev('msg', 'Surface interdite : relance du gardien', 2); this.gkBall(1 - p.team); return; }
-          if (hyp(b.x - sg * HL, b.z) < 11) { this.ev('msg', 'Défenseur dans la surface', 1.5); this.freeKick(1 - p.team, 0, 0, true); return; }
+          if (d > ZR - 0.4) continue; // tolérance : on peut mordre la ligne
+          // Faute seulement s'il joue le ballon dans la surface ; sinon on le repousse dehors
+          const plays = b.owner === p.i || (b.last === p.i && this.t - b.lastT < 0.05);
+          if (plays && !own) { this.ev('msg', 'Surface interdite : relance du gardien', 2); this.gkBall(1 - p.team); return; }
+          if (plays && own) { this.ev('msg', 'Défenseur dans la surface : penalty', 1.5); this.freeKick(1 - p.team, 0, 0, true); return; }
         }
         const k = ZR / Math.max(d, 0.01); p.x = sg * HL + (p.x - sg * HL) * k; p.z *= k;
       }
