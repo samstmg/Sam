@@ -64,7 +64,9 @@ function addAtts(g, id, att) {
     if (att.m === 'comp') { g.add(cyl(r * 1.15, 0.08, metal, T.x, T.y, T.z - 0.035, 12)); for (const z of [-0.015, -0.04, -0.062]) g.add(box(0.016, 0.006, 0.008, dark, T.x, T.y + r * 1.15, T.z + z)); T.z -= 0.08; }
   }
   if (sight && att.o && !W.zoom) {
-    const S = sight.position, base = !['rifle', 'smg'].includes(k), y = base ? S.y + 0.045 : S.y, z = S.z - (pist ? 0.02 : 0.06);
+    // Le viseur se pose sur le dessus de l'arme (rail, poignée de transport…) quand le modèle l'indique
+    const S = sight.position, O = mk('optic'), base = !O && !['rifle', 'smg'].includes(k);
+    const y = O ? O.position.y + ({ red: 0.034, holo: 0.043, acog: 0.043 }[att.o] || 0.034) : base ? S.y + 0.045 : S.y, z = O ? O.position.z : S.z - (pist ? 0.02 : 0.06);
     if (base) g.add(box(0.026, 0.02, 0.07, metal, 0, y - 0.035, z));
     if (att.o === 'red') { g.add(box(0.05, 0.008, 0.05, dark, 0, y - 0.028, z), box(0.008, 0.05, 0.03, dark, 0.024, y, z), box(0.008, 0.05, 0.03, dark, -0.024, y, z), box(0.05, 0.008, 0.03, dark, 0, y + 0.026, z), box(0.04, 0.04, 0.002, new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.2, depthWrite: false }), 0, y, z - 0.012), box(0.005, 0.005, 0.002, new THREE.MeshBasicMaterial({ color: 0xff2a2a }), 0, y, z - 0.014)); }
     if (att.o === 'holo') { g.add(box(0.064, 0.012, 0.09, dark, 0, y - 0.034, z), box(0.009, 0.064, 0.09, dark, 0.03, y, z), box(0.009, 0.064, 0.09, dark, -0.03, y, z), box(0.064, 0.01, 0.09, dark, 0, y + 0.034, z), box(0.05, 0.05, 0.003, new THREE.MeshBasicMaterial({ color: 0x8fd0ff, transparent: true, opacity: 0.2, depthWrite: false }), 0, y, z - 0.04), box(0.012, 0.002, 0.002, new THREE.MeshBasicMaterial({ color: 0x3aff6a }), 0, y, z - 0.042), box(0.002, 0.012, 0.002, new THREE.MeshBasicMaterial({ color: 0x3aff6a }), 0, y, z - 0.042)); }
@@ -598,7 +600,7 @@ const _fw = new THREE.Vector3(0, 0, -1), _pl = new THREE.Vector3(), _pa = new TH
 export function viewModel(id, camo, sleeveColor = 0x2b2f3a, att = null) {
   const g = new THREE.Group(), gloveM = phong(0x24262a, 25), knuckM = lam(0x3b3e44), sleeve = lam(sleeveColor), cuffM = lam(new THREE.Color(sleeveColor).multiplyScalar(0.7).getHex()), skinM = lam(0xd9a882);
   const gun = gunMesh(id, camo, att); g.add(gun);
-  const real = !!MODELS[id];
+  const real = !!MODELS[id], gunId = id;
   id = kindOf(id);
   // Main en mitaine (doigts repliés qui dépassent, phalanges, pouce) et manche arrondie avec revers
   const RB = (w, h, d, r, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, r), m); o.position.set(x, y, z); return o; };
@@ -638,8 +640,8 @@ export function viewModel(id, camo, sleeveColor = 0x2b2f3a, att = null) {
   rh.visible = false; g.add(rh);
   const shell = box(0.035, 0.035, 0.08, lam(0xc0392b), 0, 0.05, 0); shell.visible = false; rh.add(shell);
   const mag = gun.getObjectByName('mag'), pump = gun.getObjectByName('pump'), bolt = gun.getObjectByName('bolt');
-  const sight = gun.getObjectByName('sight'), eye = gun.getObjectByName('eye');
-  Object.assign(g.userData, { lh, rh, shell, mag, pump, bolt, port: gun.getObjectByName('port'), sight: sight ? (eye ? new THREE.Vector3(sight.position.x, sight.position.y, eye.position.z) : sight.position.clone()) : null, magRest: mag ? mag.position.clone() : null, magRot: mag ? mag.rotation.x : 0, pumpRest: pump ? pump.position.clone() : null, boltRest: bolt ? bolt.position.clone() : null });
+  const sight = gun.getObjectByName('sight'), eye = gun.getObjectByName('eye'), optic = gun.getObjectByName('optic');
+  Object.assign(g.userData, { lh, rh, shell, mag, pump, bolt, port: gun.getObjectByName('port'), sight: sight ? (eye ? new THREE.Vector3(sight.position.x, sight.position.y, optic && att && att.o && !(WEAPONS[gunId] || {}).zoom ? optic.position.z + 0.25 - 0.46 : eye.position.z) : sight.position.clone()) : null, magRest: mag ? mag.position.clone() : null, magRot: mag ? mag.rotation.x : 0, pumpRest: pump ? pump.position.clone() : null, boltRest: bolt ? bolt.position.clone() : null });
   return g;
 }
 

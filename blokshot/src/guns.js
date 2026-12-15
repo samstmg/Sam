@@ -3,7 +3,7 @@
 // de l'arme, extrudée sur son épaisseur, aux vraies proportions (en mètres).
 // Repère : l'avant est vers -z, le haut vers +y. Les modèles sont dessinés avec l'axe du canon à y = 0 et la
 // détente vers z = 0, puis remontés (DY) pour tomber dans la main du joueur.
-// Points nommés utilisés par le jeu : tip (bouche), sight (point de visée), eye (si présent : profondeur de la caméra quand on vise), hR / hL (mains), port (éjection),
+// Points nommés utilisés par le jeu : tip (bouche), sight (point de visée), eye (si présent : profondeur de la caméra quand on vise), optic (dessus du rail où se posent les viseurs), hR / hL (mains), port (éjection),
 // et les groupes mag (chargeur), pump (pompe), bolt (culasse).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -198,7 +198,7 @@ function AR(g, P, M, o) {
   // Chargeur STANAG 30 coups (légèrement courbe)
   named(g, 'mag', 0, -0.074, -0.098, 0.06, Q => magazine(Q, M, 0.062, 0.17, 0.028, 0.023, 3));
   mark(g, 'port', 0.02, 0.01, -0.06); mark(g, 'tip', 0, 0, zT); mark(g, 'hR', 0, -0.09, 0.04);
-  mark(g, 'hL', 0, -0.045, -0.27); mark(g, 'sight', 0, SY, 0.05);
+  mark(g, 'hL', 0, -0.045, -0.27); mark(g, 'sight', 0, SY, 0.05); mark(g, 'optic', 0, 0.043, -0.01);
 }
 
 // AK-47 / AKM : boîtier en tôle et couvercle arrondi, hausse à curseur, tube de gaz et garde-main bois,
@@ -255,7 +255,7 @@ function AK(g, P, M, o) {
   // Chargeur banane
   named(g, 'mag', 0, -0.031, -0.104, 0.04, Q => magazine(Q, M, 0.074, 0.19, 0.075, 0.026, 3));
   mark(g, 'port', 0.022, 0.006, -0.035); mark(g, 'tip', 0, 0, -0.48); mark(g, 'hR', 0, -0.085, 0.06);
-  mark(g, 'hL', 0, -0.05, -0.27); mark(g, 'sight', 0, SY, -0.152);
+  mark(g, 'hL', 0, -0.05, -0.27); mark(g, 'sight', 0, SY, -0.152); mark(g, 'optic', 0, 0.034, 0.0);
 }
 
 // FAMAS F1 : bullpup en polymère noir, grande poignée de transport (« clairon ») avec les organes de visée,
@@ -304,7 +304,7 @@ function FAMAS(g, P, M, o) {
     Q.box(M.dark, 0.028, 0.008, 0.07, 0, -0.12, 0.002);
   });
   mark(g, 'port', 0.026, -0.015, 0.165); mark(g, 'tip', 0, 0, -0.38); mark(g, 'hR', 0, -0.11, 0.03);
-  mark(g, 'hL', 0, -0.07, -0.15); mark(g, 'sight', 0, SY, 0.06); mark(g, 'eye', 0, SY, 0.07 - 0.46);
+  mark(g, 'hL', 0, -0.07, -0.15); mark(g, 'sight', 0, SY, 0.06); mark(g, 'eye', 0, SY, 0.07 - 0.46); mark(g, 'optic', 0, 0.084, -0.08);
 }
 
 // FN SCAR-H : grand boîtier supérieur en alu avec rail intégral et rails latéraux, boîtier inférieur polymère,
@@ -340,7 +340,7 @@ function SCAR(g, P, M, o) {
   P.ext(M.dark, [[0.372, 0.02], [0.385, 0.02], [0.385, -0.096], [0.372, -0.096]], 0.044);
   named(g, 'mag', 0, -0.078, -0.098, 0.04, Q => magazine(Q, M, 0.082, 0.12, 0.012, 0.028, 2));
   mark(g, 'port', 0.026, 0.006, -0.06); mark(g, 'tip', 0, 0, zT); mark(g, 'hR', 0, -0.095, 0.045);
-  mark(g, 'hL', 0, -0.045, -0.29); mark(g, 'sight', 0, SY, 0.07);
+  mark(g, 'hL', 0, -0.045, -0.29); mark(g, 'sight', 0, SY, 0.07); mark(g, 'optic', 0, 0.045, -0.03);
 }
 
 /* ---------- Pistolets-mitrailleurs ---------- */
@@ -388,7 +388,7 @@ function MP5(g, P, M, o) {
   }
   named(g, 'mag', 0, -0.03, -0.093, 0.06, Q => magazine(Q, M, 0.045, 0.16, 0.06, 0.022, 3));
   mark(g, 'port', 0.024, 0.01, -0.075); mark(g, 'tip', 0, o.sd ? -0.002 : 0, o.sd ? -0.56 : -0.39); mark(g, 'hR', 0, -0.1, 0.06);
-  mark(g, 'hL', 0, -0.045, -0.28); mark(g, 'sight', 0, SY, 0.045);
+  mark(g, 'hL', 0, -0.045, -0.28); mark(g, 'sight', 0, SY, 0.045); mark(g, 'optic', 0, 0.03, -0.05);
 }
 // UZI : boîtier rectangulaire en tôle à couvercle rainuré, chargeur dans la poignée, poussoir d'armement sur le dessus,
 // garde-main polymère, crosse métallique repliable.
@@ -421,7 +421,7 @@ function UZI(g, P, M, o) {
     Q.box(M.dark, 0.028, 0.008, 0.044, 0, -0.064, 0.002);
   });
   mark(g, 'port', 0.025, 0.006, -0.05); mark(g, 'tip', 0, 0, -0.25); mark(g, 'hR', 0, -0.095, 0.03);
-  mark(g, 'hL', 0, -0.065, -0.14); mark(g, 'sight', 0, SY, 0.072);
+  mark(g, 'hL', 0, -0.065, -0.14); mark(g, 'sight', 0, SY, 0.072); mark(g, 'optic', 0, 0.034, -0.02);
 }
 // FN P90 : bullpup aux formes arrondies, poignée trou de pouce, chargeur translucide couché sur le dessus,
 // viseur réflex intégré.
@@ -449,7 +449,7 @@ function P90(g, P, M, o) {
     for (let z = -0.19; z < 0.18; z += 0.012) Q.box(M.brass, 0.05, 0.004, 0.004, 0, 0.012, z);
   });
   mark(g, 'port', 0, -0.124, 0.17 + Z); mark(g, 'tip', 0, 0, -0.285 + Z); mark(g, 'hR', 0, -0.08, 0.1 + Z);
-  mark(g, 'hL', 0, -0.06, -0.09 + Z); mark(g, 'sight', 0, 0.072, -0.02 + Z); mark(g, 'eye', 0, 0.072, -0.03 + Z - 0.46);
+  mark(g, 'hL', 0, -0.06, -0.09 + Z); mark(g, 'sight', 0, 0.072, -0.02 + Z); mark(g, 'eye', 0, 0.072, -0.03 + Z - 0.46); mark(g, 'optic', 0, 0.103, -0.12 + Z);
 }
 // Thompson M1928 : boîtier usiné, canon à ailettes, compensateur Cutts, poignée avant verticale et crosse en noyer,
 // chargeur camembert.
@@ -479,7 +479,7 @@ function THOMPSON(g, P, M, o) {
     for (let a = 0; a < 6; a++) Q.box(M.dark, 0.048, 0.002, 0.05, 0, -0.072 + Math.sin(a) * 0.0, 0, a * 0.524);
   });
   mark(g, 'port', 0.024, 0.02, -0.04); mark(g, 'tip', 0, 0, -0.4); mark(g, 'hR', 0, -0.1, 0.075);
-  mark(g, 'hL', 0, -0.075, -0.25); mark(g, 'sight', 0, SY, 0.08);
+  mark(g, 'hL', 0, -0.075, -0.25); mark(g, 'sight', 0, SY, 0.08); mark(g, 'optic', 0, 0.04, 0.0);
 }
 // HK UMP : boîtier polymère carré, rails, garde-main rainuré, chargeur droit, crosse squelette repliable.
 function UMP(g, P, M, o) {
@@ -501,7 +501,7 @@ function UMP(g, P, M, o) {
   P.ext(M.dark, [[0.35, 0.01], [0.36, 0.01], [0.36, -0.088], [0.35, -0.088]], 0.036);
   named(g, 'mag', 0, -0.044, -0.102, 0.03, Q => magazine(Q, M, 0.058, 0.13, 0.01, 0.028, 2));
   mark(g, 'port', 0.026, 0.008, -0.05); mark(g, 'tip', 0, 0, -0.29); mark(g, 'hR', 0, -0.095, 0.045);
-  mark(g, 'hL', 0, -0.06, -0.19); mark(g, 'sight', 0, SY, 0.055);
+  mark(g, 'hL', 0, -0.06, -0.19); mark(g, 'sight', 0, SY, 0.055); mark(g, 'optic', 0, 0.043, -0.05);
 }
 
 /* ---------- Mitrailleuses ---------- */
@@ -542,7 +542,7 @@ function M249(g, P, M, o) {
     for (let i = 0; i < 6; i++) { Q.box(M.brass, 0.01, 0.01, 0.055, -0.036, 0.004 + i * 0.011, -0.02 + i * 0.0, 0, 0, 0.35); Q.box(M.metal, 0.012, 0.004, 0.03, -0.036, 0.004 + i * 0.011, -0.02, 0, 0, 0.35); }
   });
   mark(g, 'port', 0.031, -0.01, -0.06); mark(g, 'tip', 0, 0, -0.705); mark(g, 'hR', 0, -0.1, 0.06);
-  mark(g, 'hL', 0, -0.07, -0.3); mark(g, 'sight', 0, SY, 0.048);
+  mark(g, 'hL', 0, -0.07, -0.3); mark(g, 'sight', 0, SY, 0.048); mark(g, 'optic', 0, 0.071, -0.08);
 }
 // PKM : boîtier en tôle, capot d'alimentation nervuré, canon cannelé, cache-flamme conique, tube de gaz dessous,
 // poignée de transport en bois, crosse squelette en bois, caisse à bande.
@@ -581,7 +581,7 @@ function PKM(g, P, M, o) {
     for (let i = 0; i < 5; i++) Q.box(M.brass, 0.01, 0.01, 0.055, 0.03, 0.004 + i * 0.009, 0, 0, 0, -0.4);
   });
   mark(g, 'port', 0.026, -0.008, 0.03); mark(g, 'tip', 0, 0, -0.785); mark(g, 'hR', 0, -0.095, 0.075);
-  mark(g, 'hL', 0, -0.06, -0.33); mark(g, 'sight', 0, SY, -0.18);
+  mark(g, 'hL', 0, -0.06, -0.33); mark(g, 'sight', 0, SY, -0.18); mark(g, 'optic', 0, 0.046, -0.06);
 }
 
 /* ---------- Fusils de précision ---------- */
@@ -747,7 +747,7 @@ function PUMP(g, P, M, o) {
   });
   named(g, 'mag', 0, -0.04, -0.03, 0, Q => { Q.box(M.metal, 0.02, 0.004, 0.05, 0, 0, 0); });
   mark(g, 'port', 0.022, 0.004, -0.06); mark(g, 'tip', 0, BY, zT); mark(g, 'hR', 0, o.tac ? -0.09 : -0.06, o.tac ? 0.075 : 0.13);
-  mark(g, 'hL', 0, -0.05, -0.3); mark(g, 'sight', 0, SY, 0.02); mark(g, 'eye', 0, SY, 0.06 - 0.46);
+  mark(g, 'hL', 0, -0.05, -0.3); mark(g, 'sight', 0, SY, 0.02); mark(g, 'eye', 0, SY, 0.06 - 0.46); mark(g, 'optic', 0, o.tac ? 0.043 : 0.032, -0.04);
 }
 // Franchi SPAS-12 : boîtier massif, manchon de canon ajouré, tube magasin, pompe, poignée pistolet,
 // crosse repliable en métal avec crochet.
@@ -779,7 +779,7 @@ function SPAS(g, P, M, o) {
   });
   named(g, 'mag', 0, -0.048, -0.02, 0, Q => { Q.box(M.metal, 0.02, 0.004, 0.05, 0, 0, 0); });
   mark(g, 'port', 0.026, 0.006, -0.06); mark(g, 'tip', 0, BY, -0.56); mark(g, 'hR', 0, -0.1, 0.07);
-  mark(g, 'hL', 0, -0.06, -0.32); mark(g, 'sight', 0, SY, 0.075);
+  mark(g, 'hL', 0, -0.06, -0.32); mark(g, 'sight', 0, SY, 0.075); mark(g, 'optic', 0, 0.038, -0.03);
 }
 // Fusil de chasse à deux coups juxtaposés : bascule, deux canons et bande, devant bois, crosse anglaise, clé d'ouverture.
 function DOUBLE(g, P, M, o) {
@@ -849,7 +849,7 @@ function PISTOL(g, P, M, o) {
     Q.ext(M.frame, [[-0.022, -0.054], [0.02, -0.054], [0.022, -0.063], [-0.02, -0.063]], sw - 0.002, 0, null, 0.002);
   });
   mark(g, 'port', sw / 2, top - 0.006, -0.06); mark(g, 'tip', 0, 0.002, zF - 0.004); mark(g, 'hR', 0, -0.09, 0.02);
-  mark(g, 'hL', -0.025, -0.1, 0.0); mark(g, 'sight', 0, top + 0.005, -0.005);
+  mark(g, 'hL', -0.025, -0.1, 0.0); mark(g, 'sight', 0, top + 0.005, -0.005); mark(g, 'optic', 0, top, -0.045);
 }
 // Revolver (type Colt Python) : carcasse, barillet cannelé, canon à bande ventilée et tenon d'éjecteur plein,
 // chien, crosse bois à rainures.
@@ -877,7 +877,7 @@ function REVOLVER(g, P, M, o) {
     Q.tube(M.metal, 0.006, -0.03, -0.025, 0, 0, 10);
   });
   mark(g, 'port', 0.02, 0.01, -0.02); mark(g, 'tip', 0, 0.012, zF - 0.004); mark(g, 'hR', 0, -0.085, 0.045);
-  mark(g, 'hL', -0.025, -0.1, 0.03); mark(g, 'sight', 0, top + 0.01, 0.021);
+  mark(g, 'hL', -0.025, -0.1, 0.03); mark(g, 'sight', 0, top + 0.01, 0.021); mark(g, 'optic', 0, top + 0.008, -0.06);
 }
 
 const BUILD = { AR, AK, FAMAS, SCAR, MP5, UZI, P90, THOMPSON, UMP, M249, PKM, BOLT, MOSIN, SVD, M82, PUMP, SPAS, DOUBLE, PISTOL, REVOLVER };
