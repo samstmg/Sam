@@ -30,6 +30,6 @@ export const QUALITY = {
   med: { n: 'Moyenne', pr: 1.25, shadow: 1024, aniso: 4, crowd: 220 },
   high: { n: 'Haute', pr: 1.75, shadow: 2048, aniso: 8, crowd: 340 }
 };
-export const SET = Object.assign({ vol: 0.7, quality: TOUCH ? 'med' : 'high', cam: 'tv', diff: 1, dur: 1, hints: true, venue: 'city', trDef: false }, ld('set', {}));
+export const SET = Object.assign({ vol: 0.7, quality: TOUCH ? 'med' : 'high', cam: 'tv', diff: 1, dur: 1, hints: true, venue: 'city', trDef: false, zoom: 'normal', rumble: true }, ld('set', {}));
 if (!QUALITY[SET.quality]) SET.quality = 'med';
 export const saveSet = () => sv('set', SET);

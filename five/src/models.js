@@ -248,6 +248,12 @@ export class Player {
       const T = performance.now() / 1000 + this.root.id, br = Math.sin(T * (1.4 + tired * 2.2)) * (0.01 + tired * 0.02);
       hipsY = 0.925 + Math.sin(T * 1.5) * 0.006; kn = [0.22, 0.2]; lx = [0.12, 0.08]; an_ = [-0.1, -0.08]; el = [-0.45, -0.4]; shz = [0.17, 0.17]; lean = 0.1 + br; abd = [0.06, 0.06];
     }
+    // Défenseur qui contient le porteur : fléchi, bras écartés, sur l'avant des pieds
+    if (v.jock && an === A.RUN && !this.gk) {
+      if (walk < 0.35 && !side) { hipsY = 0.885; kn = [0.46, 0.42]; lx = [0.26, 0.2]; an_ = [-0.24, -0.2]; lean = 0.22; abd = [0.14, 0.14]; shx = [-0.2, -0.15]; el = [-0.7, -0.65]; }
+      else { hipsY -= 0.03; kn = [kn[0] + 0.15, kn[1] + 0.15]; lean += 0.06; }
+      shz = [Math.max(shz[0], 0.4), Math.max(shz[1], 0.4)]; headX += 0.08;
+    }
     if (dr) { hipsY -= 0.035; lean += 0.12; shz = [shz[0] + 0.2, shz[1] + 0.2]; el = [el[0] - 0.15, el[1] - 0.15]; headX += 0.12; }
     if (tired && walk > 0.02 && !side) { headX += 0.18 * tired; lean += 0.06 * tired; shx = [shx[0] * (1 - 0.3 * tired), shx[1] * (1 - 0.3 * tired)]; }
     // On penche le corps dans les virages

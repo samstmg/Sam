@@ -297,6 +297,8 @@ function drawTeam() {
 function openSettings() {
   open('settings');
   seg($('seCam'), [['tv', 'Télé (de côté)'], ['joueur', 'Derrière le joueur']], SET.cam, v => { SET.cam = v; saveSet(); });
+  seg($('seZoom'), [['proche', 'Proche'], ['normal', 'Normale'], ['large', 'Large']], SET.zoom, v => { SET.zoom = v; saveSet(); });
+  seg($('seRumble'), [[1, 'Oui'], [0, 'Non']], SET.rumble ? 1 : 0, v => { SET.rumble = v === '1'; saveSet(); if (SET.rumble) haptic(0.5, 0.5, 150); });
   seg($('seQ'), Object.entries(QUALITY).map(([k, q]) => [k, q.n]), SET.quality, v => { SET.quality = v; saveSet(); toast('Appliqué au prochain chargement de la page'); });
   seg($('seHint'), [[1, 'Afficher les touches'], [0, 'Masquer']], SET.hints ? 1 : 0, v => { SET.hints = v === '1'; saveSet(); drawHint(); });
   $('seVol').value = SET.vol; $('seVol').oninput = e => { SET.vol = +e.target.value; setVolume(SET.vol); saveSet(); };
@@ -334,7 +336,7 @@ function hostMsg(id, m) {
     if (M && M.sim && !M.sim.ended) joinInProgress(mem);
   } else if (m.t === 'team') { const mem = R.members.find(x => x.id === id); if (mem) swapTeam(mem); }
   else if (m.t === 'gk') { const mem = R.members.find(x => x.id === id); if (mem) toggleGk(mem); }
-  else if (m.t === 'in') { if (M && M.sim) { const i = M.sim.ctl[id]; if (i != null) M.sim.P[i].inp = { mx: clamp(+m.mx || 0, -1, 1), mz: clamp(+m.mz || 0, -1, 1), b: m.b | 0, tk: m.tk | 0 }; } }
+  else if (m.t === 'in') { if (M && M.sim) { const i = M.sim.ctl[id]; if (i != null) M.sim.P[i].inp = { mx: clamp(+m.mx || 0, -1, 1), mz: clamp(+m.mz || 0, -1, 1), b: m.b | 0, tk: clamp(m.tk | 0, 0, TRICKS.length - 1), fx: clamp(+m.fx || 0, -1, 1), fz: clamp(+m.fz || 0, -1, 1) }; } }
 }
 function swapTeam(mem) { const t = 1 - mem.team; if (R.members.filter(x => x.team === t).length >= 5) return; mem.team = t; mem.gk = false; lobbyAll(); }
 function toggleGk(mem) { if (!mem.gk && R.members.some(x => x.team === mem.team && x.gk)) return; mem.gk = !mem.gk; lobbyAll(); }
@@ -488,9 +490,9 @@ const FX = (() => {
         const k = 1 - i / NT; sp.position.set(h.x, h.y, h.z); sp.scale.setScalar(0.34 * k + 0.08); sp.material.opacity = h.a * k * 0.55;
       });
     },
-    pass(x, z) { passRing.visible = x != null; if (x == null) return; passRing.position.set(x, 0.025, z); const s = 1 + Math.sin(performance.now() / 120) * 0.08; passRing.scale.set(s, 1, s); },
+    pass(x, z, thr) { passRing.visible = x != null; if (x == null) return; passRing.position.set(x, 0.025, z); passRing.material.color.setHex(thr ? 0x6bff8e : 0x7fe0ff); const s = (thr ? 0.8 : 1) + Math.sin(performance.now() / 120) * 0.08; passRing.scale.set(s, 1, s); },
     aim(x, y, z, r, pw) { aim.visible = x != null; if (x == null) return; aim.position.set(x, y, z); aim.scale.setScalar(r); aimM.color.setRGB(1, 0.82 - pw * 0.6, 0.12); },
-    state: () => ({ pass: passRing.visible, aim: aim.visible, at: aim.position.toArray().map(x => +x.toFixed(2)) }),
+    state: () => ({ pass: passRing.visible, col: passRing.material.color.getHex(), pos: passRing.position.toArray().map(x => +x.toFixed(2)), aim: aim.visible, at: aim.position.toArray().map(x => +x.toFixed(2)) }),
     hide() { trail.forEach(s => s.visible = false); hist.length = 0; passRing.visible = aim.visible = false; for (let i = 0; i < NP; i++) pos[i * 3 + 1] = -50; pg.attributes.position.needsUpdate = true; }
   };
 })();
@@ -568,10 +570,25 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
 const held = (...codes) => { const now = performance.now(); return codes.some(c => keys.has(c) || now - (pressedAt[c] || -1e9) < 90); };
-let padPrev = [];
+let padPrev = [], rsPrev = 0, flick = null;
 const touchIn = { x: 0, y: 0, b: 0 };
+// Stick droit : un coup sec choisit le geste selon sa direction par rapport au joueur
+// (vers l'avant : petit pont, vers l'arrière : roulette, sur le côté : crochet ; clic : sombrero)
+function flickTrick(sx, sy) {
+  const mi = M && M.view && M.view.ctl ? M.view.ctl[M.me] : null, q = mi != null ? M.view.P[mi] : null; if (!q) return;
+  const [fx, fz] = toField(sx, sy), m = Math.hypot(fx, fz) || 1, cx = Math.cos(q.face), cz = Math.sin(q.face);
+  const along = (fx * cx + fz * cz) / m, side = (-fx * cz + fz * cx) / m;
+  const k = Math.abs(along) > Math.abs(side) ? (along > 0 ? 3 : 2) : 1;
+  setFlick(k, fx / m, fz / m);
+}
+function setFlick(k, fx, fz) {
+  if (!unlockedTricks().includes(TRICKS[k].id)) { const t = TRICKS[k]; toast(t.n + ' : à débloquer au niveau ' + t.lv); return; }
+  flick = { k, fx, fz, until: performance.now() + 140 };
+}
+const camF = new THREE.Vector3();
+function toField(x, y) { camera.getWorldDirection(camF); camF.y = 0; camF.normalize(); return [-camF.z * x + camF.x * y, camF.x * x + camF.z * y]; }
 function readInput() {
-  let x = 0, y = 0, b = 0, tk = trickKey;
+  let x = 0, y = 0, b = 0, tk = trickKey, fx = 0, fz = 0;
   if (held('KeyD', 'ArrowRight')) x++; if (held('KeyA', 'ArrowLeft')) x--;
   if (held('KeyW', 'ArrowUp')) y++; if (held('KeyS', 'ArrowDown')) y--;
   if (held('KeyJ')) b |= BTN.PASS; if (held('KeyK', 'Space')) b |= BTN.SHOOT; if (held('KeyL')) b |= BTN.LOB; if (held('KeyI')) b |= BTN.ONE2;
@@ -583,19 +600,24 @@ function readInput() {
     if (!p) continue;
     const ax = p.axes[0] || 0, ay = p.axes[1] || 0; if (Math.hypot(ax, ay) > 0.18) { x += ax; y -= ay; }
     const B = i => p.buttons[i] && p.buttons[i].pressed;
-    if (B(0)) b |= BTN.PASS; if (B(1)) b |= BTN.SHOOT; if (B(2)) b |= BTN.LOB; if (B(3)) b |= BTN.ONE2; if (B(7) || B(10)) b |= BTN.SPRINT; if (B(4)) b |= BTN.SWITCH;
+    if (B(0)) b |= BTN.PASS; if (B(1)) b |= BTN.SHOOT; if (B(2)) b |= BTN.LOB; if (B(3)) b |= BTN.ONE2; if (B(7) || B(10)) b |= BTN.SPRINT; if (B(4)) b |= BTN.SWITCH; if (B(6)) b |= BTN.JOCK;
     if (B(5)) { b |= BTN.TRICK; tk = trickSel; }
+    const rx2 = p.axes[2] || 0, ry2 = p.axes[3] || 0, rm = Math.hypot(rx2, ry2);
+    if (rm > 0.75 && rsPrev < 0.35) flickTrick(rx2, -ry2);
+    rsPrev = rm;
+    if (B(11) && !padPrev[11]) setFlick(4, 0, 0);
     if (B(15) && !padPrev[15]) trickSel = (trickSel + 1) % TRICKS.length; if (B(14) && !padPrev[14]) trickSel = (trickSel + TRICKS.length - 1) % TRICKS.length;
     if (B(9) && !padPrev[9]) { if (stack.length) resume(); else pause(); }
     padPrev = p.buttons.map(x => x.pressed); break;
   }
   // Tactile
   x += touchIn.x; y += touchIn.y; b |= touchIn.b; if (touchIn.b & BTN.TRICK) tk = trickSel;
+  if (flick && performance.now() < flick.until) { b |= BTN.TRICK; tk = flick.k; fx = flick.fx; fz = flick.fz; }
   // Écran → terrain (selon la caméra)
   const f = new THREE.Vector3(); camera.getWorldDirection(f); f.y = 0; f.normalize();
   const rx = -f.z, rz = f.x;
   let mx = rx * x + f.x * y, mz = rz * x + f.z * y; const m = Math.hypot(mx, mz); if (m > 1) { mx /= m; mz /= m; }
-  return { mx, mz, b, tk };
+  return { mx, mz, b, tk, fx, fz };
 }
 
 /* Boucle */
@@ -611,7 +633,7 @@ function frame(now) {
       const s = M.sim, me = s.ctl[M.me];
       // Présentation des équipes : on peut la passer en solo
       if (M.solo && s.phase === 'intro' && (pressed & SKIP)) s.pt = 99;
-      if (me != null && !(stack.length && stack[stack.length - 1] === 'end')) s.P[me].inp = M.rp ? { mx: 0, mz: 0, b: 0, tk: 0 } : inp;
+      if (me != null && !(stack.length && stack[stack.length - 1] === 'end')) s.P[me].inp = M.rp ? { mx: 0, mz: 0, b: 0, tk: 0, fx: 0, fz: 0 } : inp;
       if (!(M.paused && M.solo) && !M.ended) {
         M.acc += dt;
         while (M.acc >= DT) {
@@ -625,7 +647,7 @@ function frame(now) {
       else if (!R) M.pending.length = 0;
       M.view = simView(M.acc / DT);
     } else {
-      if (now - M.lastSend > 33 && R && R.net) { M.lastSend = now; R.net.send({ t: 'in', mx: +inp.mx.toFixed(2), mz: +inp.mz.toFixed(2), b: M.rp ? 0 : inp.b, tk: inp.tk }); }
+      if (now - M.lastSend > 33 && R && R.net) { M.lastSend = now; R.net.send({ t: 'in', mx: +inp.mx.toFixed(2), mz: +inp.mz.toFixed(2), b: M.rp ? 0 : inp.b, tk: inp.tk, fx: +inp.fx.toFixed(2), fz: +inp.fz.toFixed(2) }); }
       M.view = snapView(now) || M.view;
     }
     studio(false);
@@ -713,7 +735,7 @@ function applyView(v, dt, isReplay) {
     let turn = q.face - m.prevFace; while (turn > Math.PI) turn -= 2 * Math.PI; while (turn < -Math.PI) turn += 2 * Math.PI; m.prevFace = q.face;
     m.turnS = lerp(m.turnS || 0, dt > 0 ? turn / dt : 0, Math.min(1, dt * 8));
     m.pose({ anim: q.anim, animT: q.animT, animV: q.animV, spd: q.anim === A.RUN || q.anim === A.CELEB ? sp : sp * 0.5, lf: q.vx * cf + q.vz * sf, ls: -q.vx * sf + q.vz * cf, turn: m.turnS, side: Math.sign(side), h: q.h,
-      ball: v.owner === i, stam: q.stam, ready: Math.hypot(b.x - q.x, b.z - q.z) < 20 && v.ph !== 'goal' && v.ph !== 'intro' }, dt);
+      ball: v.owner === i, stam: q.stam, jock: q.anim === A.RUN && q.animV === 1, ready: Math.hypot(b.x - q.x, b.z - q.z) < 20 && v.ph !== 'goal' && v.ph !== 'intro' }, dt);
     const tag = M.tags[i]; tag.position.set(q.x, 2.25 * (M.roster[i].ap.h || 1), q.z);
   });
   ball.position.set(b.x, b.y, b.z);
@@ -734,27 +756,58 @@ function aids(v, inp) {
   if (!me || !SET.hints && !M.training || (v.ph !== 'play' && v.ph !== 'kickoff' && v.ph !== 'fk')) { FX.pass(null); FX.aim(null); return; }
   const r = M.roster[mi], has = v.owner === mi || v.hands === mi;
   const m = Math.hypot(inp.mx, inp.mz), dx = m > 0.2 ? inp.mx / m : Math.cos(me.face), dz = m > 0.2 ? inp.mz / m : Math.sin(me.face);
-  // Passe (même calcul que la simulation)
+  // Passe (même calcul que la simulation) ; Maj tenu : passe en profondeur
+  const thr = !!(inp.b & BTN.SPRINT), sd = (r.team === 0 ? 1 : -1) * (v.h === 2 ? -1 : 1);
   let best = null, bs = -1e9;
   if (has) for (let i = 0; i < v.P.length; i++) {
     const q = v.P[i], rq = M.roster[i]; if (i === mi || rq.team !== r.team || rq.off) continue;
     const vx = q.x - me.x, vz = q.z - me.z, d = Math.hypot(vx, vz); if (d < 2.5) continue;
     const c = (vx * dx + vz * dz) / d; if (c < 0.3) continue;
     let lane = 9; for (let j = 0; j < v.P.length; j++) { const o = v.P[j]; if (M.roster[j].team === r.team || M.roster[j].off) continue; const t = clamp(((o.x - me.x) * vx + (o.z - me.z) * vz) / (d * d), 0, 1); lane = Math.min(lane, Math.hypot(me.x + vx * t - o.x, me.z + vz * t - o.z)); }
-    const s = c * 3 - d / 22 - (lane < 0.9 ? 1.2 : 0) - (rq.role === 'gk' ? 1.5 : 0);
+    let s = c * 3 - d / 22 - (lane < 0.9 ? 1.2 : 0) - (rq.role === 'gk' ? 1.5 : 0);
+    if (thr) s += q.vx * sd * 0.12 + (q.x - me.x) * sd * 0.04;
     if (s > bs) { bs = s; best = q; }
   }
-  FX.pass(best && v.hands !== mi ? best.x : null, best && best.z);
+  if (best && thr) { const [x, z] = throughPoint(me, best, sd); FX.pass(v.hands !== mi ? x : null, z, true); }
+  else FX.pass(best && v.hands !== mi ? best.x : null, best && best.z);
   // Frappe
   const near = v.owner === mi || Math.hypot(v.ball.x - me.x, v.ball.z - me.z) < 1.2;
   if (shootStart >= 0 && near && r.role !== 'gk') {
-    const sd = (r.team === 0 ? 1 : -1) * (v.h === 2 ? -1 : 1), gx = sd * (HL + 0.3), pw = clamp((performance.now() - shootStart) / 900, 0.15, 1);
-    const lat = m > 0.2 ? clamp(dz * 1.25, -1, 1) : null, aimZ = lat == null ? (v.ball.z > 0 ? -1.25 : 1.25) : clamp(lat * 1.75, -1.75, 1.75);
+    const gx = sd * (HL + 0.3), pw = clamp((performance.now() - shootStart) / 900, 0.15, 1);
+    const lat = latFrom(m > 0.2 ? dz : null), aimZ = lat == null ? autoAimZ(v, r.team, sd) : clamp(lat * 1.75, -1.75, 1.75);
     const tir = ((M.sim ? M.sim.P[mi].st.tir : PROF.st.tir) || 60) / 100, dist = Math.hypot(gx - v.ball.x, aimZ - v.ball.z);
     const err = (0.02 + (1 - tir) * 0.09) * (0.6 + pw * 0.8) * dist * 1.1;
     if (dist < 26) FX.aim(sd * HL, clamp(0.25 + pw * 1.15, 0.3, GH + 0.3), aimZ, clamp(err, 0.22, 1.2), pw); else FX.aim(null);
   } else FX.aim(null);
 }
+// Copies des calculs de la simulation (pour l'affichage, aussi chez les invités)
+function latFrom(dz) { if (dz == null || Math.abs(dz) < 0.35) return null; return Math.sign(dz) * (0.5 + (Math.abs(dz) - 0.35) / 0.65 * 0.5); }
+function autoAimZ(v, team, sd) {
+  const b = v.ball, gx = sd * HL, gi = M.roster.findIndex(r => r.team !== team && r.role === 'gk' && !r.off), g = gi >= 0 ? v.P[gi] : null, lo = -GW + 0.25, hi = GW - 0.25;
+  if (!g) return b.z > 0 ? -1.25 : 1.25;
+  const L = Math.abs(gx - b.x) + 0.01, kx = Math.max(0.4, Math.abs(g.x - b.x));
+  const kz = b.z + (g.z - b.z) * L / kx, w = Math.min(1.6, 0.62 * L / kx);
+  const gL = (kz - w) - lo, gR = hi - (kz + w);
+  if (gL < 0.2 && gR < 0.2) return b.z > 0 ? -1.4 : 1.4;
+  return gR > gL ? clamp(kz + w + gR * 0.55, lo, hi) : clamp(kz - w - gL * 0.55, lo, hi);
+}
+function throughPoint(p, q, s) {
+  const qs = Math.hypot(q.vx, q.vz);
+  let ux = s, uz = -q.z * 0.04;
+  if (qs > 2) { ux = ux * 0.6 + q.vx / qs * 0.8; uz = uz * 0.6 + q.vz / qs * 0.8; }
+  const un = Math.hypot(ux, uz) || 1, L = 3.5 + Math.hypot(q.x - p.x, q.z - p.z) * 0.18;
+  let x = q.x + ux / un * L, z = q.z + uz / un * L;
+  const gd = Math.hypot(x - s * HL, z); if (gd < ZR + 0.6) { const k = (ZR + 0.6) / Math.max(gd, 0.01); x = s * HL + (x - s * HL) * k; z *= k; }
+  return [clamp(x, -HL + 1, HL - 1), clamp(z, -HW + 1, HW - 1)];
+}
+// Vibrations : manette (si elle le permet) ou téléphone
+function haptic(strong, weak, ms) {
+  if (!SET.rumble) return;
+  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+  for (const p of pads) if (p && p.vibrationActuator && p.vibrationActuator.playEffect) { p.vibrationActuator.playEffect('dual-rumble', { duration: ms, strongMagnitude: clamp(strong, 0, 1), weakMagnitude: clamp(weak, 0, 1) }).catch(() => { }); return; }
+  if (TOUCH && navigator.vibrate) navigator.vibrate(Math.round(ms * 0.6));
+}
+const myIdx = () => M && M.view && M.view.ctl ? M.view.ctl[M.me] : null;
 // Flèche au bord de l'écran quand mon joueur est hors champ
 const offV = new THREE.Vector3();
 function offScreen(v) {
@@ -768,6 +821,7 @@ function offScreen(v) {
   el.hidden = false; el.style.left = ((x + 1) / 2 * innerWidth) + 'px'; el.style.top = ((1 - y) / 2 * innerHeight) + 'px';
   el.firstChild.style.transform = `rotate(${Math.atan2(-y, x)}rad)`;
 }
+const ZOOM = { proche: 0.82, normal: 1, large: 1.16 };
 function camMatch(v, dt) {
   const b = v.ball, mi = v.ctl ? v.ctl[M.me] : null, me = mi != null ? v.P[mi] : null;
   const portrait = innerWidth < innerHeight;
@@ -783,12 +837,17 @@ function camMatch(v, dt) {
     const tx = q ? q.x : b.x, tz = q ? q.z : b.z;
     pos = new THREE.Vector3(tx + 0.0, 3.2, tz + 7.5); look = new THREE.Vector3(tx, 1.1, tz);
   } else if (SET.cam === 'joueur' && me) {
-    const team = M.roster[mi].team, s = (team === 0 ? 1 : -1) * (v.h === 2 ? -1 : 1);
-    pos = new THREE.Vector3(me.x - s * 10, 7.5, me.z * 0.7); look = new THREE.Vector3(me.x + s * 5, 0, me.z * 0.85 + (b.z - me.z) * 0.2);
+    const team = M.roster[mi].team, s = (team === 0 ? 1 : -1) * (v.h === 2 ? -1 : 1), zf = ZOOM[SET.zoom] || 1;
+    pos = new THREE.Vector3(me.x - s * 10 * zf, 7.5 * zf, me.z * 0.7); look = new THREE.Vector3(me.x + s * 5, 0, me.z * 0.85 + (b.z - me.z) * 0.2);
   } else {
-    const fx = me ? b.x * 0.75 + me.x * 0.25 : b.x;
-    const tx = clamp(fx, -HL + (portrait ? 5 : 9), HL - (portrait ? 5 : 9)), tz = b.z * 0.35;
-    const back = portrait ? 25 : 16.5, up = portrait ? 22 : 13.5;
+    // On anticipe : la caméra glisse un peu dans le sens du jeu (vitesse du ballon, équipe qui attaque)
+    const zf = ZOOM[SET.zoom] || 1;
+    let lead = clamp(b.vx * 0.28, -3.2, 3.2);
+    const own = v.owner >= 0 ? v.owner : v.hands; if (own >= 0 && M.roster[own]) lead += ((M.roster[own].team === 0 ? 1 : -1) * (v.h === 2 ? -1 : 1)) * 1.4;
+    M.lead = (M.lead || 0) + (lead - (M.lead || 0)) * (1 - Math.exp(-dt * 1.6));
+    const fx = (me ? b.x * 0.75 + me.x * 0.25 : b.x) + M.lead, edge = (portrait ? 5 : 9) * (2 - zf);
+    const tx = clamp(fx, -HL + edge, HL - edge), tz = b.z * 0.35;
+    const back = (portrait ? 25 : 16.5) * zf, up = (portrait ? 22 : 13.5) * zf;
     pos = new THREE.Vector3(tx, up, tz + back); look = new THREE.Vector3(tx, 0, tz - (portrait ? 1 : 1.5));
   }
   M.camPos.lerp(pos, k); M.camLook.lerp(look, k);
@@ -820,15 +879,17 @@ const nameOf = i => i >= 0 && M.roster[i] ? M.roster[i].name : '';
 function onEv(e) {
   if (!M) return;
   switch (e[0]) {
-    case 'kick': SFX.kick(e[1]); if (e[1] > 0.25 && e[2] != null) FX.kick(e[2], e[3], e[1]); break;
+    case 'kick': SFX.kick(e[1]); if (e[1] > 0.25 && e[2] != null) FX.kick(e[2], e[3], e[1]);
+      if (e[4] != null && e[4] === myIdx()) { haptic(0.1 + e[1] * 0.6, 0.15 + e[1] * 0.4, 40 + e[1] * 130); if (e[1] > 0.8 && !M.rp) M.shake = Math.max(M.shake, 0.05); }
+      break;
     case 'bounce': SFX.bounce(e[1]); break;
     case 'wall': SFX.wall(e[1]); break;
     case 'netw': SFX.netw(e[1]); break;
     case 'net': SFX.net(e[1]); if (evBall) { M.netHit = { x: evBall.x, z: evBall.z, y: evBall.y, pw: e[1], at: performance.now() }; stadium.bulge(evBall.x, evBall.z, evBall.y, e[1]); } break;
-    case 'post': SFX.post(e[1]); SFX.ooh(); M.hype = Math.min(1, M.hype + 0.4); M.shake = Math.min(0.6, 0.12 + e[1] * 0.025); break;
+    case 'post': SFX.post(e[1]); SFX.ooh(); haptic(0.6, 0.4, 170); M.hype = Math.min(1, M.hype + 0.4); M.shake = Math.min(0.6, 0.12 + e[1] * 0.025); break;
     case 'whistle': SFX.whistle(e[1]); break;
     case 'goal': {
-      const [, team, sc, as, own] = e; SFX.goal(); M.hype = 1;
+      const [, team, sc, as, own] = e; SFX.goal(); M.hype = 1; haptic(0.9, 0.7, 380);
       M.goalAt = performance.now(); M.goalSc = own ? -1 : sc; M.goalSide = evBall ? Math.sign(evBall.x) || 1 : 1; M.rpDone = !!M.training; M.shake = 0.12;
       if (M.training) { showMsg('BUT !', '', 1.6, 'goal'); break; }
       showMsg('BUT !', (own ? 'Contre son camp de ' + nameOf(sc) : nameOf(sc)) + (as >= 0 ? ' · passe décisive de ' + nameOf(as) : ''), 3.4, 'goal');
@@ -837,7 +898,7 @@ function onEv(e) {
     case 'save': if (e[1]) showMsg('Arrêt !', '', 1, ''); M.hype = Math.min(1, M.hype + 0.25); break;
     case 'shot': M.hype = Math.min(1, M.hype + 0.25); break;
     case 'crowd': SFX.ooh(); break;
-    case 'tackle': SFX.tackle(e[1]); break;
+    case 'tackle': SFX.tackle(e[1]); { const mi = myIdx(); if (mi != null && (e[2] === mi || e[3] === mi)) haptic(0.55, 0.3, 120); } break;
     case 'msg': showMsg(e[1], '', e[2] || 1.6); break;
     case 'trick': if (M.view && M.view.ctl && M.view.ctl[M.me] === e[1]) showMsg(TRICKS[e[2]].n, '', 0.9); SFX.cheer(0.12); break;
     case 'end': if (M.sim) { const r = M.sim.result(); if (R && R.host) R.net.all({ t: 'end', r }); setTimeout(() => endMatch(r), 2500); } break;
@@ -862,6 +923,8 @@ function hud(v, inp) {
     $('meRole').textContent = ROLE_N[r.role];
     $('meSta').style.width = (q.stam * 100).toFixed(0) + '%'; $('meSta').style.background = q.stam < 0.3 ? 'var(--red)' : 'var(--acc)';
   }
+  // Boutons tactiles : actions de défense quand l'adversaire a le ballon
+  if (TOUCH && q) { const o = v.owner >= 0 ? v.owner : v.hands, def = o >= 0 && M.roster[o].team !== M.roster[mi].team; if (def !== M.touchDef) { M.touchDef = def; document.querySelectorAll('#touch .tb[data-d]').forEach(el => el.innerHTML = def ? el.dataset.d : el.dataset.a); } }
   // Jauge de frappe (calculée ici, aussi chez les invités)
   if (inp.b & BTN.SHOOT) { if (shootStart < 0) shootStart = performance.now(); } else shootStart = -1;
   const near = q && (v.owner === mi || Math.hypot(v.ball.x - q.x, v.ball.z - q.z) < 1.2);
@@ -880,7 +943,7 @@ function drawMap(v, mi) {
 }
 function drawHint() {
   const h = $('hint'); h.hidden = !SET.hints || TOUCH;
-  h.innerHTML = '<kbd>ZQSD</kbd>déplacer <kbd>Maj</kbd>sprint<br><kbd>J</kbd>passe <kbd>K</kbd>frappe (maintenir) <kbd>L</kbd>centre <kbd>I</kbd>une-deux <kbd>Maj</kbd>+<kbd>J</kbd>profondeur<br><kbd>1</kbd>–<kbd>5</kbd>gestes · défense : <kbd>J</kbd>tacle <kbd>K</kbd>épaule' + (M && M.sim && M.sim.teamCtl[M.me] ? ' <kbd>E</kbd>changer' : '') + '<br><kbd>Échap</kbd>pause';
+  h.innerHTML = '<kbd>ZQSD</kbd>déplacer <kbd>Maj</kbd>sprint<br><kbd>J</kbd>passe <kbd>K</kbd>frappe (maintenir) <kbd>L</kbd>centre <kbd>I</kbd>une-deux <kbd>Maj</kbd>+<kbd>J</kbd>profondeur<br><kbd>1</kbd>–<kbd>5</kbd>gestes · défense : <kbd>J</kbd>tacle <kbd>K</kbd>épaule <kbd>L</kbd>contenir <kbd>I</kbd>pressing' + (M && M.sim && M.sim.teamCtl[M.me] ? ' <kbd>E</kbd>changer' : '') + '<br><kbd>Échap</kbd>pause';
 }
 function pause() { if (!M || M.ended) return; M.paused = true; $('pauseNote').textContent = M.solo ? '' : 'Le match continue pendant la pause (partie en ligne).'; open('pause'); }
 function resume() { stack = []; for (const s of SCREENS) $(s).hidden = true; if (M) { M.paused = false; $('hud').hidden = false; } }
@@ -891,11 +954,11 @@ $('paQuit').onclick = () => { SFX.click(); if (R && !R.host) { leaveRoom(); retu
 
 /* Commandes tactiles */
 function buildTouch() {
-  const T = $('touch'); T.hidden = !TOUCH; if (!TOUCH) return;
+  const T = $('touch'); T.hidden = !TOUCH; document.body.classList.toggle('touchUI', !!TOUCH); if (!TOUCH) return;
   const team = M.sim && M.sim.teamCtl[M.me];
-  const btns = [['TIR', BTN.SHOOT, 20, 26, 92], ['PASSE', BTN.PASS, 124, 18, 74], ['CENTRE', BTN.LOB, 120, 104, 62], ['UNE<br>DEUX', BTN.ONE2, 34, 132, 58], ['SPRINT', BTN.SPRINT, 206, 16, 64], ['GESTE', BTN.TRICK, 196, 92, 58]];
+  const btns = [['TIR', BTN.SHOOT, 20, 26, 92, 'ÉPAULE'], ['PASSE', BTN.PASS, 124, 18, 74, 'TACLE'], ['CENTRE', BTN.LOB, 120, 104, 62, 'CONTE-<br>NIR'], ['UNE<br>DEUX', BTN.ONE2, 34, 132, 58, 'PRES-<br>SING'], ['SPRINT', BTN.SPRINT, 206, 16, 64], ['GESTE', BTN.TRICK, 196, 92, 58]];
   if (team) btns.push(['CHANGER', BTN.SWITCH, 22, 204, 54]);
-  T.innerHTML = '<div class="stick" id="tStick"><div class="knob" id="tKnob" hidden><i></i></div></div>' + btns.map(([l, b, r, bo, s]) => `<button class="tb" data-b="${b}" style="right:${r}px;bottom:${bo}px;width:${s}px;height:${s}px">${l}</button>`).join('') + `<button class="tb" id="tSel" style="right:258px;bottom:96px;width:44px;height:44px;font-size:10px">${TRICKS[trickSel].n.split(' ')[0]}</button>`;
+  T.innerHTML = '<div class="stick" id="tStick"><div class="knob" id="tKnob" hidden><i></i></div></div>' + btns.map(([l, b, r, bo, s, d]) => `<button class="tb" data-b="${b}"${d ? ` data-a="${l}" data-d="${d}"` : ''} style="right:${r}px;bottom:${bo}px;width:${s}px;height:${s}px">${l}</button>`).join('') + `<button class="tb" id="tSel" style="right:260px;bottom:100px;width:76px;height:40px;border-radius:20px;font-size:11px">${TRICKS[trickSel].n.split(' ')[0]}</button>`;
   T.querySelectorAll('.tb[data-b]').forEach(el => {
     const b = +el.dataset.b;
     el.addEventListener('touchstart', e => { e.preventDefault(); touchIn.b |= b; el.classList.add('on'); initAudio(); }, { passive: false });
@@ -969,4 +1032,4 @@ const salon = new URLSearchParams(location.search).get('salon');
 if (salon) { $('code').value = NET.cleanCode(salon); $('menuErr').textContent = 'Invitation au salon ' + NET.cleanCode(salon) + ' : appuie sur « Rejoindre ».'; }
 requestAnimationFrame(frame);
 // Pour les tests automatiques
-window.__five = { get M() { return M; }, startSolo, PROF, fx: () => FX.state(), venue: () => stadium.venue, closeup: n => { dbgCam = n; }, showP: () => showP, renderer, rebuildShow };
+window.__five = { get M() { return M; }, startSolo, PROF, SET, fx: () => FX.state(), venue: () => stadium.venue, closeup: n => { dbgCam = n; }, showP: () => showP, renderer, rebuildShow };

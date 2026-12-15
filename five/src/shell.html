@@ -106,6 +106,7 @@ h2.t{font:900 26px/1.1 "Arial Black",Impact,system-ui,sans-serif;font-style:ital
 #me b{font-size:14px}#me .bar{height:7px;border-radius:4px;background:#27303d;overflow:hidden;margin-top:5px}#me .bar i{display:block;height:100%;background:var(--acc);transition:width .1s}
 #me .pow{height:7px;border-radius:4px;background:#27303d;overflow:hidden;margin-top:4px}#me .pow i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--yel),var(--red))}
 #map{position:absolute;right:12px;top:10px;width:170px;height:104px;border-radius:10px;background:rgba(10,13,19,.55)}
+#map{pointer-events:none}body.touchUI #map{left:60px;right:auto;width:136px;height:84px}
 #hint{position:absolute;right:12px;bottom:12px;background:rgba(10,13,19,.75);border-radius:12px;padding:8px 11px;font-size:12px;line-height:1.55;color:#cfd5de}
 #hint kbd{display:inline-block;min-width:20px;text-align:center;padding:0 5px;border-radius:5px;background:#2b3442;color:#fff;font:700 11px ui-monospace,monospace;margin-right:3px}
 #pauseB{position:absolute;left:12px;top:10px;pointer-events:auto;width:40px;height:40px;border-radius:12px;background:rgba(10,13,19,.75);font-size:18px}
@@ -220,6 +221,8 @@ table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}tab
   <button class="back" data-back>← Retour</button>
   <h2 class="t">Réglages</h2>
   <span class="lab">Caméra</span><div class="seg" id="seCam"><button data-v="tv">Télé (de côté)</button><button data-v="joueur">Derrière le joueur</button></div>
+  <span class="lab">Distance de la caméra</span><div class="seg" id="seZoom"></div>
+  <span class="lab">Vibrations (manette, téléphone)</span><div class="seg" id="seRumble"></div>
   <span class="lab">Graphismes</span><div class="seg" id="seQ"></div>
   <span class="lab">Volume</span><input type="range" id="seVol" min="0" max="1" step="0.05" style="padding:0">
   <span class="lab">Aide à l'écran</span><div class="seg" id="seHint"><button data-v="1">Afficher les touches</button><button data-v="0">Masquer</button></div>
@@ -236,10 +239,12 @@ table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}tab
     <li><kbd>K</kbd> ou <kbd>Espace</kbd> : frappe, <b>maintenir</b> pour la puissance ; la direction vise le coin du but</li>
     <li><kbd>1</kbd> passement de jambes · <kbd>2</kbd> crochet · <kbd>3</kbd> roulette · <kbd>4</kbd> petit pont · <kbd>5</kbd> sombrero (à débloquer)</li>
     <li>En défense : <kbd>J</kbd> tacle (pas dans le dos !) · <kbd>K</kbd> charge à l'épaule · <kbd>E</kbd> changer de joueur (mode « toute l'équipe »)</li>
+    <li><kbd>L</kbd> maintenu en défense : <b>contenir</b> (face au porteur, entre lui et ton but : plus dur à dribbler, tacle plus sûr) · <kbd>I</kbd> maintenu : un coéquipier vient presser le porteur</li>
+    <li><kbd>L</kbd> face au but (à moins de 20 m) : <b>piqué</b> par-dessus le gardien quand il est sorti · frappe sans direction (ou vers le but) : visée automatique du côté ouvert</li>
     <li>Gardien : <kbd>J</kbd> plongeon (dans la direction) ; ballon en main : <kbd>J</kbd> relance à la main, <kbd>K</kbd> dégagement</li>
   </ul>
   <h3>Manette</h3>
-  <ul><li>Stick gauche : déplacement · A passe · B frappe · X centre · Y une-deux · RT sprint · LB changer de joueur · RB geste (croix : choisir le geste) · RT + A passe en profondeur</li></ul>
+  <ul><li>Stick gauche : déplacement · A passe · B frappe · X centre · Y une-deux · RT sprint · LB changer de joueur · RB geste (croix : choisir le geste) · stick droit : petit pont (avant), roulette (arrière), crochet (côté), R3 sombrero · RT + A passe en profondeur · en défense : LT contenir, Y pressing</li></ul>
   <h3>Règles du five</h3>
   <ul>
     <li>5 contre 5 : 4 joueurs de champ et 1 gardien. Terrain fermé : le ballon rebondit sur les palissades et les filets, il n'y a ni touche ni corner.</li>

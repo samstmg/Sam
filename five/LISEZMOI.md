@@ -5,12 +5,12 @@ Foot à 5 entre amis dans le navigateur (three.js). Pas de lien depuis le site, 
 `five/index.html` est généré : ne pas le modifier à la main.
 
 ## Source (`five/src/`)
-- `sim.js` : le match (physique du ballon, joueurs, règles du five, bots). Sans three.js ; tourne chez l'hôte ou en solo. Aides de jeu pour les humains : une touche (`buf`, `bufShot`), passe en profondeur (`throughPoint`), contrôle orienté, réception assistée, changement auto en défense.
+- `sim.js` : le match (physique du ballon, joueurs, règles du five, bots). Sans three.js ; tourne chez l'hôte ou en solo. Aides de jeu pour les humains : une touche (`buf`, `bufShot`), passe en profondeur (`throughPoint`), contrôle orienté, réception assistée, changement auto en défense, contenir (`jock`), pressing demandé (`callPress`), visée automatique du côté ouvert (`autoAimZ`), piqué (`chip`, `airAim`). Gardiens : sortie dans les pieds, ballons en profondeur, recul sur les lobs, relance rapide.
 - `models.js` : personnages (assemblage du corps articulé, apparence, animations : course, dribble, fatigue, gardien en attente…), maillots, logos.
 - `body.js` : géométrie lisse des joueurs calculée par programme (volumes du corps, tête sculptée avec visage, coiffures et barbes qui épousent le crâne, mains, chaussures) ; niveau de détail selon le réglage Qualité.
 - `pitch.js` : les trois terrains (city stade de nuit, salle couverte, toit-terrasse au coucher du soleil) : gazon, palissades, buts et filet qui se déforme, éclairage, tribune.
 - `audio.js` : sons de synthèse et supporters.
-- `main.js` : menus, créateur de joueur et d'équipe, salon, entraînement, match (rendu, commandes, caméra, présentation des équipes, ralenti des buts, effets, aides à la visée, homme du match).
+- `main.js` : menus, créateur de joueur et d'équipe, salon, entraînement, match (rendu, commandes, caméra, présentation des équipes, ralenti des buts, effets, aides à la visée, homme du match ; caméra qui anticipe le jeu et distance réglable ; vibrations manette et téléphone ; gestes au stick droit).
 - `profile.js` : profil et réglages (localStorage `five-*`).
 - `data.js` : constantes (terrain, caractéristiques, apparence, gestes, célébrations, progression).
 - `net.js`, `account.js` : repris de Blokshot (salon PeerJS + relais Firebase ; comptes et amis).
