@@ -37,6 +37,13 @@ h2.t{font:900 26px/1.1 system-ui,sans-serif;font-style:italic;text-transform:upp
 .sep{display:flex;align-items:center;gap:10px;color:#6c7182;font-size:13px;margin:18px 0 4px}.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line)}
 .err{color:#ff8a80;font-size:14px;min-height:1.2em;margin:10px 0 0}
 .small{font-size:13px;color:var(--mut)}
+.nbadge{display:inline-block;min-width:20px;padding:1px 6px;border-radius:10px;background:#ff5252;color:#fff;font-size:12px;margin-left:4px}
+#acct .panel{max-height:calc(100dvh - 40px);overflow-y:auto}
+.frow{display:flex;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border-radius:12px;background:#12151c}
+.frow.me{background:#1a1e29}.frow .btn.sm{margin:0;min-height:36px;padding:0 12px;flex:0 0 auto;width:auto}
+.fn{flex:1;min-width:0;display:flex;flex-direction:column}.fn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fn small{font-size:12px;color:var(--mut)}
+.fdot{width:11px;height:11px;border-radius:50%;flex:0 0 auto;background:#666}.fdot.on{background:#3ddc84;box-shadow:0 0 8px #3ddc84}.fdot.wait{background:#ffb300}
+
 .home{position:fixed;left:14px;top:12px;z-index:11;color:#a9adbb;text-decoration:none;font-size:14px}
 .code{font:900 44px/1 ui-monospace,Menlo,monospace;letter-spacing:.18em;color:var(--acc);margin:4px 0 2px}
 .plist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -269,7 +276,7 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
   <div class="mwrap">
     <div class="panel">
       <h1 class="logo">Blok<span>shot</span></h1>
-      <p class="sub">Le FPS en ligne entre amis. Gratuit, sans compte.</p>
+      <p class="sub">Le FPS en ligne entre amis. Gratuit, compte facultatif.</p>
       <button class="pchip" id="bProf"><img id="mPic" alt=""><span class="pi"><b id="mLvl"></b><span class="xpbar"><i id="mXp"></i></span><small class="small" id="mXpT"></small></span><span class="small">Profil ›</span></button>
       <label class="lab" for="name">Ton pseudo</label>
       <input id="name" maxlength="14" autocomplete="off" spellcheck="false">
@@ -279,6 +286,7 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
       <button class="btn alt" id="bSolo">Jouer seul contre des bots</button>
       <p class="err" id="mErr"></p><button class="btn alt sm" id="mCancel" hidden style="width:100%">← Annuler</button>
       <div class="row" style="margin-top:2px"><button class="btn alt sm" id="bSet">Réglages</button><button class="btn alt sm" id="bHelp">Commandes</button></div>
+      <button class="btn alt sm" id="bAcct" style="width:100%;margin-top:8px">👤 <span id="bAcctT">Compte et amis</span> <b class="nbadge" id="bAcctN" hidden></b></button>
       <button class="btn alt sm" id="bLb" hidden style="width:100%;margin-top:8px">🌍 Classement mondial</button>
     </div>
   </div>
@@ -373,6 +381,15 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
 </div>
 
 <!-- Profil -->
+<div class="scr dim" id="acct" hidden>
+  <div class="mwrap">
+    <div class="panel">
+      <button class="back" id="acBack">← Retour</button>
+      <h2 class="t" id="acTitle">Compte</h2>
+      <div id="acBody"></div>
+    </div>
+  </div>
+</div>
 <div class="scr" id="prof" hidden>
   <div class="mwrap">
     <div class="panel">

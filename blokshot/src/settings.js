@@ -1,6 +1,6 @@
 // Réglages du joueur (gardés sur l'appareil) et niveaux de qualité graphique.
 export const ld = (k, d) => { try { const v = localStorage.getItem('blokshot-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } };
-export const sv = (k, v) => { try { localStorage.setItem('blokshot-' + k, JSON.stringify(v)); } catch (e) { } };
+export const sv = (k, v) => { try { localStorage.setItem('blokshot-' + k, JSON.stringify(v)); } catch (e) { } if (k === 'prof' || k === 'prim' || k === 'sec') dispatchEvent(new Event('blokshot-save')); };
 export const TOUCH = matchMedia('(pointer:coarse)').matches && 'ontouchstart' in window;
 
 // Niveaux de qualité. pr = résolution max (densité de pixels), shadow = taille de la carte d'ombres (0 = sans),

@@ -82,6 +82,7 @@
   /* ---------- Connexion anonyme ---------- */
   let auth = ld("auth", null); // {uid, rt, id, exp}
   async function token() {
+    auth = ld("auth", null); // relu à chaque fois : un compte Blokshot peut s'être connecté entre-temps
     if (auth && auth.id && auth.exp > Date.now() + 60000) return auth;
     if (auth && auth.rt) {
       const r = await fetch(`${TOKEN}/token?key=${CFG.apiKey}`, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "grant_type=refresh_token&refresh_token=" + encodeURIComponent(auth.rt) });

@@ -1,5 +1,5 @@
 rules_version = '2';
-// Règles du classement mondial (à coller dans Firebase > Firestore Database > Règles).
+// Règles du classement mondial et des comptes Blokshot (à coller dans Firebase > Firestore Database > Règles).
 // Chaque joueur ne peut écrire que son propre document, seulement pour améliorer son score,
 // avec un pseudo valide et un score dans des limites possibles.
 service cloud.firestore {
@@ -30,6 +30,49 @@ service cloud.firestore {
       allow update: if request.auth != null && request.auth.uid == uid && valide(board)
         && request.resource.data.s >= resource.data.s
         && request.time > resource.data.t + duration.value(3, 's');
+    }
+
+    // Blokshot : comptes (pseudo + mot de passe), sauvegarde de la progression et amis.
+    function moi() { return request.auth != null && request.auth.token.email is string; }
+
+    // Profil public : pseudo, niveau, en ligne ou non, code du salon. Tout joueur connecté peut le lire.
+    match /bs_users/{uid} {
+      allow read: if request.auth != null;
+      allow write: if moi() && request.auth.uid == uid
+        && request.auth.token.email == request.resource.data.k + '@blokshot.invalid'
+        && request.resource.data.keys().hasOnly(['n', 'k', 'lv', 'on', 'c', 'w', 'seen'])
+        && request.resource.data.n is string && request.resource.data.n.lower() == request.resource.data.k
+        && request.resource.data.lv is int && request.resource.data.on is bool
+        && request.resource.data.c is string && request.resource.data.c.size() <= 8
+        && request.resource.data.w is string && request.resource.data.w.size() <= 8
+        && request.resource.data.seen == request.time;
+    }
+
+    // Progression : seul son propriétaire la lit et l'écrit.
+    match /bs_saves/{uid} {
+      allow read: if moi() && request.auth.uid == uid;
+      allow write: if moi() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['p', 't'])
+        && request.resource.data.p is string && request.resource.data.p.size() < 200000
+        && request.resource.data.t == request.time;
+    }
+
+    // Amis : un document par paire (a < b). f = qui a envoyé la demande, ok = acceptée.
+    match /bs_links/{id} {
+      allow read: if request.auth != null && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
+      allow create: if moi() && id == request.resource.data.a + '_' + request.resource.data.b
+        && request.resource.data.a < request.resource.data.b
+        && request.resource.data.f == request.auth.uid
+        && (request.resource.data.a == request.auth.uid || request.resource.data.b == request.auth.uid)
+        && request.resource.data.ok == false
+        && request.resource.data.keys().hasOnly(['a', 'b', 'f', 'ok']);
+      // Seul celui qui a reçu la demande l'accepte
+      allow update: if moi() && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid)
+        && resource.data.f != request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok'])
+        && request.resource.data.ok == true;
+      // Refuser, annuler ou retirer un ami
+      allow delete: if request.auth != null && (resource.data.a == request.auth.uid || resource.data.b == request.auth.uid);
     }
   }
 }

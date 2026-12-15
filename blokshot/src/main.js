@@ -8,6 +8,7 @@ import { initAudio, setVolume, SFX } from './audio.js';
 import * as NET from './net.js';
 import { SET, saveSet, Q, QUALITY, TOUCH, ld, sv, isDown, actionOf, ACTIONS, bindOf, keyName, DEFAULTS } from './settings.js';
 import { Sky } from './sky.js';
+import { initAccount, openAccount, account } from './account.js';
 import ICON, { buildIcons, planCanvas, mapThumb, bustPic, petPic, gunPic, iconsDone } from './icons.js';
 
 const VERSION = 8;
@@ -967,7 +968,7 @@ function reloadSounds(wid, p) {
 
 /* ---------- Interface ---------- */
 function show(id) {
-  for (const s of ['menu', 'lobby', 'hud', 'pause', 'end', 'dead', 'prof']) $(s).hidden = s !== id && !(id === 'hud' && s === 'dead' && !$('dead').hidden);
+  for (const s of ['menu', 'lobby', 'hud', 'pause', 'end', 'dead', 'prof', 'acct']) $(s).hidden = s !== id && !(id === 'hud' && s === 'dead' && !$('dead').hidden);
   $('touch').hidden = !(TOUCH && id === 'hud'); $('showcase').hidden = id !== 'menu';
   if (id !== 'hud') $('board').hidden = true;
 }
@@ -1587,6 +1588,17 @@ $('lLeave').onclick = () => leave();
 $('lBack').onclick = () => { SFX.ui(); leave(); };
 $('eBack').onclick = () => { SFX.ui(); leave(); };
 $('prBack').onclick = () => $('prClose').onclick();
+// Compte et amis
+$('bAcct').onclick = () => { SFX.ui(); show('acct'); openAccount(); };
+$('acBack').onclick = () => { SFX.ui(); show('menu'); updateMenuLvl(); };
+initAccount({
+  state: () => ({ lv: myLvl(), code: G.online && G.code ? G.code : '', where: G.phase === 'play' || G.phase === 'end' ? 'play' : G.phase === 'lobby' ? 'lobby' : 'menu' }),
+  name: () => $('name').value,
+  setName: n => { $('name').value = n; $('bAcctT').textContent = n + ' · amis'; saveName(); try { localStorage.setItem('samlb-name', JSON.stringify(n)); } catch (e) { } updateMenuLvl(); },
+  toast,
+  join: code => { if (G.online) leave(); show('menu'); $('jcode').value = code; joinRoom(); }
+});
+{ const a = account(); if (a) $('bAcctT').textContent = a.n + ' · amis'; }
 $('pBack').onclick = () => $('pResume').onclick();
 $('iBack').onclick = () => $('iClose').onclick();
 $('lCopy').onclick = () => {
