@@ -880,7 +880,7 @@ function drawMap(v, mi) {
 }
 function drawHint() {
   const h = $('hint'); h.hidden = !SET.hints || TOUCH;
-  h.innerHTML = '<kbd>ZQSD</kbd>déplacer <kbd>Maj</kbd>sprint<br><kbd>J</kbd>passe <kbd>K</kbd>frappe (maintenir) <kbd>L</kbd>centre <kbd>I</kbd>une-deux<br><kbd>1</kbd>–<kbd>5</kbd>gestes · défense : <kbd>J</kbd>tacle <kbd>K</kbd>épaule' + (M && M.sim && M.sim.teamCtl[M.me] ? ' <kbd>E</kbd>changer' : '') + '<br><kbd>Échap</kbd>pause';
+  h.innerHTML = '<kbd>ZQSD</kbd>déplacer <kbd>Maj</kbd>sprint<br><kbd>J</kbd>passe <kbd>K</kbd>frappe (maintenir) <kbd>L</kbd>centre <kbd>I</kbd>une-deux <kbd>Maj</kbd>+<kbd>J</kbd>profondeur<br><kbd>1</kbd>–<kbd>5</kbd>gestes · défense : <kbd>J</kbd>tacle <kbd>K</kbd>épaule' + (M && M.sim && M.sim.teamCtl[M.me] ? ' <kbd>E</kbd>changer' : '') + '<br><kbd>Échap</kbd>pause';
 }
 function pause() { if (!M || M.ended) return; M.paused = true; $('pauseNote').textContent = M.solo ? '' : 'Le match continue pendant la pause (partie en ligne).'; open('pause'); }
 function resume() { stack = []; for (const s of SCREENS) $(s).hidden = true; if (M) { M.paused = false; $('hud').hidden = false; } }
