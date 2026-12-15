@@ -1622,10 +1622,10 @@ function menuWorld() { if (G.world) return; setWorld(MAPS.warehouse); }
 let showChar = null, showKey = '';
 const mouse = { x: 0, y: 0 };
 addEventListener('pointermove', e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
-let showPet = null;
+let showPet = null, panR = 0, panT = -1;
 function showcase(dt, t) {
   const on = G.phase === 'menu' && G.world && G.world.map.id === 'warehouse';
-  if (!on) { if (showChar) { showChar.dispose(scene); showChar = null; showKey = ''; } if (showPet) { showPet.dispose(); showPet = null; } return false; }
+  if (!on) { if (showChar) { showChar.dispose(scene); showChar = null; showKey = ''; } if (showPet) { showPet.dispose(); showPet = null; } if (camera.view && camera.view.enabled) camera.clearViewOffset(); return false; }
   const key = PROF.skin + '|' + PROF.camo + '|' + myName() + '|' + ME.prim + '|' + PROF.hat;
   if (!showChar || showKey !== key) {
     if (showChar) showChar.dispose(scene);
@@ -1638,8 +1638,14 @@ function showcase(dt, t) {
   if (!showPet && PROF.pet !== 'none') showPet = new Pet(scene, PROF.pet);
   if (showPet) showPet.update([0, 3, 0], Math.PI - 0.6, dt, true);
   if (Q().shadow > 0 && !Q().dyn) renderer.shadowMap.needsUpdate = true;
-  camera.fov = 42; camera.updateProjectionMatrix();
-  camera.position.set(-2.4 * X + Math.sin(t * 0.25) * 0.25, 4.6, 5.6); camera.lookAt(-1.25 * X, 4.05, 0);
+  // Le personnage se place au milieu de la place libre à droite des fenêtres (profil, menu), et recule si elle est étroite
+  if (t - panT > 0.3) { panT = t; panR = 0; for (const el of document.querySelectorAll('.panel')) if (el.offsetParent) { const r = el.getBoundingClientRect(); if (r.width && r.left < innerWidth / 2) panR = Math.max(panR, r.right); } }
+  const W = innerWidth, H = innerHeight, free = Math.max(1, W - panR), d = narrow ? 1 : Math.min(1.8, Math.max(1, H * 0.42 / free));
+  camera.fov = 42;
+  camera.position.set(Math.sin(t * 0.25) * 0.25 * d, 4.05 + 0.55 * d, 5.6 * d); camera.lookAt(0, 4.05, 0);
+  if (narrow || !panR) { if (X && !panR) camera.setViewOffset(W, H, 0.22 * W, 0, W, H); else camera.clearViewOffset(); }
+  else camera.setViewOffset(W, H, (0.5 - (panR + W) / 2 / W) * W, 0, W, H);
+  camera.updateProjectionMatrix();
   return true;
 }
 // Survol de la carte (salon, fin de partie)
@@ -1659,6 +1665,7 @@ function frame() {
     if (prAcc > 2) { const avg = prAcc / prN; prAcc = prN = 0; if (avg > 0.028 && pr > 0.75 * SET.res) { pr = Math.max(0.75 * SET.res, pr - 0.2); renderer.setPixelRatio(pr); resize(); } }
   }
   if (G.phase === 'play' && G.world && me()) {
+    if (camera.view && camera.view.enabled) camera.clearViewOffset();
     localUpdate(dt);
     if (G.host) hostTick(dt); else G.tl = Math.max(0, G.tl - dt);
     netTick(dt); updateOthers(dt); updatePets(dt); updateNades(dt); updateCamera(dt); updateFx(dt); updateHud(dt);
