@@ -234,9 +234,11 @@ table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}tab
   <h3>Clavier</h3>
   <ul>
     <li><kbd>Z Q S D</kbd> / <kbd>W A S D</kbd> ou flèches : se déplacer · <kbd>Maj</kbd> : sprint (fatigue)</li>
-    <li><kbd>J</kbd> : passe courte (vers le coéquipier dans ta direction) · <kbd>L</kbd> : centre / passe lobée · <kbd>I</kbd> : une-deux</li>
+    <li><kbd>J</kbd> : passe courte (vers le coéquipier dans ta direction ; en mode « toute l'équipe », tu prends le receveur dès que la passe part) · <kbd>L</kbd> : centre / passe lobée · <kbd>I</kbd> : une-deux (tu gardes le joueur qui fait l'appel)</li>
     <li><kbd>Maj</kbd> + <kbd>J</kbd> : passe en profondeur dans la course du coéquipier · appuie sur passe ou frappe <b>avant</b> l'arrivée du ballon pour jouer en une touche · la direction tenue à la réception oriente le contrôle</li>
-    <li><kbd>K</kbd> ou <kbd>Espace</kbd> : frappe, <b>maintenir</b> pour la puissance ; la direction vise le coin du but</li>
+    <li><kbd>K</kbd> ou <kbd>Espace</kbd> : frappe ; <b>appui court</b> : frappe placée, enroulée et précise · <b>maintenir</b> : frappe puissante, moins précise ; la direction vise le coin du but</li>
+    <li><kbd>K</kbd> puis <kbd>J</kbd> pendant la charge : <b>feinte de frappe</b> (les défenseurs se jettent, le gardien peut plonger)</li>
+    <li>Ballon au pied, sans direction, adversaire collé : ton joueur <b>protège le ballon</b> (dos à lui, plus dur à prendre)</li>
     <li><kbd>1</kbd> passement de jambes · <kbd>2</kbd> crochet · <kbd>3</kbd> roulette · <kbd>4</kbd> petit pont · <kbd>5</kbd> sombrero (à débloquer)</li>
     <li>En défense : <kbd>J</kbd> tacle (pas dans le dos !) · <kbd>K</kbd> charge à l'épaule · <kbd>E</kbd> changer de joueur (mode « toute l'équipe »)</li>
     <li><kbd>L</kbd> maintenu en défense : <b>contenir</b> (face au porteur, entre lui et ton but : plus dur à dribbler, tacle plus sûr) · <kbd>I</kbd> maintenu : un coéquipier vient presser le porteur</li>
@@ -244,13 +246,13 @@ table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}tab
     <li>Gardien : <kbd>J</kbd> plongeon (dans la direction) ; ballon en main : <kbd>J</kbd> relance à la main, <kbd>K</kbd> dégagement</li>
   </ul>
   <h3>Manette</h3>
-  <ul><li>Stick gauche : déplacement · A passe · B frappe · X centre · Y une-deux · RT sprint · LB changer de joueur · RB geste (croix : choisir le geste) · stick droit : petit pont (avant), roulette (arrière), crochet (côté), R3 sombrero · RT + A passe en profondeur · en défense : LT contenir, Y pressing</li></ul>
+  <ul><li>Stick gauche : déplacement · A passe · B frappe · X centre · Y une-deux · RT sprint · LB changer de joueur · RB geste (croix : choisir le geste) · B puis A : feinte de frappe · stick droit : petit pont (avant), roulette (arrière), crochet (côté), R3 sombrero · RT + A passe en profondeur · en défense : LT contenir, Y pressing</li></ul>
   <h3>Règles du five</h3>
   <ul>
     <li>5 contre 5 : 4 joueurs de champ et 1 gardien. Terrain fermé : le ballon rebondit sur les palissades et les filets, il n'y a ni touche ni corner.</li>
     <li>La surface (demi-cercle devant le but) est réservée au gardien. Un attaquant qui y entre : relance du gardien. Un défenseur qui y entre près de l'action : penalty.</li>
     <li>Le gardien ne sort pas de sa surface ; il prend le ballon à la main dans sa surface et doit le relancer en 6 secondes.</li>
-    <li>Pas de hors-jeu. Tacle ou charge dans le dos : coup franc (adversaires à 4 m).</li>
+    <li>Pas de hors-jeu. Tacle ou charge dans le dos : coup franc (adversaires à 4 m), sauf si l'équipe qui subit la faute garde le ballon dans une bonne position : l'arbitre laisse l'avantage.</li>
     <li>Deux mi-temps ; on change de côté à la pause.</li>
   </ul>
 </div></div>
@@ -273,6 +275,7 @@ table.st{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}tab
   <h2 class="t">Pause</h2>
   <p class="small" id="pauseNote"></p>
   <button class="btn" id="paResume">Reprendre</button>
+  <button class="btn alt" id="paRestart">Recommencer le match</button>
   <button class="btn alt" id="paHelp">Commandes et règles</button>
   <button class="btn alt" id="paQuit">Quitter le match</button>
 </div></div>

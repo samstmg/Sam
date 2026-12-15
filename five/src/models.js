@@ -279,7 +279,12 @@ export class Player {
         else if (id === 1) { const e = bell(0, 0.1, 0.35); lean = 0.3 * e; spineZ = 0.4 * e; lx[0] = -0.6 * e; kn[0] = 0.8 * e; }
         else if (id === 2) { const e = clamp(t / 0.7, 0, 1); rootRy = e * Math.PI * 2; lx[1] = -0.4 * Math.sin(e * Math.PI); kn[1] = 0.6; shz = [0.6, 0.6]; }
         else if (id === 3) { const e = bell(0, 0.08, 0.35); lx[1] = -0.7 * e; kn[1] = 0.3; an_[1] = -0.6 * e; }
-        else { const e = bell(0, 0.12, 0.4); lx[1] = 0.8 * e; kn[1] = 1.8 * e; an_[1] = 0.8 * e; lean = -0.1 * e; }
+        else if (id === 4) { const e = bell(0, 0.12, 0.4); lx[1] = 0.8 * e; kn[1] = 1.8 * e; an_[1] = 0.8 * e; lean = -0.1 * e; }
+        else { // feinte de frappe : grand armé de la jambe, puis le pied passe au-dessus du ballon
+          const e = bell(0, 0.13, 0.26), f = bell(0.13, 0.24, 0.4);
+          lx[1] = 0.75 * e - 0.35 * f; kn[1] = 1.4 * e + 0.5 * f; an_[1] = -0.3 * f; lx[0] = -0.12 * e; kn[0] = 0.3 * (e + f);
+          shx = [0.5 * e, -0.45 * e]; shz = [0.45 * (e + f), 0.45 * (e + f)]; spineY = 0.3 * e - 0.15 * f; lean = 0.12 + 0.1 * f;
+        }
         break;
       }
       case A.DIVE: {
