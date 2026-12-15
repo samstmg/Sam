@@ -563,7 +563,10 @@ function applyView(v, dt) {
     const look = Math.atan2(b.z - q.z, b.x - q.x); let d = look - q.face; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI;
     m.lookY += (clamp(-d, -0.9, 0.9) * (Math.abs(d) < 2.2 ? 1 : 0) - m.lookY) * Math.min(1, dt * 6);
     const side = q.anim === A.DIVE ? -Math.cos(q.face) * (q.animV || 0) : 0;
-    m.pose({ anim: q.anim, animT: q.animT, animV: q.animV, spd: q.anim === A.RUN || q.anim === A.CELEB ? sp : sp * 0.5, side: Math.sign(side), h: q.h }, dt);
+    const cf = Math.cos(q.face), sf = Math.sin(q.face);
+    let turn = q.face - m.prevFace; while (turn > Math.PI) turn -= 2 * Math.PI; while (turn < -Math.PI) turn += 2 * Math.PI; m.prevFace = q.face;
+    m.turnS = lerp(m.turnS || 0, dt > 0 ? turn / dt : 0, Math.min(1, dt * 8));
+    m.pose({ anim: q.anim, animT: q.animT, animV: q.animV, spd: q.anim === A.RUN || q.anim === A.CELEB ? sp : sp * 0.5, lf: q.vx * cf + q.vz * sf, ls: -q.vx * sf + q.vz * cf, turn: m.turnS, side: Math.sign(side), h: q.h }, dt);
     const tag = M.tags[i]; tag.position.set(q.x, 2.25 * (M.roster[i].ap.h || 1), q.z);
   });
   ball.position.set(b.x, b.y, b.z);
