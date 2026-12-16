@@ -33,7 +33,7 @@ const DIFF = [
   { react: 0.5, err: 0.05, turn: 4.5, dmg: 0.85, rate: 1.15, sight: 75, burst: 8, nade: 0.18 }
 ];
 
-const PROT = 1.2; // protection après l'apparition (s)
+const PROT = 3; // protection après l'apparition (s) : on ne peut pas mourir, sauf si on tire (anti spawn kill)
 // Profil du joueur (gardé sur l'appareil) : XP, tenue, camouflage, statistiques.
 const PROF = Object.assign({ xp: 0, skin: 'recrue', camo: 'acier', hat: 'auto', pet: 'none', att: {}, kills: 0, games: 0, wins: 0, ap: 'm.1.0.court' }, ld('prof', {}));
 if (!parseAp(PROF.ap)) PROF.ap = 'm.1.0.court';
@@ -316,7 +316,7 @@ function fire() {
   // Cadence exacte : si on tire en continu, le tir suivant part pile à l'heure (même entre deux images)
   ME.nextShot = (t - ME.nextShot < 0.1 ? ME.nextShot : t) + W.rate; if (!W.melee) ME.ammo[wid]--;
   const spread = mySpread(P, W, t);
-  ME.lastShot = t; ME.buf = 0;
+  ME.lastShot = t; ME.buf = 0; P.prot = 0; // tirer enlève sa protection
   P.rp = P.p;
   const { hits, end, eye } = shoot(P, wid, spread);
   SFX.shot(W); ME.kick = 1;
@@ -397,7 +397,10 @@ function emit(m) { if (G.online && G.host) G.net.all(m); onMsg(m, true); }
 function hostHit(shooter, id, n, hh, wid) {
   const v = G.players.get(id), W = WEAPONS[wid];
   if (!v || !v.alive || !shooter.alive || !W) return;
-  if (!Object.values(weaponsOf(shooter)).includes(wid)) return;
+  // Arme acceptée : une de ses armes, celle qu'il tient, ou (course aux armes) celle du niveau d'avant, juste après avoir monté.
+  const okW = Object.values(weaponsOf(shooter)).includes(wid) || wid === shooter.w || (G.room.mode === 'gun' && GUN_LADDER[Math.max(0, shooter.lvl - 1)] === wid);
+  if (!okW) return;
+  shooter.prot = 0;
   n = clamp(n | 0, 1, W.pellets || 1); hh = clamp(hh | 0, 0, n);
   if (dist(shooter.p, v.p) > W.range + 4) return;
   hurt(v, shooter, dmgOf(wid, n, hh), hh > 0, wid);
@@ -454,7 +457,7 @@ function spawnP(P) {
     d += Math.random() * 6;
     if (d > bd) { bd = d; best = s; }
   }
-  P.p = [best[0], best[1] + 0.01, best[2]]; P.rp = P.p.slice(); P.v = [0, 0, 0]; P.hp = 100; P.alive = true; P.prot = now() + PROT; P.lastHurt = 0; P.life++;
+  P.p = [best[0], best[1] + 0.01, best[2]]; P.rp = P.p.slice(); P.v = [0, 0, 0]; P.hp = 100; P.alive = true; P.prot = now() + PROT; P.lastHurt = 0; P.life++; P.spawnT = now();
   P.yaw = Math.atan2(best[0], best[2]); P.pitch = 0; P.buf = []; P.cr = 0; P.slideT = 0; P.streak = 0;
   P.nades = NADE.modes.includes(G.room.mode) ? NADE.perLife : 0;
   if (P.bot) { const ws = weaponsOf(P); P.w = ws[1]; P.mag = WEAPONS[P.w].mag; }
@@ -623,7 +626,7 @@ function botFire(b, D, T) {
   // Moins précis sur une cible qui bouge (et encore moins si elle est accroupie)
   const tSpeed = T ? Math.min(1, (T.an || 0) / SPEED) : 0;
   const spread = W.spread * 1.7 + D.err + W.move * 2 * Math.min(1, b.an / SPEED) + tSpeed * 0.045 + (T && T.cr ? 0.015 : 0);
-  const { hits, end, eye } = shoot(b, b.w, spread);
+  const { hits, end, eye } = shoot(b, b.w, spread); b.prot = 0;
   if (W.melee && !hits.size) return;
   if (b.char && !W.melee) b.char.fired();
   if (end && G.online) G.net.all({ t: 'shot', k: b.id, o: eye.map(r2), e: end.map(r2), w: b.w });
@@ -650,7 +653,7 @@ function onMsg(m, local) {
   }
   if (m.t === 'shot') {
     if (m.k === G.myId) return;
-    const W = WEAPONS[m.w], S = G.players.get(m.k);
+    const W = WEAPONS[m.w], S = G.players.get(m.k); if (S) S.prot = 0;
     if (W) otherShot(S, m.o, m.e, W, true);
   }
   if (m.t === 'dmg') {
@@ -747,6 +750,8 @@ function hostOnMsg(peer, m) {
   }
   const id = G.peers.get(peer), P = G.players.get(id); if (!P) return;
   if (m.t === 'st') {
+    // Il a raté son message de réapparition (réseau) : on le lui renvoie, sinon il resterait figé et intouchable.
+    if (P.alive && m.l < P.life && now() - (P.spawnT || 0) > 1.5 && now() - (P.resent || 0) > 1) { P.resent = now(); G.net.send(peer, { t: 'spawn', id: P.id, p: P.p, y: r2(P.yaw), l: P.life }); }
     if (m.l !== P.life || !P.alive) return;
     if (Array.isArray(m.p) && m.p.length === 3 && m.p.every(Number.isFinite)) P.p = m.p;
     P.yaw = +m.y || 0; P.pitch = clamp(+m.pi || 0, -1.6, 1.6); P.an = +m.an || 0;
@@ -1142,7 +1147,7 @@ function updateHud(dt) {
   $('xh').style.setProperty('--g', (4 + sp * 260) + 'px');
   $('xh').style.opacity = (ME.zoom && W.zoom) || !P.alive || emoting() ? 0 : 1 - A * 0.9; $('xh').classList.toggle('on', !!ME.onT); $('autoTag').hidden = !SET.auto || A > 0.5 || emoting();
   $('scope').style.opacity = ME.zoom && W.zoom && P.alive && camera.fov < 40 ? 1 : 0;
-  $('prot').hidden = !(P.alive && t < (P.prot || 0));
+  { const pr = P.alive && t < (P.prot || 0); $('prot').hidden = !pr; if (pr) { const n = Math.ceil(P.prot - t); if ($('prot').dataset.n != n) { $('prot').dataset.n = n; $('prot').textContent = '🛡️ Protégé ' + n + ' s'; } } }
   // Aide : recharger
   const h = $('hint');
   if (P.alive && !W.melee && reloading) { h.textContent = 'Rechargement…'; h.className = 'on'; }
