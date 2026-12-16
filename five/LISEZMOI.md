@@ -61,3 +61,10 @@ Relais (Realtime Database, `blokshot/firebase-regles.json`) : ajouter une entré
 - La visée va plus près des poteaux et la frappe d'un humain est plus précise.
 - Depuis 11 m en biais, sans défenseur : environ 45 % de buts en visant un coin, 15 à 30 % à mi-hauteur du but, presque rien sur le gardien.
 - Cages agrandies : 5 m × 2,20 m (avant 4 m × 2 m). La visée suit la taille du but. L'aide contre les gardiens bots est un peu réduite pour compenser : environ 43 % de buts depuis 11 m en visant un coin. Entre bots : environ 8 buts par match (avant 6,6).
+
+## Joueurs plus réalistes
+- Visage : maillage resserré sur le visage (plus de détails pour le même coût), nez, narines, arcades, pommettes, bouche pleine largeur, menton et mâchoire plus carrée chez les hommes ; sourcils plus bas et plus fournis ; yeux plus grands.
+- Physique d'athlète : épaules et poitrine plus larges, biceps, cuisses et mollets plus musclés, cou plus épais, short un peu plus court.
+- Maillots modernes : tissu satiné (sheen), plis et mailles, panneaux sur les côtés, écusson de l'équipe et logo d'équipementier sur la poitrine, sponsor (fictif, comme les panneaux du terrain), nom du joueur au-dessus du grand numéro, bord des manches et haut des chaussettes de la couleur secondaire.
+- Peau : matière plus douce (sheen léger) au lieu d'un aspect plastique.
+- Coût : environ 35 000 triangles par joueur (avant 27 000) ; le réglage Qualité « bas » allège toujours les modèles.

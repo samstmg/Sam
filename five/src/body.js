@@ -77,19 +77,28 @@ export function headPoint(x, y, z, f) {
   }
   if (z < 0 && y > -0.3) pz *= 1 + 0.07 * sstep(-0.3, 0.2, y) * sstep(0, -0.6, z); // occiput
   px *= 1 - 0.05 * Math.max(0, y);                                 // tempes
-  // Arête et bout du nez
-  pz += 0.019 * gauss(x * x, 0.005) * gauss((y + 0.13) ** 2, 0.04) * front;
-  pz += 0.008 * gauss(x * x, 0.0035) * gauss((y + 0.27) ** 2, 0.006) * front;
-  px += Math.sign(x) * 0.004 * gauss((Math.abs(x) - 0.1) ** 2, 0.002) * gauss((y + 0.28) ** 2, 0.004) * front; // ailes du nez
-  // Orbites, arcade sourcilière, pommettes
-  for (const s of [-1, 1]) pz -= 0.008 * gauss((x - s * 0.35) ** 2, 0.016) * gauss((y - 0.06) ** 2, 0.012) * front;
-  pz += (f ? 0.002 : 0.004) * gauss((y - 0.2) ** 2, 0.006) * sstep(0.6, 0.95, z) * (Math.abs(x) < 0.65 ? 1 : 0.4);
-  const cb = gauss((Math.abs(x) - 0.55) ** 2, 0.02) * gauss((y + 0.08) ** 2, 0.02) * sstep(0.2, 0.7, z);
-  px += Math.sign(x) * 0.004 * cb; pz += 0.003 * cb;
-  // Lèvres, fente de la bouche, menton
-  pz += (f ? 0.0065 : 0.005) * gauss(x * x, 0.03) * gauss((y + 0.49) ** 2, 0.005) * front;
-  pz -= 0.003 * gauss(x * x, 0.02) * gauss((y + 0.515) ** 2, 0.0005) * front;
-  pz += (f ? 0.004 : 0.006) * gauss(x * x, f ? 0.02 : 0.05) * gauss((y + 0.76) ** 2, 0.02) * front;
+  // Mâchoire plus carrée chez les hommes (angle de la mâchoire sous les oreilles)
+  if (!f) { const ja = gauss((y + 0.55) ** 2, 0.03) * sstep(-0.2, 0.45, z) * sstep(0.35, 0.8, Math.abs(x)); px += Math.sign(x) * 0.006 * ja; }
+  // Arête du nez, bout, narines (ailes)
+  const nb = gauss(x * x, 0.0028) * sstep(0.05, -0.08, y) * sstep(-0.33, -0.2, y) * front;
+  pz += (f ? 0.018 : 0.022) * nb * (0.55 + 0.45 * sstep(0.0, -0.26, y));
+  pz += (f ? 0.008 : 0.011) * gauss(x * x, 0.004) * gauss((y + 0.27) ** 2, 0.0035) * front;          // bout du nez
+  const al = gauss((Math.abs(x) - 0.085) ** 2, 0.0018) * gauss((y + 0.3) ** 2, 0.0022) * front;   // ailes du nez
+  px += Math.sign(x) * 0.003 * al; pz += 0.007 * al;
+  pz -= 0.002 * gauss(x * x, 0.006) * gauss((y + 0.345) ** 2, 0.0015) * front;                       // sous le nez
+  pz += 0.0025 * gauss(x * x, 0.0015) * gauss((y + 0.4) ** 2, 0.004) * front;                       // sillon au-dessus de la lèvre
+  // Orbites creusées, arcade sourcilière, pommettes
+  for (const s of [-1, 1]) pz -= 0.008 * gauss((x - s * 0.36) ** 2, 0.016) * gauss((y - 0.05) ** 2, 0.01) * front;
+  pz += (f ? 0.003 : 0.007) * gauss((y - 0.16) ** 2, 0.004) * sstep(0.6, 0.95, z) * (Math.abs(x) < 0.6 ? 1 : 0.4);
+  pz -= 0.002 * gauss(x * x, 0.004) * gauss((y - 0.13) ** 2, 0.004) * front;                      // entre les sourcils
+  const cb = gauss((Math.abs(x) - 0.55) ** 2, 0.04) * gauss((y + 0.08) ** 2, 0.03) * sstep(0.2, 0.7, z);
+  px += Math.sign(x) * 0.003 * cb; pz += 0.002 * cb;
+  // Lèvres (haut et bas), fente de la bouche, coins, menton
+  pz += (f ? 0.005 : 0.0038) * gauss(x * x, 0.05) * gauss((y + 0.465) ** 2, 0.0016) * front;
+  pz += (f ? 0.0055 : 0.0045) * gauss(x * x, 0.045) * gauss((y + 0.535) ** 2, 0.0018) * front;
+  pz -= 0.0025 * gauss(x * x, 0.06) * gauss((y + 0.5) ** 2, 0.0003) * front;
+  pz -= 0.003 * gauss(x * x, 0.02) * gauss((y + 0.62) ** 2, 0.002) * front;                       // creux sous la lèvre
+  pz += (f ? 0.005 : 0.009) * gauss(x * x, f ? 0.02 : 0.045) * gauss((y + 0.74) ** 2, 0.012) * front; // menton
   return [px, py, pz];
 }
 const sphereDirs = (() => { const c = {}; return (w, h) => c[w + 'x' + h] || (c[w + 'x' + h] = new THREE.SphereGeometry(1, w, h)); })();
@@ -99,7 +108,12 @@ function fromSphere(w, h, fn) {
   const base = sphereDirs(w, h), src = base.attributes.position.array, n = src.length / 3;
   const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) {
-    const o = fn(src[i * 3], src[i * 3 + 1], src[i * 3 + 2]);
+    // Plus de sommets sur le visage : on resserre les directions vers l'avant (azimut) et vers la hauteur des yeux (latitude)
+    const x0 = src[i * 3], y0 = src[i * 3 + 1], z0 = src[i * 3 + 2];
+    const a = Math.atan2(x0, z0), pol = Math.acos(clamp(y0, -1, 1)) - Math.PI * 0.53;
+    const a2 = Math.sign(a) * Math.PI * Math.pow(Math.abs(a) / Math.PI, 1.6);
+    const lim = pol < 0 ? Math.PI * 0.53 : Math.PI * 0.47, p2 = Math.sign(pol) * lim * Math.pow(Math.abs(pol) / lim, 1.3) + Math.PI * 0.53;
+    const sp = Math.sin(p2), o = fn(Math.sin(a2) * sp, Math.cos(p2), Math.cos(a2) * sp);
     pos[i * 3] = o[0]; pos[i * 3 + 1] = o[1]; pos[i * 3 + 2] = o[2];
     col[i * 3] = o[3] ?? 1; col[i * 3 + 1] = o[4] ?? 1; col[i * 3 + 2] = o[5] ?? 1;
   }
@@ -123,20 +137,23 @@ export function headGeo(o) {
   const { f, skin, hair, beard } = o, sk = new THREE.Color(skin), hc = new THREE.Color(hair);
   const rel = (c, k) => [clamp(c.r / Math.max(0.02, sk.r), 0, 2.2) * k + (1 - k), clamp(c.g / Math.max(0.02, sk.g), 0, 2.2) * k + (1 - k), clamp(c.b / Math.max(0.02, sk.b), 0, 2.2) * k + (1 - k)];
   const lip = new THREE.Color(f ? '#b8545a' : '#a8625a').lerp(sk, f ? 0.25 : 0.45);
-  return fromSphere(det(46, 26), det(36, 18), (x, y, z) => {
+  return fromSphere(det(64, 32), det(52, 24), (x, y, z) => {
     const p = headPoint(x, y, z, f);
     let c = [1, 1, 1];
     const mix = (t, k) => { if (k <= 0) return; for (let i = 0; i < 3; i++) c[i] = c[i] * (1 - k) + t[i] * k; };
     const front = sstep(0.4, 0.85, z);
     // Joues légèrement rosées, cernes plus sombres
     mix([1.03, 0.94, 0.92], 0.5 * gauss((Math.abs(x) - 0.42) ** 2, 0.03) * gauss((y + 0.2) ** 2, 0.02) * front);
-    mix([0.9, 0.86, 0.88], 0.35 * gauss((Math.abs(x) - 0.33) ** 2, 0.008) * gauss((y + 0.03) ** 2, 0.002) * front);
+    mix([0.92, 0.88, 0.9], 0.25 * gauss((Math.abs(x) - 0.33) ** 2, 0.008) * gauss((y + 0.04) ** 2, 0.0015) * front);
+    // Narines, coin intérieur des yeux, ombre du sillon nez-joue
+    mix([0.62, 0.5, 0.5], 0.55 * gauss((Math.abs(x) - 0.05) ** 2, 0.0004) * gauss((y + 0.33) ** 2, 0.0003) * sstep(0.85, 0.97, z));
     // Lèvres
-    mix(rel(lip, 1), sstep(0.2, 0.6, gauss(x * x, f ? 0.026 : 0.022) * gauss((y + 0.5) ** 2, f ? 0.0032 : 0.0026)) * front);
+    mix(rel(lip, 1), sstep(0.2, 0.6, gauss(x * x, f ? 0.05 : 0.045) * gauss((y + 0.5) ** 2, f ? 0.0032 : 0.0026)) * front);
+    mix([0.7, 0.52, 0.5], 0.5 * gauss(x * x, 0.055) * gauss((y + 0.5) ** 2, 0.00025) * front); // fente de la bouche
     // Sourcils
     for (const s of [-1, 1]) {
-      const dx = x - s * 0.36, arch = 0.215 + 0.03 * gauss(dx * dx, 0.02) - 0.03 * (dx * s > 0.12 ? (dx * s - 0.12) * 4 : 0);
-      mix(rel(hc, 1), (f ? 0.85 : 1) * sstep(0.25, 0.65, gauss(dx * dx, 0.022) * gauss((y - arch) ** 2, f ? 0.0009 : 0.0016)) * front);
+      const dx = x - s * 0.37, arch = 0.165 + 0.025 * gauss(dx * dx, 0.03) - 0.02 * (dx * s > 0.14 ? (dx * s - 0.14) * 4 : 0);
+      mix(rel(hc, 1), (f ? 0.85 : 0.95) * sstep(0.2, 0.6, gauss(dx * dx, 0.04) * gauss((y - arch) ** 2, f ? 0.0008 : 0.0014)) * front);
     }
     // Barbe : légère (ombre), bouc, pleine (la pleine a aussi un volume à part)
     if (beard && beard !== 'non' && !f) {
@@ -180,7 +197,7 @@ export function hairGeo(id, f, color, skin) {
     case 'tresses': fn = (x, y, z) => inside(x, y, z) * (0.006 + 0.006 * Math.max(0, Math.sin(x * 32))); break;
     default: fn = (x, y, z) => inside(x, y, z, 0.12) * (0.012 + 0.006 * sstep(0.2, 0.9, y)); // long, queue, chignon
   }
-  return shell(f, fn, color, det(52, 28), det(40, 20), skin, fade);
+  return shell(f, fn, color, det(72, 36), det(56, 26), skin, fade);
 }
 export function beardGeo(color) {
   return shell(false, (x, y, z) => {
