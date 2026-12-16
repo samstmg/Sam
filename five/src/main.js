@@ -114,6 +114,7 @@ function showroom(dt) {
   camera.lookAt(look);
   // Vues de contrôle (tests automatiques) : 1 visage, 2 corps de trois quarts, 3 course
   if (dbgCam === 1) { camera.position.set(0.35, 1.68, 0.95); camera.lookAt(0, 1.62, 0); }
+  else if (dbgCam === 5) { camera.position.set(0.5, 1.15, -2.4); camera.lookAt(0, 0.85, 0); }
   else if (dbgCam === 4) { camera.position.set(0, 1.66, 0.62); camera.lookAt(0, 1.63, 0); }
   else if (dbgCam >= 2) { camera.position.set(2.1, 1.2, 2.4); camera.lookAt(0, 0.95, 0); }
   showP.root.position.set(0, 0, 0); showP.root.rotation.y = 0;

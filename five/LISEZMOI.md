@@ -68,3 +68,4 @@ Relais (Realtime Database, `blokshot/firebase-regles.json`) : ajouter une entré
 - Maillots modernes : tissu satiné (sheen), plis et mailles, panneaux sur les côtés, écusson de l'équipe et logo d'équipementier sur la poitrine, sponsor (fictif, comme les panneaux du terrain), nom du joueur au-dessus du grand numéro, bord des manches et haut des chaussettes de la couleur secondaire.
 - Peau : matière plus douce (sheen léger) au lieu d'un aspect plastique.
 - Coût : environ 35 000 triangles par joueur (avant 27 000) ; le réglage Qualité « bas » allège toujours les modèles.
+- Correctifs de tenue : le maillot se porte par-dessus le short (le bas du maillot couvre la taille et suit la course sans que le short ni la cuisse ne passent au travers) ; chaussettes élargies au-dessus des mollets (plus de taches de peau au genou) ; motif « Moitié-moitié » réparé (gauche / droite au lieu de devant / dos).
