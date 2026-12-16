@@ -312,8 +312,8 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
 .login7 div small{font-size:10px;color:var(--mut)}.login7 div b{font-size:12.5px}
 .login7 .got{opacity:1;background:#2a2618}.login7 .cur{outline:2px solid var(--acc)}
 #loginBox{z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}#loginBox[hidden]{display:none}#loginBox .panel{width:min(440px,100%)}
-#progNote{position:fixed;top:14px;left:50%;z-index:55;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;background:rgba(17,19,26,.95);border:1px solid var(--acc);box-shadow:0 10px 40px rgba(0,0,0,.5);transform:translate(-50%,-140%);transition:transform .35s;pointer-events:none;max-width:calc(100% - 20px)}
-#progNote.on{transform:translate(-50%,0)}#progNote i{font-style:normal;font-size:28px}#progNote span{display:flex;flex-direction:column}#progNote small{font-size:11px;color:var(--mut)}#progNote b{font-size:15px}#progNote em{font-style:normal;font-weight:900;color:var(--acc)}
+#progNote{position:fixed;top:66px;left:50%;z-index:55;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:16px;background:rgba(17,19,26,.95);border:1px solid var(--acc);box-shadow:0 10px 40px rgba(0,0,0,.5);transform:translate(-50%,-30px);opacity:0;visibility:hidden;transition:transform .35s,opacity .35s,visibility .35s;pointer-events:none;max-width:calc(100% - 20px)}
+#progNote.on{transform:translate(-50%,0);opacity:1;visibility:visible}#progNote i{font-style:normal;font-size:28px}#progNote span{display:flex;flex-direction:column}#progNote small{font-size:11px;color:var(--mut)}#progNote b{font-size:15px}#progNote em{font-style:normal;font-weight:900;color:var(--acc)}
 .wkrank{display:grid;gap:4px}.wkrank div{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:10px;background:#12151c}.wkrank div.me{background:#262118}.wkrank em{font-style:normal;width:26px;text-align:center}.wkrank b{margin-left:auto}
 /* Émotes */
 #emoBar{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:25;display:flex;gap:8px;padding:8px;border-radius:18px;background:rgba(17,19,26,.88)}
@@ -496,6 +496,6 @@ body.touch #feed{top:10px;right:10px}body.touch #feed div{font-size:12px}
 <div id="emoBar" hidden></div>
 <div id="progNote"></div>
 <div class="scr dim" id="loginBox" hidden></div>
-<script src="game.js?v=18"></script>
+<script src="game.js?v=19"></script>
 </body>
 </html>

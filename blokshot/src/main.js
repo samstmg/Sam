@@ -687,7 +687,7 @@ function onMsg(m, local) {
       if (m.k === G.myId) { showMsg(R.name + ' ' + m.st + ' éliminations d\'affilée' + (R.nade && NADE.modes.includes(G.room.mode) ? ' · +' + R.nade + ' grenade' + (R.nade > 1 ? 's' : '') : '') + (R.heal ? ' · soigné' : ''), 2.2); ME.xpGain += XP.streak * m.st; if (NADE.modes.includes(G.room.mode)) ME.nades += R.nade; }
     }
     if (m.v === G.myId) {
-      const P = me(); ME.killer = k ? k.name : ''; ME.killerId = m.k; ME.killerW = m.w; ME.zoom = false; ME.firing = false; ME.st.deaths++; ME.st.cur = 0; onDeath(); stopEmote(true);
+      const P = me(); ME.killer = k ? k.name : ''; ME.killerId = m.k; ME.killerW = m.w; ME.zoom = false; ME.firing = false; ME.st.deaths++; ME.st.cur = 0; onDeath(); stopEmote(true); closeEmoBar();
       if (P) { ME.deathPos = P.p.slice(); ME.deathYaw = P.yaw; ME.deathT = now(); ME.dc = null; dropBody(P); }
       showDead(true);
     }
@@ -706,7 +706,7 @@ function onMsg(m, local) {
     if (!TOUCH) lockPointer();
   }
   if (m.t === 'end') {
-    G.phase = 'end'; G.lastEnd = m; ME.firing = false; clearNades();
+    G.phase = 'end'; G.lastEnd = m; ME.firing = false; closeEmoBar(); clearNades();
     m.xp = awardXp(m);
     if (document.pointerLockElement) document.exitPointerLock();
     showEnd(m);
@@ -903,9 +903,9 @@ function updateCamera(dt) {
   ME.eyeH += (eyeOf(P) - ME.eyeH) * Math.min(1, dt * 14);
   ME.shake = Math.max(0, ME.shake - dt * 2.2); ME.throwT = Math.max(0, ME.throwT - dt);
   if (emoting() && (P.an > 0.6 || ME.firing || ME.zoom || !P.ground)) stopEmote();
+  if (ME.emoChar && !(P.alive && emoting())) { ME.emoChar.dispose(scene); ME.emoChar = null; }
   if (P.alive && emoting()) emoteCam(P, dt);
   else if (P.alive) {
-    if (ME.emoChar) { ME.emoChar.dispose(scene); ME.emoChar = null; }
     const sl = P.slideT > 0;
     ME.bob += dt * (P.ground && !sl ? P.an : 0) * 1.25;
     const sh = ME.shake * ME.shake * 0.25;
@@ -967,8 +967,12 @@ const _dcL = new THREE.Vector3();
 const EMO_DUR = 3.2;
 const emoting = () => { const P = me(); return !!(P && P.alive && P.emo && now() - (P.emoT || 0) < EMO_DUR); };
 function sendEmo(e) { if (!G.online || !G.net) return; if (G.host) G.net.all({ t: 'emo', id: G.myId, e }); else G.net.send({ t: 'emo', e }); }
+// La barre d'émotes se ferme seule au bout de 4 s, ou dès qu'on fait autre chose.
+let emoBarT = 0;
+function closeEmoBar() { $('emoBar').hidden = true; clearTimeout(emoBarT); }
+function toggleEmoBar() { if (!$('emoBar').hidden) return closeEmoBar(); $('emoBar').hidden = false; clearTimeout(emoBarT); emoBarT = setTimeout(closeEmoBar, 4000); }
 function doEmote(e) {
-  $('emoBar').hidden = true;
+  closeEmoBar();
   if (G.phase === 'end') { const i = G.lastEnd ? G.lastEnd.rank.slice(0, 3).findIndex(r => r[0] === G.myId) : -1; if (i >= 0) podiumEmote(i, e); sendEmo(e); SFX.ui(); return; }
   const P = me(); if (!P || !P.alive || G.phase !== 'play') return;
   P.emo = e; P.emoT = now(); ME.firing = false; ME.zoom = false; sendEmo(e); SFX.ui();
@@ -1477,7 +1481,7 @@ canvas.addEventListener('mousedown', e => {
   if (G.phase !== 'play' || TOUCH) return;
   initAudio();
   if (!document.pointerLockElement) { if ($('pause').hidden) lockPointer(); return; }
-  if (e.button === 0) { ME.firing = true; ME.buf = now() + 0.2; fire(); }
+  if (e.button === 0) { closeEmoBar(); ME.firing = true; ME.buf = now() + 0.2; fire(); }
   if (e.button === 2) { ME.zoom = true; }
 });
 addEventListener('mouseup', e => { if (e.button === 0) ME.firing = false; if (e.button === 2) ME.zoom = false; });
@@ -1498,8 +1502,8 @@ addEventListener('keydown', e => {
   const act = actionOf(e.code);
   if (['Space', 'Tab', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code) || act === 'board') e.preventDefault();
   if (e.repeat) return;
-  if (act === 'emote') { $('emoBar').hidden = !$('emoBar').hidden; return; }
-  if (!$('emoBar').hidden && /^Digit[1-5]$/.test(e.code)) { doEmote(EMOTES[+e.code.slice(5) - 1][0]); return; }
+  if (act === 'emote') { toggleEmoBar(); return; }
+  if (!$('emoBar').hidden) { if (/^Digit[1-5]$/.test(e.code)) { doEmote(EMOTES[+e.code.slice(5) - 1][0]); return; } closeEmoBar(); }
   if (act === 'board') { renderBoard(); $('board').hidden = false; }
   if (act === 'reload') reload();
   if (act === 'nade') throwNade();
@@ -1518,7 +1522,7 @@ if (TOUCH) {
   const btn = (id, down, up) => { const b = $(id); b.addEventListener('touchstart', e => { e.preventDefault(); e.stopPropagation(); initAudio(); down(e); }, { passive: false }); b.addEventListener('touchend', e => { e.preventDefault(); e.stopPropagation(); up && up(e); }, { passive: false }); };
   btn('tFire', () => { ME.firing = true; ME.buf = now() + 0.2; fire(); }, () => { ME.firing = false; });
   btn('tJump', () => { touch.jump = true; }, () => { touch.jump = false; });
-  btn('tEmo', () => { $('emoBar').hidden = !$('emoBar').hidden; });
+  btn('tEmo', () => toggleEmoBar());
   btn('tReload', reload); btn('tSwitch', () => cycleSlot(1)); btn('tNade', throwNade);
   btn('tCrouch', () => { touch.crouch = !touch.crouch; $('tCrouch').classList.toggle('on', touch.crouch); });
   btn('tZoom', () => { ME.zoom = !ME.zoom; });
@@ -1642,7 +1646,9 @@ for (const id of ['emoBar', 'eEmo']) {
   $(id).addEventListener('touchstart', e => { const b = e.target.closest('button[data-emo]'); if (b) { e.preventDefault(); e.stopPropagation(); doEmote(b.dataset.emo); } }, { passive: false });
 }
 // Récompense de connexion (une fois par jour)
-setTimeout(() => {
+// Elle ne s'ouvre que sur le menu principal (jamais par-dessus un salon ou une partie).
+function loginPop() {
+  if (G.phase !== 'menu' || $('menu').hidden) { setTimeout(loginPop, 2000); return; }
   const r = loginReward(); if (!r) return;
   const day = (r.day - 1) % 7;
   $('loginBox').innerHTML = `<div class="panel"><h2 class="t">🎁 Récompense du jour</h2><p class="small" style="margin:0 0 12px">${r.day > 1 ? `${r.day} jours de suite, bravo !` : 'Reviens demain pour une récompense plus grosse.'}</p>
@@ -1650,7 +1656,9 @@ setTimeout(() => {
     <p style="text-align:center;font-size:28px;font-weight:900;margin:14px 0 4px">+${r.xp} XP</p><button class="btn" id="loginOk">Super !</button></div>`;
   $('loginBox').hidden = false; SFX.level && SFX.level();
   $('loginOk').onclick = () => { $('loginBox').hidden = true; updateMenuLvl(); SFX.ui(); };
-}, 1400);
+  $('loginBox').onclick = e => { if (e.target === $('loginBox')) $('loginOk').onclick(); };
+}
+setTimeout(loginPop, 1400);
 $('prClose').onclick = () => { $('prof').hidden = true; updateMenuLvl(); if (prFrom === 'lobby' && G.phase === 'lobby') { show('lobby'); drawLoadout(); } else show('menu'); };
 $('prTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const g = b.dataset.g; prTab = prLast[g] || PR_GROUPS[g][0]; SFX.ui(); drawProfile(); });
 $('prSub').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; prTab = b.dataset.t; prLast[groupOf(prTab)] = prTab; SFX.ui(); drawProfile(); });
