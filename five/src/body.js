@@ -28,6 +28,7 @@ function sampleProfile(P, sub) {
 // Niveau de détail (réglage Qualité) : 0 bas, 1 moyen, 2 haut
 let DETAIL = 2;
 export function setDetail(q) { DETAIL = q === 'low' ? 0 : q === 'med' ? 1 : 2; }
+export const detail = () => DETAIL;
 const det = (n, min) => Math.max(min, Math.round(n * [0.55, 0.75, 1][DETAIL]));
 export function tube(profile, { seg = 28, sub = 3, uvScale = 1 } = {}) {
   seg = det(seg, 8); sub = Math.min(sub, DETAIL ? 3 : 2);

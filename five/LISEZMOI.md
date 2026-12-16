@@ -69,3 +69,9 @@ Relais (Realtime Database, `blokshot/firebase-regles.json`) : ajouter une entré
 - Peau : matière plus douce (sheen léger) au lieu d'un aspect plastique.
 - Coût : environ 35 000 triangles par joueur (avant 27 000) ; le réglage Qualité « bas » allège toujours les modèles.
 - Correctifs de tenue : le maillot se porte par-dessus le short (le bas du maillot couvre la taille et suit la course sans que le short ni la cuisse ne passent au travers) ; chaussettes élargies au-dessus des mollets (plus de taches de peau au genou) ; motif « Moitié-moitié » réparé (gauche / droite au lieu de devant / dos).
+
+## Performance et boutons
+- Résolution dynamique : si le jeu passe sous 50 images par seconde, la définition baisse un peu (jusqu'à 62 %), puis remonte quand ça va mieux.
+- Reflets satinés du maillot et de la peau seulement en qualité Haute (matière standard en Moyenne et Basse, qualité par défaut sur tablette et téléphone).
+- Interface du match : le texte et les jauges ne sont réécrits que s'ils changent ; minimap redessinée 30 fois par seconde.
+- Boutons tactiles : taille adaptée à l'écran (plus grands sur tablette), réglages « taille » (petits, normaux, grands) et « visibilité » ; anneau de charge autour du bouton TIR ; enfoncement et petite vibration à l'appui ; joystick visible au repos, qui suit le pouce s'il va trop loin, avec petite zone morte et réponse progressive ; disposition recalculée quand on tourne l'écran.

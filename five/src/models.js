@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { SKINS, HAIR_COLORS, SHOE_COLORS, KIT_COLORS, CELEBS } from './data.js';
 import { A } from './sim.js';
-import { tube, headGeo, headPoint, hairGeo, beardGeo, handGeo, shoeGeo, fabricBump } from './body.js';
+import { tube, headGeo, headPoint, hairGeo, beardGeo, handGeo, shoeGeo, fabricBump, detail } from './body.js';
 
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const S = (r, ...a) => new THREE.SphereGeometry(r, ...a);
@@ -140,14 +140,16 @@ export class Player {
   build() {
     const ap = this.ap, kit = this.kit, f = ap.sex === 'f', h = ap.h || 1, acc = ap.acc || [];
     const skinHex = SKINS[ap.skin] || SKINS[2], hairHex = HAIR_COLORS[ap.hc] || '#222';
+    const HQ = detail() >= 2;
     // Peau : un peu de sheen pour adoucir la lumière (effet de peau, pas de plastique)
-    const skinMat = o => new THREE.MeshPhysicalMaterial(Object.assign({ color: skinHex, roughness: 0.52, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(skinHex).lerp(new THREE.Color('#ffb59a'), 0.5) }, o));
+    const skinMat = o => !HQ ? std(o.color || skinHex, 0.55, o) : new THREE.MeshPhysicalMaterial(Object.assign({ color: skinHex, roughness: 0.52, metalness: 0, sheen: 0.35, sheenRoughness: 0.6, sheenColor: new THREE.Color(skinHex).lerp(new THREE.Color('#ffb59a'), 0.5) }, o));
     const skin = skinMat({}), face = skinMat({ color: '#fff', vertexColors: true }); face.color.set(skinHex);
     const hair = std('#fff', 0.55, { vertexColors: true }); this.skinHex = skinHex; this.hairHex = hairHex;
     const shirtKit = this.gk ? { pat: 'uni', c1: kit.gk != null ? kit.gk : 4, c2: 3, tag: kit.tag, sym: kit.sym, shape: kit.shape } : kit;
     const bump = fabricBump();
     // Maillot synthétique : léger reflet satiné (sheen) comme les tenues modernes
-    const jersey = (o) => new THREE.MeshPhysicalMaterial(Object.assign({ color: '#fff', roughness: 0.62, metalness: 0, sheen: 0.6, sheenRoughness: 0.45, sheenColor: new THREE.Color('#ffffff') }, o));
+    // (qualité haute seulement : en basse et moyenne, matière standard, bien moins coûteuse sur tablette et téléphone)
+    const jersey = (o) => HQ ? new THREE.MeshPhysicalMaterial(Object.assign({ color: '#fff', roughness: 0.62, metalness: 0, sheen: 0.6, sheenRoughness: 0.45, sheenColor: new THREE.Color('#ffffff') }, o)) : std(o.color || '#fff', 0.68, o);
     const shirt = jersey({ map: shirtTexture(shirtKit, this.num, this.name), bumpMap: shirtBump(), bumpScale: 1.4 });
     const shirtPlain = jersey({ color: kitHex(shirtKit.c1), bumpMap: bump, bumpScale: 0.5 }), trim = std(kitHex(shirtKit.c2), 0.6);
     const shorts = std(kitHex(this.gk ? 3 : kit.shorts), 0.78, { bumpMap: bump, bumpScale: 0.3 }), socks = std(kitHex(this.gk ? 3 : kit.socks), 0.88, { bumpMap: bump, bumpScale: 0.6 });

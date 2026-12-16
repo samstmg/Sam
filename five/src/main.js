@@ -14,6 +14,10 @@ import { initAccount, openAccount, openInvite } from './account.js';
 import { PROF, SET, saveProf, saveSet, level, freePoints, ovr, unlockedTricks, celebOk, TOUCH, QUALITY, STAT_MAX } from './profile.js';
 
 const $ = id => document.getElementById(id);
+// Écritures dans la page seulement quand la valeur change (évite de recalculer la mise en page à chaque image)
+const DOMC = new Map();
+const txt = (id, s) => { const k = id + ':t'; if (DOMC.get(k) !== s) { DOMC.set(k, s); $(id).textContent = s; } };
+const sty = (id, p, s) => { const k = id + ':' + p; if (DOMC.get(k) !== s) { DOMC.set(k, s); $(id).style[p] = s; } };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -32,7 +36,21 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 900);
 let stadium = buildStadium(scene, Q, SET.venue);
 function setVenue(v) { if (stadium.venue === v) return; stadium.dispose(); stadium = buildStadium(scene, Q, v); studioOn = null; }
-function resize() { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.pr)); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+// Résolution dynamique : si les images ralentissent, on baisse un peu la définition (puis on remonte quand ça va mieux)
+let dynK = 1;
+const DYN = { t: 0, n: 0, slow: 0, fast: 0 };
+function resize() { renderer.setPixelRatio(Math.min(devicePixelRatio || 1, Q.pr) * dynK); renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+function dynRes(rawDt) {
+  if (document.hidden) return;
+  DYN.t += rawDt; DYN.n++;
+  if (DYN.t < 1) return;
+  const fps = DYN.n / DYN.t; DYN.t = 0; DYN.n = 0;
+  if (fps < 50) { DYN.slow++; DYN.fast = 0; } else if (fps > 58) { DYN.fast++; DYN.slow = 0; } else { DYN.slow = DYN.fast = 0; }
+  let k = dynK;
+  if (DYN.slow >= 2) { k = Math.max(0.62, dynK - (fps < 35 ? 0.15 : 0.08)); DYN.slow = 0; }
+  else if (DYN.fast >= 4) { k = Math.min(1, dynK + 0.05); DYN.fast = 0; }
+  if (k !== dynK) { dynK = k; resize(); }
+}
 addEventListener('resize', resize); resize();
 const ball = ballMesh(); scene.add(ball);
 const ballBlob = new THREE.Mesh(new THREE.CircleGeometry(0.13, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0, transparent: true, opacity: 0.35, depthWrite: false }));
@@ -301,6 +319,8 @@ function openSettings() {
   open('settings');
   seg($('seCam'), [['tv', 'Télé (de côté)'], ['joueur', 'Derrière le joueur']], SET.cam, v => { SET.cam = v; saveSet(); });
   seg($('seZoom'), [['proche', 'Proche'], ['normal', 'Normale'], ['large', 'Large']], SET.zoom, v => { SET.zoom = v; saveSet(); });
+  seg($('seBtn'), [['petit', 'Petits'], ['normal', 'Normaux'], ['grand', 'Grands']], SET.btn || 'normal', v => { SET.btn = v; saveSet(); });
+  seg($('seBtnOp'), [[0.35, 'Discrets'], [0.6, 'Normaux'], [0.85, 'Bien visibles']], String(SET.btnOp ?? 0.6), v => { SET.btnOp = +v; saveSet(); });
   seg($('seRumble'), [[1, 'Oui'], [0, 'Non']], SET.rumble ? 1 : 0, v => { SET.rumble = v === '1'; saveSet(); if (SET.rumble) haptic(0.5, 0.5, 150); });
   seg($('seQ'), Object.entries(QUALITY).map(([k, q]) => [k, q.n]), SET.quality, v => { SET.quality = v; saveSet(); toast('Appliqué au prochain chargement de la page'); });
   seg($('seHint'), [[1, 'Afficher les touches'], [0, 'Masquer']], SET.hints ? 1 : 0, v => { SET.hints = v === '1'; saveSet(); drawHint(); });
@@ -640,7 +660,8 @@ function savePrev() { const s = M.sim, p = M.prev; s.P.forEach((q, i) => { p[i *
 const SKIP = BTN.PASS | BTN.SHOOT | BTN.ONE2;
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const rawDt = (now - last) / 1000, dt = Math.min(0.05, rawDt); last = now;
+  if (rawDt > 0 && rawDt < 0.5) dynRes(rawDt);
   if (M) {
     const inp = readInput(), pressed = inp.b & ~M.prevB; M.prevB = inp.b;
     if (M.sim) {
@@ -942,25 +963,28 @@ function hud(v, inp) {
     $('hSc').textContent = tr.goals + ' / ' + tr.shots; $('hClk').textContent = mmss(v.c); $('hHalf').textContent = 'ENTRAÎNEMENT';
     $('trBox').innerHTML = `<b>${tr.goals}</b> but${tr.goals > 1 ? 's' : ''} · <b>${tr.shots}</b> tir${tr.shots > 1 ? 's' : ''} · réussite <b>${tr.shots ? Math.round(tr.goals / tr.shots * 100) : 0} %</b> · <b>${tr.tricks}</b> geste${tr.tricks > 1 ? 's' : ''}<small>Échap : pause et quitter</small>`;
   } else {
-    $('hSc').textContent = v.s[0] + ' - ' + v.s[1];
-    $('hClk').textContent = mmss(M.halfLen - v.c);
+    txt('hSc', v.s[0] + ' - ' + v.s[1]);
+    txt('hClk', mmss(M.halfLen - v.c));
     if (v.h === 2 && v.ph === 'play' && M.halfLen - v.c < 30 && !M.lastCall) { M.lastCall = true; showMsg('Dernières secondes !', v.s[0] === v.s[1] ? 'Tout est encore possible' : '', 1.8); }
-    $('hHalf').textContent = v.ph === 'intro' ? 'PRÉSENTATION' : v.ph === 'half' ? 'MI-TEMPS' : v.ph === 'end' ? 'TERMINÉ' : v.h === 1 ? '1re MT' : '2e MT';
+    txt('hHalf', v.ph === 'intro' ? 'PRÉSENTATION' : v.ph === 'half' ? 'MI-TEMPS' : v.ph === 'end' ? 'TERMINÉ' : v.h === 1 ? '1re MT' : '2e MT');
   }
   const mi = v.ctl ? v.ctl[M.me] : null, q = mi != null ? v.P[mi] : null;
   if (q) {
     const r = M.roster[mi];
-    $('meName').textContent = r.name + ' · ' + r.num;
-    $('meRole').textContent = ROLE_N[r.role];
-    $('meSta').style.width = (q.stam * 100).toFixed(0) + '%'; $('meSta').style.background = q.stam < 0.3 ? 'var(--red)' : 'var(--acc)';
+    txt('meName', r.name + ' · ' + r.num);
+    txt('meRole', ROLE_N[r.role]);
+    sty('meSta', 'width', (q.stam * 100).toFixed(0) + '%'); sty('meSta', 'background', q.stam < 0.3 ? 'var(--red)' : 'var(--acc)');
   }
   // Boutons tactiles : actions de défense quand l'adversaire a le ballon
   if (TOUCH && q) { const o = v.owner >= 0 ? v.owner : v.hands, def = o >= 0 && M.roster[o].team !== M.roster[mi].team; if (def !== M.touchDef) { M.touchDef = def; document.querySelectorAll('#touch .tb[data-d]').forEach(el => el.innerHTML = def ? el.dataset.d : el.dataset.a); } }
   // Jauge de frappe (calculée ici, aussi chez les invités)
   if (inp.b & BTN.SHOOT) { if (shootStart < 0) shootStart = performance.now(); } else shootStart = -1;
   const near = q && (v.owner === mi || Math.hypot(v.ball.x - q.x, v.ball.z - q.z) < 1.2);
-  $('mePow').style.width = shootStart >= 0 && near ? (clamp((performance.now() - shootStart) / 900, 0, 1) * 100).toFixed(0) + '%' : '0';
-  drawMap(v, mi);
+  const pw = shootStart >= 0 && near ? clamp((performance.now() - shootStart) / 900, 0, 1) : 0;
+  sty('mePow', 'width', (pw * 100).toFixed(0) + '%');
+  if (TOUCH) { const sb = document.querySelector('#touch .tb.shoot'); if (sb) sb.style.setProperty('--pw', (pw * 360).toFixed(0) + 'deg'); }
+  // Minimap : 30 fois par seconde suffit
+  if ((M.mapTick = (M.mapTick || 0) + 1) % 2 === 0) drawMap(v, mi);
 }
 function drawMap(v, mi) {
   const c = $('map'), g = c.getContext('2d'), W = c.width, H = c.height, sx = W / (HL * 2 + 2), sz = H / (HW * 2 + 2);
@@ -988,22 +1012,38 @@ $('paQuit').onclick = () => { SFX.click(); if (R && !R.host) { leaveRoom(); retu
 function buildTouch() {
   const T = $('touch'); T.hidden = !TOUCH; document.body.classList.toggle('touchUI', !!TOUCH); if (!TOUCH) return;
   const team = M.sim && M.sim.teamCtl[M.me];
-  const btns = [['TIR', BTN.SHOOT, 20, 26, 92, 'ÉPAULE'], ['PASSE', BTN.PASS, 124, 18, 74, 'TACLE'], ['CENTRE', BTN.LOB, 120, 104, 62, 'CONTE-<br>NIR'], ['UNE<br>DEUX', BTN.ONE2, 34, 132, 58, 'PRES-<br>SING'], ['SPRINT', BTN.SPRINT, 206, 16, 64], ['GESTE', BTN.TRICK, 196, 92, 58]];
-  if (team) btns.push(['CHANGER', BTN.SWITCH, 22, 204, 54]);
-  T.innerHTML = '<div class="stick" id="tStick"><div class="knob" id="tKnob" hidden><i></i></div></div>' + btns.map(([l, b, r, bo, s, d]) => `<button class="tb" data-b="${b}"${d ? ` data-a="${l}" data-d="${d}"` : ''} style="right:${r}px;bottom:${bo}px;width:${s}px;height:${s}px">${l}</button>`).join('') + `<button class="tb" id="tSel" style="right:260px;bottom:100px;width:76px;height:40px;border-radius:20px;font-size:11px">${TRICKS[trickSel].n.split(' ')[0]}</button>`;
+  // Taille selon l'écran (plus grands sur tablette) et le réglage « Taille des boutons »
+  const S = clamp(Math.min(innerWidth, innerHeight) / 390, 0.9, 1.45) * ({ petit: 0.85, normal: 1, grand: 1.18 }[SET.btn] || 1), px = v => Math.round(v * S);
+  T.style.setProperty('--fs', px(12) + 'px'); T.style.setProperty('--op', SET.btnOp ?? 0.6);
+  // [texte, bouton, droite, bas, taille, texte en défense, classe]
+  const btns = [['TIR', BTN.SHOOT, 22, 28, 96, 'ÉPAULE', 'shoot'], ['PASSE', BTN.PASS, 130, 20, 78, 'TACLE'], ['CENTRE', BTN.LOB, 126, 110, 64, 'CONTE-<br>NIR'], ['UNE<br>DEUX', BTN.ONE2, 34, 140, 62, 'PRES-<br>SING'], ['SPRINT', BTN.SPRINT, 216, 18, 68, null, 'spr'], ['GESTE', BTN.TRICK, 206, 98, 60]];
+  if (team) btns.push(['CHANGER', BTN.SWITCH, 24, 216, 56]);
+  T.innerHTML = `<div class="stick" id="tStick"><div class="knob rest" id="tKnob" style="left:${px(108)}px;top:${innerHeight - px(118)}px;width:${px(124)}px;height:${px(124)}px;margin:${-px(62)}px 0 0 ${-px(62)}px"><i></i></div></div>` +
+    btns.map(([l, b, r, bo, s, d, c]) => `<button class="tb${c ? ' ' + c : ''}" data-b="${b}"${d ? ` data-a="${l}" data-d="${d}"` : ''} style="right:${px(r)}px;bottom:${px(bo)}px;width:${px(s)}px;height:${px(s)}px">${l}</button>`).join('') +
+    `<button class="tb pill" id="tSel" style="right:${px(276)}px;bottom:${px(104)}px;width:${px(80)}px;height:${px(40)}px">${TRICKS[trickSel].n.split(' ')[0]}</button>`;
   T.querySelectorAll('.tb[data-b]').forEach(el => {
     const b = +el.dataset.b;
-    el.addEventListener('touchstart', e => { e.preventDefault(); touchIn.b |= b; el.classList.add('on'); initAudio(); }, { passive: false });
+    el.addEventListener('touchstart', e => { e.preventDefault(); touchIn.b |= b; el.classList.add('on'); initAudio(); if (SET.rumble && navigator.vibrate) navigator.vibrate(8); }, { passive: false });
     const up = e => { e.preventDefault(); touchIn.b &= ~b; el.classList.remove('on'); };
     el.addEventListener('touchend', up); el.addEventListener('touchcancel', up);
   });
   $('tSel').ontouchstart = e => { e.preventDefault(); const ok = unlockedTricks(); do { trickSel = (trickSel + 1) % TRICKS.length; } while (!ok.includes(TRICKS[trickSel].id)); $('tSel').textContent = TRICKS[trickSel].n.split(' ')[0]; };
-  const st = $('tStick'), kn = $('tKnob'); let id = null, ox = 0, oy = 0;
-  st.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; id = t.identifier; ox = t.clientX; oy = t.clientY; kn.hidden = false; kn.style.left = ox + 'px'; kn.style.top = oy + 'px'; kn.firstChild.style.transform = ''; }, { passive: false });
-  st.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === id) { let dx = t.clientX - ox, dy = t.clientY - oy; const d = Math.hypot(dx, dy), m = 50; if (d > m) { dx *= m / d; dy *= m / d; } touchIn.x = dx / m; touchIn.y = -dy / m; kn.firstChild.style.transform = `translate(${dx}px,${dy}px)`; } }, { passive: false });
-  const end = e => { for (const t of e.changedTouches) if (t.identifier === id) { id = null; touchIn.x = touchIn.y = 0; kn.hidden = true; } };
+  // Joystick : visible au repos en bas à gauche ; il se place sous le doigt où qu'on touche dans la moitié gauche
+  const st = $('tStick'), kn = $('tKnob'), R0 = [kn.style.left, kn.style.top], m = px(52); let id = null, ox = 0, oy = 0;
+  st.addEventListener('touchstart', e => { e.preventDefault(); if (id != null) return; const t = e.changedTouches[0]; id = t.identifier; ox = t.clientX; oy = t.clientY; kn.classList.remove('rest'); kn.style.left = ox + 'px'; kn.style.top = oy + 'px'; kn.firstChild.style.transform = ''; }, { passive: false });
+  st.addEventListener('touchmove', e => { e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === id) {
+    let dx = t.clientX - ox, dy = t.clientY - oy; const d = Math.hypot(dx, dy);
+    // Le centre suit le doigt s'il va trop loin : on peut changer de direction sans relever le pouce
+    if (d > m * 1.35) { const k = (d - m * 1.35) / d; ox += dx * k; oy += dy * k; kn.style.left = ox + 'px'; kn.style.top = oy + 'px'; dx = t.clientX - ox; dy = t.clientY - oy; }
+    const dd = Math.hypot(dx, dy); if (dd > m) { dx *= m / dd; dy *= m / dd; }
+    // Petite zone morte, puis réponse progressive
+    const r = Math.min(1, dd / m), k = r < 0.12 ? 0 : (r - 0.12) / 0.88 / (r || 1);
+    touchIn.x = dx / m * k ; touchIn.y = -dy / m * k; kn.firstChild.style.transform = `translate(${dx}px,${dy}px)`;
+  } }, { passive: false });
+  const end = e => { for (const t of e.changedTouches) if (t.identifier === id) { id = null; touchIn.x = touchIn.y = 0; kn.classList.add('rest'); kn.style.left = R0[0]; kn.style.top = R0[1]; kn.firstChild.style.transform = ''; } };
   st.addEventListener('touchend', end); st.addEventListener('touchcancel', end);
 }
+addEventListener('resize', () => { if (M && TOUCH && !$('hud').hidden) buildTouch(); });
 
 /* Fin de match : résultats et expérience */
 function endMatch(r) {
@@ -1064,4 +1104,4 @@ const salon = new URLSearchParams(location.search).get('salon');
 if (salon) { $('code').value = NET.cleanCode(salon); $('menuErr').textContent = 'Invitation au salon ' + NET.cleanCode(salon) + ' : appuie sur « Rejoindre ».'; }
 requestAnimationFrame(frame);
 // Pour les tests automatiques
-window.__five = { get M() { return M; }, startSolo, PROF, SET, fx: () => FX.state(), venue: () => stadium.venue, closeup: n => { dbgCam = n; }, showP: () => showP, renderer, rebuildShow };
+window.__five = { get M() { return M; }, dyn: () => dynK, startSolo, PROF, SET, fx: () => FX.state(), venue: () => stadium.venue, closeup: n => { dbgCam = n; }, showP: () => showP, renderer, rebuildShow };
