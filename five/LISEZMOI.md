@@ -60,3 +60,4 @@ Relais (Realtime Database, `blokshot/firebase-regles.json`) : ajouter une entré
 - Sur ces frappes, le gardien bot réagit un peu plus tard (appuis figés) et plonge moins loin.
 - La visée va plus près des poteaux et la frappe d'un humain est plus précise.
 - Depuis 11 m en biais, sans défenseur : environ 45 % de buts en visant un coin, 15 à 30 % à mi-hauteur du but, presque rien sur le gardien.
+- Cages agrandies : 5 m × 2,20 m (avant 4 m × 2 m). La visée suit la taille du but. L'aide contre les gardiens bots est un peu réduite pour compenser : environ 43 % de buts depuis 11 m en visant un coin. Entre bots : environ 8 buts par match (avant 6,6).

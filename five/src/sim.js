@@ -358,7 +358,7 @@ export class Match {
   // Piqué : le ballon monte au-dessus du gardien et redescend sous la barre
   chip(p, lat) {
     const b = this.b, s = this.side(p.team), tir = p.st.tir / 100;
-    const aimZ = (lat == null ? this.autoAimZ(p) : lat * 1.75) * 0.8, tx = s * (HL + 0.25), d = hyp(tx - b.x, aimZ - b.z);
+    const aimZ = (lat == null ? this.autoAimZ(p) : lat * (GW - 0.25)) * 0.8, tx = s * (HL + 0.25), d = hyp(tx - b.x, aimZ - b.z);
     const [vx, vy, vz] = this.airAim(b.x, Math.max(b.y, BR), b.z, tx, 1.2, aimZ, 0.85 + d * 0.055);
     const err = (0.025 + (1 - tir) * 0.09) * this.fat(p) * (p.human ? 1 : this.D.err), a = gauss() * err, ca = Math.cos(a), sa = Math.sin(a), k = 1 + gauss() * err * 0.7;
     this.kick(p, (vx * ca - vz * sa) * k, vy * (1 + gauss() * err), (vx * sa + vz * ca) * k, 0, A.LOB, 0.45);
@@ -477,7 +477,7 @@ export class Match {
     const b = this.b, s = this.side(p.team), gx = s * (HL + 0.3), tir = p.st.tir / 100;
     const head = b.y > 1.3, volley = b.y > 0.5 && !head;
     const fin = p.human && pw < 0.42 && !head && !volley; // frappe placée (appui court) : enroulée, plus précise
-    let aimZ = lat == null ? this.autoAimZ(p) : clamp(lat * (p.human ? 1.95 : 1.75), -1.85, 1.85);
+    let aimZ = lat == null ? this.autoAimZ(p) : clamp(lat * (p.human ? GW - 0.05 : GW - 0.25), -(GW - 0.15), GW - 0.15);
     if (fin) aimZ *= 0.95;
     let aimY = fin ? 0.4 + pw * 0.6 : 0.25 + pw * 1.15;
     let spd = (pw < 0.5 ? 15 + (pw - 0.15) / 0.35 * 3.5 : 11 + pw * 15) * (0.72 + tir * 0.38) * (0.85 + p.stam * 0.15);
@@ -532,7 +532,7 @@ export class Match {
   helpGK(g) {
     const b = this.b, s = b.last >= 0 ? this.P[b.last] : null;
     if (!s || b.hsBy !== s.i || s.team === g.team || g.human || this.t - b.lastT > 2) return 0;
-    return [0.2, 0.15, 0.1, 0.05][this.diff] || 0;
+    return [0.17, 0.11, 0.07, 0.035][this.diff] || 0;
   }
 
   // Frappe d'un humain bien placée ou puissante : elle peut échapper au gardien bot (bout des gants)
@@ -1166,7 +1166,7 @@ export class Match {
         if (help > 0 && Math.abs(zg) < GW + 0.5 && this.t - p.ai.seen <= rd) { p.wx = p.wz = 0; p.vx *= 0.8; p.vz *= 0.8; return; }
         if (Math.abs(zg) < GW + 0.5 && this.t - p.ai.seen > rd) {
           const need = zc - p.z;
-          if (yc > 2.55 && Math.abs(gx - p.x) > 1.2) { // ballon piqué au-dessus de lui : il recule vers sa ligne
+          if (yc > GH + 0.55 && Math.abs(gx - p.x) > 1.2) { // ballon piqué au-dessus de lui : il recule vers sa ligne
             this.goTo(p, gx - sg * 0.5, clamp(zg, -GW + 0.3, GW - 0.3), true, 0.3); p.spr = true; return;
           }
           if (Math.abs(need) > 0.6 || yc > 2.1) this.dive(p, Math.sign(need), clamp(yc, 0.3, 2.1));

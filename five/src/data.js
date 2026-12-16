@@ -2,7 +2,7 @@
 
 // Terrain fermé (inspiré du city stade et du futsal). x = longueur (d'un but à l'autre), z = largeur, y = hauteur.
 export const HL = 18, HW = 11;           // demi-longueur, demi-largeur (36 m × 22 m)
-export const GW = 2, GH = 2, GD = 1.3;   // demi-largeur du but (but de 4 m), hauteur, profondeur des filets
+export const GW = 2.5, GH = 2.2, GD = 1.3; // demi-largeur du but (but de 5 m), hauteur (2,20 m), profondeur des filets
 export const ZR = 6;                     // surface du gardien : demi-cercle de 6 m devant le but
 export const PEN = 7;                    // point de penalty, à 7 m de la ligne de but
 export const BR = 0.11, PR = 0.38;       // rayon du ballon, rayon d'un joueur

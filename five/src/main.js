@@ -796,7 +796,7 @@ function aids(v, inp) {
   const near = v.owner === mi || Math.hypot(v.ball.x - me.x, v.ball.z - me.z) < 1.2;
   if (shootStart >= 0 && near && r.role !== 'gk') {
     const gx = sd * (HL + 0.3), pw = clamp((performance.now() - shootStart) / 900, 0.15, 1);
-    const lat = latFrom(m > 0.2 ? dz : null), aimZ = lat == null ? autoAimZ(v, r.team, sd) : clamp(lat * 1.75, -1.75, 1.75);
+    const lat = latFrom(m > 0.2 ? dz : null), aimZ = lat == null ? autoAimZ(v, r.team, sd) : clamp(lat * (GW - 0.05), -(GW - 0.15), GW - 0.15);
     const tir = ((M.sim ? M.sim.P[mi].st.tir : PROF.st.tir) || 60) / 100, dist = Math.hypot(gx - v.ball.x, aimZ - v.ball.z);
     const err = (0.02 + (1 - tir) * 0.09) * (0.6 + pw * 0.8) * dist * 1.1;
     if (dist < 26) FX.aim(sd * HL, clamp(0.25 + pw * 1.15, 0.3, GH + 0.3), aimZ, clamp(err, 0.22, 1.2), pw); else FX.aim(null);
