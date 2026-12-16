@@ -362,6 +362,7 @@ export class Match {
     const [vx, vy, vz] = this.airAim(b.x, Math.max(b.y, BR), b.z, tx, 1.2, aimZ, 0.85 + d * 0.055);
     const err = (0.025 + (1 - tir) * 0.09) * this.fat(p) * (p.human ? 1 : this.D.err), a = gauss() * err, ca = Math.cos(a), sa = Math.sin(a), k = 1 + gauss() * err * 0.7;
     this.kick(p, (vx * ca - vz * sa) * k, vy * (1 + gauss() * err), (vx * sa + vz * ca) * k, 0, A.LOB, 0.45);
+    b.hsBy = p.human ? p.i : -1; // frappe d'un joueur humain (aide contre les gardiens bots)
     p.s.sh++; if (this.training && p.human) this.train.shots++;
     this.ev('shot', p.i);
   }
@@ -417,7 +418,7 @@ export class Match {
   fat(p) { return 1 + (1 - p.stam) * 0.6; } // la fatigue rend moins précis
   kick(p, vx, vy, vz, wy, anim, pw) {
     const b = this.b;
-    b.owner = -1; b.hands = -1; b.vx = vx; b.vy = vy; b.vz = vz; b.wy = wy || 0; b.y = Math.max(b.y, BR);
+    b.owner = -1; b.hands = -1; b.vx = vx; b.vy = vy; b.vz = vz; b.wy = wy || 0; b.y = Math.max(b.y, BR); b.hsBy = -1;
     b.passFrom = -1; b.retTo = -1; b.to = -1; p.kickCd = 0.3; this.touch(p);
     p.act = { k: 'kick', t: 0, dur: 0.42 }; p.anim = anim; p.animT = 0;
     const d = hyp(vx, vz); if (d > 0.1) p.face = Math.atan2(vz, vx);
@@ -476,11 +477,11 @@ export class Match {
     const b = this.b, s = this.side(p.team), gx = s * (HL + 0.3), tir = p.st.tir / 100;
     const head = b.y > 1.3, volley = b.y > 0.5 && !head;
     const fin = p.human && pw < 0.42 && !head && !volley; // frappe placée (appui court) : enroulée, plus précise
-    let aimZ = lat == null ? this.autoAimZ(p) : clamp(lat * 1.75, -1.75, 1.75);
-    if (fin) aimZ *= 0.93;
+    let aimZ = lat == null ? this.autoAimZ(p) : clamp(lat * (p.human ? 1.95 : 1.75), -1.85, 1.85);
+    if (fin) aimZ *= 0.95;
     let aimY = fin ? 0.4 + pw * 0.6 : 0.25 + pw * 1.15;
     let spd = (pw < 0.5 ? 15 + (pw - 0.15) / 0.35 * 3.5 : 11 + pw * 15) * (0.72 + tir * 0.38) * (0.85 + p.stam * 0.15);
-    let errA = (0.02 + (1 - tir) * 0.09) * (0.6 + pw * 0.8) * this.fat(p) * (p.human ? 1 : this.D.err), errY = (0.1 + (1 - tir) * 0.45) * (0.5 + pw) * this.fat(p);
+    let errA = (0.02 + (1 - tir) * 0.09) * (0.6 + pw * 0.8) * this.fat(p) * (p.human ? 0.65 : this.D.err), errY = (0.1 + (1 - tir) * 0.45) * (0.5 + pw) * this.fat(p);
     if (fin) { errA *= 0.75; errY *= 0.7; }
     if (head) { spd *= 0.6; errA *= 1.4; aimY = 0.4 + pw * 0.8; } else if (volley) { errA *= 1.3; errY *= 1.4; }
     const dx = gx - b.x, dz = aimZ - b.z, d = hyp(dx, dz);
@@ -489,6 +490,7 @@ export class Match {
     const a = a0 + gauss() * errA, t = d / spd;
     const vy = clamp((aimY + gauss() * errY - b.y) / t + 0.5 * G * t, -3, 13);
     this.kick(p, Math.cos(a) * spd, vy, Math.sin(a) * spd, wy, head ? A.HEAD : A.KICK, pw);
+    b.hsBy = p.human ? p.i : -1; // frappe d'un joueur humain (aide contre les gardiens bots)
     p.s.sh++; if (this.training && p.human) this.train.shots++;
     this.ev('shot', p.i);
   }
@@ -526,10 +528,29 @@ export class Match {
     if (p.act || p.stun > 0) return;
     p.act = { k: 'charge', t: 0, dur: 0.4, hit: false }; p.anim = A.CHARGE; p.animT = 0;
   }
+  // Aide au tireur humain face à un gardien bot : 0 si le tireur n'est pas humain, plus forte en facile
+  helpGK(g) {
+    const b = this.b, s = b.last >= 0 ? this.P[b.last] : null;
+    if (!s || b.hsBy !== s.i || s.team === g.team || g.human || this.t - b.lastT > 2) return 0;
+    return [0.2, 0.15, 0.1, 0.05][this.diff] || 0;
+  }
+
+  // Frappe d'un humain bien placée ou puissante : elle peut échapper au gardien bot (bout des gants)
+  slips(g) {
+    const help = this.helpGK(g); if (!help) return false;
+    // off : distance entre le ballon et l'endroit où se tenait le gardien au départ du tir (plus c'est loin de lui, plus ça passe)
+    const b = this.b, sp = hyp(b.vx, b.vy, b.vz), z0 = g.ai.seen >= 0 && g.ai.sz != null ? g.ai.sz : g.z, off = hyp(b.z - z0, Math.max(0, b.y - 1.3));
+    const ch = (clamp((sp - 16) / 10, 0, 1) * 0.25 + clamp((off - 0.5) / 1.0, 0, 1) * 0.65) * help / 0.15;
+    if (Math.random() > clamp(ch, 0, 0.75)) return false;
+    b.vx *= 0.82; b.vz = b.vz * 0.85 + (Math.random() - 0.5) * 1.2; b.vy *= 0.8;
+    g.kickCd = 0.5; this.touch(g); this.ev('crowd', 'ooh');
+    return true;
+  }
+
   dive(p, dz, h) {
     if (p.act) return;
     const dir = Math.abs(dz) < 0.25 ? 0 : Math.sign(dz);
-    p.act = { k: 'dive', t: 0, dur: 1.0, dir, h, sp: 6.5 + p.st.def * 0.02 };
+    p.act = { k: 'dive', t: 0, dur: 1.0, dir, h, sp: (6.5 + p.st.def * 0.02) * (p.human ? 1 : p.ai.slow || 1) };
     p.anim = A.DIVE; p.animT = 0; p.animV = dir;
   }
   gkThrow(p, q, dx, dz) {
@@ -785,13 +806,14 @@ export class Match {
     for (const p of this.L) {
       if (p.stun > 0 || p.kickCd > 0 || p.fooled > 0 || b.noTouch === p.i) continue;
       const d = hyp(b.x - p.x, b.z - p.z);
-      const reach = p.gk && this.inOwnZone(p, b.x, b.z) ? 0.9 : p.human ? 0.8 : 0.72;
+      const reach = p.gk && this.inOwnZone(p, b.x, b.z) ? 0.9 - this.helpGK(p) * 2 : p.human ? 0.8 : 0.72;
       if (d < reach && d < bd && b.y < (p.gk && this.inOwnZone(p, b.x, b.z) ? 2.3 : 1.95)) { bd = d; best = p; }
     }
     if (!best) return;
     const p = best, rel = hyp(b.vx - p.vx, b.vz - p.vz) + Math.abs(b.vy) * 0.4;
     if (p.gk && this.inOwnZone(p, b.x, b.z)) {
-      if (rel < 15 + p.st.def * 0.1) { this.gain(p); if (rel > 8) { p.s.sv++; this.ev('save', 1); } }
+      if (this.slips(p)) return;
+      if (rel < (15 + p.st.def * 0.1) * (1 - this.helpGK(p) * 1.5)) { this.gain(p); if (rel > 8) { p.s.sv++; this.ev('save', 1); } }
       else this.parry(p);
       return;
     }
@@ -838,14 +860,16 @@ export class Match {
     for (const g of this.L) {
       if (!g.gk || g.kickCd > 0) continue;
       if (!this.inOwnZone(g, b.x, b.z)) continue;
-      const a = g.act && g.act.k === 'dive' ? g.act : null;
-      let x1 = g.x, y1 = 0.15, z1 = g.z, x2 = g.x, y2 = 2.2, z2 = g.z, R = 0.5;
-      if (a) { const h = clamp(a.h, 0.3, 2.1), dir = a.dir; if (dir) { z1 = g.z - dir * 0.55; y1 = 0.35; z2 = g.z + dir * 1.0; y2 = h; R = 0.42; } else { y2 = 2.45; } }
+      const a = g.act && g.act.k === 'dive' ? g.act : null, help = this.helpGK(g);
+      // Sur une frappe d'un joueur humain, le gardien bot couvre un peu moins (bras moins longs, moins de prises)
+      let x1 = g.x, y1 = 0.15, z1 = g.z, x2 = g.x, y2 = 2.2, z2 = g.z, R = 0.5 - help * 0.6;
+      if (a) { const h = clamp(a.h, 0.3, 2.1), dir = a.dir; if (dir) { z1 = g.z - dir * 0.55; y1 = 0.35; z2 = g.z + dir * (1.0 - help * 1.6); y2 = h; R = 0.42 - help * 0.6; } else { y2 = 2.45; } }
       const vx = x2 - x1, vy = y2 - y1, vz = z2 - z1, L = vx * vx + vy * vy + vz * vz;
       const t = clamp(((b.x - x1) * vx + (b.y - y1) * vy + (b.z - z1) * vz) / L, 0, 1);
       const d = hyp(x1 + vx * t - b.x, y1 + vy * t - b.y, z1 + vz * t - b.z);
       if (d < R + BR) {
-        const sp = hyp(b.vx, b.vy, b.vz), catchMax = (13 + g.st.def * 0.12) * (a && a.dir ? 0.78 : 1);
+        if (this.slips(g)) return;
+        const sp = hyp(b.vx, b.vy, b.vz), catchMax = (13 + g.st.def * 0.12) * (a && a.dir ? 0.78 : 1) * (1 - help * 1.5);
         if (sp < catchMax * (0.8 + Math.random() * 0.35)) { this.gain(g); g.s.sv++; if (sp > 9) { this.ev('save', 1); this.ev('crowd', 'ooh'); } }
         else this.parry(g);
         return;
@@ -1131,10 +1155,15 @@ export class Match {
     if (toward) {
       const t = (p.x - b.x) / b.vx;
       if (t > 0 && t < 1.2) {
-        if (p.ai.seen < 0) p.ai.seen = this.t;
-        const rd = (0.3 - p.st.def * 0.0022) * (0.75 + this.D.react);
+        if (p.ai.seen < 0) { p.ai.seen = this.t; p.ai.sz = p.z; }
+        // Frappe d'un joueur humain : le gardien bot plonge un peu moins vite (selon la difficulté)
+        const help = this.helpGK(p);
+        const rd = (0.3 - p.st.def * 0.0022) * (0.75 + this.D.react) + help * 1.2;
+        p.ai.slow = 1 - help * 1.2;
         const zc = b.z + b.vz * t, yc = Math.max(BR, b.y + b.vy * t - 4.9 * t * t);
         const tg = (gx - b.x) / b.vx, zg = b.z + b.vz * tg;
+        // Pris de vitesse par la frappe d'un humain : appuis figés pendant le temps de réaction
+        if (help > 0 && Math.abs(zg) < GW + 0.5 && this.t - p.ai.seen <= rd) { p.wx = p.wz = 0; p.vx *= 0.8; p.vz *= 0.8; return; }
         if (Math.abs(zg) < GW + 0.5 && this.t - p.ai.seen > rd) {
           const need = zc - p.z;
           if (yc > 2.55 && Math.abs(gx - p.x) > 1.2) { // ballon piqué au-dessus de lui : il recule vers sa ligne
@@ -1145,7 +1174,7 @@ export class Match {
           return;
         }
       }
-    } else p.ai.seen = -1;
+    } else { p.ai.seen = -1; p.ai.slow = 1; }
     // Placement : entre le ballon et le centre du but, sort face à un attaquant seul
     const bx = b.x - gx, bz = b.z, bd = hyp(bx, bz) || 1;
     let r = clamp(0.7 + bd * 0.09, 0.7, 2.6);

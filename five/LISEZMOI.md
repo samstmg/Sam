@@ -54,3 +54,9 @@ Firestore (dans `lb/firestore.rules`, avant la dernière accolade du bloc `match
     }
 ```
 Relais (Realtime Database, `blokshot/firebase-regles.json`) : ajouter une entrée `"fv"` identique à `"bs"`, sinon le salon marche seulement en connexion directe.
+
+## Marquer plus facilement (gardiens bots)
+- Contre un gardien bot, une frappe d'un joueur humain bien placée (loin de l'endroit où se tenait le gardien) ou très puissante peut lui échapper du bout des gants. L'aide est plus forte en facile et faible en difficile.
+- Sur ces frappes, le gardien bot réagit un peu plus tard (appuis figés) et plonge moins loin.
+- La visée va plus près des poteaux et la frappe d'un humain est plus précise.
+- Depuis 11 m en biais, sans défenseur : environ 45 % de buts en visant un coin, 15 à 30 % à mi-hauteur du but, presque rien sur le gardien.
